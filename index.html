@@ -612,7 +612,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '7';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '8';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -654,6 +654,8 @@ const chNo = ch => Number(ch) > SCI ? Number(ch) - SCI : Number(ch); // the numb
 const chCode = (subj, no) => subj === 'science' ? SCI + Number(no) : Number(no);
 const qSubj = x => (x && x.subject) || subjOf(x && x.chapter);       // a question, resource or pool
 const tSubj = t => (t && t.subject) || (t && t.chapter ? subjOf(t.chapter) : 'maths');   // a test
+// v8: a test a teacher made only for their own students (forTchr = the teacher's ID) shows only to students given to that teacher
+const testIsFor = (t, s) => !(t && t.forTchr) || ((s && s.tchr) || []).includes(t.forTchr);
 function subjectsOf(s) { const a = ((s && s.subjects) || []).filter(x => SUBJ_NAME[x]); return a.length ? SUBJECTS.map(x => x[0]).filter(k => a.includes(k)) : ['maths']; }
 const hasSubj = (s, subj) => subjectsOf(s).includes(subj);
 function gradeOf(x) { const g = Number(x && x.grade); return GRADES.includes(g) ? g : 10; }
@@ -674,9 +676,11 @@ function chapterOptions(g, sel, used = [], subj) {
   subj = subj || subjOf(sel || 1);
   return chapterNums(g, used, subj).map(n => `<option value="${n}" ${Number(sel) === n ? 'selected' : ''}>${chNo(n)}. ${esc(chName(g, n))}${partOf(g, n) ? ' (' + PART_NAME[partOf(g, n)] + ')' : ''}</option>`).join('');
 }
-function subjectOptions(sel) { return SUBJECTS.map(([k, l]) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${l}</option>`).join(''); }
+function subjectOptions(sel) { return SUBJECTS.filter(([k]) => mySubjs().includes(k) || k === sel).map(([k, l]) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${l}</option>`).join(''); }   // v8: a teacher gets only their subjects
 // a teacher only ever sees the classes the admin gave them
 const myGrades = () => isT() ? tClassList() : GRADES;
+// v8: the subjects a teacher teaches (Maths / Science); the admin has both
+function mySubjs() { const a = (isT() && S.teacher && S.teacher.subjects || []).filter(k => SUBJ_NAME[k]); return isT() && a.length ? SUBJECTS.map(x => x[0]).filter(k => a.includes(k)) : SUBJECTS.map(x => x[0]); }
 function gradeOptions(sel) { return myGrades().map(g => `<option value="${g}" ${Number(sel) === g ? 'selected' : ''}>Class ${g}</option>`).join(''); }
 async function loadGrades() { try { const d = await getD('config/grades'); S.grades = (d && d.chapters) || {}; S.sci = (d && d.sci) || {}; } catch { S.grades = {}; S.sci = {}; } }
 function fmtDob(d) { if (!d) return ''; const x = new Date(d + 'T00:00:00'); return isNaN(x) ? d : x.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
@@ -991,16 +995,17 @@ async function idCardCanvas(p) {
   // QR code: scan to open the app
   const qr = await qrCanvas(appLink(), 170);
   if (qr) { x.drawImage(qr, W - 196, 232, 160, 160); x.fillStyle = '#6b7183'; x.font = '600 17px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.fillText('Scan to open the app', W - 116, 418); x.textAlign = 'left'; }
-  // footer
+  // footer (v8: no web address on the card; the QR code above opens the app)
   x.fillStyle = '#f4f5fb'; x.fillRect(0, H - 70, W, 70);
-  x.fillStyle = '#4338ca'; x.font = '600 22px Inter, system-ui, sans-serif'; x.fillText('🔗 ' + appLink().replace(/^https?:\/\//, '').replace(/\/index\.html$/, '').replace(/\/$/, ''), 44, H - 28);
   x.fillStyle = '#6b7183'; x.font = '500 18px Inter, system-ui, sans-serif'; x.textAlign = 'right'; x.fillText(p.footer || `Issued ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`, W - 40, H - 28);
   x.restore();
   return c;
 }
 const waNum = m => { const d = String(m || '').replace(/\D/g, ''); return d.length === 10 ? '91' + d : d; };
-function idCardText(p) {
-  return `*${APP_NAME}* · ${p.role === 'teacher' ? 'Teacher' : 'Student'} login\nName: ${p.name}\n${p.role === 'teacher' ? '' : `Class: ${p.grade}\n`}Login ID: ${p.id}\n${p.password ? `Password: ${p.password}\n` : ''}Open: ${appLink()}`;
+// withLink false (v8): the words that go with the card picture carry no web address either; the QR code on the card opens the app.
+// "Send as text" / "Copy details" keep the link, because a text message has no QR code to scan.
+function idCardText(p, withLink = true) {
+  return `*${APP_NAME}* · ${p.role === 'teacher' ? 'Teacher' : 'Student'} login\nName: ${p.name}\n${p.role === 'teacher' ? '' : `Class: ${p.grade}\n`}Login ID: ${p.id}\n${p.password ? `Password: ${p.password}\n` : ''}${withLink ? `Open: ${appLink()}` : 'Scan the QR code on the card to open the app.'}`;
 }
 // the ID card pop-up: share the picture (WhatsApp etc.), download it, or send the details as text.
 // opts.title: e.g. "Student created ✓"; the card is drawn while the pop-up is already open
@@ -1026,10 +1031,10 @@ function showIdCard(p, opts = {}) {
       try {
         const blob = await new Promise(r => c.toBlob(r, 'image/png'));
         const file = new File([blob], fname, { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: idCardText(p) }); return; }
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: idCardText(p, false) }); return; }
       } catch (e) { if (e && e.name === 'AbortError') return; console.warn(e); }
       dl(); toast('Card downloaded. Attach it in WhatsApp.', 4000);
-      window.open(`https://wa.me/${p.mobile ? waNum(p.mobile) : ''}?text=${encodeURIComponent(idCardText(p))}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${p.mobile ? waNum(p.mobile) : ''}?text=${encodeURIComponent(idCardText(p, false))}`, '_blank', 'noopener');
     };
   });
 }
@@ -1291,7 +1296,7 @@ async function routeUser(u) {
       const why = teacherBlocked(ud);
       if (why) { S.loginMsg = why; await signOut(auth); return showLogin(why); }
       S.role = 'teacher';
-      S.teacher = { ...((await getD('teachers/' + u.uid).catch(() => null)) || {}), ...ud, uid: u.uid };
+      S.teacher = { ...((await getD('teachers/' + ud.tid).catch(() => null)) || {}), ...ud, uid: u.uid };   // v8: teachers/ is keyed by the teacher ID (subjects, avatar, mobile)
       S.settings = (await getD('config/settings').catch(() => null)) || {};
       await loadGrades();
       return teacherStart();
@@ -3170,7 +3175,7 @@ const sortTests = list => list.sort((a, b) => (a.order ?? 999) - (b.order ?? 999
 const sTests = (f) => sLoad('tests', async () => {
   let list = await listC('tests', where('grade', '==', myGrade()));
   if (!list.length && myGrade() === 10) list = (await listC('tests', where('published', '==', true))).filter(t => t.grade == null);   // data from before classes existed
-  return sortTests(list.filter(t => t.published !== false && mySubjects().includes(tSubj(t))));
+  return sortTests(list.filter(t => t.published !== false && mySubjects().includes(tSubj(t)) && testIsFor(t, S.profile)));
 }, f);
 const sAttempts = (f) => sLoad('attempts', () => listC('attempts', where('sid', '==', S.sid)), f);
 const sSeen = (f) => sLoad('seen', async () => ((await getD(`students/${S.sid}/private/seen`)) || {}).ids || [], f);
@@ -4319,7 +4324,10 @@ function sProfileEdit(back) {
 // ================= ADMIN =================
 const AC = { g: 10 };
 async function aLoad(k, fn, force) { if (!force && AC[k] !== undefined) return AC[k]; AC[k] = await fn(); return AC[k]; }
-const aQ = f => aLoad('q', async () => { const m = {}; (await listC('questions')).forEach(q => m[q.id] = q); return m; }, f);
+const aQ = f => aLoad('q', async () => { const m = {};
+  // v8: a teacher allowed to make tests reads the questions of their own classes only (one query per class, as the rules require)
+  const list = isT() ? (await Promise.all(tClassList().map(g => listC('questions', where('grade', '==', g))))).flat() : await listC('questions');
+  list.forEach(q => m[q.id] = q); return m; }, f);
 const aTests = f => aLoad('tests', async () => (await listC('tests')).filter(t => !isT() || tClassList().includes(gradeOf(t))).sort((a, b) => gradeOf(a) - gradeOf(b) || (a.order ?? 999) - (b.order ?? 999) || String(a.title).localeCompare(b.title)), f);
 // answer keys: the admin lists them all; a teacher opens the keys of their classes' tests one by one
 const aKeys = f => aLoad('keys', async () => { const m = {};
@@ -4364,8 +4372,11 @@ function gradeChips(cur, all = false) {
 function bindGradeChips(root, fn) { $$('[data-gr]', root).forEach(b => b.onclick = () => fn(b.dataset.gr === 'all' ? 'all' : Number(b.dataset.gr))); }
 const studentGrade = s => gradeOf(s);
 // subject the teacher is looking at (Maths or Science); the chips sit under the class chips
-const aSubj = () => AC.subj || 'maths';
-function subjChips(cur = aSubj()) { return `<div class="chips" style="margin-bottom:10px">${SUBJECTS.map(([k, l, e]) => `<button class="toggle ${cur === k ? 'on' : ''}" data-sj="${k}">${e} ${l}</button>`).join('')}</div>`; }
+// v8: a teacher only sees the subjects they teach (one subject = no chips)
+const aSubj = () => { const l = mySubjs(); return l.includes(AC.subj) ? AC.subj : l[0]; };
+function subjChips(cur = aSubj()) { const ls = mySubjs(); if (ls.length < 2) return ''; return `<div class="chips" style="margin-bottom:10px">${SUBJECTS.filter(([k]) => ls.includes(k)).map(([k, l, e]) => `<button class="toggle ${cur === k ? 'on' : ''}" data-sj="${k}">${e} ${l}</button>`).join('')}</div>`; }
+// a teacher's test/question: who made it (admin lists)
+const byChip = x => x && x.by && !isT() ? `<span class="chip g" style="font-size:.7rem">👩‍🏫 ${esc(x.byName || x.by)}</span>` : '';
 function bindSubjChips(root, fn) { $$('[data-sj]', root).forEach(b => b.onclick = () => { AC.subj = b.dataset.sj; fn(AC.subj); }); }
 const sjTag = subj => subj === 'science' ? ' <span class="ptag sj">Science</span>' : '';
 const subjLabel = s => subjectsOf(s).map(k => SUBJ_NAME[k]).join(' + ');
@@ -4435,7 +4446,9 @@ function navItems() {
   const P = S.teacher.perms || {};
   return [['dash', 'Dashboard', ICON.home], ['students', 'My students', ICON.users], ...(P.att ? [['attendance', 'Attendance', ICON.users]] : []),
     ...(P.chat ? [['messages', 'Messages', ICON.chat]] : []), ...(P.mark ? [['marking', 'Marking', ICON.pen]] : []), ...(P.res ? [['results', 'Results', ICON.chart]] : []),
-    ...(P.ann ? [['anns', 'Announcements', ICON.bell]] : []), ['settings', 'My login', ICON.gear]];
+    ...(P.ann ? [['anns', 'Announcements', ICON.bell]] : []),
+    ...(P.vid || P.rev || P.notes ? [['study', 'Study material', ICON.rev]] : []),
+    ...(P.test ? [['tests', 'My tests', ICON.tests], ['questions', 'Question bank', ICON.q]] : []), ['settings', 'My login', ICON.gear]];
 }
 const navBadge = k => k === 'messages' ? (isT() ? tUnread().length : unreadChats().length) : k === 'payments' ? (AC.pendPay || []).length : 0;
 function aShell(sec, title, body, opts = {}) {
@@ -4460,7 +4473,7 @@ function aNav(sec, arg) {
   if (isT() && !navItems().some(x => x[0] === sec)) sec = 'dash';
   const f = { dash: isT() ? tDash : aDash, messages: isT() ? tMessages : aMessages, revision: aRevision, students: aStudentsView, results: aResults, marking: aMarking, tests: aTestsView, questions: aQuestionsView, classes: aClasses,
     resources: aResources, anns: aAnnsView, guide: aGuideEditor, settings: isT() ? tSettings : aSettings, reminders: aRemindersView, practice: aPracticeView, videos: aVideos, live: aLive,
-    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: aCourses, premium: aPremium, banners: aBanners }[sec];
+    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: aCourses, premium: aPremium, banners: aBanners, study: tStudy }[sec];
   return f(arg);
 }
 async function guard(pg, fn) { try { await fn(); } catch (e) { console.error(e); pg.innerHTML = `<div class="card"><h3>Something went wrong</h3><p class="muted">${esc(errMsg(e))}</p><button class="btn" onclick="location.reload()">Reload</button></div>`; } }
@@ -4474,6 +4487,7 @@ async function aDash() {
   const pg = aShell('dash', 'Dashboard', spinner());
   guard(pg, async () => {
     const [q, tests, studs, atts] = await Promise.all([aQ(), aTests(), aStudents(), aAtts()]);
+    teacherPoolCatchUp(q, tests).catch(e => console.warn('pool catch-up', e));
     const nq = Object.keys(q).length;
     const pend = officialAttempts(atts).filter(a => pendingCount(a) > 0).length;
     const byClass = GRADES.map(g => [g, studs.filter(s => studentGrade(s) === g).length]).filter(([, n]) => n);
@@ -4939,7 +4953,8 @@ function buildTestDocs(t, qmap) {
   return {
     test: clean({ title: t.title, kind: t.kind || 'custom', chapter: t.chapter ?? null, grade: Number(t.grade) || 10, subject: t.subject || (items[0] ? subjOf(items[0].chapter) : tSubj(t)), timer: Number(t.timer) || 0, order: t.order ?? 500, typeMarks: tm,
       qids, items: premium.length ? [] : items, count: items.length, totalMarks: items.reduce((s, i) => s + i.marks, 0), published: t.published !== false, solutionsOpen: t.solutionsOpen === true,
-      premium: premium.length ? premium : undefined, board: t.board === true ? true : undefined, updatedAt: now() }),
+      premium: premium.length ? premium : undefined, board: t.board === true ? true : undefined,
+      by: t.by || undefined, byName: t.by ? (t.byName || t.by) : undefined, forTchr: t.forTchr || undefined, updatedAt: now() }),
     items: premium.length ? clean({ items, updatedAt: now() }) : null,
     key: clean({ items: key, updatedAt: now() }),
     sol: clean({ items: sol, updatedAt: now() })
@@ -4950,26 +4965,32 @@ async function saveTests(list) {     // list of test definitions with ids
   const ops = [];
   list.forEach(t => { const { test, key, sol, items } = buildTestDocs(t, qmap); ops.push(['set', 'tests/' + t.id, test], ['set', 'testKeys/' + t.id, key], ['set', 'testSolutions/' + t.id, sol]);
     if (items) ops.push(['set', 'testItems/' + t.id, items]); else if ((t.wasPremium || []).length) ops.push(['delete', 'testItems/' + t.id]); });
-  await commitOps(ops, 9);
+  await commitOps(ops, isT() ? 3 : 9);          // a teacher: one test per batch (the rules look up the test for its key and solutions)
   AC.tests = undefined; AC.keys = undefined;
 }
+// v8: a teacher's test goes to the students they see: the whole class, or only their own students (forTchr = their ID)
+const teacherTestMark = () => ({ by: myTid(), byName: S.teacher.name || myTid(), forTchr: S.teacher.scope === 'mine' ? myTid() : '' });
+const tNeedsRules = e => e && e.code === 'permission-denied'
+  ? '<div class="err">This page needs the new Firestore rules. Ask the admin to publish the new firestore-rules.txt, then reload.</div>' : '';
 async function aTestsView() {
-  const pg = aShell('tests', 'Tests', spinner(), { action: `<button class="btn sm" id="new" style="background:var(--accent);color:#1d2140">+ Create</button>` });
+  const teach = isT();          // v8: a teacher with "Create tests" sees and edits only the tests they made
+  const pg = aShell('tests', teach ? 'My tests' : 'Tests', spinner(), { action: `<button class="btn sm" id="new" style="background:var(--accent);color:#1d2140">+ Create</button>` });
   $('#new').onclick = () => aBuilder(null);
   guard(pg, async () => {
-    const [tests, atts] = await Promise.all([aTests(), aAtts()]);
-    let g = AC.tg || 'all';
+    const [all, atts] = await Promise.all([aTests(), aAtts()]);
+    const tests = teach ? all.filter(t => t.by === myTid()) : all;
+    let g = AC.tg || 'all'; if (g !== 'all' && !myGrades().includes(g)) g = 'all';
     const draw = () => {
       const sj = aSubj();
       const shown = tests.filter(t => (g === 'all' || gradeOf(t) === g) && tSubj(t) === sj);
       const groups = [['chapter', 'Chapter tests'], ['mock', 'Mock tests'], ['custom', 'Your tests']];
-      pg.innerHTML = `${gradeChips(g, true)}${subjChips(sj)}<div class="info small">🔒 Solutions stay locked after students submit (they see only their MCQ score). Tap <b>Open solutions</b> when you're ready, or open them for one student from their attempt.</div>
+      pg.innerHTML = `${gradeChips(g, true)}${subjChips(sj)}${teach ? `<div class="info small">Your tests go to ${S.teacher.scope === 'mine' ? '<b>your own students</b>' : '<b>all students of the class</b>'}. Pick the questions from the question bank, or add your own there first. The admin can see your tests too.</div>` : ''}<div class="info small">🔒 Solutions stay locked after students submit (they see only their MCQ score). Tap <b>Open solutions</b> when you're ready${teach ? '' : ', or open them for one student from their attempt'}.</div>
         ${shown.length ? groups.map(([k, l]) => { const list = shown.filter(t => (t.kind || 'custom') === k); if (!list.length) return '';
         return `<div class="sectiontitle">${l}</div><div class="card" style="padding:4px 14px">${list.map(t => `<div class="li" data-t="${esc(t.id)}"><div class="grow"><div class="t">${esc(t.title)}</div>
           <div class="small muted">Class ${gradeOf(t)}${sj === 'science' ? ' Science' : ''} · ${t.count} Qs · ${t.totalMarks} marks · ${t.timer ? t.timer + ' min' : 'no timer'} · ${atts.filter(a => a.tid === t.id && a.n === 1).length} taken</div>
-          <div class="chips" style="margin-top:4px">${(t.premium || []).length ? '<span class="chip a">⭐ Premium</span>' : ''}${t.board ? '<span class="chip n">Board paper</span>' : ''}${t.published === false ? '<span class="chip n">Hidden</span>' : '<span class="chip g">Visible</span>'}${t.solutionsOpen ? '<span class="chip">🔓 Solutions open</span>' : '<span class="chip a">🔒 Solutions locked</span>'}</div></div>
+          <div class="chips" style="margin-top:4px">${byChip(t)}${t.forTchr && !teach ? '<span class="chip n">Only their students</span>' : ''}${(t.premium || []).length ? '<span class="chip a">⭐ Premium</span>' : ''}${t.board ? '<span class="chip n">Board paper</span>' : ''}${t.published === false ? '<span class="chip n">Hidden</span>' : '<span class="chip g">Visible</span>'}${t.solutionsOpen ? '<span class="chip">🔓 Solutions open</span>' : '<span class="chip a">🔒 Solutions locked</span>'}</div></div>
           <button class="btn ${t.solutionsOpen ? 'sec' : ''} sm" data-sol="${esc(t.id)}">${t.solutionsOpen ? 'Lock' : 'Open solutions'}</button></div>`).join('')}</div>`; }).join('')
-        : `<div class="card empty">No ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} yet. Tap “+ Create”${tests.length || sj === 'science' ? '' : ', or import the question bank (Question bank → Import) to add the 14 Class 10 chapter tests and 2 mocks'}.</div>`}`;
+        : `<div class="card empty">${teach ? `You haven't made any ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} yet. Tap “+ Create”.` : `No ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} yet. Tap “+ Create”${tests.length || sj === 'science' ? '' : ', or import the question bank (Question bank → Import) to add the 14 Class 10 chapter tests and 2 mocks'}.`}</div>`}`;
       bindGradeChips(pg, v => { g = AC.tg = v; draw(); });
       bindSubjChips(pg, () => draw());
       $$('[data-t]', pg).forEach(el => el.onclick = () => aBuilder(tests.find(t => t.id === el.dataset.t)));
@@ -4983,15 +5004,19 @@ async function aTestsView() {
   });
 }
 async function aBuilder(existing) {
+  const teach = isT();
   const pg = aShell('tests', existing ? 'Edit test' : 'Create test', spinner(), { back: () => aTestsView() });
   guard(pg, async () => {
-    const qmap = await aQ();
+    let qmap;
+    try { qmap = await aQ(); } catch (e) { if (teach && tNeedsRules(e)) { pg.innerHTML = tNeedsRules(e); return; } throw e; }
     const all = Object.values(qmap);
     const T = existing ? { id: existing.id, title: existing.title, timer: existing.timer || 0, kind: existing.kind, chapter: existing.chapter, order: existing.order, grade: gradeOf(existing), subject: tSubj(existing),
       published: existing.published !== false, solutionsOpen: existing.solutionsOpen === true, typeMarks: { ...TYPE_MARKS, ...(existing.typeMarks || {}) }, qids: (existing.qids || []).filter(id => qmap[id]),
-      premium: [...(existing.premium || [])], wasPremium: [...(existing.premium || [])], showCourses: (existing.premium || []).length > 0, board: existing.board === true }
-      : { title: '', timer: 45, kind: 'custom', grade: AC.tg && AC.tg !== 'all' ? AC.tg : (AC.g || 10), subject: aSubj(), published: true, solutionsOpen: false, typeMarks: { ...TYPE_MARKS }, qids: [], premium: [], board: false };
-    const courses = await aCoursesList().catch(() => []);
+      premium: [...(existing.premium || [])], wasPremium: [...(existing.premium || [])], showCourses: (existing.premium || []).length > 0, board: existing.board === true,
+      by: existing.by, byName: existing.byName, forTchr: existing.forTchr }
+      : { title: '', timer: 45, kind: 'custom', grade: AC.tg && AC.tg !== 'all' && myGrades().includes(AC.tg) ? AC.tg : (AC.g || myGrades()[0] || 10), subject: aSubj(), published: true, solutionsOpen: false, typeMarks: { ...TYPE_MARKS }, qids: [], premium: [], board: false };
+    if (teach) Object.assign(T, teacherTestMark(), { premium: [], showCourses: false });   // a teacher's test: theirs, for their students, never a course test
+    const courses = teach ? [] : await aCoursesList().catch(() => []);
     const counts = {}; TYPES.forEach(k => counts[k] = T.qids.filter(id => qmap[id].type === k).length);
     const F = { ch: new Set(), diff: new Set() };
     const pool = () => all.filter(q => gradeOf(q) === T.grade && qSubj(q) === T.subject);
@@ -5007,15 +5032,17 @@ async function aBuilder(existing) {
         <label class="field"><span>Timer in minutes (0 = no timer)</span><input class="input" id="btm" type="number" min="0" value="${T.timer}"></label>
         <label class="field"><span>Students can see it</span><select class="input" id="bp"><option value="1" ${T.published ? 'selected' : ''}>Yes, visible</option><option value="0" ${!T.published ? 'selected' : ''}>No, hidden</option></select></label>
         <label class="field"><span>Solutions after submitting</span><select class="input" id="bs"><option value="0" ${!T.solutionsOpen ? 'selected' : ''}>🔒 Locked until I open them</option><option value="1" ${T.solutionsOpen ? 'selected' : ''}>🔓 Open straight away</option></select></label>
-        <label class="field"><span>Who can take it</span><select class="input" id="bprem"><option value="0" ${T.showCourses ? '' : 'selected'}>Everyone in the class (free)</option><option value="1" ${T.showCourses ? 'selected' : ''}>⭐ Only students who bought a course</option></select></label>
+        ${teach ? '' : `<label class="field"><span>Who can take it</span><select class="input" id="bprem"><option value="0" ${T.showCourses ? '' : 'selected'}>Everyone in the class (free)</option><option value="1" ${T.showCourses ? 'selected' : ''}>⭐ Only students who bought a course</option></select></label>`}
         <label class="field"><span>Paper style</span><select class="input" id="bboard"><option value="0" ${T.board ? '' : 'selected'}>Normal test</option><option value="1" ${T.board ? 'selected' : ''}>Board paper: Sections A–E + general instructions</option></select></label></div>
+        ${teach ? `<p class="tiny muted" style="margin:0">Who takes it: ${T.forTchr ? `your own students in Class ${T.grade}` : `all students of Class ${T.grade}`}${T.subject === 'science' ? ' who take Science' : ''}.</p>` : ''}
+        ${!teach && T.by ? `<p class="tiny muted" style="margin:0">Made by the teacher <b>${esc(T.byName || T.by)}</b>${T.forTchr ? ', for their own students only' : ''}. Your changes keep it as their test.</p>` : ''}
         ${T.showCourses ? `<div class="field"><span>Courses that unlock this test</span>${courses.length ? courses.map(c => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-bc="${esc(c.id)}" ${T.premium.includes(c.id) ? 'checked' : ''}> ${esc(c.title)} <span class="tiny muted">${Number(c.grade) ? 'Class ' + c.grade : 'all classes'}</span></label>`).join('') : '<div class="tiny muted">No courses yet: make one in <b>Courses</b> first.</div>'}</div>` : ''}</div>
         <div class="card"><div class="row"><h3 class="grow">2. Pattern</h3><button class="btn sec sm" id="cbse">Use CBSE board pattern</button></div>
         <div class="counts"><span class="h">Type</span><span class="h">How many</span><span class="h">Marks each</span><span class="h">Picked</span>
         ${TYPES.map(k => `<span>${TYPE_NAME[k]}</span><input class="input" type="number" min="0" data-c="${k}" value="${counts[k]}"><input class="input" type="number" min="0" step="0.5" data-m="${k}" value="${T.typeMarks[k]}">
           <span class="chip ${have[k] === counts[k] ? 'g' : 'a'}">${have[k]}/${counts[k]}</span>`).join('')}</div>
         <p class="tiny muted">${T.subject === 'science' ? 'CBSE Science paper: 39 questions, 80 marks, 3 hours (20 MCQ, 6 very short, 7 short, 3 long, 3 case-based). The board prints it in three sections: Biology, Chemistry, Physics.' : 'The CBSE pattern needs 2 Assertion–Reason questions. Your bank has none yet, so it uses 20 MCQs.'}</p></div>
-        <div class="card"><h3>3. Pick questions (Class ${T.grade} ${SUBJ_NAME[T.subject]}: ${P.length} in the bank)</h3>
+        <div class="card"><h3>3. Pick questions (Class ${T.grade} ${SUBJ_NAME[T.subject]}: ${P.length} in the bank)</h3>${teach ? '<p class="tiny muted" style="margin-top:0">Need a question that isn’t here? Add it in <b>Question bank</b> (+ Add), then come back.</p>' : ''}
         <div class="small" style="font-weight:600;margin:4px 0">Chapters (none selected = all)</div>
         <div class="chips">${chs.length ? chs.map(c => `<button class="toggle ${F.ch.has(c) ? 'on' : ''}" data-fc="${c}" title="${esc(chName(T.grade, c))}">${chNo(c)}${partOf(T.grade, c) ? ' ' + PART_NAME[partOf(T.grade, c)].slice(0, 4) : ''}</button>`).join('') : '<span class="tiny muted">No questions for this class yet. Add them in Question bank (one by one or in bulk from Excel).</span>'}</div>
         <div class="small" style="font-weight:600;margin:10px 0 4px">Difficulty (none selected = any)</div>
@@ -5040,7 +5067,7 @@ async function aBuilder(existing) {
       $('#btm').oninput = e => T.timer = Math.max(0, Number(e.target.value) || 0);
       $('#bp').onchange = e => T.published = e.target.value === '1';
       $('#bs').onchange = e => T.solutionsOpen = e.target.value === '1';
-      $('#bprem').onchange = e => { T.showCourses = e.target.value === '1'; if (!T.showCourses) T.premium = []; draw(); };
+      if ($('#bprem')) $('#bprem').onchange = e => { T.showCourses = e.target.value === '1'; if (!T.showCourses) T.premium = []; draw(); };
       $('#bboard').onchange = e => T.board = e.target.value === '1';
       $$('[data-bc]', pg).forEach(cb => cb.onchange = () => { T.premium = $$('[data-bc]', pg).filter(x => x.checked).map(x => x.dataset.bc).slice(0, 5); });
       $$('[data-c]', pg).forEach(i => i.onchange = () => { counts[i.dataset.c] = Math.max(0, Number(i.value) || 0); draw(); });
@@ -5068,6 +5095,7 @@ async function aBuilder(existing) {
         if (T.showCourses && !T.premium.length) return err('Tick the course(s) that unlock this test, or choose “Everyone in the class”.');
         const off = TYPES.filter(k => counts[k] !== T.qids.filter(id => qmap[id].type === k).length);
         if (off.length && !(await confirmBox('Counts don’t match', `The picked questions don't match the pattern for: ${off.map(k => TYPE_NAME[k]).join(', ')}. Save anyway?`, 'Save anyway'))) return;
+        if (teach && !myGrades().includes(T.grade)) return err('Choose one of your classes.');
         if (existing) {
           const taken = (await aAtts()).some(a => a.tid === existing.id);
           if (taken && !(await confirmBox('Students have taken this test', 'Their answers are kept. Scores will use the updated answer key. Continue?', 'Save'))) return;
@@ -5108,19 +5136,23 @@ function pickByHand(all, T, counts, redraw) {
 
 // ---------- QUESTION BANK ----------
 async function aQuestionsView() {
+  const teach = isT();          // v8: a teacher sees the bank of their classes and subjects, and changes only the questions they added
   const pg = aShell('questions', 'Question bank', spinner(), { action: `<button class="btn sm" id="newq" style="background:var(--accent);color:#1d2140">+ Add</button>` });
   $('#newq').onclick = () => aQEditor(null);
   guard(pg, async () => {
-    const qmap = await aQ();
-    const all = Object.values(qmap);
+    let qmap;
+    try { qmap = await aQ(); } catch (e) { if (teach && tNeedsRules(e)) { pg.innerHTML = tNeedsRules(e); return; } throw e; }
+    const all = Object.values(qmap).filter(q => !teach || mySubjs().includes(qSubj(q)));
     const f = AC.qf || (AC.qf = { g: AC.g || 10, type: '', ch: '', diff: '', s: '' });
+    if (f.g !== 'all' && !myGrades().includes(f.g)) f.g = myGrades()[0] || 10;
     const shell = () => {
       const sj = f.subj = aSubj();
       if (f.ch && subjOf(f.ch) !== sj) f.ch = '';
       const inG = all.filter(q => (f.g === 'all' || gradeOf(q) === f.g) && qSubj(q) === sj);
       const chs = f.g === 'all' ? [] : chapterNums(f.g, inG.map(q => q.chapter), sj);
       pg.innerHTML = `<div class="card"><div class="row wrap"><div class="grow"><b>${all.length} questions</b><div class="small muted">${GRADES.map(g => [g, all.filter(q => gradeOf(q) === g).length]).filter(([, n]) => n).map(([g, n]) => `Class ${g}: ${n}`).join(' · ') || 'None yet'}${all.some(q => qSubj(q) === 'science') ? ` · Science: ${all.filter(q => qSubj(q) === 'science').length}` : ''}</div></div>
-        <button class="btn sm" id="bulk">⬆ Bulk add from Excel</button><label class="btn sec sm" style="cursor:pointer">⬆ Import bank file (.json)<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>
+        ${teach ? '' : `<button class="btn sm" id="bulk">⬆ Bulk add from Excel</button><label class="btn sec sm" style="cursor:pointer">⬆ Import bank file (.json)<input type="file" id="imp" accept=".json,application/json" hidden></label>`}</div>
+        ${teach ? `<div class="tiny muted" style="margin-top:6px">Use any of these questions in your tests. You can change or delete only the questions you added (✏️ Yours). ${all.filter(q => q.by === myTid()).length} added by you.</div>` : ''}</div>
         <div class="sp"></div>${gradeChips(f.g, true)}${subjChips(sj)}
         <div class="grid2"><select class="input" id="ft"><option value="">All types</option>${TYPES.map(k => `<option value="${k}" ${f.type === k ? 'selected' : ''}>${TYPE_NAME[k]}</option>`).join('')}</select>
         <select class="input" id="fc" ${f.g === 'all' ? 'disabled' : ''}><option value="">All chapters</option>${chs.map(c => `<option value="${c}" ${String(f.ch) === String(c) ? 'selected' : ''}>${chNo(c)}. ${esc(chName(f.g, c))}</option>`).join('')}</select>
@@ -5130,17 +5162,17 @@ async function aQuestionsView() {
         const list = inG.filter(q => (!f.type || q.type === f.type) && (f.g === 'all' || !f.ch || q.chapter === Number(f.ch)) && (!f.diff || q.difficulty === f.diff) && (!f.s || (q.id + ' ' + plainText(q.stem, 999)).toLowerCase().includes(f.s)))
           .sort((a, b) => gradeOf(a) - gradeOf(b) || a.chapter - b.chapter || (a.num || 0) - (b.num || 0));
         $('#ql').innerHTML = list.length ? list.slice(0, 400).map(q => `<div class="qrow" style="cursor:pointer" data-q="${esc(q.id)}"><span class="chip n">${q.type}</span><div class="qx">
-          <div class="tiny muted">Class ${gradeOf(q)} · Ch ${chNo(q.chapter)} · Q${q.num || '–'} · ${q.marks} mark${q.marks > 1 ? 's' : ''} · ${esc(q.difficulty || '')}</div><div class="clip">${esc(plainText(q.stem, 160))}</div></div></div>`).join('')
+          <div class="tiny muted">Class ${gradeOf(q)} · Ch ${chNo(q.chapter)} · Q${q.num || '–'} · ${q.marks} mark${q.marks > 1 ? 's' : ''} · ${esc(q.difficulty || '')} ${byChip(q)}${teach && q.by === myTid() ? '<span class="chip g" style="font-size:.7rem">✏️ Yours</span>' : ''}</div><div class="clip">${esc(plainText(q.stem, 160))}</div></div></div>`).join('')
           + (list.length > 400 ? `<div class="empty">Showing 400 of ${list.length}. Use the filters to narrow down.</div>` : '')
-          : `<div class="empty">${sj === 'science' && !inG.length ? 'No Science questions here yet. Tap “+ Add”, or “Bulk add from Excel” (write Science in the Subject column).' : all.length ? 'No questions match.' : 'The bank is empty. Tap “Import bank file” and choose question-bank.json, or “Bulk add from Excel”.'}</div>`;
+          : `<div class="empty">${teach ? (inG.length ? 'No questions match.' : 'No questions here yet. Tap “+ Add” to add your own.') : sj === 'science' && !inG.length ? 'No Science questions here yet. Tap “+ Add”, or “Bulk add from Excel” (write Science in the Subject column).' : all.length ? 'No questions match.' : 'The bank is empty. Tap “Import bank file” and choose question-bank.json, or “Bulk add from Excel”.'}</div>`;
         $$('[data-q]', pg).forEach(el => el.onclick = () => aQEditor(qmap[el.dataset.q]));
       };
       bindGradeChips(pg, v => { f.g = v; f.ch = ''; if (v !== 'all') AC.g = v; shell(); });
       bindSubjChips(pg, () => { f.ch = ''; shell(); });
       $('#ft').onchange = e => { f.type = e.target.value; draw(); }; $('#fc').onchange = e => { f.ch = e.target.value; draw(); };
       $('#fd').onchange = e => { f.diff = e.target.value; draw(); }; $('#fs').oninput = e => { f.s = e.target.value.trim().toLowerCase(); draw(); };
-      $('#imp').onchange = e => { const file = e.target.files[0]; if (file) importBank(file); };
-      $('#bulk').onclick = () => bulkImport();
+      if ($('#imp')) $('#imp').onchange = e => { const file = e.target.files[0]; if (file) importBank(file); };
+      if ($('#bulk')) $('#bulk').onclick = () => bulkImport();
       draw();
     };
     shell();
@@ -5385,8 +5417,18 @@ async function compressImage(file) {
   if (out.length > 700000) out = c.toDataURL('image/jpeg', 0.6);
   return out;
 }
+// v8: a teacher opens a question they didn't add: they can look at it (and use it in their tests), not change it
+function aQView(q) {
+  const pg = aShell('questions', `Question ${q.id}`, '', { back: () => aQuestionsView() });
+  pg.innerHTML = `<div class="info small">Added by ${q.by ? esc(q.byName || 'another teacher') : 'the admin'}. You can use it in your tests, but only ${q.by ? 'they' : 'the admin'} can change it.</div>
+    <div class="card"><div class="tiny muted">Class ${gradeOf(q)} · ${SUBJ_NAME[qSubj(q)]} · Ch ${chNo(q.chapter)}. ${esc(chName(gradeOf(q), q.chapter))} · ${TYPE_NAME[q.type] || q.type} · ${q.marks} mark${q.marks > 1 ? 's' : ''}${q.difficulty ? ' · ' + esc(q.difficulty) : ''}</div>
+    <div class="preview" style="margin-top:8px">${questionHtml({ ...q, options: q.type === 'MCQ' ? q.options : null }, { reveal: q.type === 'MCQ', answer: q.answer })}<div class="solbody qtext" style="margin-top:10px">${renderBlocks(q.solution || [])}</div></div></div>`;
+  fillImages(pg);
+}
 function aQEditor(q) {
   const isNew = !q;
+  const teach = isT();
+  if (teach && !isNew && q.by !== myTid()) return aQView(q);
   const f = AC.qf || {};
   q = q || { grade: f.g && f.g !== 'all' ? f.g : (AC.g || 10), chapter: Number(f.ch || chCode(aSubj(), 1)), type: 'MCQ', marks: 1, difficulty: 'Medium', stem: [], options: ['', '', '', ''], answer: 0, parts: null, solution: [] };
   const Q = JSON.parse(JSON.stringify(q));
@@ -5440,8 +5482,9 @@ function aQEditor(q) {
     $$('[data-prm]').forEach(b => b.onclick = () => { read(); Q.parts.splice(Number(b.dataset.prm), 1); Q.parts.forEach((p, i) => p.label = ['i', 'ii', 'iii', 'iv', 'v', 'vi'][i] || String(i + 1)); draw(); });
     $$('[data-addimg]').forEach(inp => inp.onchange = () => busy(null, async () => {
       const file = inp.files[0]; if (!file) return;
-      const data = await compressImage(file); const id = 'img_' + now().toString(36);
-      await setDoc(D('images/' + id), { data }); IMG[id] = data;
+      let data = await compressImage(file); const id = 'img_' + now().toString(36);
+      if (teach && data.length > 390000) data = await imageFromFile(file, { max: 900, maxLen: 390000 });   // the rules allow a teacher's picture up to 400 KB
+      await setDoc(D('images/' + id), teach ? { data, by: myTid() } : { data }); IMG[id] = data;
       const ta = $('#' + inp.dataset.addimg); ta.value = ta.value.replace(/\s*$/, '') + `\n[img:${id}]`; preview(); toast('Figure added');
     }));
     $$('[data-addfig]', pg).forEach(b => b.onclick = () => pickFigure('#' + b.dataset.addfig, preview));
@@ -5462,19 +5505,25 @@ function aQEditor(q) {
         grade: Q.grade, chapter: Q.chapter, subject: subjOf(Q.chapter), num: Q.num || null, type: Q.type, marks: Q.marks, difficulty: Q.difficulty || '', stem: Q.stem,
         options: Q.type === 'MCQ' ? Q.options : null, answer: Q.type === 'MCQ' ? Q.answer : null,
         parts: Q.type === 'CASE' ? Q.parts : null, solution: Q.solution, fixed: Q.type === 'MCQ' && Q.fixed ? true : undefined, source: q.source,
-        finalAnswer: Q.type === 'MCQ' ? '' : Q.solution.filter(b => b.t === 'ans').map(b => b.x).join(' · '), updatedAt: now()
+        finalAnswer: Q.type === 'MCQ' ? '' : Q.solution.filter(b => b.t === 'ans').map(b => b.x).join(' · '),
+        by: teach ? myTid() : q.by, byName: teach ? (S.teacher.name || myTid()) : q.byName, updatedAt: now()       // v8: who added it (a teacher)
       });
+      if (teach && !myGrades().includes(Q.grade)) return err('Choose one of your classes.');
       await setDoc(D('questions/' + id), data);
       qmap[id] = { id, ...data };
-      const affected = (await aTests()).filter(t => (t.qids || []).includes(id));
+      const inTests = (await aTests()).filter(t => (t.qids || []).includes(id));
+      const affected = teach ? inTests.filter(t => t.by === myTid()) : inTests;      // a teacher updates only their own tests
       if (affected.length) await saveTests(affected.map(t => ({ ...t })));
+      if (inTests.length > affected.length) toast('Saved ✓ · tests made by the admin keep the old version until the admin saves them', 5000);
       if (isNew || gradeOf(q) === Q.grade) await syncPool([Q.grade], [...new Set([Q.chapter, q.chapter].filter(Boolean))]);
       else await syncPool([Q.grade, gradeOf(q)]);
-      toast(affected.length ? `Saved ✓ · updated ${affected.length} test${affected.length > 1 ? 's' : ''}` : 'Saved ✓');
+      if (inTests.length === affected.length) toast(affected.length ? `Saved ✓ · updated ${affected.length} test${affected.length > 1 ? 's' : ''}` : 'Saved ✓');
       aQuestionsView();
     });
     if ($('#qdel')) $('#qdel').onclick = async () => {
       const affected = (await aTests()).filter(t => (t.qids || []).includes(q.id));
+      const others = teach ? affected.filter(t => t.by !== myTid()) : [];
+      if (others.length) return confirmBox('This question is in use', `It is in a test made by the admin: ${others.map(t => esc(t.title)).join(', ')}. Ask the admin before deleting it.`, 'OK');
       if (!(await confirmBox('Delete this question?', affected.length ? `It will also be removed from: ${affected.map(t => esc(t.title)).join(', ')}.` : 'This cannot be undone.', 'Delete', true))) return;
       await busy($('#qdel'), async () => {
         await deleteDoc(D('questions/' + q.id));
@@ -6122,7 +6171,7 @@ async function testReminderForm() {
     <div id="rerr"></div><div class="row" style="justify-content:flex-end"><button class="btn sec" data-c>Cancel</button><button class="btn" id="rsend">Send reminder</button></div>`, (m, close) => {
     let takers = new Set(), targets = [];
     const curT = () => tests.find(x => x.id === $('#rtid', m).value);
-    const inClass = () => studs.filter(s => studentGrade(s) === g && (!curT() || hasSubj(s, tSubj(curT()))));
+    const inClass = () => studs.filter(s => studentGrade(s) === g && (!curT() || (hasSubj(s, tSubj(curT())) && testIsFor(curT(), s))));
     const recount = () => {
       const who = $('#rwho', m).value;
       targets = who === 'some' ? [...sel] : inClass().filter(s => who === 'all' || !takers.has(s.id)).map(s => s.id);
@@ -6201,7 +6250,7 @@ function poolEligible(qmap, tests, g) {
     && q.answer != null && !inTests.has(q.id));
 }
 async function buildPools(grades, onlyCh) {
-  const [qmap, tests] = await Promise.all([aQ(), aTests()]);
+  const [qmap, tests] = await Promise.all([aQ(), aTests(true)]);     // v8: tests read fresh, since teachers may have saved tests meanwhile
   const ops = [];
   for (const g of [...new Set(grades.map(Number))]) {
     const byCh = {}; poolEligible(qmap, tests, g).forEach(q => (byCh[q.chapter] = byCh[q.chapter] || []).push(q));
@@ -6222,9 +6271,19 @@ async function buildPools(grades, onlyCh) {
   await commitOps(ops, 8);
 }
 async function syncPool(grades, chs) {          // keeps the practice pool in step after questions or tests change
-  if (!S.settings.practiceOn) return;
+  if (isT() || !S.settings.practiceOn) return;   // teachers can't write the pool: the admin's app catches up (teacherPoolCatchUp)
   try { await buildPools(grades, chs); }
   catch (e) { console.warn('pool', e); toast('Practice questions could not be updated: ' + errMsg(e), 5000); }
+}
+// v8: when a teacher saved a test or a question since the last time, the admin's app rebuilds the practice pool of that class
+// (practice mocks must never use a question that is in a test)
+async function teacherPoolCatchUp(qmap, tests) {
+  if (isT() || !S.settings.practiceOn) return;
+  const last = S.settings.tPoolAt || 0;
+  const fresh = [...tests.filter(t => t.by), ...Object.values(qmap).filter(q => q.by)].filter(x => (x.updatedAt || 0) > last);
+  if (!fresh.length) return;
+  await buildPools([...new Set(fresh.map(x => gradeOf(x)))]);
+  const at = now(); await updateDoc(D('config/settings'), { tPoolAt: at }); S.settings.tPoolAt = at;
 }
 async function aPracticeView() {
   const pg = aShell('practice', 'Practice mocks', spinner());
@@ -6592,8 +6651,15 @@ async function sAttendance(back, mk) {
 // tid = the teacher's login ID, so it stays the same when the password is reset (that makes a new uid).
 // scope 'class': every student (old and new) of the teacher's classes · 'mine': only students they add, or the admin gives them (students/{sid}.tchr)
 // perms: chat (chat with their students), att (attendance), add (add / edit students), mark (mark written answers), res (see results), ann (announcements)
+// v8: vid (see chapter videos), rev (see summary & key points), notes (see notes & PDFs) of their classes — the same material students see;
+//     test (make tests for their own students from the question bank of their classes, and add their own questions to the bank)
 const TPERMS = [['chat', '💬 Chat with their students'], ['att', '📅 Take attendance'], ['add', '➕ Add new students (and edit their details)'],
-  ['mark', '✍️ Mark written answers'], ['res', '📊 See test results'], ['ann', '📣 Post announcements']];
+  ['mark', '✍️ Mark written answers'], ['res', '📊 See test results'], ['ann', '📣 Post announcements'],
+  ['vid', '▶️ See chapter videos'], ['rev', '📐 See summary & key points'], ['notes', '📄 See notes & PDFs'], ['test', '📝 Create tests for their students']];
+// how the tick boxes are grouped on the teacher form
+const TPERM_GROUPS = [['What can they do?', ['chat', 'att', 'add', 'mark', 'res', 'ann'], ''],
+  ['Study material of their classes', ['vid', 'rev', 'notes'], 'They open the same videos, summaries, key points (formulas) and notes your students see, for the classes and subjects ticked above. Only you add or change them.'],
+  ['Tests', ['test'], 'They make tests for their own students from your question bank (their classes and subjects only), and can add their own questions to the bank. They will see the answers and solutions of those questions. They can change only their own tests and questions.']];
 const myTid = () => S.teacher && S.teacher.tid;
 const tClassList = () => ((S.teacher && S.teacher.classes) || []).map(Number).filter(g => GRADES.includes(g)).sort((a, b) => a - b);
 function teacherBlocked(t) {
@@ -6627,7 +6693,7 @@ async function aTeachers() {
 }
 function teacherForm(t) {
   const isNew = !t;
-  t = t || { name: '', gender: 'f', classes: [AC.g || 10], subjects: ['maths'], scope: 'class', perms: { chat: true, att: true, mark: true, res: true }, active: true, until: 0 };
+  t = t || { name: '', gender: 'f', classes: [AC.g || 10], subjects: ['maths'], scope: 'class', perms: { chat: true, att: true, mark: true, res: true, vid: true, rev: true, notes: true }, active: true, until: 0 };
   const pg = aShell('teachers', isNew ? 'Add teacher' : 'Edit teacher', `<div class="card">
     ${isNew ? `<div class="grid2"><label class="field"><span>Teacher ID (used to sign in)</span><input class="input" id="tid" autocapitalize="none" placeholder="e.g. rao.maths"></label>
       <label class="field"><span>Password (min 6)</span><input class="input" id="tpw" placeholder="give this to the teacher"></label></div>` : `<p class="muted small">Teacher ID: <b>${esc(t.id)}</b> (cannot be changed)</p>`}
@@ -6640,8 +6706,9 @@ function teacherForm(t) {
     <div class="field"><span>Which students can they see?</span>
       <label class="row radcard" style="cursor:pointer"><input type="radio" name="tsc" value="class" ${t.scope !== 'mine' ? 'checked' : ''}><div><b>All students of these classes</b><div class="tiny muted">Old and new students of the classes ticked above.</div></div></label>
       <label class="row radcard" style="cursor:pointer"><input type="radio" name="tsc" value="mine" ${t.scope === 'mine' ? 'checked' : ''}><div><b>Only their own students</b><div class="tiny muted">Students they add themselves, and students you give them (Student → Edit → Teachers).</div></div></label></div>
-    <div class="field"><span>What can they do?</span>${TPERMS.map(([k, l]) => `<label class="row" style="cursor:pointer;padding:4px 0"><input type="checkbox" data-tp="${k}" ${(t.perms || {})[k] ? 'checked' : ''}> ${l}</label>`).join('')}
-      <div class="tiny muted">Tests, the question bank, courses, payments and settings always stay with you. Teachers never see the answer bank.</div></div>
+    ${TPERM_GROUPS.map(([h, keys, hint]) => `<div class="field"><span>${esc(h)}</span>${keys.map(k => `<label class="row" style="cursor:pointer;padding:4px 0"><input type="checkbox" data-tp="${k}" ${(t.perms || {})[k] ? 'checked' : ''}> ${TPERMS.find(x => x[0] === k)[1]}</label>`).join('')}
+      ${hint ? `<div class="tiny muted">${esc(hint)}</div>` : ''}</div>`).join('')}
+    <div class="tiny muted" style="margin:-6px 0 12px">Courses, payments, practice mocks, live classes and settings always stay with you.</div>
     <div class="grid2"><label class="field"><span>Login</span><select class="input" id="tact"><option value="1" ${t.active !== false ? 'selected' : ''}>✅ Active</option><option value="0" ${t.active === false ? 'selected' : ''}>⏸ Paused (can't sign in)</option></select></label>
     <label class="field"><span>Login works until (empty = no end date)</span><input class="input" type="date" id="tun" value="${t.until ? ymd(new Date(t.until)) : ''}" min="${ymd(new Date())}"></label></div>
     <div id="terr"></div><button class="btn block" id="tsave">${isNew ? 'Create teacher login' : 'Save changes'}</button></div>`, { back: () => isNew ? aTeachers() : aTeacherDetail(t.id) });
@@ -6662,6 +6729,12 @@ function teacherForm(t) {
       if (d.active !== (t.active !== false) || d.until !== (t.until || 0) || d.name !== t.name) {
         const th = await listC('tchats', where('tid', '==', t.id)).catch(() => []);
         th.forEach(x => ops.push(['update', 'tchats/' + x.id, { closed: !d.active, until: d.until, tname: d.name }]));
+      }
+      // v8: the teacher's tests go to the students they see, so they follow a change of "Which students can they see?"
+      if (d.scope !== (t.scope || 'class') || d.name !== t.name) {
+        const tt = await listC('tests', where('by', '==', t.id)).catch(() => []);
+        tt.forEach(x => ops.push(['update', 'tests/' + x.id, { forTchr: d.scope === 'mine' ? t.id : '', byName: d.name }]));
+        if (tt.length) AC.tests = undefined;
       }
       await commitOps(ops); AC.teachers = undefined; toast('Saved ✓'); return aTeacherDetail(t.id);
     }
@@ -6743,12 +6816,14 @@ function resetTeacherPassword(t) {
   });
 }
 async function deleteTeacher(t, studs) {
-  if (!(await confirmBox(`Delete ${t.name}?`, 'They can no longer sign in. Their chats with students stay for you to read (students see the chat as closed). Students they added stay in your list.', 'Delete', true))) return;
+  if (!(await confirmBox(`Delete ${t.name}?`, 'They can no longer sign in. Their chats with students stay for you to read (students see the chat as closed). Students they added stay in your list. Tests they made stay in Tests: tests that were only for their own students become hidden, and you decide whether to show them to the class.', 'Delete', true))) return;
   await busy(null, async () => {
     const th = await listC('tchats', where('tid', '==', t.id)).catch(() => []);
+    const tt = await listC('tests', where('by', '==', t.id)).catch(() => []);
     const ops = [['delete', 'teachers/' + t.id], ['delete', 'logins/' + t.id], ...(t.uid ? [['delete', 'users/' + t.uid]] : []), ...th.map(x => ['update', 'tchats/' + x.id, { closed: true }]),
-      ...studs.filter(s => (s.tchr || []).includes(t.id)).map(s => ['update', 'students/' + s.id, { tchr: s.tchr.filter(x => x !== t.id) }])];
-    await commitOps(ops); AC.teachers = undefined; AC.students = undefined; toast('Teacher deleted'); aTeachers();
+      ...studs.filter(s => (s.tchr || []).includes(t.id)).map(s => ['update', 'students/' + s.id, { tchr: s.tchr.filter(x => x !== t.id) }]),
+      ...tt.filter(x => x.forTchr).map(x => ['update', 'tests/' + x.id, { forTchr: '', published: false }])];
+    await commitOps(ops); AC.teachers = undefined; AC.students = undefined; AC.tests = undefined; toast('Teacher deleted'); aTeachers();
   });
 }
 // the admin reads (and can delete) a chat between a teacher and a student
@@ -6809,6 +6884,8 @@ async function tDash() {
         ${can('mark') ? `<button class="kpi" data-go="marking"><b>${pend}</b><span>Attempts to mark</span></button>` : ''}
         ${can('res') ? '<button class="kpi" data-go="results"><b>📊</b><span>Results</span></button>' : ''}
         ${can('ann') ? '<button class="kpi" data-go="anns"><b>📣</b><span>Announcements</span></button>' : ''}
+        ${tStudyPerms().length ? '<button class="kpi" data-go="study"><b>📚</b><span>Study material</span></button>' : ''}
+        ${can('test') ? '<button class="kpi" data-go="tests"><b>📝</b><span>My tests</span></button><button class="kpi" data-go="questions"><b>❓</b><span>Question bank</span></button>' : ''}
         <button class="kpi" data-go="settings"><b>🔑</b><span>My login</span></button></div>
       <p class="tiny muted center" style="margin-top:16px">The admin decides what you can do in this app${T.scope === 'mine' ? ' and which students you see' : ''}. The admin can also read your chats with students.</p>`;
     $$('[data-go]', pg).forEach(b => b.onclick = () => aNav(b.dataset.go));
@@ -6879,6 +6956,77 @@ async function tThread(sid, back) {
   });
   $('#csend').onclick = send;
   ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches) { e.preventDefault(); send(); } };
+}
+
+// ---------- STUDY MATERIAL (v8): videos, summary & key points, notes & PDFs of the teacher's classes ----------
+// The teacher sees exactly what the students see (nothing to edit). Each part shows only with its tick box: vid, rev, notes.
+const tStudyPerms = () => ['vid', 'rev', 'notes'].filter(k => can(k));
+const tRevOf = g => aLoad('rev' + g, () => loadRevision(g));
+function tStudyPick() {          // the class and subject the teacher is looking at
+  const gs = myGrades(), subs = mySubjs();
+  const g = gs.includes(AC.stg) ? AC.stg : gs[0];
+  const sj = subs.includes(AC.subj) ? AC.subj : subs[0];
+  return { g, sj, gs, subs };
+}
+function tStudySegs(n, r, vids, files) {
+  return [...(can('rev') ? [['f', subjOf(n) === 'science' ? 'Key points' : 'Formulas', (r.formulas || []).length], ['s', 'Summary', (r.summary || []).length]] : []),
+    ...(can('vid') ? [['v', '▶ Video', vids.length]] : []), ...(can('notes') ? [['n', 'Notes & PDFs', files.length]] : [])];
+}
+async function tStudy() {
+  const pg = aShell('study', 'Study material', spinner());
+  guard(pg, async () => {
+    const { g, sj, gs, subs } = tStudyPick();
+    if (!g || !tStudyPerms().length) { pg.innerHTML = '<div class="card empty">Nothing here yet. Ask the admin.</div>'; return; }
+    const [rev, res] = await Promise.all([can('rev') ? tRevOf(g) : {}, can('vid') || can('notes') ? aRes() : []]);
+    const mine = res.filter(r => gradeOf(r) === g && subjOf(r.chapter) === sj);
+    const files = can('notes') ? sFiles(mine) : [], vids = can('vid') ? sVideos(mine) : [];
+    const used = [...Object.keys(rev).map(Number), ...files.map(r => Number(r.chapter)), ...vids.map(r => Number(r.chapter))].filter(n => n && subjOf(n) === sj);
+    const nums = chaptersOf(g, sj).length ? chapterNums(g, used, sj) : [...new Set(used)].sort((a, b) => a - b);
+    const what = [can('vid') ? 'videos' : '', can('rev') ? (sj === 'science' ? 'summaries & key points' : 'summaries & formulas') : '', can('notes') ? 'notes & PDFs' : ''].filter(Boolean);
+    const rowHtml = n => {
+      const r = rev[n]; const nf = files.filter(x => Number(x.chapter) === n).length; const nv = vids.filter(x => Number(x.chapter) === n).length;
+      const nd = r ? [...(r.formulas || []), ...(r.summary || [])].filter(b => b.t === 'fig').length : 0;
+      const info = [r && (r.formulas || []).length ? (sj === 'science' ? 'Key points' : 'Formulas') : '', r && (r.summary || []).length ? 'Summary' : '',
+        nd ? `${nd} diagram${nd > 1 ? 's' : ''}` : '', nf ? `${nf} file${nf > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+      return `<div class="li" data-ch="${n}"><div class="grow"><div class="t">${chNo(n)}. ${esc(chName(g, n))}${partTag(g, n)}</div><div class="small muted">${info || (nv ? 'Video' : 'Nothing added yet')}</div></div>
+        ${nv ? `<button class="vbtn" data-vch="${n}" aria-label="Watch the video for chapter ${chNo(n)}">${ICON.play}<span>Video</span></button>` : ''}<span class="muted">›</span></div>`;
+    };
+    pg.innerHTML = `${gs.length > 1 ? `<div class="chips" style="margin-bottom:10px">${gs.map(x => `<button class="toggle ${x === g ? 'on' : ''}" data-stg="${x}">Class ${x}</button>`).join('')}</div>` : ''}
+      ${subs.length > 1 ? `<div class="chips" style="margin-bottom:10px">${SUBJECTS.filter(([k]) => subs.includes(k)).map(([k, l, e]) => `<button class="toggle ${k === sj ? 'on' : ''}" data-sj="${k}">${e} ${l}</button>`).join('')}</div>` : ''}
+      <div class="info small">Class ${g} ${SUBJ_NAME[sj]}: what your students see (${what.join(' · ')}). Only the admin adds or changes it.</div>
+      ${nums.length ? `<div class="card" style="padding:4px 14px">${nums.map(rowHtml).join('')}</div>` : `<div class="card empty">Nothing has been added for Class ${g} ${SUBJ_NAME[sj]} yet.</div>`}`;
+    $$('[data-stg]', pg).forEach(b => b.onclick = () => { AC.stg = Number(b.dataset.stg); tStudy(); });
+    $$('[data-sj]', pg).forEach(b => b.onclick = () => { AC.subj = b.dataset.sj; tStudy(); });
+    $$('[data-ch]', pg).forEach(el => el.onclick = () => tStudyChapter(g, Number(el.dataset.ch)));
+    $$('[data-vch]', pg).forEach(b => b.onclick = e => { e.stopPropagation(); tStudyChapter(g, Number(b.dataset.vch), 'v'); });
+  });
+}
+async function tStudyChapter(g, n, tab) {
+  const pg = aShell('study', `${chNo(n)}. ${chName(g, n)}`, spinner(), { back: () => tStudy() });
+  $('.topbar .sub').textContent = `Class ${g} ${SUBJ_NAME[subjOf(n)]}${partOf(g, n) ? ' · ' + PART_NAME[partOf(g, n)] : ''} · Chapter ${chNo(n)}`;
+  guard(pg, async () => {
+    const [rev, res] = await Promise.all([can('rev') ? tRevOf(g) : {}, can('vid') || can('notes') ? aRes() : []]);
+    const r = rev[n] || {};
+    const here = res.filter(x => gradeOf(x) === g && Number(x.chapter) === n);
+    const files = can('notes') ? sFiles(here).sort((a, b) => resTypeOrder(a.type) - resTypeOrder(b.type) || (a.order || 0) - (b.order || 0) || String(a.title).localeCompare(b.title)) : [];
+    const vids = can('vid') ? sVideos(here) : [];
+    const segs = tStudySegs(n, r, vids, files);
+    if (!segs.length) { pg.innerHTML = '<div class="card empty">Nothing here.</div>'; return; }
+    tab = tab && segs.some(x => x[0] === tab) ? tab : (segs.find(x => x[2]) || segs[0])[0];
+    pg.innerHTML = `${segs.length > 1 ? `<div class="seg">${segs.map(([k, l]) => `<button data-seg="${k}">${l}</button>`).join('')}</div>` : ''}<div id="rc"></div>`;
+    const draw = k => {
+      $$('[data-seg]', pg).forEach(b => b.classList.toggle('on', b.dataset.seg === k));
+      const box = $('#rc');
+      if (k === 'f') box.innerHTML = (r.formulas || []).length ? `<div class="fgrid">${revFormulasHtml(r.formulas)}</div>` : `<div class="card empty">No ${subjOf(n) === 'science' ? 'key points' : 'formulas'} added yet.</div>`;
+      if (k === 's') box.innerHTML = (r.summary || []).length ? `<div class="card sumcard">${revSummaryHtml(r.summary)}</div>` : '<div class="card empty">No summary added yet.</div>';
+      if (k === 'n') box.innerHTML = files.length ? `<div class="card">${[...new Set(files.map(f => f.type))].map(tp => `<div style="margin-bottom:12px"><div class="small" style="font-weight:700;color:var(--ink2);margin-bottom:6px">${esc(tp)}</div>
+          <div class="row wrap">${files.filter(f => f.type === tp).map(f => `<a class="btn sec sm" target="_blank" rel="noopener" href="${esc(f.link)}">${ICON.link} ${esc(f.title)}</a>`).join('')}</div></div>`).join('')}</div>` : '<div class="card empty">No notes or PDFs added yet.</div>';
+      if (k === 'v') box.innerHTML = vids.length ? vids.map(videoPlayerHtml).join('<div class="sp"></div>') : '<div class="card empty">No video added yet.</div>';
+      fillImages(box);
+    };
+    $$('[data-seg]', pg).forEach(b => b.onclick = () => draw(b.dataset.seg));
+    draw(tab);
+  });
 }
 
 // ================= COURSES, PAYMENTS, BANNERS, PREMIUM (v7) =================

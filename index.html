@@ -564,6 +564,57 @@ button.prembar{width:100%;text-align:left;cursor:pointer;background:linear-gradi
 .pvhead{display:flex;gap:10px;align-items:center;padding:10px 12px;background:linear-gradient(110deg,var(--brand1),var(--brand2));color:#fff}
 .pvbody{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column;align-items:center;gap:8px}
 .pvpage{width:100%;max-width:900px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+/* ===== v9 ===== */
+/* greeting with a smiling face that blinks and waves */
+.hero.v9{position:relative}
+.hero .greet{font-size:.9rem;opacity:.9}
+.smiley{width:74px;height:74px;flex:0 0 74px;overflow:visible;margin-right:6px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.smiley .face{transform-origin:60px 62px;animation:smbob 2.6s ease-in-out infinite}
+.smiley .eyes{transform-origin:60px 52px;animation:smblink 4.2s infinite}
+.smiley .hand{transform-origin:98px 88px;animation:smwave 1.6s ease-in-out infinite}
+@keyframes smbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+@keyframes smblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes smwave{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(22deg)}}
+/* exam countdown */
+.cdown{display:flex;gap:14px;align-items:center;border-radius:18px;padding:14px 16px;margin:12px 0;color:#fff;box-shadow:var(--shadow);position:relative}
+.cdown.far{background:linear-gradient(120deg,#0f766e,#14b8a6)} .cdown.mid{background:linear-gradient(120deg,#1d4ed8,#60a5fa)}
+.cdown.near{background:linear-gradient(120deg,#c2410c,#fb923c)} .cdown.now{background:linear-gradient(120deg,#be123c,#f472b6)}
+.cdown .cnum{min-width:84px;text-align:center;background:rgba(255,255,255,.18);border-radius:14px;padding:8px 6px}
+.cdown .cnum b{display:block;font-family:var(--head);font-size:1.9rem;line-height:1.1} .cdown .cnum span{font-size:.72rem;opacity:.95}
+.cdown .ct{font-weight:700;font-family:var(--head)}
+.cdown .cset{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.22);border:0;color:#fff;border-radius:10px;padding:4px 9px;font-size:.76rem;cursor:pointer}
+/* colourful progress tiles */
+.kpis.fun .kpi{border:0;color:#fff;position:relative;overflow:hidden;min-height:96px;padding-right:54px;transition:transform .15s}
+.kpis.fun .kpi:active{transform:scale(.96)}
+.kpis.fun .kpi b{color:#fff;font-size:1.7rem;line-height:1.1}
+.kpis.fun .kpi span{color:rgba(255,255,255,.92)}
+.kpis.fun .kpi .em{position:absolute;right:8px;top:6px;font-size:2rem;line-height:1;opacity:.95;transition:transform .2s}
+.kpis.fun .kpi:hover .em,.kpis.fun .kpi:active .em{animation:embounce .6s}
+@keyframes embounce{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.25) rotate(-10deg)}60%{transform:scale(1.1) rotate(8deg)}}
+.kpi.c1{background:linear-gradient(135deg,#6366f1,#8b5cf6)} .kpi.c2{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.kpi.c3{background:linear-gradient(135deg,#ec4899,#f43f5e)} .kpi.c4{background:linear-gradient(135deg,#10b981,#14b8a6)}
+.kpi.c5{background:linear-gradient(135deg,#0ea5e9,#3b82f6)} .kpi.c6{background:linear-gradient(135deg,#8b5cf6,#d946ef)}
+.kpi.c7{background:linear-gradient(135deg,#22c55e,#84cc16)} .kpi.c8{background:linear-gradient(135deg,#f43f5e,#fb923c)}
+.kpi.c9{background:linear-gradient(135deg,#0d9488,#0891b2)}
+/* breathing exercise */
+.breathe{padding:20px 16px}
+.bstage{position:relative;width:230px;height:230px;margin:18px auto}
+.bring{position:absolute;inset:0;border-radius:50%;border:2px dashed #c7d2fe;opacity:.8}
+.bring.r2{inset:38px;border-color:#a5b4fc}
+.bball{position:absolute;inset:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-family:var(--head);font-size:1.05rem;text-align:center;
+  background:radial-gradient(circle at 35% 30%,#a5b4fc,#4338ca 70%);box-shadow:0 10px 30px rgba(67,56,202,.35);transform:scale(1);transition:transform 4s ease-in-out,background 1s}
+.bball.in{transform:scale(1.9);transition-duration:4s;background:radial-gradient(circle at 35% 30%,#99f6e4,#0d9488 70%)}
+.bball.hold{transform:scale(1.9);transition-duration:.3s;background:radial-gradient(circle at 35% 30%,#fde68a,#d97706 70%)}
+.bball.out{transform:scale(1);transition-duration:6s;background:radial-gradient(circle at 35% 30%,#c4b5fd,#6d28d9 70%)}
+.bstage.in .bring,.bstage.hold .bring{border-color:#5eead4} .bstage.out .bring{border-color:#c4b5fd}
+.btime{font-family:var(--head);font-size:1.3rem;margin:4px 0 12px;color:var(--ink2)}
+/* announcements: links and videos */
+.annlink{display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.ab .vcard{margin-top:8px}
+/* teacher-only read-only course card */
+.ccard.ro{cursor:default}
+@media (prefers-reduced-motion:reduce){.smiley .face,.smiley .eyes,.smiley .hand,.kpis.fun .kpi .em{animation:none}.bball{transition-duration:.8s!important}}
+.ann.ro{cursor:default}
 
 </style>
 </head>
@@ -612,7 +663,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '8';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '9';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -933,6 +984,18 @@ async function imageFromFile(file, { max = 1280, maxLen = 350000 } = {}) {
     throw new Error('This picture is too big. Try a smaller one.');
   } finally { URL.revokeObjectURL(url); }
 }
+// v9: a GIF keeps moving only if it is stored as it is (re-drawing it would keep one frame), so small GIFs are kept unchanged;
+// everything else goes through imageFromFile (JPEG). maxGif = the biggest GIF allowed (characters of the data URL).
+function fileToDataUrl(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(new Error('This file could not be read.')); r.readAsDataURL(file); }); }
+async function pictureFromFile(file, { max = 1280, maxLen = 350000, maxGif = 700000 } = {}) {
+  if (file && file.type === 'image/gif') {
+    const d = await fileToDataUrl(file);
+    if (d.length > maxGif) throw new Error(`This GIF is too big (${Math.round(d.length * 0.75 / 1024)} KB). Use a GIF under ${Math.round(maxGif * 0.75 / 1024)} KB, or a JPG/PNG.`);
+    return d;
+  }
+  return imageFromFile(file, { max, maxLen });
+}
+const isGifData = d => String(d || '').startsWith('data:image/gif');
 // tap a picture to see it full screen
 function viewImage(src) { if (!src) return; modal(`<img src="${esc(src)}" alt="" style="width:100%;border-radius:12px;display:block"><div class="sp"></div><button class="btn ghost block" data-c>Close</button>`, (m, close) => m.querySelector('[data-c]').onclick = close); }
 
@@ -1479,6 +1542,81 @@ function questionHtml(item, opts = {}) {
     }).join('');
   }
   return h;
+}
+
+// ================= v9: greeting, exam countdown, breathing exercise (shared by student, teacher, admin) =================
+// "Good morning / afternoon / evening" by the phone's clock; late at night it says "Welcome back".
+function greetingFor(h = new Date().getHours()) {
+  if (h >= 5 && h < 12) return ['Good morning', '🌅'];
+  if (h >= 12 && h < 17) return ['Good afternoon', '☀️'];
+  if (h >= 17 && h < 22) return ['Good evening', '🌆'];
+  return ['Welcome back', '🌙'];
+}
+const firstName = n => String(n || '').trim().split(/\s+/)[0] || '';
+// a smiling face that blinks and waves (drawn, no GIF file, so it never needs Firebase Storage)
+function smileySvg() {
+  return `<svg class="smiley" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="smg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe77a"/><stop offset=".7" stop-color="#ffc83d"/><stop offset="1" stop-color="#e8a200"/></radialGradient></defs>
+    <g class="face"><circle cx="60" cy="62" r="46" fill="url(#smg)"/><ellipse cx="38" cy="78" rx="9" ry="5" fill="#ff9a8b" opacity=".55"/><ellipse cx="82" cy="78" rx="9" ry="5" fill="#ff9a8b" opacity=".55"/>
+    <g class="eyes"><ellipse cx="44" cy="52" rx="5.5" ry="7" fill="#3a2a10"/><ellipse cx="76" cy="52" rx="5.5" ry="7" fill="#3a2a10"/><circle cx="46" cy="49" r="2" fill="#fff"/><circle cx="78" cy="49" r="2" fill="#fff"/></g>
+    <path d="M38 72q22 20 44 0" fill="none" stroke="#3a2a10" stroke-width="4.5" stroke-linecap="round"/></g>
+    <g class="hand"><path d="M96 86q10-6 14-18" fill="none" stroke="#e8a200" stroke-width="9" stroke-linecap="round"/><circle cx="110" cy="66" r="9" fill="#ffd166" stroke="#e8a200" stroke-width="2"/></g></svg>`;
+}
+// ---- exam countdown: the admin sets a date per class (config/settings.exams[grade] = {date, title});
+//      a student can set their own in students/{sid}/private/exam {date, title} (it wins) ----
+function daysUntil(dateStr) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || '')) return null;
+  const t = new Date(dateStr + 'T00:00:00'); const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  return Math.round((t - d0) / 864e5);
+}
+function examFor(grade, own) {                     // -> {date, title, mine} or null
+  const a = ((S.settings && S.settings.exams) || {})[String(grade)];
+  if (own && own.date) return { date: own.date, title: own.title || (a && a.title) || 'My exam', mine: true };
+  if (a && a.date) return { date: a.date, title: a.title || `Class ${grade} board exam`, mine: false };
+  return null;
+}
+function countdownHtml(ex, extra = '') {
+  const n = daysUntil(ex.date);
+  if (n == null) return '';
+  const when = fmtDob(ex.date);
+  const big = n > 1 ? `<b>${n}</b><span>days left</span>` : n === 1 ? '<b>1</b><span>day left</span>' : n === 0 ? '<b>Today!</b><span>all the best 🍀</span>' : `<b>Done</b><span>${-n} day${n === -1 ? '' : 's'} ago</span>`;
+  const mood = n > 60 ? 'Plenty of time. A little every day wins. 🌱' : n > 30 ? 'Revise one chapter a day and you are ready. 📘' : n > 7 ? 'Final lap: practise papers and formulas. 🏃' : n > 0 ? 'Sleep well, revise light, believe in yourself. 💪' : n === 0 ? 'Read the question twice. You have prepared for this.' : 'Hope it went well!';
+  const cls = n > 60 ? 'far' : n > 30 ? 'mid' : n > 7 ? 'near' : 'now';
+  return `<div class="cdown ${cls}"><div class="cnum">${big}</div><div class="grow"><div class="ct">📆 ${esc(ex.title)}</div><div class="small">${esc(when)}</div><div class="tiny" style="opacity:.9;margin-top:4px">${mood}</div></div>${extra}</div>`;
+}
+// ---- breathing exercise: 1 or 2 minutes of "breathe in — hold — breathe out" with a circle that grows and shrinks ----
+const BREATH = [['in', 'Breathe in…', 4000], ['hold', 'Hold…', 3000], ['out', 'Breathe out…', 6000]];   // 13 s per round
+function breatheHtml(who = 'you') {
+  return `<div class="card center breathe" id="brw"><div class="small muted" id="brtip">Sit comfortably, relax your shoulders and follow the circle. Breathe in through the nose, out through the mouth.</div>
+    <div class="bstage"><div class="bring"></div><div class="bring r2"></div><div class="bball" id="bball"><span id="btxt">Ready?</span></div></div>
+    <div class="btime" id="btime">Choose how long</div>
+    <div class="row wrap center" id="bpick" style="justify-content:center"><button class="btn sec" data-mins="1">🕐 1 minute</button><button class="btn" data-mins="2">🕑 2 minutes</button></div>
+    <button class="btn ghost hidden" id="bstop">Stop</button></div>`;
+}
+function startBreathe(root, onDone) {
+  const ball = $('#bball', root), txt = $('#btxt', root), time = $('#btime', root), pick = $('#bpick', root), stop = $('#bstop', root), tip = $('#brtip', root), stage = $('.bstage', root);
+  let timers = [], left = 0, tick = null;
+  const clear = () => { timers.forEach(clearTimeout); timers = []; if (tick) clearInterval(tick); tick = null; };
+  const end = (finished) => {
+    clear(); stage.className = 'bstage'; ball.className = 'bball';
+    txt.textContent = finished ? '🌿' : 'Ready?'; time.textContent = finished ? 'Well done. Notice how calm you feel. 🌿' : 'Choose how long';
+    if (tip) tip.textContent = finished ? 'Come back any time you feel stressed, before a test or before sleeping.' : 'Sit comfortably, relax your shoulders and follow the circle. Breathe in through the nose, out through the mouth.';
+    pick.classList.remove('hidden'); stop.classList.add('hidden');
+    if (finished && onDone) onDone();
+  };
+  const round = () => {
+    let at = 0;
+    BREATH.forEach(([k, label, ms]) => { timers.push(setTimeout(() => { ball.className = 'bball ' + k; stage.className = 'bstage ' + k; txt.textContent = label; try { if (k !== 'hold' && navigator.vibrate) navigator.vibrate(30); } catch { } }, at)); at += ms; });
+    timers.push(setTimeout(() => { if (left > 0) round(); }, at));
+  };
+  const start = mins => {
+    clear(); left = mins * 60; pick.classList.add('hidden'); stop.classList.remove('hidden');
+    time.textContent = fmtDur(left); round();
+    tick = setInterval(() => { left--; time.textContent = fmtDur(left); if (left <= 0) end(true); }, 1000);
+  };
+  $$('[data-mins]', pick).forEach(b => b.onclick = () => start(Number(b.dataset.mins)));
+  stop.onclick = () => end(false);
+  LSN.view.push(clear);
+  return { start, stop: () => end(false) };
 }
 
 // ================= BUILT-IN DIAGRAMS (v6) =================
@@ -3289,7 +3427,7 @@ function dueHtml(due) {
 }
 function reminderHtml(r) {
   if (r.kind === 'test') return `<div class="card remind" data-card data-rem-test="${esc(r.tid)}">${xBtn('r:' + r.id)}<div class="row"><div class="ricon">${ICON.clock}</div><div class="grow">
-      <div class="tiny muted">Reminder from your teacher · ${fmtDay(r.createdAt)}</div><b>Take the test: ${esc(r.test.title)}</b>
+      <div class="tiny muted">${r.byName ? `Assigned by ${esc(r.byName)}` : 'Reminder from your teacher'} · ${fmtDay(r.createdAt)}</div><b>Take the test: ${esc(r.test.title)}</b>
       ${r.note ? `<div class="small" style="margin-top:2px">${esc(r.note)}</div>` : ''}<div class="chips" style="margin-top:6px">${dueHtml(r.due)}<span class="chip n">${r.test.count} questions${r.test.timer ? ` · ${r.test.timer} min` : ''}</span></div></div></div>
       <button class="btn block" style="margin-top:10px" data-go-test="${esc(r.tid)}">Start the test</button></div>`;
   const miss = missingProfile(S.profile);
@@ -3344,7 +3482,7 @@ async function sHome() {
   const p = S.profile;
   const pg = sShell('home', APP_NAME, spinner());
   try {
-    const [anns, seen, atts, conf, rems, fresh, live, dis] = await Promise.all([sAnnouncements(), sSeen(), sAttempts(), sConf(), sReminders(true), getD('students/' + S.sid).catch(() => null), sLive(true).catch(() => []), sDismissed(true).catch(() => [])]);
+    const [anns, seen, atts, conf, rems, fresh, live, dis, exam] = await Promise.all([sAnnouncements(), sSeen(), sAttempts(), sConf(), sReminders(true), getD('students/' + S.sid).catch(() => null), sLive(true).catch(() => []), sDismissed(true).catch(() => []), sExam(true).catch(() => null)]);
     if (fresh) { if (JSON.stringify(subjectsOf(fresh)) !== JSON.stringify(mySubjects())) { SC.tests = undefined; SC.res = undefined; } S.profile = fresh; }
     const [tests, res, banners, courses, purch, attM] = await Promise.all([sTests(), sRes().catch(() => []), sBanners(true).catch(() => []), sCourseList(true).catch(() => []), sPurchases(true).catch(() => []), sAttMonth(monthKey(new Date())).catch(() => [])]);
     const ups = upcomingLive(live).filter(x => !isDismissed(`l:${x.c.id}:${x.st}`));
@@ -3355,8 +3493,8 @@ async function sHome() {
     const payNotes = purch.filter(x => x.status !== 'pending' && (x.decidedAt || 0) > now() - 21 * 864e5 && !isDismissed(`p:${x.id}:${x.status}`)).slice(0, 3);
     const payWait = purch.filter(x => x.status === 'pending');
     const vids = sVideos(res).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    const notes = sFiles(res).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    const g = myGrade(); const nCh = mySubjects().reduce((n, sj) => n + chaptersOf(g, sj).length, 0);
+    const g = myGrade();
+    const ex = examFor(g, exam); const [greet, gem] = greetingFor(); const nCh = mySubjects().reduce((n, sj) => n + chaptersOf(g, sj).length, 0);
     const todo = activeReminders(rems, tests, atts);
     const rated = Object.entries(conf).filter(([k]) => k.startsWith(g + '_')).map(([, v]) => v.s);
     const avg = rated.length ? rated.reduce((a, b) => a + b, 0) / rated.length : 0;
@@ -3364,9 +3502,10 @@ async function sHome() {
     const prog = inProgressList();
     const att = attTotals(attM);
     const chatKey = 'c:' + Math.max((S.thread && S.thread.aAt) || 0, ...(S.tthreads || []).map(x => x.tAt || 0));
-    pg.innerHTML = `<div class="hero"><div class="avatar lg">${faceHtml(S.profile.gender, S.photo)}</div><div class="grow">
-        <div style="font-size:.85rem;opacity:.85">Welcome back</div><h2 style="color:#fff;margin:0">${esc(p.name || S.sid)}</h2>
-        <div style="font-size:.85rem;opacity:.85">Class ${myGrade()}${mySubjects().join() !== 'maths' ? ' · ' + mySubjects().map(k => SUBJ_NAME[k]).join(' & ') : ''}${p.school ? ' · ' + esc(p.school) : ''}</div></div></div>
+    pg.innerHTML = `<div class="hero v9"><div class="avatar lg">${faceHtml(S.profile.gender, S.photo)}</div><div class="grow">
+        <div class="greet" id="greet">${esc(greet)} ${gem}</div><h2 style="color:#fff;margin:0">${esc(firstName(p.name) || S.sid)}</h2>
+        <div style="font-size:.85rem;opacity:.85">Class ${myGrade()}${mySubjects().join() !== 'maths' ? ' · ' + mySubjects().map(k => SUBJ_NAME[k]).join(' & ') : ''}${p.school ? ' · ' + esc(p.school) : ''}</div></div>${smileySvg()}</div>
+      ${ex ? countdownHtml(ex, `<button class="cset" id="exset">${ex.mine ? '✏️ My date' : '✏️ Change'}</button>`) : `<button class="card row" id="exset" style="width:100%;text-align:left;cursor:pointer;border-color:#c7d2fe;background:var(--sblue)"><div style="font-size:1.5rem">📆</div><div class="grow"><b>Exam countdown</b><div class="small muted">Set your exam date and see how many days are left, right here.</div></div><span class="btn sm">Set</span></button>`}
       ${bannersHtml(banners)}
       <div id="homechat" data-card class="card row ${chatUnread() && !isDismissed(chatKey) ? '' : 'hidden'}" style="cursor:pointer;border-color:#c9cdf6;background:var(--sblue)">${xBtn(chatKey)}<div style="font-size:1.5rem">💬</div><div class="grow"><b>New message from your teacher</b><div class="small muted">Tap to open Chat</div></div><span class="muted">›</span></div>
       ${payNotes.map(x => `<div class="card row paynote ${x.status === 'approved' ? '' : 'no'}" data-card data-pcourse="${esc(x.cid)}" style="cursor:pointer">${xBtn(`p:${x.id}:${x.status}`)}<div style="font-size:1.5rem">${x.status === 'approved' ? '🎉' : '⚠️'}</div>
@@ -3381,19 +3520,22 @@ async function sHome() {
       <div class="sectiontitle">Announcements</div>
       <div id="anns">${anns.length ? anns.map(a => annHtml(a, !seen.includes(a.id))).join('') : '<div class="card empty">No announcements yet.</div>'}</div>
       ${homeCoursesHtml(courses)}
-      ${mediaSections(vids, notes)}
-      <div class="sectiontitle">Your progress</div>
-      <div class="kpis"><button class="kpi" data-go="tests"><b>${tests.filter(t => doneTids.has(t.id)).length}/${tests.length}</b><span>tests attempted</span></button>
-      <button class="kpi" data-go2="att"><b>${att.marked ? att.pct + '%' : '📅'}</b><span>${att.marked ? `attendance this month · ${att.p + att.l}/${att.marked} days` : 'My attendance'}</span></button>
-      <button class="kpi" data-go="rev"><b>${rated.length ? avg.toFixed(1) + ' ★' : '☆'}</b><span>${rated.length ? `confidence · ${rated.length}${nCh ? '/' + nCh : ''} chapters rated` : 'Rate your confidence'}</span></button>
-      <button class="kpi" data-go2="prem"><b>⭐</b><span>Sample papers & premium notes</span></button>
-      <button class="kpi" data-go="rev"><b>📐</b><span>Formulas & summaries</span></button>
-      <button class="kpi" data-go="guide"><b>📘</b><span>Exam guide</span></button>
-      <button class="kpi" data-go="chat"><b>💬</b><span>Ask your teacher</span></button></div>`;
+      ${mediaSections(vids)}
+      <div class="sectiontitle">🚀 Your progress</div>
+      <div class="kpis fun"><button class="kpi c1" data-go="tests"><span class="em">📝</span><b>${tests.filter(t => doneTids.has(t.id)).length}/${tests.length}</b><span>tests attempted</span></button>
+      <button class="kpi c2" data-go2="att"><span class="em">📅</span><b>${att.marked ? att.pct + '%' : '–'}</b><span>${att.marked ? `attendance this month · ${att.p + att.l}/${att.marked} days` : 'My attendance'}</span></button>
+      <button class="kpi c3" data-go="rev"><span class="em">⭐</span><b>${rated.length ? avg.toFixed(1) + ' ★' : '☆'}</b><span>${rated.length ? `confidence · ${rated.length}${nCh ? '/' + nCh : ''} chapters rated` : 'Rate your confidence'}</span></button>
+      <button class="kpi c4" data-go="rev"><span class="em">📐</span><b>Revise</b><span>Formulas, summaries, notes & PDFs</span></button>
+      <button class="kpi c6" data-go2="maps"><span class="em">🧠</span><b>Mind maps</b><span>One picture per chapter</span></button>
+      <button class="kpi c5" data-go="guide"><span class="em">📘</span><b>Guide</b><span>Exam guide & marks plan</span></button>
+      <button class="kpi c9" data-go2="prem"><span class="em">🏆</span><b>Premium</b><span>Sample papers & notes</span></button>
+      <button class="kpi c7" data-go2="breathe"><span class="em">🧘</span><b>Breathe</b><span>1 or 2 minutes of calm</span></button>
+      <button class="kpi c8" data-go="chat"><span class="em">💬</span><b>Chat</b><span>Ask your teacher</span></button></div>`;
     fillImages(pg);
     $('#homechat').onclick = () => sNav('chat');
+    $('#exset').onclick = () => examDateForm(ex, exam, () => sHome());
     $$('[data-go]', pg).forEach(b => b.onclick = () => sNav(b.dataset.go));
-    $$('[data-go2]', pg).forEach(b => b.onclick = () => b.dataset.go2 === 'att' ? sAttendance() : sPremium());
+    $$('[data-go2]', pg).forEach(b => b.onclick = () => ({ att: () => sAttendance(), prem: () => sPremium(() => sHome()), maps: () => sMindMaps(() => sHome()), breathe: () => sBreathe(() => sHome()) })[b.dataset.go2]());
     $$('[data-resume]', pg).forEach(b => b.onclick = () => resumeSaved(b.dataset.resume, Number(b.dataset.n) || 1));
     $$('[data-go-test]', pg).forEach(b => b.onclick = () => openTestIntro(b.dataset.goTest));
     $$('[data-go-profile]', pg).forEach(b => b.onclick = () => sProfileEdit(() => sHome()));
@@ -3405,9 +3547,9 @@ async function sHome() {
     bindBanners(pg, banners); bindHomeCourses(pg);
     bindDismiss(pg);
     $$('[data-allv]', pg).forEach(b => b.onclick = () => sAllVideos(b.dataset.allv));
-    $$('[data-alln]', pg).forEach(b => b.onclick = () => sAllNotes(b.dataset.alln));
     $$('.ann', pg).forEach(el => el.onclick = async e => {
       if (e.target.closest('.annimg')) { viewImage(e.target.src); return; }
+      if (e.target.closest('.annlink, .vcard')) return;
       const body = $('.ab', el); body.classList.toggle('hidden'); fillImages(body);
       const nd = $('.newdot', el);
       if (nd) { nd.remove(); const ids = [...new Set([...(SC.seen || []), el.dataset.id])]; SC.seen = ids;
@@ -3416,32 +3558,67 @@ async function sHome() {
   } catch (e) { pg.innerHTML = `<div class="card">${esc(errMsg(e))}</div>`; }
 }
 function annHtml(a, isNew) {
-  return `<div class="ann ${a.pinned ? 'pin' : ''}" data-id="${esc(a.id)}"><div class="at">${a.pinned ? '📌 ' : ''}<span class="grow">${esc(a.title)}</span>${isNew ? '<span class="newdot">New</span>' : ''}${a.img ? '<span class="tiny muted">🖼️</span>' : ''}</div>
-    <div class="tiny muted">${fmtDay(a.createdAt)}${a.byName ? ' · ' + esc(a.byName) : ''}</div><div class="ab ${isNew || a.pinned ? '' : 'hidden'}">${a.img ? `<img class="annimg" data-img="${esc(a.img)}" alt="Picture">` : ''}${esc(a.text)}</div></div>`;
+  return `<div class="ann ${a.pinned ? 'pin' : ''}" data-id="${esc(a.id)}"><div class="at">${a.pinned ? '📌 ' : ''}<span class="grow">${esc(a.title)}</span>${isNew ? '<span class="newdot">New</span>' : ''}${a.img ? '<span class="tiny muted">🖼️</span>' : ''}${a.link ? `<span class="tiny muted">${ytParse(a.link) ? '▶️' : '🔗'}</span>` : ''}</div>
+    <div class="tiny muted">${fmtDay(a.createdAt)}${a.byName ? ' · ' + esc(a.byName) : ''}</div><div class="ab ${isNew || a.pinned ? '' : 'hidden'}">${a.img ? `<img class="annimg" data-img="${esc(a.img)}" alt="Picture">` : ''}${esc(a.text)}${annLinkHtml(a)}</div></div>`;
+}
+// v9: a link on an announcement: a YouTube link (video, short, reel-style clip) plays inside; any other link opens in a new tab
+function annLinkHtml(a) {
+  if (!a.link) return '';
+  if (ytParse(a.link)) return videoPlayerHtml({ link: a.link, title: a.linkText || a.title || 'Video' });
+  return `<div><a class="btn sec sm annlink" target="_blank" rel="noopener" href="${esc(a.link)}">${ICON.link} ${esc(a.linkText || 'Open link')} ↗</a></div>`;
 }
 
 const marksKey = () => `ssk_marks_${S.sid}`;          // attempt id -> gradedAt already seen on this phone
-// Home: one Videos block and one Class notes block for each subject the student takes
-function mediaSections(vids, notes) {
+// Home: one Videos block for each subject the student takes (v9: class notes are opened from Revise only)
+function mediaSections(vids) {
   const subs = mySubjects();
-  const name = (sj, word) => subs.length > 1 ? `${SUBJ_NAME[sj]} ${word}` : word === 'notes' ? 'Class notes' : 'Videos';
+  const name = sj => subs.length > 1 ? `${SUBJ_NAME[sj]} videos` : 'Videos';
   const vBlock = sj => { const v = vids.filter(x => subjOf(x.chapter) === sj); if (!v.length) return '';
-    return `<div class="row"><div class="sectiontitle grow">▶ ${esc(name(sj, 'videos'))}</div><button class="btn ghost sm" data-allv="${sj}">See all ›</button></div>
+    return `<div class="row"><div class="sectiontitle grow">▶ ${esc(name(sj))}</div><button class="btn ghost sm" data-allv="${sj}">See all ›</button></div>
       <div class="hscroll hvids" data-vs="${sj}">${v.slice(0, 10).map(homeVideoCard).join('')}</div>`; };
-  const nBlock = sj => { const n = notes.filter(x => subjOf(x.chapter) === sj); if (!n.length) return '';
-    return `<div class="row"><div class="sectiontitle grow">📒 ${esc(name(sj, 'notes'))}</div>${n.length > 5 ? `<button class="btn ghost sm" data-alln="${sj}">See all ›</button>` : ''}</div>
-      <div class="card hnotes" data-ns="${sj}" style="padding:4px 14px">${n.slice(0, 5).map(noteRowHtml).join('')}</div>`; };
-  return (vids.length ? subs.map(vBlock).join('') : `<div class="sectiontitle">▶ Videos</div><div class="card empty small">${esc(teacherWord())} will add chapter videos here.</div>`)
-    + (notes.length ? subs.map(nBlock).join('') : `<div class="sectiontitle">📒 Class notes</div><div class="card hnotes empty small" style="padding:14px">${esc(teacherWord())} will add class notes here.</div>`);
+  return vids.length ? subs.map(vBlock).join('') : `<div class="sectiontitle">▶ Videos</div><div class="card empty small">${esc(teacherWord())} will add chapter videos here.</div>`;
 }
 function homeVideoCard(v) {
   const p = ytParse(v.link);
   return `<button class="vcardh" data-hv="${esc(v.chapter)}"><div class="th">${p && p.id ? `<img src="https://i.ytimg.com/vi/${esc(p.id)}/mqdefault.jpg" alt="" loading="lazy">` : ''}<div class="pl"><span>${ICON.play}</span></div></div>
     <div class="tx"><div class="tiny muted">${esc(chFull(v.chapter))} · ${esc(chName(myGrade(), v.chapter))}</div><b>${esc(v.title || 'Chapter video')}</b></div></button>`;
 }
-function noteRowHtml(f) {
-  return `<a class="li" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="${esc(f.link)}"><div class="ricon sm note">${ICON.link}</div>
-    <div class="grow" style="min-width:0"><div class="t">${esc(f.title)}</div><div class="tiny muted">${esc(chFull(f.chapter))} · ${esc(chName(myGrade(), f.chapter))} · ${esc(f.type || 'Notes')}</div></div><span class="muted">↗</span></a>`;
+// ---------- v9: exam countdown (the student's own date wins over the class date the admin set) ----------
+const sExam = f => sLoad('exam', async () => (await getD(`students/${S.sid}/private/exam`).catch(() => null)) || null, f);
+function examDateForm(ex, own, done) {
+  const cls = ((S.settings && S.settings.exams) || {})[String(myGrade())];
+  modal(`<h3>📆 Exam countdown</h3><p class="small muted" style="margin-top:0">${cls && cls.date ? `${esc(teacherWord())} set <b>${esc(cls.title || 'the exam')}</b> for <b>${esc(fmtDob(cls.date))}</b>. You can keep that, or count down to your own date.` : 'Count down to your exam, right on your Home page.'}</p>
+    <label class="field"><span>Exam name</span><input class="input" id="exn" maxlength="40" value="${esc(own && own.date ? own.title || '' : '')}" placeholder="e.g. Board exam, Pre-board, Unit test"></label>
+    <label class="field"><span>Date</span><input class="input" id="exd" type="date" value="${esc(own && own.date ? own.date : (cls && cls.date) || '')}" min="${new Date().toISOString().slice(0, 10)}"></label>
+    <div id="exerr"></div><div class="row wrap" style="justify-content:flex-end">${own && own.date && cls && cls.date ? '<button class="btn ghost sm" id="exuse">Use ' + esc(teacherWord()) + '’s date</button>' : own && own.date ? '<button class="btn ghost sm" id="exuse">Remove</button>' : ''}<span class="grow"></span><button class="btn sec" data-c>Cancel</button><button class="btn" id="exsave">Save</button></div>`, (m, close) => {
+    m.querySelector('[data-c]').onclick = close;
+    $('#exsave', m).onclick = () => busy($('#exsave', m), async () => {
+      const date = $('#exd', m).value, title = $('#exn', m).value.trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { $('#exerr', m).innerHTML = '<div class="err">Choose the exam date.</div>'; return; }
+      await setDoc(D(`students/${S.sid}/private/exam`), { date, title: title || (cls && cls.title) || 'My exam', at: now() });
+      SC.exam = undefined; close(); toast('Countdown set ✓'); done();
+    });
+    if ($('#exuse', m)) $('#exuse', m).onclick = () => busy($('#exuse', m), async () => { await deleteDoc(D(`students/${S.sid}/private/exam`)); SC.exam = undefined; close(); toast('Done'); done(); });
+  });
+}
+// ---------- v9: mind maps (one page listing every chapter that has a mind map picture) ----------
+async function sMindMaps(back) {
+  const g = myGrade(), sj = curSubj();
+  const pg = sShell('rev', 'Mind maps', spinner(), { back: back || (() => sRevise()), sub: `Class ${g}${subjWord()}` });
+  try {
+    const rev = await sRev();
+    const chs = Object.values(rev).filter(r => r && (r.maps || []).length && subjOf(r.chapter) === sj).sort((a, b) => a.chapter - b.chapter);
+    pg.innerHTML = subjBarHtml() + (chs.length ? chs.map(r => `<div class="sectiontitle">${chNo(r.chapter)}. ${esc(chName(g, r.chapter))}${partTag(g, r.chapter)}</div>${mindMapsHtml(r.maps)}`).join('')
+      : `<div class="card empty">🧠 ${esc(teacherWord())} hasn't added${subjWord()} mind maps for Class ${g} yet.</div>`);
+    fillImages(pg); bindSubjBar(pg, () => sMindMaps(back)); bindMindMaps(pg);
+  } catch (e) { pg.innerHTML = `<div class="card">${esc(errMsg(e))}</div>`; }
+}
+function mindMapsHtml(maps) { return (maps || []).map(mm => `<div class="card mmap"><img class="annimg" data-img="${esc(mm.img)}" alt="${esc(mm.title || 'Mind map')}" data-zoom>${mm.title ? `<div class="small center" style="font-weight:600">${esc(mm.title)}</div>` : ''}<div class="tiny muted center">Tap the picture to see it bigger · pinch to zoom</div></div>`).join(''); }
+function bindMindMaps(root) { $$('img[data-zoom]', root).forEach(i => i.onclick = () => viewImage(i.src)); }
+// ---------- v9: breathing exercise ----------
+function sBreathe(back) {
+  const pg = sShell('home', 'Breathe', breatheHtml(), { back: back || (() => sHome()), sub: 'A minute of calm before you study' });
+  startBreathe(pg);
 }
 async function sAllVideos(subj) {
   const sw = subj && mySubjects().length > 1 ? ' ' + SUBJ_NAME[subj] : '';
@@ -3456,17 +3633,6 @@ async function sAllVideos(subj) {
     $$('[data-hv]', pg).forEach(b => b.onclick = () => sChapter(Number(b.dataset.hv), 'v', () => sAllVideos(subj)));
   } catch (e) { pg.innerHTML = `<div class="card">${esc(errMsg(e))}</div>`; }
 }
-async function sAllNotes(subj) {
-  const sw = subj && mySubjects().length > 1 ? ' ' + SUBJ_NAME[subj] : '';
-  const pg = sShell('home', `${SUBJ_NAME[subj] || 'Class'} notes`, spinner(), { back: () => sHome(), sub: `Class ${myGrade()}${sw} · notes & PDFs` });
-  try {
-    const notes = sFiles(await sRes()).filter(v => !subj || subjOf(v.chapter) === subj);
-    const chs = [...new Set(notes.map(v => Number(v.chapter)))].sort((a, b) => a - b);
-    pg.innerHTML = chs.length ? chs.map(n => `<div class="sectiontitle">${chNo(n)}. ${esc(chName(myGrade(), n))}${mySubjects().length > 1 ? ' · ' + SUBJ_NAME[subjOf(n)] : ''}</div><div class="card" style="padding:4px 14px">${notes.filter(f => Number(f.chapter) === n).sort((a, b) => resTypeOrder(a.type) - resTypeOrder(b.type) || String(a.title).localeCompare(b.title)).map(noteRowHtml).join('')}</div>`).join('')
-      : '<div class="card empty">No class notes yet.</div>';
-  } catch (e) { pg.innerHTML = `<div class="card">${esc(errMsg(e))}</div>`; }
-}
-
 // ---------- TESTS LIST ----------
 function solutionsOpenFor(t, atts) {
   const first = atts.find(a => a.tid === t.id && a.n === 1);
@@ -4158,16 +4324,18 @@ async function sRevise() {
       const r = rev[n]; const nr = files.filter(x => Number(x.chapter) === n).length; const nv = vids.filter(x => Number(x.chapter) === n).length; const c = conf[confKey(g, n)];
       const nd = r ? [...(r.formulas || []), ...(r.summary || [])].filter(b => b.t === 'fig').length : 0;
       const info = [r && (r.formulas || []).length ? (sj === 'science' ? 'Key points' : 'Formulas') : '', r && (r.summary || []).length ? 'Summary' : '',
-        nd ? `${nd} diagram${nd > 1 ? 's' : ''}` : '', nr ? `${nr} file${nr > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+        r && (r.maps || []).length ? '🧠 Mind map' : '', nd ? `${nd} diagram${nd > 1 ? 's' : ''}` : '', nr ? `${nr} file${nr > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
       return `<div class="li" data-ch="${n}"><div class="grow"><div class="t">${chNo(n)}. ${esc(chName(g, n))}${partTag(g, n)}</div><div class="small muted">${info || (nv ? 'Video' : 'Nothing added yet')}</div></div>
         ${nv ? `<button class="vbtn" data-vch="${n}" aria-label="Watch the video for chapter ${chNo(n)}">${ICON.play}<span>Video</span></button>` : ''}
         <div class="right">${c ? starsHtml(c.s, 'sm') : '<span class="tiny muted">Not rated</span>'}</div><span class="muted">›</span></div>`;
     };
     // chapters stay in the order of the book (1, 2, 3 …); the tag on each row shows its part
-    pg.innerHTML = `${subjBarHtml()}<button class="card row prembar" id="premgo"><div style="font-size:1.4rem">⭐</div><div class="grow"><b>Sample papers & premium notes</b><div class="small muted">Board-pattern papers and notes from ${esc(teacherWord())}</div></div><span class="muted">›</span></button><div class="card row"><div class="grow"><b>Your confidence</b><div class="small muted">${rated.length ? `${rated.length} of ${nums.length} chapters rated · average ${avg.toFixed(1)} ★` : 'Open a chapter and tap the stars to show how confident you feel.'}</div></div>${rated.length ? starsHtml(avg) : ''}</div>
+    const nMaps = Object.values(rev).filter(r => r && (r.maps || []).length && subjOf(r.chapter) === sj).length;
+    pg.innerHTML = `${subjBarHtml()}${nMaps ? `<button class="card row prembar" id="mapsgo" style="border-color:#ddd6fe;background:#f5f3ff"><div style="font-size:1.4rem">🧠</div><div class="grow"><b>Mind maps</b><div class="small muted">${nMaps} chapter${nMaps === 1 ? '' : 's'} with a mind map</div></div><span class="muted">›</span></button>` : ''}<button class="card row prembar" id="premgo"><div style="font-size:1.4rem">⭐</div><div class="grow"><b>Sample papers & premium notes</b><div class="small muted">Board-pattern papers, notes and mind maps from ${esc(teacherWord())}</div></div><span class="muted">›</span></button><div class="card row"><div class="grow"><b>Your confidence</b><div class="small muted">${rated.length ? `${rated.length} of ${nums.length} chapters rated · average ${avg.toFixed(1)} ★` : 'Open a chapter and tap the stars to show how confident you feel.'}</div></div>${rated.length ? starsHtml(avg) : ''}</div>
       <div class="card" style="padding:4px 14px">${nums.map(rowHtml).join('')}</div>`;
     bindSubjBar(pg, () => sRevise());
     $('#premgo').onclick = () => sPremium(() => sRevise());
+    if ($('#mapsgo')) $('#mapsgo').onclick = () => sMindMaps(() => sRevise());
     $$('[data-ch]', pg).forEach(el => el.onclick = () => sChapter(Number(el.dataset.ch)));
     $$('[data-vch]', pg).forEach(b => b.onclick = e => { e.stopPropagation(); sChapter(Number(b.dataset.vch), 'v'); });
   } catch (e) { pg.innerHTML = `<div class="card">${esc(errMsg(e))}</div>`; }
@@ -4180,7 +4348,7 @@ async function sChapter(n, tab, back) {
     const r = rev[n] || {};
     const files = sFiles(res).filter(x => Number(x.chapter) === n).sort((a, b) => resTypeOrder(a.type) - resTypeOrder(b.type) || (a.order || 0) - (b.order || 0) || String(a.title).localeCompare(b.title));
     const vids = sVideos(res).filter(x => Number(x.chapter) === n);
-    const segs = [['f', subjOf(n) === 'science' ? 'Key points' : 'Formulas', (r.formulas || []).length], ['s', 'Summary', (r.summary || []).length], ['v', '▶ Video', vids.length], ['n', 'Notes & PDFs', files.length]].filter(x => x[0] !== 'v' || x[2]);
+    const segs = [['f', subjOf(n) === 'science' ? 'Key points' : 'Formulas', (r.formulas || []).length], ['s', 'Summary', (r.summary || []).length], ['m', '🧠 Mind map', (r.maps || []).length], ['v', '▶ Video', vids.length], ['n', 'Notes & PDFs', files.length]].filter(x => (x[0] !== 'v' && x[0] !== 'm') || x[2]);
     tab = tab && segs.some(x => x[0] === tab) ? tab : (segs.find(x => x[2]) || segs[0])[0];
     const ct = tests.find(t => t.kind === 'chapter' && Number(t.chapter) === n);
     const inPool = pool.some(p => p.chapter === n && (p.items || []).length);
@@ -4209,6 +4377,7 @@ async function sChapter(n, tab, back) {
       if (k === 'n') box.innerHTML = files.length ? `<div class="card">${[...new Set(files.map(f => f.type))].map(tp => `<div style="margin-bottom:12px"><div class="small" style="font-weight:700;color:var(--ink2);margin-bottom:6px">${esc(tp)}</div>
           <div class="row wrap">${files.filter(f => f.type === tp).map(f => `<a class="btn sec sm" target="_blank" rel="noopener" href="${esc(f.link)}">${ICON.link} ${esc(f.title)}</a>`).join('')}</div></div>`).join('')}</div>` : '<div class="card empty">No notes or PDFs added yet.</div>';
       if (k === 'v') box.innerHTML = vids.map(videoPlayerHtml).join('<div class="sp"></div>');
+      if (k === 'm') { box.innerHTML = mindMapsHtml(r.maps); bindMindMaps(box); }
       fillImages(box);
     };
     $$('[data-seg]', pg).forEach(b => b.onclick = () => draw(b.dataset.seg));
@@ -4371,6 +4540,8 @@ function gradeChips(cur, all = false) {
 }
 function bindGradeChips(root, fn) { $$('[data-gr]', root).forEach(b => b.onclick = () => fn(b.dataset.gr === 'all' ? 'all' : Number(b.dataset.gr))); }
 const studentGrade = s => gradeOf(s);
+// v9: a teacher edits the students they added; the admin's students only with the "editAll" tick box
+const tMayEdit = s => !isT() || (can('add') && ((s && s.addedBy) === myTid() || can('editAll')));
 // subject the teacher is looking at (Maths or Science); the chips sit under the class chips
 // v8: a teacher only sees the subjects they teach (one subject = no chips)
 const aSubj = () => { const l = mySubjs(); return l.includes(AC.subj) ? AC.subj : l[0]; };
@@ -4397,6 +4568,9 @@ async function adminStart() {
       if (S.view === 'admin-dash') { const k = $('#kpay'); if (k) k.textContent = list.length; }
     }, () => { AC.pendPay = []; });
   } catch (e) { console.warn(e); }
+  // v9: teachers read the announcements of their classes; the rules need `grade` on every class announcement (older ones lack it)
+  try { const old = (await listC('announcements')).filter(a => /^g\d+$/.test(a.audience || '') && a.grade == null);
+    if (old.length) await commitOps(old.map(a => ['update', 'announcements/' + a.id, { grade: Number(a.audience.slice(1)) }])); } catch (e) { console.warn('announcement grades', e && e.code); }
   if ((S.settings.schema || 0) < 2) {
     try { await migrateV2(); }
     catch (e) {
@@ -4439,16 +4613,17 @@ const ANAV = [['#', 'Daily'], ['dash', 'Dashboard', ICON.home], ['messages', 'Me
   ['#', 'Tests & content'], ['tests', 'Tests', ICON.tests], ['practice', 'Practice mocks', ICON.target], ['questions', 'Question bank', ICON.q], ['revision', 'Revision notes', ICON.rev], ['videos', 'Chapter videos', ICON.play], ['live', 'Live classes', ICON.clock],
   ['classes', 'Classes & chapters', ICON.book], ['resources', 'Resources', ICON.link], ['anns', 'Announcements', ICON.bell], ['guide', 'Exam Guide', ICON.guide],
   ['#', 'Selling'], ['courses', 'Courses', ICON.star], ['premium', 'Premium papers & notes', ICON.book], ['banners', 'Home banners', ICON.grid],
-  ['#', ''], ['settings', 'Settings', ICON.gear]];
+  ['#', ''], ['breathe', 'Breathe', ICON.target], ['settings', 'Settings', ICON.gear]];
 // a teacher sees only the pages their permissions allow
 function navItems() {
   if (!isT()) return ANAV;
   const P = S.teacher.perms || {};
   return [['dash', 'Dashboard', ICON.home], ['students', 'My students', ICON.users], ...(P.att ? [['attendance', 'Attendance', ICON.users]] : []),
     ...(P.chat ? [['messages', 'Messages', ICON.chat]] : []), ...(P.mark ? [['marking', 'Marking', ICON.pen]] : []), ...(P.res ? [['results', 'Results', ICON.chart]] : []),
-    ...(P.ann ? [['anns', 'Announcements', ICON.bell]] : []),
+    ['anns', 'Announcements', ICON.bell], ['courses', 'Courses', ICON.star],                 // v9: every teacher sees these (read only unless allowed)
     ...(P.vid || P.rev || P.notes ? [['study', 'Study material', ICON.rev]] : []),
-    ...(P.test ? [['tests', 'My tests', ICON.tests], ['questions', 'Question bank', ICON.q]] : []), ['settings', 'My login', ICON.gear]];
+    ...(P.test || P.assign ? [['tests', P.test ? 'My tests' : 'Tests', ICON.tests]] : []), ...(P.test ? [['questions', 'Question bank', ICON.q]] : []),
+    ['breathe', 'Breathe', ICON.target], ['settings', 'My login', ICON.gear]];
 }
 const navBadge = k => k === 'messages' ? (isT() ? tUnread().length : unreadChats().length) : k === 'payments' ? (AC.pendPay || []).length : 0;
 function aShell(sec, title, body, opts = {}) {
@@ -4473,7 +4648,7 @@ function aNav(sec, arg) {
   if (isT() && !navItems().some(x => x[0] === sec)) sec = 'dash';
   const f = { dash: isT() ? tDash : aDash, messages: isT() ? tMessages : aMessages, revision: aRevision, students: aStudentsView, results: aResults, marking: aMarking, tests: aTestsView, questions: aQuestionsView, classes: aClasses,
     resources: aResources, anns: aAnnsView, guide: aGuideEditor, settings: isT() ? tSettings : aSettings, reminders: aRemindersView, practice: aPracticeView, videos: aVideos, live: aLive,
-    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: aCourses, premium: aPremium, banners: aBanners, study: tStudy }[sec];
+    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: isT() ? tCourses : aCourses, premium: aPremium, banners: aBanners, study: tStudy, breathe: aBreathe }[sec];
   return f(arg);
 }
 async function guard(pg, fn) { try { await fn(); } catch (e) { console.error(e); pg.innerHTML = `<div class="card"><h3>Something went wrong</h3><p class="muted">${esc(errMsg(e))}</p><button class="btn" onclick="location.reload()">Reload</button></div>`; } }
@@ -4522,6 +4697,7 @@ async function aDash() {
         <button class="kpi" data-go="anns"><b>📣</b><span>Announcements</span></button>
         <button class="kpi" data-go="resources"><b>📄</b><span>Resources</span></button>
         <button class="kpi" data-go="guide"><b>📘</b><span>Exam Guide</span></button>
+        <button class="kpi" data-go="breathe"><b>🧘</b><span>Breathe · a minute of calm</span></button>
         <button class="kpi" data-go="settings"><b>⚙️</b><span>Settings & backup</span></button></div>
       <div class="sectiontitle">Latest submissions</div>
       <div class="card" style="padding:4px 14px">${atts.length ? atts.slice().sort((a, b) => (b.submittedAt || 0) - (a.submittedAt || 0)).slice(0, 8).map(a => {
@@ -4670,7 +4846,8 @@ async function aStudentDetail(sid) {
         <button class="btn ${s.profileEdit === true ? 'sec' : 'green'} sm" id="pe">${s.profileEdit === true ? 'Remove access' : 'Let the student edit'}</button></div>
       <div class="row" style="margin-top:8px;padding:10px 12px;border-radius:12px;background:${s.chatDelete === true ? '#fdf8e4' : '#f4f5fa'}"><div class="grow small">${s.chatDelete === true ? '🗑 <b>The student can delete their own chat messages.</b>' : '🔒 Only you can delete chat messages.'}</div>
         <button class="btn sec sm" id="cdl">${s.chatDelete === true ? 'Remove access' : 'Let the student delete'}</button></div>`}
-      <div class="row wrap" style="margin-top:14px">${!T || can('chat') ? `<button class="btn sm" id="msg">${ICON.chat} Message</button>` : ''}${!T || can('add') ? '<button class="btn sec sm" id="ed">Edit</button>' : ''}<button class="btn sec sm" id="idc">🪪 ID card</button>
+      ${T && can('add') && !tMayEdit(s) ? '<p class="tiny muted" style="margin:10px 0 0">🔒 This student was added by the admin, so only the admin can change these details.</p>' : ''}
+      <div class="row wrap" style="margin-top:14px">${!T || can('chat') ? `<button class="btn sm" id="msg">${ICON.chat} Message</button>` : ''}${!T || tMayEdit(s) ? '<button class="btn sec sm" id="ed">Edit</button>' : ''}<button class="btn sec sm" id="idc">🪪 ID card</button>
         ${T ? '' : '<button class="btn sec sm" id="rmd">⏰ Remind to update profile</button><button class="btn sec sm" id="rp">Reset password</button><button class="btn danger sm" id="del">Delete</button>'}</div></div>
       ${T ? '' : `<div class="sectiontitle">⭐ Courses</div><div class="card" style="padding:4px 14px">${owned.length ? owned.map(c => { const co = courses.find(x => x.id === c); const u = courseUntil(s, c);
           return `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(co ? co.title : c)}</div><div class="small ${u > now() ? 'muted' : ''}" style="${u > now() ? '' : 'color:var(--red)'}">${u > now() ? 'Unlocked · ' + untilLabel(u) : 'Ended on ' + fmtDob(new Date(u).toISOString().slice(0, 10))}</div></div><button class="btn ghost sm" data-uncourse="${esc(c)}">Remove</button></div>`; }).join('') : '<div class="empty small">No courses yet.</div>'}
@@ -4974,24 +5151,34 @@ const tNeedsRules = e => e && e.code === 'permission-denied'
   ? '<div class="err">This page needs the new Firestore rules. Ask the admin to publish the new firestore-rules.txt, then reload.</div>' : '';
 async function aTestsView() {
   const teach = isT();          // v8: a teacher with "Create tests" sees and edits only the tests they made
-  const pg = aShell('tests', teach ? 'My tests' : 'Tests', spinner(), { action: `<button class="btn sm" id="new" style="background:var(--accent);color:#1d2140">+ Create</button>` });
-  $('#new').onclick = () => aBuilder(null);
+  const pg = aShell('tests', teach ? (can('test') ? 'My tests' : 'Tests') : 'Tests', spinner(), { action: can('test') || !teach ? `<button class="btn sm" id="new" style="background:var(--accent);color:#1d2140">+ Create</button>` : '' });
+  if ($('#new')) $('#new').onclick = () => aBuilder(null);
   guard(pg, async () => {
-    const [all, atts] = await Promise.all([aTests(), aAtts()]);
+    const [all, atts, studs] = await Promise.all([aTests(), aAtts(), teach ? aStudents() : []]);
     const tests = teach ? all.filter(t => t.by === myTid()) : all;
+    // v9: a teacher allowed to assign sees the admin's visible tests of their classes, and sends them to chosen students
+    const adminTests = teach && can('assign') ? all.filter(t => !t.by && t.published !== false && !(t.premium || []).length) : [];
+    const sent = teach && can('assign') ? await listC('reminders', where('by', '==', myTid())).catch(() => []) : [];
     let g = AC.tg || 'all'; if (g !== 'all' && !myGrades().includes(g)) g = 'all';
     const draw = () => {
       const sj = aSubj();
       const shown = tests.filter(t => (g === 'all' || gradeOf(t) === g) && tSubj(t) === sj);
+      const adminShown = adminTests.filter(t => (g === 'all' || gradeOf(t) === g) && tSubj(t) === sj);
       const groups = [['chapter', 'Chapter tests'], ['mock', 'Mock tests'], ['custom', 'Your tests']];
-      pg.innerHTML = `${gradeChips(g, true)}${subjChips(sj)}${teach ? `<div class="info small">Your tests go to ${S.teacher.scope === 'mine' ? '<b>your own students</b>' : '<b>all students of the class</b>'}. Pick the questions from the question bank, or add your own there first. The admin can see your tests too.</div>` : ''}<div class="info small">🔒 Solutions stay locked after students submit (they see only their MCQ score). Tap <b>Open solutions</b> when you're ready${teach ? '' : ', or open them for one student from their attempt'}.</div>
+      pg.innerHTML = `${gradeChips(g, true)}${subjChips(sj)}${teach && can('test') ? `<div class="info small">Your tests go to ${S.teacher.scope === 'mine' ? '<b>your own students</b>' : '<b>all students of the class</b>'}. Pick the questions from the question bank, or add your own there first. The admin can see your tests too.</div>` : ''}${!teach || can('test') ? `<div class="info small">🔒 Solutions stay locked after students submit (they see only their MCQ score). Tap <b>Open solutions</b> when you're ready${teach ? '' : ', or open them for one student from their attempt'}.</div>` : ''}
+        ${adminTests.length || (teach && can('assign')) ? `<div class="sectiontitle">📋 Ready-made tests by the admin${g === 'all' ? '' : ` · Class ${g}`}</div><div class="info small">Tap <b>Assign</b> to send a test to your students: they get a “Take the test” reminder on their Home page${S.teacher.scope === 'mine' ? '' : ' (all students of the class can already open every visible test; the reminder tells them which one to do now)'}.</div>
+          <div class="card" style="padding:4px 14px">${adminShown.length ? adminShown.map(t => { const n = sent.filter(r => r.tid === t.id).reduce((x, r) => x + (r.targets || []).length, 0);
+            return `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(t.title)}</div><div class="small muted">Class ${gradeOf(t)}${sj === 'science' ? ' Science' : ''} · ${t.count} Qs · ${t.totalMarks} marks · ${t.timer ? t.timer + ' min' : 'no timer'}${n ? ` · assigned to ${n}` : ''}</div></div><button class="btn sm" data-assign="${esc(t.id)}">Assign</button></div>`; }).join('')
+            : `<div class="empty">No visible ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} from the admin yet.</div>`}</div>
+          ${sent.length ? `<div class="sectiontitle">✅ Assigned by you</div><div class="card" style="padding:4px 14px">${sent.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 20).map(r => `<div class="li" style="cursor:default"><div class="ricon sm">${ICON.tests}</div><div class="grow"><div class="t">${esc(r.title)}</div><div class="small muted">${(r.targets || []).length} student${(r.targets || []).length === 1 ? '' : 's'} · sent ${fmtDay(r.createdAt)}${r.due ? ' · finish by ' + esc(fmtDob(r.due)) : ''}</div></div></div>`).join('')}</div>` : ''}` : ''}
         ${shown.length ? groups.map(([k, l]) => { const list = shown.filter(t => (t.kind || 'custom') === k); if (!list.length) return '';
         return `<div class="sectiontitle">${l}</div><div class="card" style="padding:4px 14px">${list.map(t => `<div class="li" data-t="${esc(t.id)}"><div class="grow"><div class="t">${esc(t.title)}</div>
           <div class="small muted">Class ${gradeOf(t)}${sj === 'science' ? ' Science' : ''} · ${t.count} Qs · ${t.totalMarks} marks · ${t.timer ? t.timer + ' min' : 'no timer'} · ${atts.filter(a => a.tid === t.id && a.n === 1).length} taken</div>
           <div class="chips" style="margin-top:4px">${byChip(t)}${t.forTchr && !teach ? '<span class="chip n">Only their students</span>' : ''}${(t.premium || []).length ? '<span class="chip a">⭐ Premium</span>' : ''}${t.board ? '<span class="chip n">Board paper</span>' : ''}${t.published === false ? '<span class="chip n">Hidden</span>' : '<span class="chip g">Visible</span>'}${t.solutionsOpen ? '<span class="chip">🔓 Solutions open</span>' : '<span class="chip a">🔒 Solutions locked</span>'}</div></div>
           <button class="btn ${t.solutionsOpen ? 'sec' : ''} sm" data-sol="${esc(t.id)}">${t.solutionsOpen ? 'Lock' : 'Open solutions'}</button></div>`).join('')}</div>`; }).join('')
-        : `<div class="card empty">${teach ? `You haven't made any ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} yet. Tap “+ Create”.` : `No ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} yet. Tap “+ Create”${tests.length || sj === 'science' ? '' : ', or import the question bank (Question bank → Import) to add the 14 Class 10 chapter tests and 2 mocks'}.`}</div>`}`;
+        : teach && !can('test') ? '' : `<div class="card empty">${teach ? `You haven't made any ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} yet. Tap “+ Create”.` : `No ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} yet. Tap “+ Create”${tests.length || sj === 'science' ? '' : ', or import the question bank (Question bank → Import) to add the 14 Class 10 chapter tests and 2 mocks'}.`}</div>`}`;
       bindGradeChips(pg, v => { g = AC.tg = v; draw(); });
+      $$('[data-assign]', pg).forEach(b => b.onclick = () => tAssignForm(adminTests.find(t => t.id === b.dataset.assign), studs, () => aTestsView()));
       bindSubjChips(pg, () => draw());
       $$('[data-t]', pg).forEach(el => el.onclick = () => aBuilder(tests.find(t => t.id === el.dataset.t)));
       $$('[data-sol]', pg).forEach(b => b.onclick = e => { e.stopPropagation(); busy(b, async () => {
@@ -5637,18 +5824,30 @@ async function resForm(r, g0) {
 // ---------- ANNOUNCEMENTS ----------
 // v7: an announcement can carry one picture (images/{id}); teachers with the permission post to their classes or their students
 const audLabel = a => a.audience === 'all' ? 'All students' : /^g\d+$/.test(a.audience || '') ? `Class ${a.audience.slice(1)}` : `${(a.targets || []).length} student${(a.targets || []).length === 1 ? '' : 's'}`;
-const aAnns = f => aLoad('anns', async () => (isT() ? await listC('announcements', where('by', '==', myTid())) : await listC('announcements')).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0)), f);
+// v9: a teacher reads the announcements for everyone, for their classes, and their own (one query each: the rules check each one)
+async function tAnnList() {
+  const out = {}; AC.annRules = false;
+  const add = l => l.forEach(a => out[a.id] = a);
+  add(await listC('announcements', where('by', '==', myTid())).catch(() => []));
+  try {
+    add(await listC('announcements', where('audience', '==', 'all')));
+    for (const g of tClassList()) add(await listC('announcements', where('audience', '==', 'g' + g), where('grade', '==', g)));
+  } catch (e) { console.warn('announcements', e && e.code); AC.annRules = e && e.code === 'permission-denied'; }
+  return Object.values(out);
+}
+const aAnns = f => aLoad('anns', async () => (isT() ? await tAnnList() : await listC('announcements')).sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0)), f);
 async function aAnnsView() {
-  const pg = aShell('anns', 'Announcements', spinner(), { action: `<button class="btn sm" id="newa" style="background:var(--accent);color:#1d2140">+ New</button>` });
-  $('#newa').onclick = () => annForm(null);
+  const pg = aShell('anns', 'Announcements', spinner(), { action: can('ann') ? `<button class="btn sm" id="newa" style="background:var(--accent);color:#1d2140">+ New</button>` : '' });
+  if ($('#newa')) $('#newa').onclick = () => annForm(null);
   guard(pg, async () => {
     const [anns, studs] = await Promise.all([aAnns(true), aStudents()]);
-    pg.innerHTML = (isT() ? `<div class="info small">Your announcements go to one of your classes, or to students you pick. The admin can see them too.</div>` : '')
-      + (anns.length ? anns.map(a => `<div class="ann ${a.pinned ? 'pin' : ''}" data-a="${esc(a.id)}"><div class="at">${a.pinned ? '📌 ' : ''}<span class="grow">${esc(a.title)}</span>
-      ${a.byName && !isT() ? `<span class="chip g">👩‍🏫 ${esc(a.byName)}</span>` : ''}<span class="chip ${a.audience === 'all' ? 'n' : 'p'}">${esc(audLabel(a))}</span></div>
-      <div class="tiny muted">${fmtDate(a.createdAt)}</div><div class="ab">${a.img ? `<img class="annimg" data-img="${esc(a.img)}" alt="">` : ''}${esc(a.text)}</div></div>`).join('') : '<div class="card empty">No announcements yet.</div>');
+    const mine = a => !isT() || a.by === myTid();          // a teacher edits only their own; the admin's open read-only
+    pg.innerHTML = (isT() ? `<div class="info small">${can('ann') ? 'Your announcements go to one of your classes, or to students you pick. ' : ''}You also see what the admin announced to everyone and to your classes.${AC.annRules ? ' <b>The admin needs to publish the new Firestore rules for that.</b>' : ''}</div>` : '')
+      + (anns.length ? anns.map(a => `<div class="ann ${a.pinned ? 'pin' : ''} ${mine(a) ? '' : 'ro'}" data-a="${esc(a.id)}"><div class="at">${a.pinned ? '📌 ' : ''}<span class="grow">${esc(a.title)}</span>
+      ${a.byName && !isT() ? `<span class="chip g">👩‍🏫 ${esc(a.byName)}</span>` : ''}${isT() && !a.by ? '<span class="chip g">Admin</span>' : ''}<span class="chip ${a.audience === 'all' ? 'n' : 'p'}">${esc(audLabel(a))}</span></div>
+      <div class="tiny muted">${fmtDate(a.createdAt)}</div><div class="ab">${a.img ? `<img class="annimg" data-img="${esc(a.img)}" alt="">` : ''}${esc(a.text)}${annLinkHtml(a)}</div></div>`).join('') : '<div class="card empty">No announcements yet.</div>');
     fillImages(pg);
-    $$('[data-a]', pg).forEach(el => el.onclick = () => annForm(anns.find(a => a.id === el.dataset.a), studs));
+    $$('[data-a]', pg).forEach(el => el.onclick = e => { if (e.target.closest('.annlink, .vcard')) return; const a = anns.find(x => x.id === el.dataset.a); if (mine(a)) annForm(a, studs); else if (e.target.closest('.annimg')) viewImage(e.target.src); });
   });
 }
 async function annForm(a, studs) {
@@ -5661,9 +5860,12 @@ async function annForm(a, studs) {
   modal(`<h3>${a.id ? 'Edit announcement' : 'New announcement'}</h3>
     <label class="field"><span>Title</span><input class="input" id="at" value="${esc(a.title)}"></label>
     <label class="field"><span>Message</span><textarea class="input" id="ax">${esc(a.text)}</textarea></label>
-    <div class="field"><span>Picture (optional)</span><div id="apv" class="annpv"></div>
-      <div class="row"><label class="btn sec sm" style="cursor:pointer">🖼️ ${a.img ? 'Change picture' : 'Add a picture'}<input type="file" id="af" accept="image/*" class="hidden"></label><button class="btn ghost sm hidden" id="ax0">Remove picture</button></div>
-      <div class="tiny muted" id="ais" style="margin-top:4px">A poster, a notice, a timetable photo… It is made smaller (under about 300 KB).</div></div>
+    <div class="field"><span>Picture or GIF (optional)</span><div id="apv" class="annpv"></div>
+      <div class="row"><label class="btn sec sm" style="cursor:pointer">🖼️ ${a.img ? 'Change picture' : 'Add a picture / GIF'}<input type="file" id="af" accept="image/*" class="hidden"></label><button class="btn ghost sm hidden" id="ax0">Remove picture</button></div>
+      <div class="tiny muted" id="ais" style="margin-top:4px">A poster, a notice, a timetable photo… A JPG/PNG is made smaller (under about 300 KB). A GIF keeps moving if it is under ${T ? 300 : 500} KB.</div></div>
+    <label class="field"><span>Link (optional): a YouTube video / Short, an Instagram reel, a website…</span><input class="input" id="al" inputmode="url" value="${esc(a.link || '')}" placeholder="https://…"></label>
+    <label class="field"><span>Button text for the link (optional)</span><input class="input" id="alt" maxlength="40" value="${esc(a.linkText || '')}" placeholder="e.g. Watch the demo class"></label>
+    <div class="tiny muted" style="margin:-6px 0 10px">A YouTube link plays inside the app. Other links (Instagram, Drive, a website) open in a new tab. Videos themselves can't be uploaded here (the free Firebase plan has no file storage): upload the video to YouTube and paste its link.</div>
     ${T ? '' : `<label class="row" style="margin-bottom:10px;cursor:pointer"><input type="checkbox" id="ap" ${a.pinned ? 'checked' : ''}> 📌 Pin to the top (only one can be pinned)</label>`}
     <div class="field"><span>Who sees it</span><select class="input" id="aa">${T ? '' : `<option value="all" ${mode0 === 'all' ? 'selected' : ''}>All students</option>`}<option value="class" ${mode0 === 'class' ? 'selected' : ''}>${T ? 'One of my classes' : 'One class'}</option><option value="some" ${mode0 === 'some' ? 'selected' : ''}>Only selected students</option></select></div>
     <label class="field ${mode0 === 'class' ? '' : 'hidden'}" id="acls"><span>Class</span><select class="input" id="ag">${gradeOptions(mode0 === 'class' ? Number(a.audience.slice(1)) : (AC.g || 10))}</select></label>
@@ -5682,7 +5884,7 @@ async function annForm(a, studs) {
     };
     drawList(); showPic();
     $('#af', m).onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-      try { img = await imageFromFile(f, { max: 1280, maxLen: 350000 }); imgChanged = true; showPic(); $('#ais', m).textContent = `Picture ready · ${Math.round(img.length * 0.75 / 1024)} KB`; }
+      try { img = await pictureFromFile(f, { max: 1280, maxLen: 350000, maxGif: T ? 400000 : 700000 }); imgChanged = true; showPic(); $('#ais', m).textContent = `${isGifData(img) ? 'GIF' : 'Picture'} ready · ${Math.round(img.length * 0.75 / 1024)} KB`; }
       catch (er) { $('#aerr', m).innerHTML = `<div class="err">${esc(er.message)}</div>`; } };
     $('#ax0', m).onclick = () => { img = null; imgChanged = true; showPic(); };
     m.querySelector('[data-c]').onclick = close;
@@ -5691,8 +5893,10 @@ async function annForm(a, studs) {
     m.querySelector('#asave').onclick = () => busy(m.querySelector('#asave'), async () => {
       const mode = $('#aa', m).value;
       const audience = mode === 'all' ? 'all' : mode === 'class' ? 'g' + $('#ag', m).value : 'some';
+      const link = $('#al', m).value.trim(), linkText = $('#alt', m).value.trim();
+      if (link && !/^https?:\/\/\S+$/.test(link)) { $('#aerr', m).innerHTML = '<div class="err">The link must start with https://</div>'; return; }
       const data = clean({ title: $('#at', m).value.trim(), text: $('#ax', m).value.trim(), pinned: T ? false : $('#ap', m).checked, audience, grade: mode === 'class' ? Number($('#ag', m).value) : undefined,
-        targets: mode === 'some' ? [...sel] : [], img: imgChanged ? undefined : a.img, createdAt: a.createdAt || now(), updatedAt: now(),
+        targets: mode === 'some' ? [...sel] : [], img: imgChanged ? undefined : a.img, link: link || undefined, linkText: link && linkText ? linkText : undefined, createdAt: a.createdAt || now(), updatedAt: now(),
         ...(T ? { by: myTid(), byName: S.teacher.name || '' } : a.by ? { by: a.by, byName: a.byName } : {}) });
       if (!data.title) { $('#aerr', m).innerHTML = '<div class="err">Enter a title.</div>'; return; }
       if (mode === 'some' && !data.targets.length) { $('#aerr', m).innerHTML = '<div class="err">Select at least one student.</div>'; return; }
@@ -5823,6 +6027,9 @@ async function aSettings() {
       <select class="input" id="chp"><option value="0" ${S.settings.chatPaid ? '' : 'selected'}>All students (free)</option><option value="1" ${S.settings.chatPaid ? 'selected' : ''}>Only students who bought a course with doubt chat</option></select></div>
     <div class="card"><h3>What students call you</h3><p class="small muted">Used in the app, e.g. “Ask Sir about Q3” and “once Sir checks your written answers”.</p>
       <div class="row"><input class="input grow" id="tt" maxlength="20" value="${esc(teacherWord())}" placeholder="Sir"><button class="btn" id="ttsave">Save</button></div></div>
+    <div class="card"><h3>📆 Exam countdown</h3><p class="small muted">Students see “N days left” at the top of Home. Set the exam date for each class here; a student can also set their own date (theirs then shows instead). Leave a class empty to show nothing.</p>
+      ${GRADES.map(g => { const e = ((S.settings.exams || {})[String(g)]) || {}; return `<div class="grid2" style="margin-bottom:6px"><label class="field" style="margin:0"><span>Class ${g} · date</span><input class="input" type="date" data-exd="${g}" value="${esc(e.date || '')}"></label><label class="field" style="margin:0"><span>Name</span><input class="input" data-exn="${g}" maxlength="40" value="${esc(e.title || '')}" placeholder="e.g. CBSE Board Exam"></label></div>`; }).join('')}
+      <button class="btn" id="exsave" style="margin-top:8px">Save countdown dates</button></div>
     <div class="card"><h3>Exports (open in Excel)</h3><p class="small muted">Backups are not available on the free Firebase plan, so download these regularly.</p>
       <div class="row wrap"><button class="btn" id="ex1">⬇ All results (CSV)</button><button class="btn sec" id="ex5">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} confidence (CSV)</button><button class="btn sec" id="ex2">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} chapter-wise (CSV)</button><button class="btn sec" id="ex4">⬇ Student list (CSV)</button><button class="btn sec" id="ex3">⬇ Full backup (JSON)</button></div></div>
     <div class="card"><h3>Your admin login</h3><p class="small">Admin ID: <b>${esc(S.adminDoc.loginId || '')}</b></p><button class="btn sec" id="cpw">Change password</button></div>
@@ -5832,6 +6039,11 @@ async function aSettings() {
     setDoc(D('pub/info'), { whatsapp: v }, { merge: true }).catch(e => console.warn('pub', e && e.code)); toast('Saved'); });
   $('#chp').onchange = e => busy(null, async () => { const v = e.target.value === '1'; await setDoc(D('config/settings'), { ...S.settings, chatPaid: v, updatedAt: now() }); S.settings.chatPaid = v; toast(v ? 'Chat is now for course buyers only' : 'Chat is free for all students'); });
   $('#ttsave').onclick = () => busy($('#ttsave'), async () => { const v = $('#tt').value.trim().slice(0, 20) || 'Sir'; await setDoc(D('config/settings'), { ...S.settings, teacherTitle: v, updatedAt: now() }); S.settings.teacherTitle = v; toast('Saved'); });
+  $('#exsave').onclick = () => busy($('#exsave'), async () => {
+    const exams = {};
+    GRADES.forEach(g => { const d = $(`[data-exd="${g}"]`).value, t = $(`[data-exn="${g}"]`).value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) exams[String(g)] = { date: d, title: t || `Class ${g} board exam` }; });
+    await setDoc(D('config/settings'), { ...S.settings, exams, updatedAt: now() }); S.settings.exams = exams; toast('Countdown dates saved ✓');
+  });
   $('#ex1').onclick = () => busy($('#ex1'), async () => { const [atts, keys, studs] = await Promise.all([aAtts(true), aKeys(), aStudents()]); exportResults(atts, keys, studs); });
   $('#ex2').onclick = () => busy($('#ex2'), async () => { const [atts, keys, studs] = await Promise.all([aAtts(true), aKeys(), aStudents()]); exportChapterwise(officialAttempts(atts), keys, studs, AC.g || 10, aSubj()); });
   $('#ex4').onclick = () => busy($('#ex4'), async () => exportStudents(await aStudents(true)));
@@ -6038,7 +6250,7 @@ async function aRevision() {
       const nums = chapterNums(g, Object.keys(docs).map(Number), sj).filter(n => chNo(n) <= chaptersOf(g, sj).length || docs[n]);
       pg.innerHTML = `${gradeChips(g)}${subjChips(sj)}<div class="info small">Formulas and a summary for each chapter. Students see them in <b>Revise</b>, next to that chapter's notes and PDFs. Every heading gets its own colour.${g === 10 && sj === 'maths' ? ' Class 10 comes with ready notes for all 14 chapters; edit any of them.' : ''}${sj === 'science' ? ' For Science, use “Formulas” for formulas, laws, equations and definitions.' : ''}</div>
         ${nums.length ? `<div class="card" style="padding:4px 14px">${nums.map(n => { const d = docs[n]; const st = d ? ((d.formulas || []).length || (d.summary || []).length ? ['g', 'Edited'] : ['n', 'Empty']) : revDefault(g, n) ? ['', 'Ready (built-in)'] : ['n', 'Not added'];
-          return `<div class="li" data-ch="${n}"><div class="grow"><div class="t">${chNo(n)}. ${esc(chName(g, n))}${partOf(g, n) ? ` <span class="ptag ${partOf(g, n)}">${PART_NAME[partOf(g, n)]}</span>` : ''}</div></div><span class="chip ${st[0]}">${st[1]}</span><span class="muted">›</span></div>`; }).join('')}</div>`
+          return `<div class="li" data-ch="${n}"><div class="grow"><div class="t">${chNo(n)}. ${esc(chName(g, n))}${partOf(g, n) ? ` <span class="ptag ${partOf(g, n)}">${PART_NAME[partOf(g, n)]}</span>` : ''}</div></div>${d && (d.maps || []).length ? '<span class="chip" title="Has a mind map">🧠</span>' : ''}<span class="chip ${st[0]}">${st[1]}</span><span class="muted">›</span></div>`; }).join('')}</div>`
           : `<div class="card empty">No ${SUBJ_NAME[sj]} chapters for Class ${g} yet. Add the chapter names first in <b>Classes & chapters</b>.<div class="sp"></div><button class="btn sec sm" id="goch">Open Classes & chapters</button></div>`}`;
       bindGradeChips(pg, v => { g = AC.g = v; draw(); });
       bindSubjChips(pg, () => draw());
@@ -6050,6 +6262,7 @@ async function aRevision() {
 }
 function aRevEditor(g, n, d) {
   const base = d || revDefault(g, n) || { formulas: [], summary: [] };
+  let maps = [...((d && d.maps) || [])];      // v9: mind map pictures [{img, title}] (images/{id})
   const pg = aShell('revision', `Class ${g} · ${chNo(n)}. ${chName(g, n)}`, '', { back: () => aRevision() });
   pg.innerHTML = `<details class="sol"><summary>How to type ▾</summary><div class="small muted">One point per line. Start a line with <code># </code> for a small heading.
       Maths goes between dollar signs, e.g. <code>$a_n = a + (n - 1)d$</code> or <code>$\\dfrac{1}{2}$</code>. Use <code>**double stars**</code> for bold.
@@ -6063,6 +6276,8 @@ function aRevEditor(g, n, d) {
     <div class="card"><label class="field"><span>Summary (each line becomes a numbered point)</span><textarea class="input code" id="rs" style="min-height:200px">${esc(blocksToText(base.summary))}</textarea></label>
       <div class="row wrap"><label class="btn sec sm" style="cursor:pointer">🖼 Add figure<input type="file" accept="image/*" hidden data-addimg="rs"></label>
       <button class="btn sec sm" data-addfig="rs">🔬 Add diagram</button></div></div>
+    <div class="card"><h3>🧠 Mind maps</h3><p class="small muted" style="margin-top:0">A mind map is a picture (JPG or PNG, made smaller than about 500 KB): draw it in Canva, or photograph the one in your book. Students see it in Revise → this chapter → 🧠 Mind map, and in Home → Mind maps.</p>
+      <div id="mmlist"></div><label class="btn sec sm" style="cursor:pointer">🖼 Add a mind map picture<input type="file" accept="image/*" hidden id="mmf"></label></div>
     <div class="card"><div class="row"><h3 class="grow">Preview (as students see it)</h3><button class="btn sec sm" id="rpv">Update preview</button></div><div id="pv"></div></div>
     <button class="btn block" id="rsave">Save</button>
     ${g === 10 && revDefault(g, n) ? '<div class="sp"></div><button class="btn ghost block" id="rreset">Reset to the built-in notes</button>' : d ? '<div class="sp"></div><button class="btn danger block" id="rdel">Delete these notes</button>' : ''}`;
@@ -6070,6 +6285,18 @@ function aRevEditor(g, n, d) {
     $('#pv').innerHTML = `<div class="sectiontitle">Formulas</div><div class="fgrid">${revFormulasHtml(f) || '<div class="muted small">None</div>'}</div><div class="sectiontitle">Summary</div><div class="card sumcard flat">${revSummaryHtml(sm) || '<div class="muted small">None</div>'}</div>`; fillImages($('#pv')); };
   preview();
   $('#rpv').onclick = preview;
+  const drawMaps = () => {
+    $('#mmlist').innerHTML = maps.length ? maps.map((mm, i) => `<div class="card row" style="margin:0 0 8px;padding:8px"><img data-img="${esc(mm.img)}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:10px;background:#f4f5fb"><input class="input grow" data-mmt="${i}" maxlength="60" value="${esc(mm.title || '')}" placeholder="Title (optional)"><button class="btn ghost sm" data-mmx="${i}">Remove</button></div>`).join('') : '<div class="tiny muted" style="margin-bottom:8px">No mind map yet.</div>';
+    fillImages($('#mmlist'));
+    $$('[data-mmt]', pg).forEach(i => i.oninput = () => { maps[Number(i.dataset.mmt)].title = i.value.trim(); });
+    $$('[data-mmx]', pg).forEach(b => b.onclick = () => { maps.splice(Number(b.dataset.mmx), 1); drawMaps(); });
+  };
+  drawMaps();
+  $('#mmf').onchange = () => busy(null, async () => {
+    const file = $('#mmf').files[0]; $('#mmf').value = ''; if (!file) return;
+    try { const data = await imageFromFile(file, { max: 1800, maxLen: 700000 }); const id = 'mm_' + now().toString(36); await setDoc(D('images/' + id), { data }); IMG[id] = data; maps.push({ img: id, title: '' }); drawMaps(); toast('Mind map added: tap Save'); }
+    catch (e) { toast(e.message || errMsg(e), 4000); }
+  });
   $$('[data-addimg]', pg).forEach(inp => inp.onchange = () => busy(null, async () => {
     const file = inp.files[0]; if (!file) return;
     const data = await compressImage(file); const id = 'img_' + now().toString(36);
@@ -6078,11 +6305,11 @@ function aRevEditor(g, n, d) {
   }));
   $$('[data-addfig]', pg).forEach(b => b.onclick = () => pickFigure('#' + b.dataset.addfig, preview));
   $('#rsave').onclick = () => busy($('#rsave'), async () => {
-    await setDoc(D('revision/' + revId(g, n)), { grade: g, chapter: n, formulas: textToBlocks($('#rf').value), summary: textToBlocks($('#rs').value), updatedAt: now() });
+    await setDoc(D('revision/' + revId(g, n)), { grade: g, chapter: n, formulas: textToBlocks($('#rf').value), summary: textToBlocks($('#rs').value), maps: maps.map(m => ({ img: m.img, title: m.title || '' })), updatedAt: now() });
     toast('Saved ✓'); aRevision();
   });
   if ($('#rreset')) $('#rreset').onclick = async () => {
-    if (!(await confirmBox('Reset to the built-in notes?', 'Your edits to this chapter are replaced by the original notes.', 'Reset'))) return;
+    if (!(await confirmBox('Reset to the built-in notes?', 'Your edits to this chapter (and its mind maps) are replaced by the original notes.', 'Reset'))) return;
     await busy(null, async () => { await deleteDoc(D('revision/' + revId(g, n))); toast('Reset'); aRevision(); });
   };
   if ($('#rdel')) $('#rdel').onclick = async () => {
@@ -6103,11 +6330,38 @@ async function takersOf(tids) {               // tid -> Set of student IDs who h
 }
 async function sendReminder(base, targets) {
   const id = 'r_' + now().toString(36) + Math.random().toString(36).slice(2, 5);
-  const copy = clean({ kind: base.kind, tid: base.tid, title: base.title, note: base.note || '', due: base.due || '', createdAt: now() });
+  const T = isT();   // v9: a teacher assigning a test: the reminder carries their ID and name
+  const copy = clean({ kind: base.kind, tid: base.tid, title: base.title, note: base.note || '', due: base.due || '', createdAt: now(), by: T ? myTid() : base.by, byName: T ? (S.teacher.name || myTid()) : base.byName });
   const ops = [['set', 'reminders/' + id, clean({ ...copy, grade: base.grade, label: base.label, targets })]];
   targets.forEach(sid => ops.push(['set', `students/${sid}/reminders/${id}`, copy]));
-  await commitOps(ops);
+  await commitOps(ops, T ? 6 : 15);
   AC.rems = undefined;
+}
+// v9: a teacher assigns one of the admin's tests to chosen students (a "Take the test" reminder on their Home)
+function tAssignForm(t, studs, done) {
+  const g = gradeOf(t);
+  const list = studs.filter(s => studentGrade(s) === g && hasSubj(s, tSubj(t)));
+  const sel = new Set(list.map(s => s.id));
+  modal(`<h3>📋 Assign: ${esc(t.title)}</h3><p class="small muted" style="margin-top:0">Class ${g} · ${t.count} questions · ${t.totalMarks} marks${t.timer ? ` · ${t.timer} min` : ''}. The students you tick get a reminder on Home with a <b>Start the test</b> button.</p>
+    <div class="row small" style="margin-bottom:6px"><b class="grow">Students (${list.length})</b><button class="btn ghost sm" id="asall">All</button><button class="btn ghost sm" id="asnone">None</button></div>
+    <div id="aslist" style="max-height:30vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-bottom:10px">${pickerHtml(list, sel)}</div>
+    <div id="ascount" class="small" style="margin:-4px 0 10px;font-weight:600"></div>
+    <label class="field"><span>Finish by (optional)</span><input class="input" type="date" id="asdue" min="${ymd(new Date())}"></label>
+    <label class="field"><span>Message (optional)</span><textarea class="input" id="asnote" maxlength="300" style="min-height:64px" placeholder="e.g. Do this before Monday's class."></textarea></label>
+    <div id="aserr"></div><div class="row" style="justify-content:flex-end"><button class="btn sec" data-c>Cancel</button><button class="btn" id="assend">Assign</button></div>`, (m, close) => {
+    const recount = () => { $('#ascount', m).textContent = `Goes to ${sel.size} student${sel.size === 1 ? '' : 's'}.`; };
+    const redraw = () => { $('#aslist', m).innerHTML = pickerHtml(list, sel); bindPicker($('#aslist', m), sel, recount); recount(); };
+    redraw();
+    $('#asall', m).onclick = () => { list.forEach(s => sel.add(s.id)); redraw(); };
+    $('#asnone', m).onclick = () => { sel.clear(); redraw(); };
+    m.querySelector('[data-c]').onclick = close;
+    $('#assend', m).onclick = () => busy($('#assend', m), async () => {
+      if (!sel.size) { $('#aserr', m).innerHTML = '<div class="err">Tick at least one student.</div>'; return; }
+      try { await sendReminder({ kind: 'test', tid: t.id, title: t.title, grade: g, note: $('#asnote', m).value.trim(), due: $('#asdue', m).value || '', label: `${sel.size} student${sel.size === 1 ? '' : 's'}` }, [...sel]); }
+      catch (e) { if (e && e.code === 'permission-denied') { $('#aserr', m).innerHTML = '<div class="err">Assigning needs the new Firestore rules. Ask the admin to publish firestore-rules.txt.</div>'; return; } throw e; }
+      close(); toast(`Assigned to ${sel.size} student${sel.size === 1 ? '' : 's'} ✓`); done();
+    });
+  });
 }
 async function deleteReminder(r) {
   await commitOps([['delete', 'reminders/' + r.id], ...(r.targets || []).map(sid => ['delete', `students/${sid}/reminders/${r.id}`])]);
@@ -6129,7 +6383,7 @@ async function aRemindersView() {
       <div class="sectiontitle">Sent reminders</div>
       ${view.length ? `<div class="card" style="padding:4px 14px">${view.map(({ r, ts, done }) => `<div class="li" data-r="${esc(r.id)}"><div class="ricon sm">${r.kind === 'test' ? ICON.tests : ICON.user}</div>
         <div class="grow" style="min-width:0"><div class="t">${r.kind === 'test' ? 'Take the test: ' + esc(r.title) : 'Update your profile'}</div>
-        <div class="small muted">${esc(r.label || '')} · sent ${fmtDay(r.createdAt)}${r.due ? ' · finish by ' + esc(fmtDob(r.due)) : ''}</div>
+        <div class="small muted">${esc(r.label || '')} · sent ${fmtDay(r.createdAt)}${r.due ? ' · finish by ' + esc(fmtDob(r.due)) : ''}${r.byName ? ` · <span class="chip g" style="font-size:.7rem">👩‍🏫 ${esc(r.byName)}</span>` : ''}</div>
         <div class="bar" style="margin-top:6px"><div style="width:${pct(done.length, ts.length)}%;background:var(--green)"></div></div></div>
         <div class="right"><b>${done.length}/${ts.length}</b><div class="tiny muted">done</div></div></div>`).join('')}</div>` : '<div class="card empty">No reminders sent yet.</div>'}`;
     $('#rtest').onclick = () => testReminderForm();
@@ -6653,13 +6907,18 @@ async function sAttendance(back, mk) {
 // perms: chat (chat with their students), att (attendance), add (add / edit students), mark (mark written answers), res (see results), ann (announcements)
 // v8: vid (see chapter videos), rev (see summary & key points), notes (see notes & PDFs) of their classes — the same material students see;
 //     test (make tests for their own students from the question bank of their classes, and add their own questions to the bank)
-const TPERMS = [['chat', '💬 Chat with their students'], ['att', '📅 Take attendance'], ['add', '➕ Add new students (and edit their details)'],
+// v9: editAll (edit the details of students the admin added, not only the ones they added themselves);
+//     assign (assign the admin's ready-made tests to their students: the student gets a "Take the test" reminder on Home)
+// v9: every teacher sees the announcements of their classes and the course list (read only); no tick box needed.
+const TPERMS = [['chat', '💬 Chat with their students'], ['att', '📅 Take attendance'], ['add', '➕ Add new students (and edit the students they added)'],
+  ['editAll', '✏️ Edit the details of students you added too'],
   ['mark', '✍️ Mark written answers'], ['res', '📊 See test results'], ['ann', '📣 Post announcements'],
-  ['vid', '▶️ See chapter videos'], ['rev', '📐 See summary & key points'], ['notes', '📄 See notes & PDFs'], ['test', '📝 Create tests for their students']];
+  ['vid', '▶️ See chapter videos'], ['rev', '📐 See summary, key points & mind maps'], ['notes', '📄 See notes & PDFs'],
+  ['assign', '📋 Assign your ready-made tests to their students'], ['test', '📝 Create tests for their students']];
 // how the tick boxes are grouped on the teacher form
-const TPERM_GROUPS = [['What can they do?', ['chat', 'att', 'add', 'mark', 'res', 'ann'], ''],
-  ['Study material of their classes', ['vid', 'rev', 'notes'], 'They open the same videos, summaries, key points (formulas) and notes your students see, for the classes and subjects ticked above. Only you add or change them.'],
-  ['Tests', ['test'], 'They make tests for their own students from your question bank (their classes and subjects only), and can add their own questions to the bank. They will see the answers and solutions of those questions. They can change only their own tests and questions.']];
+const TPERM_GROUPS = [['What can they do?', ['chat', 'att', 'add', 'editAll', 'mark', 'res', 'ann'], 'Without “Edit the details of students you added”, a teacher can change only the students they added themselves; yours open read-only for them. Every teacher can read the announcements of their classes and see your courses.'],
+  ['Study material of their classes', ['vid', 'rev', 'notes'], 'They open the same videos, summaries, key points (formulas), mind maps and notes your students see, for the classes and subjects ticked above. Only you add or change them.'],
+  ['Tests', ['assign', 'test'], '“Assign”: they pick one of your visible tests for their class and send it to chosen students, who get a “Take the test” reminder on Home (with a finish-by date). “Create”: they make tests for their own students from your question bank (their classes and subjects only), and can add their own questions to the bank; they will see the answers and solutions of those questions, and can change only their own tests and questions.']];
 const myTid = () => S.teacher && S.teacher.tid;
 const tClassList = () => ((S.teacher && S.teacher.classes) || []).map(Number).filter(g => GRADES.includes(g)).sort((a, b) => a - b);
 function teacherBlocked(t) {
@@ -6883,11 +7142,13 @@ async function tDash() {
         ${can('att') ? '<button class="kpi" data-go="attendance"><b>📅</b><span>Take attendance</span></button>' : ''}
         ${can('mark') ? `<button class="kpi" data-go="marking"><b>${pend}</b><span>Attempts to mark</span></button>` : ''}
         ${can('res') ? '<button class="kpi" data-go="results"><b>📊</b><span>Results</span></button>' : ''}
-        ${can('ann') ? '<button class="kpi" data-go="anns"><b>📣</b><span>Announcements</span></button>' : ''}
+        <button class="kpi" data-go="anns"><b>📣</b><span>Announcements</span></button>
+        <button class="kpi" data-go="courses"><b>⭐</b><span>Courses</span></button>
         ${tStudyPerms().length ? '<button class="kpi" data-go="study"><b>📚</b><span>Study material</span></button>' : ''}
-        ${can('test') ? '<button class="kpi" data-go="tests"><b>📝</b><span>My tests</span></button><button class="kpi" data-go="questions"><b>❓</b><span>Question bank</span></button>' : ''}
+        ${can('test') || can('assign') ? `<button class="kpi" data-go="tests"><b>📝</b><span>${can('test') ? 'My tests' : 'Tests'}</span></button>` : ''}${can('test') ? '<button class="kpi" data-go="questions"><b>❓</b><span>Question bank</span></button>' : ''}
+        <button class="kpi" data-go="breathe"><b>🧘</b><span>Breathe · a minute of calm</span></button>
         <button class="kpi" data-go="settings"><b>🔑</b><span>My login</span></button></div>
-      <p class="tiny muted center" style="margin-top:16px">The admin decides what you can do in this app${T.scope === 'mine' ? ' and which students you see' : ''}. The admin can also read your chats with students.</p>`;
+      <p class="tiny muted center" style="margin-top:16px">The admin decides what you can do in this app${T.scope === 'mine' ? ' and which students you see' : ''}.</p>`;
     $$('[data-go]', pg).forEach(b => b.onclick = () => aNav(b.dataset.go));
   });
 }
@@ -6915,7 +7176,7 @@ async function tMessages() {
     const draw = () => {
       if (!AC.tchats) { pg.innerHTML = spinner(); return; }
       const list = AC.tchats.slice().sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0));
-      pg.innerHTML = `<div class="info small">Start a chat with “+ New”. Your student can then reply in their Chat. The admin can read these chats.</div><div class="card" style="padding:4px 14px">${list.length ? list.map(t => { const s = studs.find(x => x.id === t.sid) || {}; const un = (t.sAt || 0) > (t.tRead || 0);
+      pg.innerHTML = `<div class="info small">Start a chat with “+ New”. Your student can then reply in their Chat.</div><div class="card" style="padding:4px 14px">${list.length ? list.map(t => { const s = studs.find(x => x.id === t.sid) || {}; const un = (t.sAt || 0) > (t.tRead || 0);
         return `<div class="li" data-t="${esc(t.sid)}"><div class="avatar">${face(s.id ? s : { gender: 'm' })}</div><div class="grow" style="min-width:0"><div class="t">${esc(s.name || t.sname || t.sid)} <span class="tiny muted">Class ${esc(t.grade || '')}</span></div>
           <div class="small ${un ? '' : 'muted'}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${un ? 'font-weight:600' : ''}">${t.lastText ? (t.lastFrom === 't' ? 'You: ' : '') + esc(t.lastText) : '<i>No messages</i>'}</div></div>
           <div class="right"><div class="tiny muted">${fmtDayLabel(t.lastAt || 0) === 'Today' ? fmtTime(t.lastAt) : fmtDayLabel(t.lastAt || 0)}</div>${un ? '<span class="badge">New</span>' : ''}</div></div>`; }).join('') : '<div class="empty">No chats yet.</div>'}</div>`;
@@ -6969,7 +7230,7 @@ function tStudyPick() {          // the class and subject the teacher is looking
   return { g, sj, gs, subs };
 }
 function tStudySegs(n, r, vids, files) {
-  return [...(can('rev') ? [['f', subjOf(n) === 'science' ? 'Key points' : 'Formulas', (r.formulas || []).length], ['s', 'Summary', (r.summary || []).length]] : []),
+  return [...(can('rev') ? [['f', subjOf(n) === 'science' ? 'Key points' : 'Formulas', (r.formulas || []).length], ['s', 'Summary', (r.summary || []).length], ...((r.maps || []).length ? [['m', '🧠 Mind map', r.maps.length]] : [])] : []),
     ...(can('vid') ? [['v', '▶ Video', vids.length]] : []), ...(can('notes') ? [['n', 'Notes & PDFs', files.length]] : [])];
 }
 async function tStudy() {
@@ -6986,7 +7247,7 @@ async function tStudy() {
     const rowHtml = n => {
       const r = rev[n]; const nf = files.filter(x => Number(x.chapter) === n).length; const nv = vids.filter(x => Number(x.chapter) === n).length;
       const nd = r ? [...(r.formulas || []), ...(r.summary || [])].filter(b => b.t === 'fig').length : 0;
-      const info = [r && (r.formulas || []).length ? (sj === 'science' ? 'Key points' : 'Formulas') : '', r && (r.summary || []).length ? 'Summary' : '',
+      const info = [r && (r.formulas || []).length ? (sj === 'science' ? 'Key points' : 'Formulas') : '', r && (r.summary || []).length ? 'Summary' : '', r && (r.maps || []).length ? '🧠 Mind map' : '',
         nd ? `${nd} diagram${nd > 1 ? 's' : ''}` : '', nf ? `${nf} file${nf > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
       return `<div class="li" data-ch="${n}"><div class="grow"><div class="t">${chNo(n)}. ${esc(chName(g, n))}${partTag(g, n)}</div><div class="small muted">${info || (nv ? 'Video' : 'Nothing added yet')}</div></div>
         ${nv ? `<button class="vbtn" data-vch="${n}" aria-label="Watch the video for chapter ${chNo(n)}">${ICON.play}<span>Video</span></button>` : ''}<span class="muted">›</span></div>`;
@@ -7022,10 +7283,32 @@ async function tStudyChapter(g, n, tab) {
       if (k === 'n') box.innerHTML = files.length ? `<div class="card">${[...new Set(files.map(f => f.type))].map(tp => `<div style="margin-bottom:12px"><div class="small" style="font-weight:700;color:var(--ink2);margin-bottom:6px">${esc(tp)}</div>
           <div class="row wrap">${files.filter(f => f.type === tp).map(f => `<a class="btn sec sm" target="_blank" rel="noopener" href="${esc(f.link)}">${ICON.link} ${esc(f.title)}</a>`).join('')}</div></div>`).join('')}</div>` : '<div class="card empty">No notes or PDFs added yet.</div>';
       if (k === 'v') box.innerHTML = vids.length ? vids.map(videoPlayerHtml).join('<div class="sp"></div>') : '<div class="card empty">No video added yet.</div>';
+      if (k === 'm') { box.innerHTML = mindMapsHtml(r.maps); bindMindMaps(box); }
       fillImages(box);
     };
     $$('[data-seg]', pg).forEach(b => b.onclick = () => draw(b.dataset.seg));
     draw(tab);
+  });
+}
+
+// ---------- v9: a minute of calm for teachers and the admin too ----------
+function aBreathe() {
+  const pg = aShell('breathe', 'Breathe', breatheHtml());
+  startBreathe(pg);
+}
+// ---------- v9: a teacher sees the course list (read only: prices, what is included, access length) ----------
+async function tCourses() {
+  const pg = aShell('courses', 'Courses', spinner());
+  guard(pg, async () => {
+    const list = (await listC('courses')).filter(c => c.active !== false).sort((a, b) => (Number(a.grade) || 0) - (Number(b.grade) || 0) || (a.order ?? 99) - (b.order ?? 99));
+    pg.innerHTML = `<div class="info small">These are the courses the admin sells to students (Home → ⭐ Courses). Students pay the admin directly; only the admin can add, change or unlock a course.</div>
+      ${list.length ? `<div class="cgrid">${list.map(c => `<button class="ccard" data-c="${esc(c.id)}">${c.img ? `<div class="cimg"><img data-pimg="${esc(c.img)}" alt=""></div>` : '<div class="cimg ph"><span>⭐</span></div>'}<div class="cbody"><b>${esc(c.title)}</b>${c.sub ? `<div class="small muted">${esc(c.sub)}</div>` : ''}
+        <div class="small" style="margin:4px 0">${priceHtml(c)}</div><div class="tiny muted">${Number(c.grade) ? 'Class ' + c.grade : 'All classes'}${c.subject ? ' · ' + SUBJ_NAME[c.subject] : ''} · ${esc(courseValidity(c))}${c.chat ? ' · 💬 doubt chat' : ''}</div></div></button>`).join('')}</div>` : '<div class="card empty">No courses on sale yet.</div>'}`;
+    fillImages(pg);
+    $$('[data-c]', pg).forEach(el => el.onclick = () => { const c = list.find(x => x.id === el.dataset.c);
+      modal(`<h3>${esc(c.title)}</h3>${c.sub ? `<div class="small muted">${esc(c.sub)}</div>` : ''}<div style="margin:8px 0">${priceHtml(c)}</div><div class="tiny muted">${Number(c.grade) ? `Class ${c.grade} · ` : ''}${c.subject ? SUBJ_NAME[c.subject] + ' · ' : ''}Access: ${esc(courseValidity(c))}</div>
+        ${c.desc ? `<p class="small" style="white-space:pre-line">${esc(c.desc)}</p>` : ''}${String(c.feats || '').trim() ? `<ul class="feats">${String(c.feats).split('\n').filter(x => x.trim()).map(x => `<li>${esc(x.trim())}</li>`).join('')}</ul>` : ''}
+        <button class="btn ghost block" data-c>Close</button>`, (m, close) => m.querySelector('[data-c]').onclick = close); });
   });
 }
 
@@ -7039,8 +7322,10 @@ async function tStudyChapter(g, n, tab) {
 // premium/{fid}:   {title, kind 'paper'|'notes'|'other', grade, subject, chapter (0 = whole syllabus), cids (≤ 5 courses), free, src 'pdf'|'link', size, v, order}
 // premiumData/{fid}: {parts, size, name, v} or {link} · premiumData/{fid}/parts/{n}: {d} — opens only for buyers (or everyone if free)
 // A test is premium when tests/{id}.premium lists course IDs; its questions then live in testItems/{id}.
-const KIND_NAME = { paper: 'Sample papers', notes: 'Premium notes', other: 'More' };
-const KIND_ONE = { paper: 'Sample paper', notes: 'Notes', other: 'File' };
+const KIND_NAME = { paper: 'Sample papers', notes: 'Premium notes', mindmap: 'Mind maps', other: 'More' };      // v9: mind maps
+const KIND_ONE = { paper: 'Sample paper', notes: 'Notes', mindmap: 'Mind map', other: 'File' };
+const KINDS = ['paper', 'notes', 'mindmap', 'other'];
+const KIND_ICON = { paper: '📝', notes: '📒', mindmap: '🧠', other: '📄' };
 const sPub = f => sLoad('pub', async () => (await getD('pub/info').catch(() => null)) || {}, f);
 const courseFits = (c, g, subs) => c.active !== false && (!Number(c.grade) || Number(c.grade) === g) && (!c.subject || subs.includes(c.subject));
 const sCourseList = f => sLoad('courses', async () => (await listC('courses')).filter(c => courseFits(c, myGrade(), mySubjects())).sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || (a.createdAt || 0) - (b.createdAt || 0)), f);
@@ -7192,10 +7477,10 @@ async function sPremium(back) {
     if (fresh) S.profile = fresh;
     const sj = curSubj(); const list = all.filter(p => (p.subject || 'maths') === sj);
     const open = p => p.free === true || ownsAnyCourse(S.profile, p.cids);
-    pg.innerHTML = subjBarHtml() + (list.length ? ['paper', 'notes', 'other'].map(k => { const l = list.filter(p => (p.kind || 'other') === k); if (!l.length) return '';
-      return `<div class="sectiontitle">${k === 'paper' ? '📝' : k === 'notes' ? '📒' : '📄'} ${KIND_NAME[k]}</div><div class="card" style="padding:4px 14px">${l.map(p => `<div class="li premrow ${open(p) ? '' : 'locked'}" data-pf="${esc(p.id)}">
-        <div class="ricon sm ${open(p) ? 'note' : ''}">${open(p) ? '📄' : '🔒'}</div><div class="grow" style="min-width:0"><div class="t">${esc(p.title)}</div>
-        <div class="tiny muted">${Number(p.chapter) ? `Ch ${chNo(p.chapter)} · ${esc(chName(myGrade(), p.chapter))}` : 'Whole syllabus'}${p.src === 'pdf' && p.size ? ` · PDF ${(p.size / 1048576).toFixed(1)} MB` : p.src === 'link' ? ' · link' : ''}${p.free ? ' · <b>free</b>' : ''}</div></div>
+    pg.innerHTML = subjBarHtml() + (list.length ? KINDS.map(k => { const l = list.filter(p => (KIND_NAME[p.kind] ? p.kind : 'other') === k); if (!l.length) return '';
+      return `<div class="sectiontitle">${KIND_ICON[k]} ${KIND_NAME[k]}</div><div class="card" style="padding:4px 14px">${l.map(p => `<div class="li premrow ${open(p) ? '' : 'locked'}" data-pf="${esc(p.id)}">
+        <div class="ricon sm ${open(p) ? 'note' : ''}">${open(p) ? (p.src === 'img' ? '🖼️' : '📄') : '🔒'}</div><div class="grow" style="min-width:0"><div class="t">${esc(p.title)}</div>
+        <div class="tiny muted">${Number(p.chapter) ? `Ch ${chNo(p.chapter)} · ${esc(chName(myGrade(), p.chapter))}` : 'Whole syllabus'}${p.src === 'pdf' && p.size ? ` · PDF ${(p.size / 1048576).toFixed(1)} MB` : p.src === 'link' ? ' · link' : p.src === 'img' ? ' · picture' : ''}${p.free ? ' · <b>free</b>' : ''}</div></div>
         ${open(p) ? '<span class="btn sm">Open</span>' : '<span class="chip a">Unlock</span>'}</div>`).join('')}</div>`; }).join('')
       : `<div class="card empty">${esc(teacherWord())} hasn't added premium${subjWord()} papers or notes for Class ${myGrade()} yet.</div>`);
     bindSubjBar(pg, () => sPremium(back));
@@ -7216,6 +7501,7 @@ async function openPremium(p, el) {
   const btn = el && $('.btn', el); const old = btn ? btn.textContent : '';
   try {
     if (btn) btn.textContent = 'Opening…';
+    if (p.src === 'img') { const d = await getD('premiumData/' + p.id); if (!d || !d.img) throw new Error('This picture is missing.'); viewImage(d.img); return; }
     const r = await premiumBlob(p.id, p.v, (i, n) => { if (btn) btn.textContent = `${Math.round(i / n * 100)}%`; });
     if (r && r.link) { window.open(r.link, '_blank', 'noopener'); return; }
     pdfViewer(r, p.title);
@@ -7238,6 +7524,7 @@ function bannerGo(b) {
   if (k === 'premium') return sPremium(() => sHome());
   if (k === 'live') return sAllLive();
   if (k === 'courses') return sCourses(() => sHome());
+  if (k === 'url' && ytParse(to || '')) return modal(`${videoPlayerHtml({ link: to, title: b.title || 'Video' })}<div class="sp"></div><button class="btn ghost block" data-c>Close</button>`, (m, close) => m.querySelector('[data-c]').onclick = close);
   if (k === 'url' && /^https:\/\//.test(to || '')) return window.open(to, '_blank', 'noopener');
   const img = $(`[data-bn="${b.id}"] img`); if (img && img.src) viewImage(img.src);
 }
@@ -7452,7 +7739,7 @@ async function aPayments() {
     AC.redrawPay = draw; draw();
   });
 }
-const linkLabel = (l, courses) => { const k = (l || {}).kind; return k === 'course' ? '→ ' + ((courses.find(c => c.id === l.to) || {}).title || 'a course') : k === 'url' ? '→ website' : k === 'tests' ? '→ Tests' : k === 'premium' ? '→ papers & notes' : k === 'live' ? '→ live classes' : k === 'courses' ? '→ all courses' : 'picture only'; };
+const linkLabel = (l, courses) => { const k = (l || {}).kind; return k === 'course' ? '→ ' + ((courses.find(c => c.id === l.to) || {}).title || 'a course') : k === 'url' ? (ytParse(l.to) ? '→ ▶ video' : '→ link') : k === 'tests' ? '→ Tests' : k === 'premium' ? '→ papers & notes' : k === 'live' ? '→ live classes' : k === 'courses' ? '→ all courses' : 'picture only'; };
 async function aBanners() {
   const pg = aShell('banners', 'Home banners', spinner(), { action: `<button class="btn sm" id="newb" style="background:var(--accent);color:#1d2140">+ Add</button>` });
   $('#newb').onclick = () => bannerForm(null);
@@ -7481,13 +7768,13 @@ async function bannerForm(b, count = 0) {
   let img;
   const L = b.link || { kind: 'none' };
   const pg = aShell('banners', isNew ? 'New banner' : 'Edit banner', `<div class="card">
-    <div class="field"><span>Picture (best: 1200 × 500 pixels)</span><div class="bthumb edit" id="bpv">${b.img ? `<img data-pimg="${esc(b.img)}" alt="">` : '<span class="tiny muted">Choose your banner picture</span>'}</div>
+    <div class="field"><span>Picture or GIF (best: 1200 × 500 pixels; a GIF under 500 KB keeps moving)</span><div class="bthumb edit" id="bpv">${b.img ? `<img data-pimg="${esc(b.img)}" alt="">` : '<span class="tiny muted">Choose your banner picture</span>'}</div>
       <label class="btn sec sm" style="cursor:pointer;margin-top:6px">🖼️ ${b.img ? 'Change picture' : 'Choose picture'}<input type="file" id="bf" accept="image/*" class="hidden"></label>
       <div class="tiny muted" style="margin-top:4px">This is how it looks on a phone. Keep important text away from the edges.</div></div>
     <label class="field"><span>Name (for you, and for screen readers)</span><input class="input" id="bt" maxlength="80" value="${esc(b.title || '')}" placeholder="e.g. Board Booster course launch"></label>
-    <div class="grid2"><label class="field"><span>When a student taps it</span><select class="input" id="bk">${[['none', 'Show the picture bigger'], ['course', 'Open a course'], ['courses', 'Open all courses'], ['tests', 'Open Tests'], ['premium', 'Open sample papers & notes'], ['live', 'Open live classes'], ['url', 'Open a website link']].map(([k, l]) => `<option value="${k}" ${L.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <div class="grid2"><label class="field"><span>When a student taps it</span><select class="input" id="bk">${[['none', 'Show the picture bigger'], ['course', 'Open a course'], ['courses', 'Open all courses'], ['tests', 'Open Tests'], ['premium', 'Open sample papers & notes'], ['live', 'Open live classes'], ['url', 'Open a link (YouTube video / reel, Instagram, website…)']].map(([k, l]) => `<option value="${k}" ${L.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     <label class="field ${L.kind === 'course' ? '' : 'hidden'}" id="bcw"><span>Course</span><select class="input" id="bc">${courses.map(c => `<option value="${esc(c.id)}" ${L.to === c.id ? 'selected' : ''}>${esc(c.title)}</option>`).join('') || '<option value="">(no courses yet)</option>'}</select></label>
-    <label class="field ${L.kind === 'url' ? '' : 'hidden'}" id="buw"><span>Link</span><input class="input" id="bu" value="${esc(L.kind === 'url' ? L.to || '' : '')}" placeholder="https://…"></label>
+    <label class="field ${L.kind === 'url' ? '' : 'hidden'}" id="buw"><span>Link</span><input class="input" id="bu" value="${esc(L.kind === 'url' ? L.to || '' : '')}" placeholder="https://…"><span class="tiny muted" style="font-weight:400">A YouTube link plays inside the app; other links open in a new tab. To show a short video or reel, upload it to YouTube (a Short works) and paste the link.</span></label>
     <label class="field"><span>Who sees it</span><select class="input" id="ba"><option value="all">All students</option>${GRADES.map(g => `<option value="g${g}" ${b.aud === 'g' + g ? 'selected' : ''}>Class ${g} only</option>`).join('')}</select></label>
     <label class="field"><span>Show from (optional)</span><input class="input" type="date" id="bfr" value="${b.from ? ymd(new Date(b.from)) : ''}"></label>
     <label class="field"><span>Show until (optional)</span><input class="input" type="date" id="bun" value="${b.until ? ymd(new Date(b.until)) : ''}"></label></div>
@@ -7495,7 +7782,7 @@ async function bannerForm(b, count = 0) {
     <div id="berr"></div><button class="btn block" id="bsave">${isNew ? 'Add banner' : 'Save'}</button>${isNew ? '' : '<div class="sp"></div><button class="btn danger block" id="bdel">Delete banner</button>'}</div>`, { back: () => aBanners() });
   fillImages(pg);
   $('#bk').onchange = e => { $('#bcw').classList.toggle('hidden', e.target.value !== 'course'); $('#buw').classList.toggle('hidden', e.target.value !== 'url'); };
-  $('#bf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { img = await imageFromFile(f, { max: 1400, maxLen: 340000 }); $('#bpv').innerHTML = `<img src="${img}" alt="">`; } catch (er) { $('#berr').innerHTML = `<div class="err">${esc(er.message)}</div>`; } };
+  $('#bf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { img = await pictureFromFile(f, { max: 1400, maxLen: 340000, maxGif: 700000 }); $('#bpv').innerHTML = `<img src="${img}" alt="">`; } catch (er) { $('#berr').innerHTML = `<div class="err">${esc(er.message)}</div>`; } };
   $('#bsave').onclick = () => busy($('#bsave'), async () => {
     const err = m => $('#berr').innerHTML = `<div class="err">${esc(m)}</div>`;
     const kind = $('#bk').value, url = $('#bu').value.trim();
@@ -7525,10 +7812,10 @@ async function aPremium() {
     const draw = () => {
       const sj = aSubj(); const list = all.filter(p => Number(p.grade) === g && (p.subject || 'maths') === sj);
       const pt = tests.filter(t => gradeOf(t) === g && tSubj(t) === sj && (t.premium || []).length);
-      pg.innerHTML = `${gradeChips(g)}${subjChips(sj)}<div class="info small">Upload a PDF (up to 5 MB: it is kept in Firebase and opens only for students who bought the course) or paste a Google Drive link (for bigger files; anyone who gets that link can open it). Students see locked items with a 🔒 and a button to buy the course.</div>
-        ${['paper', 'notes', 'other'].map(k => { const l = list.filter(p => (p.kind || 'other') === k); if (!l.length) return '';
-          return `<div class="sectiontitle">${KIND_NAME[k]}</div><div class="card" style="padding:4px 14px">${l.map(p => `<div class="li" data-p="${esc(p.id)}"><div class="ricon sm note">📄</div><div class="grow" style="min-width:0"><div class="t">${esc(p.title)}</div>
-            <div class="tiny muted">${Number(p.chapter) ? 'Ch ' + chNo(p.chapter) : 'Whole syllabus'} · ${p.src === 'link' ? 'Drive link' : `PDF ${((p.size || 0) / 1048576).toFixed(1)} MB`} · ${p.free ? '<b>free for everyone</b>' : '🔒 ' + esc((p.cids || []).map(id => (courses.find(c => c.id === id) || {}).title || '?').join(', ') || 'no course chosen')}</div></div><span class="muted">›</span></div>`).join('')}</div>`; }).join('')
+      pg.innerHTML = `${gradeChips(g)}${subjChips(sj)}<div class="info small">Upload a PDF (up to 5 MB: it is kept in Firebase and opens only for students who bought the course), a picture (a mind map, for example), or paste a Google Drive link (for bigger files; anyone who gets that link can open it). Students see locked items with a 🔒 and a button to buy the course.</div>
+        ${KINDS.map(k => { const l = list.filter(p => (KIND_NAME[p.kind] ? p.kind : 'other') === k); if (!l.length) return '';
+          return `<div class="sectiontitle">${KIND_ICON[k]} ${KIND_NAME[k]}</div><div class="card" style="padding:4px 14px">${l.map(p => `<div class="li" data-p="${esc(p.id)}"><div class="ricon sm note">${p.src === 'img' ? '🖼️' : '📄'}</div><div class="grow" style="min-width:0"><div class="t">${esc(p.title)}</div>
+            <div class="tiny muted">${Number(p.chapter) ? 'Ch ' + chNo(p.chapter) : 'Whole syllabus'} · ${p.src === 'link' ? 'Drive link' : p.src === 'img' ? 'picture' : `PDF ${((p.size || 0) / 1048576).toFixed(1)} MB`} · ${p.free ? '<b>free for everyone</b>' : '🔒 ' + esc((p.cids || []).map(id => (courses.find(c => c.id === id) || {}).title || '?').join(', ') || 'no course chosen')}</div></div><span class="muted">›</span></div>`).join('')}</div>`; }).join('')
           || `<div class="card empty">No premium papers or notes for Class ${g} ${SUBJ_NAME[sj]} yet. Tap “+ Add”.</div>`}
         <div class="sectiontitle">⭐ Premium tests (Class ${g} ${SUBJ_NAME[sj]})</div>
         <div class="card small">${pt.length ? pt.map(t => `<div>• ${esc(t.title)} <span class="muted">· ${esc((t.premium || []).map(id => (courses.find(c => c.id === id) || {}).title || '?').join(', '))}</span></div>`).join('') : '<span class="muted">None yet.</span>'}
@@ -7544,15 +7831,16 @@ async function premiumForm(p, g0) {
   const courses = await aCoursesList().catch(() => []);
   p = p || { title: '', kind: 'paper', grade: g0 || 10, subject: aSubj(), chapter: 0, cids: [], free: false, src: 'pdf' };
   const sel = new Set(p.cids || []);
-  let file = null;
-  const pg = aShell('premium', isNew ? 'Add paper or notes' : 'Edit', `<div class="card">
+  let file = null, pic = null;
+  const pg = aShell('premium', isNew ? 'Add paper, notes or mind map' : 'Edit', `<div class="card">
     <label class="field"><span>Title</span><input class="input" id="pt" maxlength="100" value="${esc(p.title)}" placeholder="e.g. Sample Paper 1 (2026–27, board pattern)"></label>
     <div class="grid2"><label class="field"><span>Type</span><select class="input" id="pk">${Object.entries(KIND_ONE).map(([k, l]) => `<option value="${k}" ${p.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
     <label class="field"><span>Class</span><select class="input" id="pgr">${gradeOptions(p.grade)}</select></label>
     <label class="field"><span>Subject</span><select class="input" id="psj">${subjectOptions(p.subject || 'maths')}</select></label>
     <label class="field"><span>Chapter</span><select class="input" id="pch"><option value="0">Whole syllabus</option>${chapterOptions(p.grade, p.chapter, [p.chapter].filter(Number), p.subject || 'maths')}</select></label></div>
-    <div class="field"><span>File</span><div class="row"><label class="row" style="cursor:pointer"><input type="radio" name="psrc" value="pdf" ${p.src !== 'link' ? 'checked' : ''}> Upload a PDF</label><label class="row" style="cursor:pointer;margin-left:14px"><input type="radio" name="psrc" value="link" ${p.src === 'link' ? 'checked' : ''}> Google Drive link</label></div>
-      <div id="pfw" class="${p.src === 'link' ? 'hidden' : ''}" style="margin-top:8px"><label class="btn sec sm" style="cursor:pointer">📄 ${isNew || p.src === 'link' ? 'Choose PDF' : 'Replace PDF'}<input type="file" id="pf" accept="application/pdf,.pdf" class="hidden"></label> <span class="tiny muted" id="pfs">${!isNew && p.src !== 'link' ? `Current file: ${((p.size || 0) / 1048576).toFixed(1)} MB` : 'Up to 5 MB'}</span></div>
+    <div class="field"><span>File</span><div class="row wrap"><label class="row" style="cursor:pointer"><input type="radio" name="psrc" value="pdf" ${p.src !== 'link' && p.src !== 'img' ? 'checked' : ''}> Upload a PDF</label><label class="row" style="cursor:pointer;margin-left:14px"><input type="radio" name="psrc" value="img" ${p.src === 'img' ? 'checked' : ''}> Upload a picture</label><label class="row" style="cursor:pointer;margin-left:14px"><input type="radio" name="psrc" value="link" ${p.src === 'link' ? 'checked' : ''}> Google Drive link</label></div>
+      <div id="pfw" class="${p.src === 'link' || p.src === 'img' ? 'hidden' : ''}" style="margin-top:8px"><label class="btn sec sm" style="cursor:pointer">📄 ${isNew || p.src !== 'pdf' ? 'Choose PDF' : 'Replace PDF'}<input type="file" id="pf" accept="application/pdf,.pdf" class="hidden"></label> <span class="tiny muted" id="pfs">${!isNew && p.src === 'pdf' ? `Current file: ${((p.size || 0) / 1048576).toFixed(1)} MB` : 'Up to 5 MB'}</span></div>
+      <div id="piw" class="${p.src === 'img' ? '' : 'hidden'}" style="margin-top:8px"><label class="btn sec sm" style="cursor:pointer">🖼 ${!isNew && p.src === 'img' ? 'Replace picture' : 'Choose picture'}<input type="file" id="pi" accept="image/*" class="hidden"></label> <span class="tiny muted" id="pis">${!isNew && p.src === 'img' ? 'Current picture kept unless you choose a new one.' : 'JPG or PNG, e.g. a mind map. It is made smaller than about 500 KB.'}</span></div>
       <div id="plw" class="${p.src === 'link' ? '' : 'hidden'}" style="margin-top:8px"><input class="input" id="pl" placeholder="https://drive.google.com/…" value=""><div class="tiny muted">${!isNew && p.src === 'link' ? 'Leave empty to keep the current link. ' : ''}Drive → Share → Anyone with the link → Copy link.</div></div></div>
     <div class="field"><span>Which courses unlock it? (up to 5)</span>${courses.length ? courses.map(c => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-pc="${esc(c.id)}" ${sel.has(c.id) ? 'checked' : ''}> ${esc(c.title)} <span class="tiny muted">${Number(c.grade) ? 'Class ' + c.grade : 'all classes'}</span></label>`).join('') : '<div class="tiny muted">No courses yet. Make one in Courses first, or tick “free” below.</div>'}</div>
     <label class="row" style="cursor:pointer;margin:4px 0 14px"><input type="checkbox" id="pfree" ${p.free ? 'checked' : ''}> <span class="small">Free for everyone in this class (a free sample to show what the course is like)</span></label>
@@ -7560,8 +7848,9 @@ async function premiumForm(p, g0) {
     ${isNew ? '' : `<div class="sp"></div><div class="row"><button class="btn sec grow" id="popen">👀 Open</button><button class="btn danger grow" id="pdel">Delete</button></div>`}</div>`, { back: () => aPremium() });
   $('#pgr').onchange = () => { $('#pch').innerHTML = '<option value="0">Whole syllabus</option>' + chapterOptions(Number($('#pgr').value), 0, [], $('#psj').value); };
   $('#psj').onchange = $('#pgr').onchange;
-  $$('input[name=psrc]').forEach(r => r.onchange = () => { const l = $('input[name=psrc]:checked').value === 'link'; $('#pfw').classList.toggle('hidden', l); $('#plw').classList.toggle('hidden', !l); });
+  $$('input[name=psrc]').forEach(r => r.onchange = () => { const v = $('input[name=psrc]:checked').value; $('#pfw').classList.toggle('hidden', v !== 'pdf'); $('#plw').classList.toggle('hidden', v !== 'link'); $('#piw').classList.toggle('hidden', v !== 'img'); });
   $('#pf').onchange = e => { file = e.target.files[0] || null; $('#pfs').textContent = file ? `${file.name} · ${(file.size / 1048576).toFixed(1)} MB` : 'Up to 5 MB'; };
+  $('#pi').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { pic = await imageFromFile(f, { max: 1800, maxLen: 700000 }); $('#pis').textContent = `Picture ready · ${Math.round(pic.length * 0.75 / 1024)} KB`; } catch (er) { $('#perr').innerHTML = `<div class="err">${esc(er.message)}</div>`; } };
   $$('[data-pc]', pg).forEach(cb => cb.onchange = () => { cb.checked ? sel.add(cb.dataset.pc) : sel.delete(cb.dataset.pc); if (sel.size > 5) { sel.delete(cb.dataset.pc); cb.checked = false; toast('Up to 5 courses'); } });
   $('#psave').onclick = () => busy($('#psave'), async () => {
     const err = m => $('#perr').innerHTML = `<div class="err">${esc(m)}</div>`;
@@ -7574,6 +7863,7 @@ async function premiumForm(p, g0) {
     const needFile = isNew || src !== p.src;
     let parts = null;
     if (src === 'pdf' && (file || needFile)) { try { parts = await pdfFileParts(file); } catch (e) { return err(e.message); } }
+    if (src === 'img' && !pic && needFile) return err('Choose the picture.');
     if (src === 'link' && (link || needFile) && !/^https:\/\/\S+$/.test(link)) return err('Paste the Drive link. It must start with https://');
     const say = t => { $('#pprog').textContent = t; };
     try {
@@ -7585,12 +7875,14 @@ async function premiumForm(p, g0) {
         for (let i = parts.parts.length; i < old; i++) await deleteDoc(D(`premiumData/${id}/parts/${i}`)).catch(() => { });
       } else if (src === 'link' && link) {
         await setDoc(D('premiumData/' + id), { link }); d.size = 0; d.v = (p.v || 0) + 1;
+      } else if (src === 'img' && pic) {
+        await setDoc(D('premiumData/' + id), { img: pic }); d.size = Math.round(pic.length * 0.75); d.v = (p.v || 0) + 1;
       }
       await setDoc(D('premium/' + id), d);
     } catch (e) { if (e && e.code === 'permission-denied') return err('Premium content needs the new Firestore rules. Publish firestore-rules.txt first.'); throw e; }
     AC.prem = undefined; toast('Saved ✓'); aPremium();
   });
-  if ($('#popen')) $('#popen').onclick = () => busy($('#popen'), async () => { const r = await premiumBlob(p.id, p.v); if (r && r.link) window.open(r.link, '_blank', 'noopener'); else pdfViewer(r, p.title); });
+  if ($('#popen')) $('#popen').onclick = () => busy($('#popen'), async () => { if (p.src === 'img') { const d = await getD('premiumData/' + p.id); return viewImage(d && d.img); } const r = await premiumBlob(p.id, p.v); if (r && r.link) window.open(r.link, '_blank', 'noopener'); else pdfViewer(r, p.title); });
   if ($('#pdel')) $('#pdel').onclick = async () => {
     if (!(await confirmBox('Delete this file?', 'Students will no longer see it.', 'Delete', true))) return;
     await busy($('#pdel'), async () => {

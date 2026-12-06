@@ -616,6 +616,161 @@ button.prembar{width:100%;text-align:left;cursor:pointer;background:linear-gradi
 @media (prefers-reduced-motion:reduce){.smiley .face,.smiley .eyes,.smiley .hand,.kpis.fun .kpi .em{animation:none}.bball{transition-duration:.8s!important}}
 .ann.ro{cursor:default}
 
+/* ================= v10 ================= */
+.avatar.sm{width:32px;height:32px}
+/* ---- mood faces ---- */
+.moodbtn{background:none;border:0;padding:0;margin:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 0 auto;color:#fff;-webkit-tap-highlight-color:transparent}
+.moodbtn .smiley{margin-right:0}
+.moodbtn:active .smiley{transform:scale(.92)}
+.moodtag{font-size:.68rem;font-weight:600;background:rgba(255,255,255,.22);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.smiley .spark{transform-origin:60px 60px;animation:smspark 1.2s ease-in-out infinite}
+.smiley .zz text{animation:smzz 2.6s ease-in-out infinite} .smiley .zz text:nth-child(2){animation-delay:.4s} .smiley .zz text:nth-child(3){animation-delay:.8s}
+.smiley .tear{animation:smtear 2.2s ease-in infinite}
+.smiley .drop{animation:smtear 2.6s ease-in infinite}
+.smiley .steam{animation:smsteam 1s ease-in-out infinite}
+.smiley .leaf{transform-origin:105px 28px;animation:smwave 3.4s ease-in-out infinite}
+.smiley .bulb{animation:smbulb 1.8s ease-in-out infinite}
+.smiley.m-excited .face{animation:smjump .7s ease-in-out infinite}
+.smiley.m-calm .face{animation:smsway 5s ease-in-out infinite}
+.smiley.m-sleepy .face{animation:smnod 3.6s ease-in-out infinite}
+.smiley.m-sad .face{animation:smsway 6s ease-in-out infinite}
+.smiley.m-stressed .face{animation:smshake .45s linear infinite}
+.smiley.m-worried .face{animation:smsway 2.2s ease-in-out infinite}
+.smiley.m-focused .face{animation:smbob 4s ease-in-out infinite}
+@keyframes smspark{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes smzz{0%{opacity:0;transform:translate(-4px,6px)}40%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
+@keyframes smtear{0%{opacity:0;transform:translateY(-4px)}25%{opacity:1}100%{opacity:0;transform:translateY(22px)}}
+@keyframes smsteam{0%,100%{opacity:.3;transform:translateY(2px)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes smbulb{0%,100%{opacity:.55}50%{opacity:1;filter:drop-shadow(0 0 6px #fff59d)}}
+@keyframes smjump{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.04)}}
+@keyframes smsway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes smnod{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(9deg) translateY(3px)}}
+@keyframes smshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+.moodline{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:linear-gradient(120deg,#fff7d6,#ffeccc);border:1px solid #f6dfa0;font-size:.88rem;animation:fadeup .35s ease}
+.moodline.low{background:linear-gradient(120deg,#e0f2fe,#ede9fe);border-color:#c7d2fe}
+.moodline .me{font-size:1.5rem}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.moodgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 14px}
+.moodgrid button{background:linear-gradient(160deg,#eef2ff,#f5f3ff);border:2px solid transparent;border-radius:16px;padding:8px 2px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.74rem;font-weight:600;color:var(--ink2)}
+.moodgrid button .smiley{width:56px;height:56px;flex:none;margin:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.18))}
+.moodgrid button.on{border-color:var(--brand2);background:#e0e7ff}
+.moodgrid button:active{transform:scale(.95)}
+
+/* ---- countdown ring ---- */
+.cdown.ring{padding:14px 14px 14px 12px;gap:12px;overflow:hidden}
+.cdown.ring::after{content:"";position:absolute;right:-40px;bottom:-60px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.cring{position:relative;width:112px;height:112px;flex:0 0 112px}
+.cring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.cring circle{fill:none;stroke-linecap:round}
+.cring .trk{stroke:rgba(255,255,255,.2);stroke-width:8}
+.cring .arc{stroke:#fff;stroke-width:8;stroke-dashoffset:var(--off);animation:cwipe 1.4s cubic-bezier(.3,.8,.3,1) both;filter:drop-shadow(0 0 4px rgba(255,255,255,.55))}
+.cring .trk2{stroke:rgba(255,255,255,.14);stroke-width:3}
+.cring .arc2{stroke:#fde68a;stroke-width:3;stroke-dashoffset:var(--off);animation:cwipe 1.8s .2s cubic-bezier(.3,.8,.3,1) both}
+@keyframes cwipe{from{stroke-dashoffset:0}to{stroke-dashoffset:var(--off)}}
+.cdown.ring .cnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;min-width:0;padding:0;text-align:center}
+.cdown.ring .cnum b{font-size:1.65rem;line-height:1} .cdown.ring .cnum span{font-size:.66rem;margin-top:2px}
+.cdown.ring .cnum b:not(:empty){letter-spacing:-.5px}
+.cdown .cmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cdown .cmeta span{background:rgba(255,255,255,.18);border-radius:999px;padding:2px 9px;font-size:.7rem;white-space:nowrap}
+.cdown.ring .grow{position:relative;z-index:1;padding-right:6px}
+.cdown.ring .ct{padding-right:92px;line-height:1.25}
+
+/* ---- breathe ---- */
+.breathe.v10{position:relative;overflow:hidden;border:0;color:#e8ecff;background:linear-gradient(165deg,#0b1026,#1e1b4b 55%,#0f3d3e);padding:22px 16px 20px;transition:background 1.2s}
+.breathe.v10.done{background:linear-gradient(165deg,#052e2b,#0f766e 60%,#134e4a)}
+.breathe.v10 .bsky{position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 62%,#c7d2fe 50%,transparent 51%),radial-gradient(1.5px 1.5px at 46% 9%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 78%,#a5f3fc 50%,transparent 51%),radial-gradient(1.5px 1.5px at 81% 24%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 91% 58%,#ddd6fe 50%,transparent 51%),radial-gradient(1px 1px at 7% 84%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 55% 44%,#fff 50%,transparent 51%);animation:btwinkle 4s ease-in-out infinite}
+@keyframes btwinkle{0%,100%{opacity:.45}50%{opacity:.95}}
+.breathe.v10>*{position:relative}
+.breathe.v10 .bsky{position:absolute}
+.breathe.v10 .btip{color:#c7d2fe;max-width:420px;margin:0 auto}
+.breathe.v10 .bstage{width:250px;height:250px;margin:16px auto 12px}
+.breathe.v10 .bprog{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.breathe.v10 .bprog circle{fill:none;stroke-width:5;stroke-linecap:round}
+.breathe.v10 .bprog .t{stroke:rgba(255,255,255,.1)} .breathe.v10 .bprog .p{stroke:#5eead4;transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 5px #5eead4)}
+.breathe.v10 .bring{inset:18px;border:1px dashed rgba(199,210,254,.35)} .breathe.v10 .bring.r2{inset:52px;border-color:rgba(165,180,252,.3)}
+.breathe.v10 .bpetal{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 30%,rgba(153,246,228,.75),rgba(99,102,241,.35));mix-blend-mode:screen;transform:rotate(var(--a)) translateY(-14px) scale(.62);transition:transform 6s ease-in-out,background 1s,opacity 1s;opacity:.55}
+.breathe.v10 .bstage.in .bpetal{transform:rotate(var(--a)) translateY(-58px) scale(1.08);transition-duration:4s;opacity:.9}
+.breathe.v10 .bstage.hold .bpetal{transform:rotate(calc(var(--a) + 8deg)) translateY(-58px) scale(1.08);transition-duration:3s;opacity:.95;background:radial-gradient(circle at 50% 30%,rgba(253,230,138,.8),rgba(245,158,11,.35))}
+.breathe.v10 .bstage.out .bpetal{transform:rotate(var(--a)) translateY(-14px) scale(.62);transition-duration:6s;background:radial-gradient(circle at 50% 30%,rgba(221,214,254,.8),rgba(124,58,237,.35))}
+.breathe.v10 .bball{inset:78px;font-size:.78rem;line-height:1.15;box-shadow:0 0 30px rgba(94,234,212,.35);z-index:2}
+.breathe.v10 .bball.in,.breathe.v10 .bball.hold{transform:scale(1.5)}
+.breathe.v10 .bsec{font-size:1.25rem;font-weight:800;margin-top:1px;opacity:.95;min-height:0}
+.breathe.v10 .bsec:empty{display:none}
+.breathe.v10 .bsteps{display:flex;justify-content:center;gap:6px;margin:4px 0 8px;flex-wrap:wrap}
+.breathe.v10 .bsteps span{font-size:.74rem;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#c7d2fe;border:1px solid rgba(255,255,255,.12);transition:all .4s}
+.breathe.v10 .bsteps span.on{background:#5eead4;color:#063b36;border-color:#5eead4;font-weight:700;transform:scale(1.08)}
+.breathe.v10 .btime{color:#fff;font-size:1.5rem;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.breathe.v10 .bround{color:#a5b4fc;min-height:1.1em;margin-bottom:10px}
+.breathe.v10 .btn.sec{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+.breathe.v10 .btn.ghost{color:#e0e7ff}
+.breathe.v10 #bpick .btn:not(.sec){background:#5eead4;color:#063b36}
+
+/* ---- Check your preparation ---- */
+.prep{padding:0;overflow:hidden;border:0;box-shadow:0 6px 22px rgba(67,56,202,.16)}
+.prephd{display:flex;align-items:center;gap:12px;padding:14px 14px 12px;color:#fff;background:linear-gradient(120deg,#4338ca,#7c3aed 55%,#db2777);transition:background .6s}
+.prep.all .prephd{background:linear-gradient(120deg,#047857,#10b981 55%,#84cc16)}
+.prephd .pt{font-family:var(--head);font-weight:700;font-size:1.05rem}
+.prephd .small{opacity:.92}
+.pring{position:relative;width:54px;height:54px;flex:0 0 54px}
+.pring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pring circle{fill:none;stroke-width:5;stroke-linecap:round} .pring .t{stroke:rgba(255,255,255,.25)} .pring .p{stroke:#fff;transition:stroke-dashoffset .6s cubic-bezier(.3,.8,.3,1)}
+.pring b{position:absolute;inset:0;display:grid;place-items:center;font-size:.82rem;font-family:var(--head)}
+.pbadge{background:#fff;color:#047857;font-weight:800;font-size:.76rem;border-radius:999px;padding:4px 10px;animation:embounce .7s ease}
+.preplist{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 12px 4px}
+@media (max-width:340px){.preplist{grid-template-columns:1fr}}
+.pitem{display:flex;align-items:center;gap:8px;text-align:left;background:#f6f6fd;border:2px solid #e6e7f6;border-radius:14px;padding:10px 10px;cursor:pointer;min-height:54px;transition:background .25s,border-color .25s,transform .15s;-webkit-tap-highlight-color:transparent}
+.pitem:active{transform:scale(.97)}
+.pitem .pbox{width:24px;height:24px;flex:0 0 24px;border-radius:8px;border:2px solid #b9bde0;background:#fff;display:grid;place-items:center;transition:all .25s}
+.pitem .pbox svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s .05s}
+.pitem .pe{font-size:1.15rem;filter:grayscale(.7);opacity:.75;transition:all .25s}
+.pitem .pl{font-size:.84rem;font-weight:600;color:var(--ink2);line-height:1.2}
+.pitem.on{background:linear-gradient(120deg,#ecfdf5,#d1fae5);border-color:#34d399}
+.pitem.on .pbox{background:#10b981;border-color:#10b981}
+.pitem.on .pbox svg{stroke-dashoffset:0}
+.pitem.on .pe{filter:none;opacity:1}
+.pitem.on .pl{color:#065f46}
+.pitem.pop .pe{animation:embounce .5s ease}
+.preprate{text-align:center;padding:10px 12px 14px;margin:8px 12px 12px;border-radius:14px;background:linear-gradient(120deg,#fffbeb,#fff7d6);border:1px dashed #f3d98a}
+.preprate .starin{margin:4px 0 0}
+.prepsum b{font-family:var(--head)}
+.pcount{color:var(--muted);white-space:nowrap} .pcount.all{color:var(--ok);font-weight:700}
+.pchips{display:inline-flex;gap:2px;margin-right:6px} .pchips i{font-style:normal;font-size:.85rem;filter:grayscale(1);opacity:.28} .pchips i.on{filter:none;opacity:1}
+.ptick{color:var(--ink2);white-space:nowrap}
+
+/* ---- live class card (student) ---- */
+.lcard.v10{border:0;border-radius:20px;padding:14px;position:relative;overflow:hidden;background:linear-gradient(135deg,#eef2ff,#f5f3ff 60%,#fdf2f8);box-shadow:0 6px 20px rgba(67,56,202,.14)}
+.lcard.v10::before{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(129,140,248,.28),transparent 70%);pointer-events:none}
+.lcard.v10.soon{background:linear-gradient(135deg,#fffbeb,#ffedd5)}
+.lcard.v10.live{background:linear-gradient(135deg,#be123c,#e11d48 55%,#f97316);color:#fff}
+.lcard.v10.live .when,.lcard.v10.live .lnote{color:#fff}
+.lcard.v10.live .chip{background:rgba(255,255,255,.2);color:#fff;border-color:transparent}
+.lcard.v10.live .livedot{background:#fff}
+.lcard.v10.live .xbtn{background:rgba(255,255,255,.25);color:#fff}
+.lcard.v10 .ltop{align-items:flex-start;gap:12px}
+.lcard.v10 b{font-family:var(--head);font-size:1.02rem;display:block;line-height:1.25}
+.lcard.v10 .lby{font-size:.8rem;opacity:.85;margin-top:2px}
+.ldate{flex:0 0 58px;width:58px;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(20,24,60,.12);text-align:center;overflow:hidden;display:flex;flex-direction:column;line-height:1.1;padding-bottom:5px}
+.ldate .wd{background:linear-gradient(120deg,var(--brand2),#7c3aed);color:#fff;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding:3px 0}
+.lcard.soon .ldate .wd{background:linear-gradient(120deg,#d97706,#f59e0b)}
+.ldate .dn{font-family:var(--head);font-weight:700;font-size:1.35rem;color:var(--ink);margin-top:3px}
+.ldate .mo{font-size:.66rem;color:var(--muted);text-transform:uppercase}
+.ldate.live{background:rgba(255,255,255,.18);box-shadow:none;height:58px;justify-content:center;align-items:center;position:relative;padding:0}
+.ldate.live .lv{font-weight:800;font-size:.8rem;letter-spacing:1px;color:#fff;position:relative}
+.ldate.live .pulse{position:absolute;inset:8px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:lpulse 1.4s ease-out infinite}
+@keyframes lpulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.lin{display:inline-block;margin-top:10px;font-size:.8rem;font-weight:600;color:var(--brand2);background:rgba(255,255,255,.7);border-radius:999px;padding:3px 11px}
+.lcard.soon .lin{color:#92400e;animation:pulse 1.6s infinite}
+.lcard.v10.live .ljoin{background:#fff;color:#be123c;animation:ljoin 1.6s ease-in-out infinite}
+@keyframes ljoin{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+.lcard.ro{opacity:.92}
+/* ---- doubts: who gets it; marked by ---- */
+.askto{display:flex;align-items:center;gap:8px;font-size:.84rem;background:var(--sblue);border-radius:12px;padding:8px 10px;margin:-2px 0 12px}
+.markedby{background:#eefaf3;border-color:#bfe6cf;margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){.smiley *,.cring .arc,.cring .arc2,.breathe.v10 .bsky,.ldate.live .pulse,.lcard.v10.live .ljoin,.lin{animation:none!important}.breathe.v10 .bpetal{transition-duration:.8s!important}}
+
+.cdown.ring .cset{z-index:3}
+.avatar.tabph{width:20px;height:20px;display:inline-grid;vertical-align:-4px;margin-right:2px}
+
 </style>
 </head>
 <body>
@@ -663,7 +818,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '9';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '11';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -700,6 +855,11 @@ const SCI10 = [['Chemical Reactions and Equations', 'chem'], ['Acids, Bases and 
   ['Life Processes', 'bio'], ['Control and Coordination', 'bio'], ['How do Organisms Reproduce?', 'bio'], ['Heredity', 'bio'],
   ['Light – Reflection and Refraction', 'phy'], ['The Human Eye and the Colourful World', 'phy'], ['Electricity', 'phy'], ['Magnetic Effects of Electric Current', 'phy'],
   ['Our Environment', 'bio']].map(([n, p]) => ({ n, p }));
+// v11: NCERT chapter names for Classes 6–9, 11 and 12 (names only, no notes). A list saved in Classes & chapters wins.
+// Classes 7–9 Maths come in two parts; they are numbered straight through (Class 7 Part 2, Chapter 1 = Chapter 9).
+// Classes 11–12 Science = Physics, then Chemistry, then Biology, numbered straight through.
+const CH_BUILTIN = {"6": ["Patterns in Mathematics", "Lines and Angles", "Number Play", "Data Handling", "Prime Time", "Perimeter and Area", "Fractions", "Playing with Constructions", "Symmetry", "The Other Side of Zero"], "7": ["Large Numbers Around Us", "Arithmetic Expressions", "A Peek Beyond the Point", "Expressions using Letter-Numbers", "Parallel and Intersecting Lines", "Number Play", "A Tale of Three Intersecting Lines", "Working with Fractions", "Geometric Twins", "Operations with Integers", "Finding Common Ground", "Another Peek Beyond the Point", "Connecting the Dots", "Constructions and Tilings", "Finding the Unknown"], "8": ["A Square and A Cube", "Power Play", "A Story of Numbers", "Quadrilaterals", "Number Play", "We Distribute, Yet Things Multiply", "Proportional Reasoning-1", "Fractions in Disguise", "The Baudhayana-Pythagoras Theorem", "Proportional Reasoning-2", "Exploring Some Geometrical Themes", "Tales by Dots and Lines", "Algebra Play", "Area"], "9": ["Orienting Yourself: The Use of Coordinates", "Introduction to Linear Polynomials", "The World of Numbers", "Exploring Algebraic Identities", "I'm Up and Down, and Round and Round", "Measuring Space: Perimeter and Area", "The Mathematics of Maybe: Introduction to Probability", "Predicting What Comes Next?: Exploring Sequences and Progressions", "Propositions and their Converses", "How Quantities Combine: Understanding Data", "The World of Algorithms", "Quadrilaterals", "Two Variables, One Line", "Math of Space: Surface Area and Volume"], "11": ["Sets", "Relations and Functions", "Trigonometric Functions", "Complex Numbers and Quadratic Equations", "Linear Inequalities", "Permutations and Combinations", "Binomial Theorem", "Sequences and Series", "Straight Lines", "Conic Sections", "Introduction to Three Dimensional Geometry", "Limits and Derivatives", "Statistics", "Probability"], "12": ["Relations and Functions", "Inverse Trigonometric Functions", "Matrices", "Determinants", "Continuity and Differentiability", "Application of Derivatives", "Integrals", "Application of Integrals", "Differential Equations", "Vector Algebra", "Three Dimensional Geometry", "Linear Programming", "Probability"]};
+const SCI_BUILTIN = Object.fromEntries(Object.entries({"6": [["The Wonderful World of Science", ""], ["Diversity in the Living World", "bio"], ["Mindful Eating: A Path to a Healthy Body", "bio"], ["Exploring Magnets", "phy"], ["Measurement of Length and Motion", "phy"], ["Materials Around Us", "chem"], ["Temperature and its Measurement", "phy"], ["A Journey through States of Water", "chem"], ["Methods of Separation in Everyday Life", "chem"], ["Living Creatures: Exploring their Characteristics", "bio"], ["Nature's Treasures", ""], ["Beyond Earth", "phy"]], "7": [["The Ever-Evolving World of Science", ""], ["Exploring Substances: Acidic, Basic, and Neutral", "chem"], ["Electricity: Circuits and their Components", "phy"], ["The World of Metals and Non-metals", "chem"], ["Changes Around Us: Physical and Chemical", "chem"], ["Adolescence: A Stage of Growth and Change", "bio"], ["Heat Transfer in Nature", "phy"], ["Measurement of Time and Motion", "phy"], ["Life Processes in Animals", "bio"], ["Life Processes in Plants", "bio"], ["Light: Shadows and Reflections", "phy"], ["Earth, Moon, and the Sun", "phy"]], "8": [["Exploring the Investigative World of Science", ""], ["The Invisible Living World: Beyond Our Naked Eye", "bio"], ["Health: The Ultimate Treasure", "bio"], ["Electricity: Magnetic and Heating Effects", "phy"], ["Exploring Forces", "phy"], ["Pressure, Winds, Storms, and Cyclones", "phy"], ["Particulate Nature of Matter", "chem"], ["Nature of Matter: Elements, Compounds, and Mixtures", "chem"], ["The Amazing World of Solutes, Solvents, and Solutions", "chem"], ["Light: Mirrors and Lenses", "phy"], ["Keeping Time with the Skies", "phy"], ["How Nature Works in Harmony", "bio"], ["Our Home: Earth, a Unique Life-Sustaining Planet", ""]], "9": [["Exploration: Entering the World of Secondary Science", ""], ["Cell: The Building Block of Life", "bio"], ["Tissues in Action", "bio"], ["Describing Motion Around Us", "phy"], ["Exploring Mixtures and their Separation", "chem"], ["How Forces Affect Motion", "phy"], ["Work, Energy, and Simple Machines", "phy"], ["Journey Inside the Atom", "chem"], ["Atomic Foundations of Matter", "chem"], ["Sound Waves: Characteristics and Applications", "phy"], ["Reproduction: How Life Continues", "bio"], ["Patterns in Life: Diversity and Classification", "bio"], ["Earth as a System: Energy, Matter, and Life", ""]], "11": [["Units and Measurements", "phy"], ["Motion in a Straight Line", "phy"], ["Motion in a Plane", "phy"], ["Laws of Motion", "phy"], ["Work, Energy and Power", "phy"], ["System of Particles and Rotational Motion", "phy"], ["Gravitation", "phy"], ["Mechanical Properties of Solids", "phy"], ["Mechanical Properties of Fluids", "phy"], ["Thermal Properties of Matter", "phy"], ["Thermodynamics", "phy"], ["Kinetic Theory", "phy"], ["Oscillations", "phy"], ["Waves", "phy"], ["Some Basic Concepts of Chemistry", "chem"], ["Structure of Atom", "chem"], ["Classification of Elements and Periodicity in Properties", "chem"], ["Chemical Bonding and Molecular Structure", "chem"], ["Chemical Thermodynamics", "chem"], ["Equilibrium", "chem"], ["Redox Reactions", "chem"], ["Organic Chemistry: Some Basic Principles and Techniques", "chem"], ["Hydrocarbons", "chem"], ["The Living World", "bio"], ["Biological Classification", "bio"], ["Plant Kingdom", "bio"], ["Animal Kingdom", "bio"], ["Morphology of Flowering Plants", "bio"], ["Anatomy of Flowering Plants", "bio"], ["Structural Organisation in Animals", "bio"], ["Cell: The Unit of Life", "bio"], ["Biomolecules", "bio"], ["Cell Cycle and Cell Division", "bio"], ["Photosynthesis in Higher Plants", "bio"], ["Respiration in Plants", "bio"], ["Plant Growth and Development", "bio"], ["Breathing and Exchange of Gases", "bio"], ["Body Fluids and Circulation", "bio"], ["Excretory Products and their Elimination", "bio"], ["Locomotion and Movement", "bio"], ["Neural Control and Coordination", "bio"], ["Chemical Coordination and Integration", "bio"]], "12": [["Electric Charges and Fields", "phy"], ["Electrostatic Potential and Capacitance", "phy"], ["Current Electricity", "phy"], ["Moving Charges and Magnetism", "phy"], ["Magnetism and Matter", "phy"], ["Electromagnetic Induction", "phy"], ["Alternating Current", "phy"], ["Electromagnetic Waves", "phy"], ["Ray Optics and Optical Instruments", "phy"], ["Wave Optics", "phy"], ["Dual Nature of Radiation and Matter", "phy"], ["Atoms", "phy"], ["Nuclei", "phy"], ["Semiconductor Electronics: Materials, Devices and Simple Circuits", "phy"], ["Solutions", "chem"], ["Electrochemistry", "chem"], ["Chemical Kinetics", "chem"], ["The d- and f-Block Elements", "chem"], ["Coordination Compounds", "chem"], ["Haloalkanes and Haloarenes", "chem"], ["Alcohols, Phenols and Ethers", "chem"], ["Aldehydes, Ketones and Carboxylic Acids", "chem"], ["Amines", "chem"], ["Biomolecules", "chem"], ["Sexual Reproduction in Flowering Plants", "bio"], ["Human Reproduction", "bio"], ["Reproductive Health", "bio"], ["Principles of Inheritance and Variation", "bio"], ["Molecular Basis of Inheritance", "bio"], ["Evolution", "bio"], ["Human Health and Disease", "bio"], ["Microbes in Human Welfare", "bio"], ["Biotechnology: Principles and Processes", "bio"], ["Biotechnology and its Applications", "bio"], ["Organisms and Populations", "bio"], ["Ecosystem", "bio"], ["Biodiversity and Conservation", "bio"]]}).map(([g, l]) => [g, l.map(([n, p]) => ({ n, p }))]));
 const subjOf = ch => Number(ch) > SCI ? 'science' : 'maths';        // subject of a chapter code
 const chNo = ch => Number(ch) > SCI ? Number(ch) - SCI : Number(ch); // the number students see
 const chCode = (subj, no) => subj === 'science' ? SCI + Number(no) : Number(no);
@@ -710,10 +870,10 @@ const testIsFor = (t, s) => !(t && t.forTchr) || ((s && s.tchr) || []).includes(
 function subjectsOf(s) { const a = ((s && s.subjects) || []).filter(x => SUBJ_NAME[x]); return a.length ? SUBJECTS.map(x => x[0]).filter(k => a.includes(k)) : ['maths']; }
 const hasSubj = (s, subj) => subjectsOf(s).includes(subj);
 function gradeOf(x) { const g = Number(x && x.grade); return GRADES.includes(g) ? g : 10; }
-function sciList(g) { const c = S.sci && S.sci[String(g)]; if (c && c.length) return c; return Number(g) === 10 ? SCI10 : []; }
+function sciList(g) { const c = S.sci && S.sci[String(g)]; if (c && c.length) return c; return Number(g) === 10 ? SCI10 : (SCI_BUILTIN[String(Number(g))] || []); }
 function chaptersOf(g, subj = 'maths') {
   if (subj === 'science') return sciList(g).map(x => x.n);
-  const c = S.grades && S.grades[String(g)]; if (c && c.length) return c; return Number(g) === 10 ? CH10 : [];
+  const c = S.grades && S.grades[String(g)]; if (c && c.length) return c; return Number(g) === 10 ? CH10 : (CH_BUILTIN[String(Number(g))] || []);
 }
 function chName(g, n) { n = Number(n); return chaptersOf(g, subjOf(n))[chNo(n) - 1] || `Chapter ${chNo(n)}`; }
 function partOf(g, n) { n = Number(n); const x = n > SCI ? sciList(g)[n - SCI - 1] : null; return x ? x.p : ''; }
@@ -1285,6 +1445,22 @@ function lcIcs(c, st) {
 const CONF_LABEL = ['Not rated yet', 'Not confident yet', 'A little confident', 'Okay', 'Confident', 'Very confident'];
 function starsHtml(v, cls = '') { v = Math.round(Number(v) || 0); return `<span class="stars ${cls}" aria-label="${v} of 5 stars">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= v ? 'on' : ''}">★</i>`).join('')}</span>`; }
 const confKey = (g, ch) => `${g}_${ch}`;
+// ---------- v10: "Check your preparation" — a tick list per chapter + the star rating ----------
+// The list is the admin's (config/settings.prepItems = [{id, label, e}]); these four are the start.
+// A student's ticks live beside the stars: confidence/{sid}.ratings["10_8"] = {s, at, done: {ncert: true, pyq: true}}
+const PREP_DEFAULT = [{ id: 'ncert', label: 'NCERT solved', e: '📗' }, { id: 'mindmap', label: 'Mind map', e: '🧠' }, { id: 'pyq', label: 'PYQ solved', e: '📜' }, { id: 'sample', label: 'Sample paper solved', e: '📝' }];
+function prepItems() { const a = S.settings && S.settings.prepItems; return Array.isArray(a) && a.length ? a.filter(x => x && x.id && x.label) : PREP_DEFAULT; }
+const prepCount = c => prepItems().filter(i => c && c.done && c.done[i.id]).length;
+const prepStars = c => Math.round(Number(c && c.s) || 0);
+const prepAny = c => !!c && (prepStars(c) > 0 || prepCount(c) > 0);
+// small read-only view for the admin and teachers: one emoji per item (faded until ticked)
+function prepChipsHtml(c) { return `<span class="pchips">${prepItems().map(i => `<i class="${c && c.done && c.done[i.id] ? 'on' : ''}" title="${esc(i.label)}${c && c.done && c.done[i.id] ? ' ✓' : ''}">${esc(i.e || '✅')}</i>`).join('')}</span>`; }
+// ---------- v10: teacher cards — tcards/{tid}: what students may see of a teacher (name, photo, classes, whether they chat) ----------
+const tcardData = t => ({ name: t.name || '', gender: t.gender || 'f', subjects: t.subjects || [], classes: (t.classes || []).map(Number), scope: t.scope || 'class',
+  chat: !!(t.perms && t.perms.chat), mark: !!(t.perms && t.perms.mark), active: t.active !== false, until: t.until || 0 });
+const tcardLive = c => !!c && c.active === true && (!c.until || c.until > now());
+// does this teacher teach this student? (the same test the security rules use)
+const tcardSees = (c, s) => !!c && !!s && ((c.scope !== 'mine' && (c.classes || []).map(Number).includes(gradeOf(s))) || (s.tchr || []).includes(c.id));
 
 // ---------- revision notes: revision/g10c06 {grade, chapter, formulas, summary}; Class 10 has built-in notes ----------
 const revId = (g, ch) => `g${pad(g)}c${pad(ch)}`;
@@ -1360,6 +1536,7 @@ async function routeUser(u) {
       if (why) { S.loginMsg = why; await signOut(auth); return showLogin(why); }
       S.role = 'teacher';
       S.teacher = { ...((await getD('teachers/' + ud.tid).catch(() => null)) || {}), ...ud, uid: u.uid };   // v8: teachers/ is keyed by the teacher ID (subjects, avatar, mobile)
+      S.photo = ((await getD('tcards/' + ud.tid).catch(() => null)) || {}).photo || null;                   // v10: the teacher's photo lives on their card
       S.settings = (await getD('config/settings').catch(() => null)) || {};
       await loadGrades();
       return teacherStart();
@@ -1553,13 +1730,31 @@ function greetingFor(h = new Date().getHours()) {
   return ['Welcome back', '🌙'];
 }
 const firstName = n => String(n || '').trim().split(/\s+/)[0] || '';
-// a smiling face that blinks and waves (drawn, no GIF file, so it never needs Firebase Storage)
-function smileySvg() {
-  return `<svg class="smiley" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="smg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe77a"/><stop offset=".7" stop-color="#ffc83d"/><stop offset="1" stop-color="#e8a200"/></radialGradient></defs>
-    <g class="face"><circle cx="60" cy="62" r="46" fill="url(#smg)"/><ellipse cx="38" cy="78" rx="9" ry="5" fill="#ff9a8b" opacity=".55"/><ellipse cx="82" cy="78" rx="9" ry="5" fill="#ff9a8b" opacity=".55"/>
-    <g class="eyes"><ellipse cx="44" cy="52" rx="5.5" ry="7" fill="#3a2a10"/><ellipse cx="76" cy="52" rx="5.5" ry="7" fill="#3a2a10"/><circle cx="46" cy="49" r="2" fill="#fff"/><circle cx="78" cy="49" r="2" fill="#fff"/></g>
-    <path d="M38 72q22 20 44 0" fill="none" stroke="#3a2a10" stroke-width="4.5" stroke-linecap="round"/></g>
-    <g class="hand"><path d="M96 86q10-6 14-18" fill="none" stroke="#e8a200" stroke-width="9" stroke-linecap="round"/><circle cx="110" cy="66" r="9" fill="#ffd166" stroke="#e8a200" stroke-width="2"/></g></svg>`;
+// v10: the face shows the student's mood (they tap it to change). Drawn, no GIF file, so it never needs Firebase Storage.
+// [key, emoji, name, a kind line shown on Home, suggest Breathe?]
+const MOODS = [['happy', '😊', 'Happy', 'Lovely! Carry that smile into your study time.'], ['excited', '🤩', 'Excited', 'Great energy! Use it on the chapter you find hardest.'],
+  ['calm', '😌', 'Calm', 'A calm mind learns fastest. Enjoy your revision.'], ['focused', '🤓', 'Focused', 'In the zone! One topic at a time.'],
+  ['sleepy', '😴', 'Sleepy', 'Drink some water, stretch for a minute, then do one small topic.', 1], ['worried', '😟', 'Worried', 'It is okay to feel worried. Start with one easy question; small wins add up.', 1],
+  ['sad', '😢', 'Sad', 'Bad days pass. Be kind to yourself, and talk to someone you trust.', 1], ['stressed', '😣', 'Stressed', 'Pause. Breathe slowly for a minute; you can do this step by step.', 1]];
+const moodOf = k => MOODS.find(m => m[0] === k) || MOODS[0];
+function smileySvg(mood = 'happy') {
+  const m = moodOf(mood)[0], ink = '#3a2a10';
+  const star = (cx, cy, r) => { let d = ''; for (let i = 0; i < 10; i++) { const a = Math.PI / 5 * i - Math.PI / 2, q = i % 2 ? r * .45 : r; d += (i ? 'L' : 'M') + (cx + q * Math.cos(a)).toFixed(1) + ' ' + (cy + q * Math.sin(a)).toFixed(1); } return `<path d="${d}z" fill="#ff7a00" stroke="#fff" stroke-width="1.2"/>`; };
+  const open = `<g class="eyes"><ellipse cx="44" cy="52" rx="5.5" ry="7" fill="${ink}"/><ellipse cx="76" cy="52" rx="5.5" ry="7" fill="${ink}"/><circle cx="46" cy="49" r="2" fill="#fff"/><circle cx="78" cy="49" r="2" fill="#fff"/></g>`;
+  const line = d => `<path d="${d}" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const brows = line('M35 41l14-5') + line('M71 36l14 5');
+  const eyes = { happy: open, excited: `<g class="eyes">${star(44, 52, 10)}${star(76, 52, 10)}</g>`, calm: line('M37 54q7-8 14 0') + line('M69 54q7-8 14 0'), focused: open + `<g fill="rgba(255,255,255,.35)" stroke="${ink}" stroke-width="3"><circle cx="44" cy="52" r="12"/><circle cx="76" cy="52" r="12"/></g>` + line('M56 52h8'),
+    sleepy: line('M37 52q7 6 14 0') + line('M69 52q7 6 14 0'), worried: brows + open, sad: brows + open, stressed: line('M37 46l11 6l-11 6') + line('M83 46l-11 6l11 6') }[m];
+  const mouth = { happy: line('M38 72q22 20 44 0'), excited: `<path d="M38 70q22 28 44 0z" fill="${ink}"/><path d="M48 80q12 8 24 0q-12-6-24 0z" fill="#ff7a8a"/>`, calm: line('M44 74q16 11 32 0'), focused: line('M46 76q14 9 28 0'),
+    sleepy: `<ellipse cx="60" cy="80" rx="6" ry="7.5" fill="${ink}"/>`, worried: line('M46 82q14-9 28 0'), sad: line('M42 85q18-15 36 0'), stressed: line('M42 81l6-5l6 5l6-5l6 5l6-5l6 5') }[m];
+  const extra = { happy: `<g class="hand"><path d="M96 86q10-6 14-18" fill="none" stroke="#e8a200" stroke-width="9" stroke-linecap="round"/><circle cx="110" cy="66" r="9" fill="#ffd166" stroke="#e8a200" stroke-width="2"/></g>`,
+    excited: `<g class="spark" fill="#fff"><path d="M12 22l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z"/><path d="M106 10l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z"/><path d="M110 92l2 4l4 2l-4 2l-2 4l-2-4l-4-2l4-2z"/></g>`,
+    calm: `<g class="leaf"><path d="M98 22q14-2 14 12q-14 2-14-12z" fill="#86efac"/><path d="M99 23l11 9" stroke="#15803d" stroke-width="1.5"/></g>`, focused: `<g class="bulb"><circle cx="104" cy="20" r="9" fill="#fff59d"/><rect x="100" y="28" width="8" height="5" rx="1.5" fill="#fff"/></g>`,
+    sleepy: `<g class="zz" fill="#fff" font-family="sans-serif" font-weight="800"><text x="90" y="34" font-size="18">z</text><text x="102" y="22" font-size="14">z</text><text x="111" y="12" font-size="10">z</text></g>`,
+    worried: `<path class="drop" d="M92 34q7 10 0 14q-7-4 0-14z" fill="#7dd3fc"/>`, sad: `<path class="tear" d="M40 62q6 9 0 13q-6-4 0-13z" fill="#7dd3fc"/>`, stressed: `<g class="steam" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"><path d="M24 20q-6-6 0-12"/><path d="M96 20q6-6 0-12"/></g>` }[m];
+  const tint = { sad: ['#dbeafe', '#93c5fd', '#3b82f6'], sleepy: ['#ede9fe', '#c4b5fd', '#8b5cf6'], stressed: ['#fecaca', '#fb923c', '#ea580c'] }[m] || ['#ffe77a', '#ffc83d', '#e8a200'];
+  return `<svg class="smiley m-${m}" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="smg-${m}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="${tint[0]}"/><stop offset=".7" stop-color="${tint[1]}"/><stop offset="1" stop-color="${tint[2]}"/></radialGradient></defs>
+    <g class="face"><circle cx="60" cy="62" r="46" fill="url(#smg-${m})"/><ellipse cx="38" cy="78" rx="9" ry="5" fill="#ff9a8b" opacity=".55"/><ellipse cx="82" cy="78" rx="9" ry="5" fill="#ff9a8b" opacity=".55"/>${eyes}${mouth}</g>${extra}</svg>`;
 }
 // ---- exam countdown: the admin sets a date per class (config/settings.exams[grade] = {date, title});
 //      a student can set their own in students/{sid}/private/exam {date, title} (it wins) ----
@@ -1568,50 +1763,74 @@ function daysUntil(dateStr) {
   const t = new Date(dateStr + 'T00:00:00'); const d0 = new Date(); d0.setHours(0, 0, 0, 0);
   return Math.round((t - d0) / 864e5);
 }
-function examFor(grade, own) {                     // -> {date, title, mine} or null
+function examFor(grade, own) {                     // -> {date, title, mine, at} or null
   const a = ((S.settings && S.settings.exams) || {})[String(grade)];
-  if (own && own.date) return { date: own.date, title: own.title || (a && a.title) || 'My exam', mine: true };
-  if (a && a.date) return { date: a.date, title: a.title || `Class ${grade} board exam`, mine: false };
+  if (own && own.date) return { date: own.date, title: own.title || (a && a.title) || 'My exam', mine: true, at: own.at };
+  if (a && a.date) return { date: a.date, title: a.title || `Class ${grade} board exam`, mine: false, at: a.at };
   return null;
 }
+// v10: the countdown is a ring that empties as the days go. A full ring = the day the date was set
+// (or 1 April of that school year when that is not known). The thin inner ring is today: it empties from midnight to midnight.
 function countdownHtml(ex, extra = '') {
   const n = daysUntil(ex.date);
   if (n == null) return '';
   const when = fmtDob(ex.date);
+  const end = new Date(ex.date + 'T00:00:00');
+  let st = ex.at ? new Date(ex.at) : new Date(end.getFullYear() - (end.getMonth() < 3 ? 1 : 0), 3, 1); st.setHours(0, 0, 0, 0);
+  const total = Math.max(1, Math.round((end - st) / 864e5), n);
+  const frac = n <= 0 ? 0 : Math.min(1, n / total);
+  const d = new Date(), dayLeft = n < 0 ? 0 : 1 - (d.getHours() * 60 + d.getMinutes()) / 1440, hLeft = Math.max(0, Math.round(dayLeft * 24));
+  const R = 44, r2 = 34, C = 2 * Math.PI * R, C2 = 2 * Math.PI * r2;
   const big = n > 1 ? `<b>${n}</b><span>days left</span>` : n === 1 ? '<b>1</b><span>day left</span>' : n === 0 ? '<b>Today!</b><span>all the best 🍀</span>' : `<b>Done</b><span>${-n} day${n === -1 ? '' : 's'} ago</span>`;
   const mood = n > 60 ? 'Plenty of time. A little every day wins. 🌱' : n > 30 ? 'Revise one chapter a day and you are ready. 📘' : n > 7 ? 'Final lap: practise papers and formulas. 🏃' : n > 0 ? 'Sleep well, revise light, believe in yourself. 💪' : n === 0 ? 'Read the question twice. You have prepared for this.' : 'Hope it went well!';
   const cls = n > 60 ? 'far' : n > 30 ? 'mid' : n > 7 ? 'near' : 'now';
-  return `<div class="cdown ${cls}"><div class="cnum">${big}</div><div class="grow"><div class="ct">📆 ${esc(ex.title)}</div><div class="small">${esc(when)}</div><div class="tiny" style="opacity:.9;margin-top:4px">${mood}</div></div>${extra}</div>`;
+  return `<div class="cdown ring ${cls}"><div class="cring" data-left="${frac.toFixed(3)}"><svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="trk" cx="50" cy="50" r="${R}"/><circle class="arc" cx="50" cy="50" r="${R}" stroke-dasharray="${C.toFixed(1)}" style="--full:${C.toFixed(1)};--off:${(C * (1 - frac)).toFixed(1)}"/>
+      <circle class="trk2" cx="50" cy="50" r="${r2}"/><circle class="arc2" cx="50" cy="50" r="${r2}" stroke-dasharray="${C2.toFixed(1)}" style="--full:${C2.toFixed(1)};--off:${(C2 * (1 - dayLeft)).toFixed(1)}"/></svg>
+      <div class="cnum">${big}</div></div>
+    <div class="grow"><div class="ct">📆 ${esc(ex.title)}</div><div class="small">${esc(when)}</div><div class="tiny" style="opacity:.92;margin-top:4px">${mood}</div>
+      ${n > 0 ? `<div class="cmeta"><span>⏳ ${hLeft} h left today</span><span>${Math.round((1 - frac) * 100)}% of the time gone</span></div>` : ''}</div>${extra}</div>`;
 }
-// ---- breathing exercise: 1 or 2 minutes of "breathe in — hold — breathe out" with a circle that grows and shrinks ----
+// ---- breathing exercise: 1, 2 or 3 minutes of "breathe in — hold — breathe out" with a lotus that opens and closes ----
 const BREATH = [['in', 'Breathe in…', 4000], ['hold', 'Hold…', 3000], ['out', 'Breathe out…', 6000]];   // 13 s per round
 function breatheHtml(who = 'you') {
-  return `<div class="card center breathe" id="brw"><div class="small muted" id="brtip">Sit comfortably, relax your shoulders and follow the circle. Breathe in through the nose, out through the mouth.</div>
-    <div class="bstage"><div class="bring"></div><div class="bring r2"></div><div class="bball" id="bball"><span id="btxt">Ready?</span></div></div>
-    <div class="btime" id="btime">Choose how long</div>
-    <div class="row wrap center" id="bpick" style="justify-content:center"><button class="btn sec" data-mins="1">🕐 1 minute</button><button class="btn" data-mins="2">🕑 2 minutes</button></div>
+  const RC = (2 * Math.PI * 118).toFixed(1);
+  return `<div class="card center breathe v10" id="brw"><div class="bsky" aria-hidden="true"></div>
+    <div class="small btip" id="brtip">Sit comfortably, relax your shoulders and follow the circle. Breathe in through the nose, out through the mouth.</div>
+    <div class="bstage"><svg class="bprog" viewBox="0 0 250 250" aria-hidden="true"><circle class="t" cx="125" cy="125" r="118"/><circle class="p" id="bprog" cx="125" cy="125" r="118" stroke-dasharray="${RC}" stroke-dashoffset="${RC}" data-c="${RC}"/></svg>
+      <div class="bring"></div><div class="bring r2"></div>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<i class="bpetal" style="--a:${i * 45}deg"></i>`).join('')}
+      <div class="bball" id="bball"><div><span id="btxt">Ready?</span><div class="bsec" id="bsec"></div></div></div></div>
+    <div class="bsteps" id="bsteps"><span data-ph="in">🌬️ In · 4</span><span data-ph="hold">✋ Hold · 3</span><span data-ph="out">🍃 Out · 6</span></div>
+    <div class="btime" id="btime">Choose how long</div><div class="tiny bround" id="bround"></div>
+    <div class="row wrap center" id="bpick" style="justify-content:center"><button class="btn sec" data-mins="1">🕐 1 minute</button><button class="btn" data-mins="2">🕑 2 minutes</button><button class="btn sec" data-mins="3">🕒 3 minutes</button></div>
     <button class="btn ghost hidden" id="bstop">Stop</button></div>`;
 }
 function startBreathe(root, onDone) {
   const ball = $('#bball', root), txt = $('#btxt', root), time = $('#btime', root), pick = $('#bpick', root), stop = $('#bstop', root), tip = $('#brtip', root), stage = $('.bstage', root);
-  let timers = [], left = 0, tick = null;
+  const sec = $('#bsec', root), prog = $('#bprog', root), rnd = $('#bround', root), steps = $$('#bsteps [data-ph]', root), wrap = $('#brw', root);
+  let timers = [], left = 0, total = 0, tick = null, rounds = 0, phEnd = 0;
   const clear = () => { timers.forEach(clearTimeout); timers = []; if (tick) clearInterval(tick); tick = null; };
+  const setProg = f => { if (prog) prog.style.strokeDashoffset = (Number(prog.dataset.c) * (1 - f)).toFixed(1); };
   const end = (finished) => {
-    clear(); stage.className = 'bstage'; ball.className = 'bball';
+    clear(); stage.className = 'bstage'; ball.className = 'bball'; steps.forEach(x => x.classList.remove('on')); if (sec) sec.textContent = '';
+    if (wrap) wrap.classList.toggle('done', !!finished); if (wrap) wrap.classList.remove('run');
     txt.textContent = finished ? '🌿' : 'Ready?'; time.textContent = finished ? 'Well done. Notice how calm you feel. 🌿' : 'Choose how long';
+    if (rnd) rnd.textContent = finished && rounds ? `${rounds} slow breath${rounds === 1 ? '' : 's'} done` : '';
+    if (!finished) setProg(0);
     if (tip) tip.textContent = finished ? 'Come back any time you feel stressed, before a test or before sleeping.' : 'Sit comfortably, relax your shoulders and follow the circle. Breathe in through the nose, out through the mouth.';
     pick.classList.remove('hidden'); stop.classList.add('hidden');
     if (finished && onDone) onDone();
   };
   const round = () => {
     let at = 0;
-    BREATH.forEach(([k, label, ms]) => { timers.push(setTimeout(() => { ball.className = 'bball ' + k; stage.className = 'bstage ' + k; txt.textContent = label; try { if (k !== 'hold' && navigator.vibrate) navigator.vibrate(30); } catch { } }, at)); at += ms; });
-    timers.push(setTimeout(() => { if (left > 0) round(); }, at));
+    BREATH.forEach(([k, label, ms]) => { timers.push(setTimeout(() => { ball.className = 'bball ' + k; stage.className = 'bstage ' + k; txt.textContent = label; phEnd = Date.now() + ms; if (sec) sec.textContent = Math.round(ms / 1000);
+      steps.forEach(x => x.classList.toggle('on', x.dataset.ph === k)); try { if (k !== 'hold' && navigator.vibrate) navigator.vibrate(30); } catch { } }, at)); at += ms; });
+    timers.push(setTimeout(() => { rounds++; if (rnd) rnd.textContent = `Breath ${rounds + 1}`; if (left > 0) round(); }, at));
   };
   const start = mins => {
-    clear(); left = mins * 60; pick.classList.add('hidden'); stop.classList.remove('hidden');
-    time.textContent = fmtDur(left); round();
-    tick = setInterval(() => { left--; time.textContent = fmtDur(left); if (left <= 0) end(true); }, 1000);
+    clear(); left = total = mins * 60; rounds = 0; pick.classList.add('hidden'); stop.classList.remove('hidden'); if (wrap) { wrap.classList.add('run'); wrap.classList.remove('done'); }
+    time.textContent = fmtDur(left); if (rnd) rnd.textContent = 'Breath 1'; setProg(0); round();
+    tick = setInterval(() => { left--; time.textContent = fmtDur(left); setProg(1 - left / total); if (sec && phEnd) sec.textContent = Math.max(1, Math.ceil((phEnd - Date.now()) / 1000)); if (left <= 0) end(true); }, 1000);
   };
   $$('[data-mins]', pick).forEach(b => b.onclick = () => start(Number(b.dataset.mins)));
   stop.onclick = () => end(false);
@@ -3347,9 +3566,34 @@ function studentStart() {
   // v7: chats with teachers (a teacher starts one; the student can reply)
   S.tthreads = [];
   try { listen('global', query(C('tchats'), where('sid', '==', S.sid)), snap => { S.tthreads = snapDocs(snap); markChatDot(); if (S.view === 'chat' && S.redrawThreads) S.redrawThreads(); }, () => { S.tthreads = []; }); } catch (e) { console.warn(e); }
+  sTCards().then(() => { if (S.view === 'chat' && S.redrawThreads) S.redrawThreads(); }).catch(() => { });      // v10: my teachers' cards (names, photos)
   sNav('home');
 }
 const sRev = f => sLoad('rev', () => loadRevision(myGrade()), f);
+// v10: my teachers (their cards: name, photo). A doubt on a question goes to the teacher "assigned" to it:
+// 1. the teacher who made the test, 2. the teacher who assigned the test to me, 3. a teacher the admin gave me (for that subject),
+// 4. a teacher of my whole class (for that subject). No such teacher (or they can't chat) -> the admin, as before.
+const sTCards = f => sLoad('tcards', async () => { try { return await listC('tcards'); } catch (e) { console.warn('tcards', e && e.code); return []; } }, f);
+async function myTeacherFor(tid, subj, need = 'chat') {
+  const [cards, rems, tests] = await Promise.all([sTCards(), sReminders().catch(() => []), sTests().catch(() => [])]);
+  const shut = id => (S.tthreads || []).some(t => t.id === `${id}_${S.sid}` && (t.closed === true || (t.until && t.until < now())));
+  const ok = cards.filter(c => tcardLive(c) && c[need] === true && tcardSees(c, S.profile) && !(need === 'chat' && shut(c.id)));
+  const by = id => ok.find(c => c.id === id);
+  const t = tests.find(x => x.id === tid);
+  if (t && t.by && by(t.by)) return by(t.by);
+  const r = rems.filter(x => x.kind === 'test' && x.tid === tid && x.by).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).map(x => by(x.by)).find(Boolean);
+  if (r) return r;
+  const sj = c => !subj || !(c.subjects || []).length || c.subjects.includes(subj);
+  return ok.find(c => (S.profile.tchr || []).includes(c.id) && sj(c)) || ok.find(c => sj(c)) || null;
+}
+async function sendTeacherMsg(card, text, extra = {}) {
+  const id = `${card.id}_${S.sid}`, at = now(), b = writeBatch(db);
+  const head = { lastAt: at, lastText: (extra.last || text).slice(0, 140), lastFrom: 's', sAt: at, sRead: at };
+  b.set(D(`tchats/${id}/messages/${msgId()}`), clean({ from: 's', text, at, kind: extra.kind || 'text', tid: extra.tid, title: extra.title, qid: extra.qid, qn: extra.qn, qx: extra.qx, aid: extra.aid, src: extra.src }));
+  if ((S.tthreads || []).some(t => t.id === id)) b.update(D('tchats/' + id), head);
+  else b.set(D('tchats/' + id), { tid: card.id, tname: card.name || 'Teacher', sid: S.sid, sname: S.profile.name || S.sid, grade: myGrade(), ...head });
+  await b.commit();
+}
 const sRes = f => sLoad('res', async () => (await listC('resources')).filter(r => gradeOf(r) === myGrade() && mySubjects().includes(subjOf(r.chapter))), f);
 // live classes for me: everyone's, my class's, and ones the teacher sent only to me
 const sLive = f => sLoad('live', async () => {
@@ -3358,14 +3602,28 @@ const sLive = f => sLoad('live', async () => {
   return got.flat().filter(c => !seen.has(c.id) && seen.add(c.id) && (!c.subject || mySubjects().includes(c.subject)));
 }, f);
 const upcomingLive = list => list.map(c => ({ c, st: lcNext(c) })).filter(x => x.st).sort((a, b) => a.st - b.st);
+// v10: a brighter card: a date tile (or a pulsing LIVE badge), "starts in …" that keeps counting, who is taking the class
+const lcEmoji = link => ({ Zoom: '📹', 'Google Meet': '🎦', Teams: '👥' })[lcPlatform(link)] || '🎥';
+function lcIn(st, t = now()) {
+  const m = Math.max(0, Math.round((st - t) / 60000));
+  if (m < 1) return 'now'; if (m < 60) return `${m} min`;
+  const h = Math.floor(m / 60); if (h < 24) return `${h} h ${m % 60 ? (m % 60) + ' min' : ''}`.trim();
+  const d = Math.floor(h / 24); return `${d} day${d === 1 ? '' : 's'}${d < 3 && h % 24 ? ` ${h % 24} h` : ''}`;
+}
 function liveCardHtml({ c, st }, dismissable) {
-  const state = lcState(c, st);
-  return `<div class="lcard ${state}" data-card>${dismissable ? xBtn(`l:${c.id}:${st}`) : ''}<div class="row"><div class="grow"><div class="when">${state === 'live' ? '<span class="livedot"></span>Live now · started ' + fmtTime(st) : (state === 'soon' ? 'Starting soon · ' : '') + esc(lcWhen(st))}</div>
-      <b>${esc(c.title || 'Class')}</b><div class="chips" style="margin-top:4px"><span class="chip">${esc(lcPlatform(c.link))}</span>${c.subject ? `<span class="chip n">${SUBJ_NAME[c.subject]}</span>` : ''}<span class="chip n">${Number(c.mins) || 60} min</span>${c.repeat === 'weekly' ? '<span class="chip n">Every week</span>' : ''}</div>
+  const state = lcState(c, st); const d = new Date(st);
+  const tile = state === 'live' ? `<div class="ldate live"><span class="pulse"></span><span class="lv">LIVE</span></div>`
+    : `<div class="ldate"><span class="wd">${d.toLocaleDateString('en-IN', { weekday: 'short' })}</span><span class="dn">${d.getDate()}</span><span class="mo">${d.toLocaleDateString('en-IN', { month: 'short' })}</span></div>`;
+  return `<div class="lcard v10 ${state}" data-card>${dismissable ? xBtn(`l:${c.id}:${st}`) : ''}<div class="row ltop">${tile}<div class="grow"><div class="when">${state === 'live' ? '<span class="livedot"></span>Live now · started ' + fmtTime(st) : (state === 'soon' ? 'Starting soon · ' : '') + esc(lcWhen(st))}</div>
+      <b>${esc(c.title || 'Class')}</b>${c.byName ? `<div class="lby">👩‍🏫 with ${esc(c.byName)}</div>` : ''}
+      <div class="chips" style="margin-top:6px"><span class="chip">${lcEmoji(c.link)} ${esc(lcPlatform(c.link))}</span>${c.subject ? `<span class="chip n">${SUBJ_NAME[c.subject]}</span>` : ''}<span class="chip n">⏱ ${Number(c.mins) || 60} min</span>${c.repeat === 'weekly' ? '<span class="chip n">🔁 Every week</span>' : ''}</div>
       ${c.note ? `<div class="lnote">${esc(c.note)}</div>` : ''}</div></div>
-    <div class="row" style="margin-top:10px"><a class="btn ${state === 'later' ? 'sec' : 'green'} grow" target="_blank" rel="noopener" href="${esc(c.link)}" data-join="${esc(c.id)}">${ICON.play} Join class</a>${state === 'live' ? '' : `<button class="btn sec" data-cal="${esc(c.id)}" aria-label="Add to my calendar">🔔 Remind me</button>`}</div></div>`;
+    ${state === 'live' ? '' : `<div class="lin">⏳ Starts in <span data-lin="${st}">${esc(lcIn(st))}</span></div>`}
+    <div class="row" style="margin-top:10px"><a class="btn ${state === 'later' ? 'sec' : 'green'} grow ljoin" target="_blank" rel="noopener" href="${esc(c.link)}" data-join="${esc(c.id)}">${ICON.play} Join class</a>${state === 'live' ? '' : `<button class="btn sec" data-cal="${esc(c.id)}" aria-label="Add to my calendar">🔔 Remind me</button>`}</div></div>`;
 }
 function bindLive(root, ups) {
+  // "Starts in …" keeps counting while the page is open
+  if ($$('[data-lin]', root).length) { const iv = setInterval(() => $$('[data-lin]', root).forEach(el => { el.textContent = lcIn(Number(el.dataset.lin)); }), 30000); LSN.view.push(() => clearInterval(iv)); }
   $$('[data-cal]', root).forEach(b => b.onclick = () => {
     const u = ups.find(x => x.c.id === b.dataset.cal); if (!u) return;
     modal(`<h3>Get a reminder on your phone</h3><p class="small muted" style="margin-top:0">Add <b>${esc(u.c.title || 'the class')}</b> (${esc(lcWhen(u.st))}) to your phone's calendar. Your phone will then remind you 15 minutes before it starts.</p>
@@ -3482,7 +3740,7 @@ async function sHome() {
   const p = S.profile;
   const pg = sShell('home', APP_NAME, spinner());
   try {
-    const [anns, seen, atts, conf, rems, fresh, live, dis, exam] = await Promise.all([sAnnouncements(), sSeen(), sAttempts(), sConf(), sReminders(true), getD('students/' + S.sid).catch(() => null), sLive(true).catch(() => []), sDismissed(true).catch(() => []), sExam(true).catch(() => null)]);
+    const [anns, seen, atts, conf, rems, fresh, live, dis, exam, moodDoc] = await Promise.all([sAnnouncements(), sSeen(), sAttempts(), sConf(), sReminders(true), getD('students/' + S.sid).catch(() => null), sLive(true).catch(() => []), sDismissed(true).catch(() => []), sExam(true).catch(() => null), sMood().catch(() => null)]);
     if (fresh) { if (JSON.stringify(subjectsOf(fresh)) !== JSON.stringify(mySubjects())) { SC.tests = undefined; SC.res = undefined; } S.profile = fresh; }
     const [tests, res, banners, courses, purch, attM] = await Promise.all([sTests(), sRes().catch(() => []), sBanners(true).catch(() => []), sCourseList(true).catch(() => []), sPurchases(true).catch(() => []), sAttMonth(monthKey(new Date())).catch(() => [])]);
     const ups = upcomingLive(live).filter(x => !isDismissed(`l:${x.c.id}:${x.st}`));
@@ -3496,7 +3754,9 @@ async function sHome() {
     const g = myGrade();
     const ex = examFor(g, exam); const [greet, gem] = greetingFor(); const nCh = mySubjects().reduce((n, sj) => n + chaptersOf(g, sj).length, 0);
     const todo = activeReminders(rems, tests, atts);
-    const rated = Object.entries(conf).filter(([k]) => k.startsWith(g + '_')).map(([, v]) => v.s);
+    const rated = Object.entries(conf).filter(([k, v]) => k.startsWith(g + '_') && prepStars(v) > 0).map(([, v]) => v.s);
+    const ticks = Object.entries(conf).filter(([k]) => k.startsWith(g + '_')).reduce((n, [, v]) => n + prepCount(v), 0);
+    const mood = moodOf(moodDoc && moodDoc.m);
     const avg = rated.length ? rated.reduce((a, b) => a + b, 0) / rated.length : 0;
     const doneTids = new Set(atts.map(a => a.tid));
     const prog = inProgressList();
@@ -3504,7 +3764,8 @@ async function sHome() {
     const chatKey = 'c:' + Math.max((S.thread && S.thread.aAt) || 0, ...(S.tthreads || []).map(x => x.tAt || 0));
     pg.innerHTML = `<div class="hero v9"><div class="avatar lg">${faceHtml(S.profile.gender, S.photo)}</div><div class="grow">
         <div class="greet" id="greet">${esc(greet)} ${gem}</div><h2 style="color:#fff;margin:0">${esc(firstName(p.name) || S.sid)}</h2>
-        <div style="font-size:.85rem;opacity:.85">Class ${myGrade()}${mySubjects().join() !== 'maths' ? ' · ' + mySubjects().map(k => SUBJ_NAME[k]).join(' & ') : ''}${p.school ? ' · ' + esc(p.school) : ''}</div></div>${smileySvg()}</div>
+        <div style="font-size:.85rem;opacity:.85">Class ${myGrade()}${mySubjects().join() !== 'maths' ? ' · ' + mySubjects().map(k => SUBJ_NAME[k]).join(' & ') : ''}${p.school ? ' · ' + esc(p.school) : ''}</div></div><button class="moodbtn" id="moodbtn" aria-label="How do you feel? Tap to change">${smileySvg(mood[0])}<span class="moodtag" id="moodtag">${moodDoc && moodDoc.m ? esc(mood[2]) : 'My mood'} ▾</span></button></div>
+      <div id="moodline">${moodLineHtml(moodDoc)}</div>
       ${ex ? countdownHtml(ex, `<button class="cset" id="exset">${ex.mine ? '✏️ My date' : '✏️ Change'}</button>`) : `<button class="card row" id="exset" style="width:100%;text-align:left;cursor:pointer;border-color:#c7d2fe;background:var(--sblue)"><div style="font-size:1.5rem">📆</div><div class="grow"><b>Exam countdown</b><div class="small muted">Set your exam date and see how many days are left, right here.</div></div><span class="btn sm">Set</span></button>`}
       ${bannersHtml(banners)}
       <div id="homechat" data-card class="card row ${chatUnread() && !isDismissed(chatKey) ? '' : 'hidden'}" style="cursor:pointer;border-color:#c9cdf6;background:var(--sblue)">${xBtn(chatKey)}<div style="font-size:1.5rem">💬</div><div class="grow"><b>New message from your teacher</b><div class="small muted">Tap to open Chat</div></div><span class="muted">›</span></div>
@@ -3516,7 +3777,7 @@ async function sHome() {
       ${prog.length ? `<div class="sectiontitle">Continue</div>${prog.map(v => `<div class="card row" style="cursor:pointer" data-resume="${esc(v.tid)}" data-n="${esc(v.n || 1)}">
         <div class="grow"><b>${esc(v.title || v.tid)}</b><div class="small muted">${v.practice ? 'Practice mock · ' : ''}In progress · saved on this phone</div></div><span class="btn sm">Resume</span></div>`).join('')}` : ''}
       ${marked.length ? `<div id="marks" data-sec>${marked.map(a => `<div class="card row" data-card style="cursor:pointer;border-color:#bfe6cf;background:#eefaf3" data-marks="${esc(a.id)}">${xBtn(`m:${a.id}:${a.gradedAt}`)}<div style="font-size:1.5rem">✅</div>
-        <div class="grow"><b>Final marks are ready</b><div class="small">${esc(teacherWord())} has checked your written answers for <b>${esc(a.title)}</b>.</div></div><span class="btn sm green">See</span></div>`).join('')}</div>` : ''}
+        <div class="grow"><b>Final marks are ready</b><div class="small">${esc(a.markedBy || teacherWord())} has checked your written answers for <b>${esc(a.title)}</b>.</div></div><span class="btn sm green">See</span></div>`).join('')}</div>` : ''}
       <div class="sectiontitle">Announcements</div>
       <div id="anns">${anns.length ? anns.map(a => annHtml(a, !seen.includes(a.id))).join('') : '<div class="card empty">No announcements yet.</div>'}</div>
       ${homeCoursesHtml(courses)}
@@ -3524,7 +3785,7 @@ async function sHome() {
       <div class="sectiontitle">🚀 Your progress</div>
       <div class="kpis fun"><button class="kpi c1" data-go="tests"><span class="em">📝</span><b>${tests.filter(t => doneTids.has(t.id)).length}/${tests.length}</b><span>tests attempted</span></button>
       <button class="kpi c2" data-go2="att"><span class="em">📅</span><b>${att.marked ? att.pct + '%' : '–'}</b><span>${att.marked ? `attendance this month · ${att.p + att.l}/${att.marked} days` : 'My attendance'}</span></button>
-      <button class="kpi c3" data-go="rev"><span class="em">⭐</span><b>${rated.length ? avg.toFixed(1) + ' ★' : '☆'}</b><span>${rated.length ? `confidence · ${rated.length}${nCh ? '/' + nCh : ''} chapters rated` : 'Rate your confidence'}</span></button>
+      <button class="kpi c3" data-go="rev"><span class="em">⭐</span><b>${rated.length ? avg.toFixed(1) + ' ★' : '☆'}</b><span>${rated.length ? `preparation · ${rated.length}${nCh ? '/' + nCh : ''} chapters rated` : 'Check your preparation'}${ticks ? ` · ${ticks} ✅` : ''}</span></button>
       <button class="kpi c4" data-go="rev"><span class="em">📐</span><b>Revise</b><span>Formulas, summaries, notes & PDFs</span></button>
       <button class="kpi c6" data-go2="maps"><span class="em">🧠</span><b>Mind maps</b><span>One picture per chapter</span></button>
       <button class="kpi c5" data-go="guide"><span class="em">📘</span><b>Guide</b><span>Exam guide & marks plan</span></button>
@@ -3534,6 +3795,8 @@ async function sHome() {
     fillImages(pg);
     $('#homechat').onclick = () => sNav('chat');
     $('#exset').onclick = () => examDateForm(ex, exam, () => sHome());
+    $('#moodbtn').onclick = () => moodPicker(moodDoc, () => sHome());
+    if ($('#moodbr')) $('#moodbr').onclick = () => sBreathe(() => sHome());
     $$('[data-go]', pg).forEach(b => b.onclick = () => sNav(b.dataset.go));
     $$('[data-go2]', pg).forEach(b => b.onclick = () => ({ att: () => sAttendance(), prem: () => sPremium(() => sHome()), maps: () => sMindMaps(() => sHome()), breathe: () => sBreathe(() => sHome()) })[b.dataset.go2]());
     $$('[data-resume]', pg).forEach(b => b.onclick = () => resumeSaved(b.dataset.resume, Number(b.dataset.n) || 1));
@@ -3582,6 +3845,25 @@ function homeVideoCard(v) {
   const p = ytParse(v.link);
   return `<button class="vcardh" data-hv="${esc(v.chapter)}"><div class="th">${p && p.id ? `<img src="https://i.ytimg.com/vi/${esc(p.id)}/mqdefault.jpg" alt="" loading="lazy">` : ''}<div class="pl"><span>${ICON.play}</span></div></div>
     <div class="tx"><div class="tiny muted">${esc(chFull(v.chapter))} · ${esc(chName(myGrade(), v.chapter))}</div><b>${esc(v.title || 'Chapter video')}</b></div></button>`;
+}
+// ---------- v10: my mood. The face on Home shows it; saved in students/{sid}/private/mood {m, at} (only the student and the admin can read it) ----------
+const sMood = f => sLoad('mood', async () => (await getD(`students/${S.sid}/private/mood`).catch(() => null)) || null, f);
+function moodLineHtml(md) {
+  if (!md || !md.m || (md.at || 0) < now() - 18 * 3600e3) return '';          // a mood is for today: it fades after 18 hours
+  const m = moodOf(md.m);
+  return `<div class="moodline ${m[4] ? 'low' : ''}"><span class="me">${m[1]}</span><span class="grow">${esc(m[3])}</span>${m[4] ? '<button class="btn sm" id="moodbr">🧘 Breathe</button>' : ''}</div>`;
+}
+function moodPicker(md, done) {
+  modal(`<h3 class="center">How do you feel right now?</h3><p class="small muted center" style="margin-top:0">Tap a face. Your face on Home changes with your mood.</p>
+    <div class="moodgrid">${MOODS.map(m => `<button data-mood="${m[0]}" class="${md && md.m === m[0] ? 'on' : ''}">${smileySvg(m[0])}<span>${esc(m[2])}</span></button>`).join('')}</div>
+    <button class="btn ghost block" data-c>Close</button>`, (m, close) => {
+    m.querySelector('[data-c]').onclick = close;
+    $$('[data-mood]', m).forEach(b => b.onclick = () => busy(b, async () => {
+      const v = { m: b.dataset.mood, at: now() };
+      try { await setDoc(D(`students/${S.sid}/private/mood`), v); } catch (e) { console.warn('mood', e && e.code); }
+      SC.mood = v; close(); toast(`${moodOf(v.m)[1]} ${moodOf(v.m)[2]}`); done();
+    }));
+  });
 }
 // ---------- v9: exam countdown (the student's own date wins over the class date the admin set) ----------
 const sExam = f => sLoad('exam', async () => (await getD(`students/${S.sid}/private/exam`).catch(() => null)) || null, f);
@@ -3729,13 +4011,29 @@ async function lockedTestHtml(pg, t) {
     ${courses.map(courseCardHtml).join('') || '<div class="card empty small">Ask your teacher about this test.</div>'}`;
   fillImages(pg); $$('[data-course]', pg).forEach(b => b.onclick = () => sCourse(b.dataset.course, () => openTestIntro(t.id)));
 }
+// v11: a paper printed in named sections (e.g. CBSE Science 2026: Biology / Chemistry / Physics) carries t.secs = [{t: title, n: questions}]
+function testSecs(t) { const s = (t.secs || []).filter(x => x && x.t && Number(x.n) > 0); return s.length ? s : null; }
+function palSecHtml(t, items, k) {
+  const ss = testSecs(t);
+  if (ss) { let at = 0; for (const s of ss) { if (k === at) return `<div class="palsec">${esc(s.t)}</div>`; at += Number(s.n); } return ''; }
+  return k === 0 || items[k - 1].type !== items[k].type ? `<div class="palsec">Section ${TYPE_SECTION[items[k].type] || ''} · ${TYPE_NAME[items[k].type]}</div>` : '';
+}
+// does the paper have internal choice ("OR") questions? (a heading "OR" in a question, or "OR" in a case-study part)
+const hasChoice = t => (t.items || []).some(i => (i.stem || []).some(b => b.t === 'h' && /^OR$/i.test(String(b.x).trim())) || (i.parts || []).some(p => /\*\*OR\*\*/.test(p.x || '')));
 // the "General instructions" of a board paper, worked out from the test's own sections
 function boardInstructionsHtml(t) {
   const tc = {}; (t.items || []).forEach(i => { tc[i.type] = tc[i.type] || { n: 0, m: i.marks }; tc[i.type].n++; });
   const secs = TYPES.filter(k => tc[k]);
+  const ss = testSecs(t); let at = 0;
+  const choice = hasChoice(t) ? '<li>There is no overall choice, but some questions have an internal choice (<b>OR</b>). Answer <b>only one</b> of the alternatives in such questions.</li>' : '';
+  if (ss) return `<div class="card boardins"><h3>General instructions</h3><ol class="small" style="margin:0;padding-left:20px;color:var(--ink2)">
+    <li>This question paper has <b>${ss.length} sections</b>. All questions are compulsory.</li>
+    ${ss.map(s => { const its = (t.items || []).slice(at, at + Number(s.n)); const a = at + 1; at += Number(s.n); const m = its.reduce((x, i) => x + Number(i.marks || 0), 0);
+      return `<li><b>${esc(s.t)}</b>: questions ${a}–${at} (${m} marks).</li>`; }).join('')}
+    ${choice}<li>Total: <b>${t.count} questions, ${t.totalMarks} marks</b>${t.timer ? `, ${t.timer >= 60 ? fmtNum(t.timer / 60) + ' hours' : t.timer + ' minutes'}` : ''}.</li></ol></div>`;
   return `<div class="card boardins"><h3>General instructions</h3><ol class="small" style="margin:0;padding-left:20px;color:var(--ink2)">
     <li>This question paper has <b>${secs.length} sections</b>: ${andList(secs.map(k => 'Section ' + TYPE_SECTION[k]))}. All questions are compulsory.</li>
-    ${secs.map(k => `<li><b>Section ${TYPE_SECTION[k]}</b> has ${tc[k].n} ${k === 'MCQ' ? 'multiple-choice' : TYPE_NAME[k].toLowerCase()} question${tc[k].n === 1 ? '' : 's'}${k === 'MCQ' ? ' (some may be Assertion–Reason)' : ''} of ${fmtNum(tc[k].m)} mark${tc[k].m === 1 ? '' : 's'} each.</li>`).join('')}
+    ${secs.map(k => `<li><b>Section ${TYPE_SECTION[k]}</b> has ${tc[k].n} ${k === 'MCQ' ? 'multiple-choice' : TYPE_NAME[k].toLowerCase()} question${tc[k].n === 1 ? '' : 's'}${k === 'MCQ' ? ' (some may be Assertion–Reason)' : ''} of ${fmtNum(tc[k].m)} mark${tc[k].m === 1 ? '' : 's'} each.</li>`).join('')}${choice}
     <li>Total: <b>${t.count} questions, ${t.totalMarks} marks</b>${t.timer ? `, ${t.timer >= 60 ? fmtNum(t.timer / 60) + ' hours' : t.timer + ' minutes'}` : ''}.</li></ol></div>`;
 }
 
@@ -3807,7 +4105,7 @@ function runTest(t, n, mode = {}) {
     const c = counts();
     modal(`<h3>All questions</h3>
       <div class="legend"><span><i style="background:var(--green)"></i>Answered ${c.ans}</span><span><i style="background:#fde3d6"></i>Not answered ${c.skip}</span><span><i style="background:var(--purple)"></i>For review ${c.rev}</span><span><i style="background:#eceef4"></i>Not seen ${c.nv}</span></div>
-      <div class="palette">${items.map((it, k) => `${t.board && (k === 0 || items[k - 1].type !== it.type) ? `<div class="palsec">Section ${TYPE_SECTION[it.type] || ''} · ${TYPE_NAME[it.type]}</div>` : ''}<button class="pal ${status(k)} ${k === st.cur ? 'cur' : ''}" data-j="${k}">${k + 1}</button>`).join('')}</div>
+      <div class="palette">${items.map((it, k) => `${t.board ? palSecHtml(t, items, k) : ''}<button class="pal ${status(k)} ${k === st.cur ? 'cur' : ''}" data-j="${k}">${k + 1}</button>`).join('')}</div>
       <div class="sp"></div><button class="btn green block" id="psub">Submit test</button>`,
       (m, close) => {
         $$('[data-j]', m).forEach(b => b.onclick = () => { st.cur = Number(b.dataset.j); save(); close(); render(); });
@@ -3910,11 +4208,16 @@ async function showResult(att, test, opts = {}) {
   const waText = encodeURIComponent(`Hello ${teacherWord()}, this is ${S.profile.name || S.sid} (ID: ${S.sid}, Class ${myGrade()}). My working for "${att.title}" (attempt ${att.n}) is attached.`);
   const waBtn = wa ? `<a class="btn wa block" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${waText}">${ICON.wa} Send my working on WhatsApp</a>` : `<p class="small" style="margin:0">Ask ${esc(teacherWord())} for the WhatsApp number.</p>`;
   const waiting = sc.writtenCount && sc.pending;
+  // v10: the name of whoever marks this test: the teacher who marked it, else the teacher assigned to it, else the admin
+  const mkT = await myTeacherFor(att.tid, t ? tSubj(t) : '', 'mark').catch(() => null);
+  const marker = att.markedBy || (mkT && mkT.name) || teacherWord();
+  const hasMarks = sc.writtenCount && Object.keys(att.grades || {}).length > 0;
   pg.innerHTML = `${waiting ? `<div class="card marknote"><b>⏳ This is your MCQ score only</b>
-      <p class="small" style="margin:4px 0 10px">Your final marks will be updated once ${esc(teacherWord())} checks your written answers. Send clear photos of your working to ${esc(teacherWord())} on WhatsApp.</p>${waBtn}</div>` : ''}
+      <p class="small" style="margin:4px 0 10px">Your final marks will be updated once <b id="marker">${esc(marker)}</b> checks your written answers. Send clear photos of your working to ${esc(teacherWord())} on WhatsApp.</p>${waBtn}</div>` : ''}
+    ${!waiting && hasMarks ? `<div class="card row markedby" id="markedby"><div style="font-size:1.4rem">✍️</div><div class="grow small">Your written answers were checked by <b>${esc(att.markedBy || teacherWord())}</b>${att.gradedAt ? ' on ' + esc(fmtDate(att.gradedAt)) : ''}.</div></div>` : ''}
     <div class="scorehero">
       <div><div class="sv">${fmtNum(sc.mcq)}/${sc.mcqMax}</div><div class="sl">MCQ score (${sc.correct} right, ${sc.wrong} wrong, ${sc.blank} blank)</div></div>
-      ${sc.writtenCount ? `<div><div class="sv">${sc.pending ? '⏳' : fmtNum(sc.wr) + '/' + sc.wrMax}</div><div class="sl">${sc.pending ? `Written: ${sc.pending} awaiting ${esc(teacherWord())}'s marks` : 'Written questions'}</div></div>` : ''}
+      ${sc.writtenCount ? `<div><div class="sv">${sc.pending ? '⏳' : fmtNum(sc.wr) + '/' + sc.wrMax}</div><div class="sl">${sc.pending ? `Written: ${sc.pending} awaiting ${esc(marker)}'s marks` : 'Written questions'}</div></div>` : ''}
       ${!sc.pending ? `<div><div class="sv">${fmtNum(sc.total)}/${sc.max}</div><div class="sl">Total · ${pct(sc.total, sc.max)}%</div></div>` : ''}
       <div><div class="sv" style="font-size:1.2rem">${fmtDur(att.timeTaken || 0)}</div><div class="sl">Time taken${att.autoSubmitted ? ' (auto-submitted)' : ''}</div></div></div>
     ${open ? '' : `<div class="card" style="margin-top:12px;background:var(--syellow);border-color:#f3e3a1"><h3>🔒 Solutions are locked</h3><p class="small" style="margin:0">${esc(teacherWord())} will open the correct answers and detailed solutions after checking your work. Come back to this page later.</p><div id="askbox">${askSolHtml(att.tid)}</div></div>`}
@@ -3942,7 +4245,7 @@ async function showResult(att, test, opts = {}) {
       ${ai.type !== 'MCQ' ? `<div class="mine"><span class="muted small">Your final answer:</span><br>${resp && resp.t ? esc(resp.t) : '<i class="muted">(blank)</i>'}</div>
         ${open && s.finalAnswer ? `<div class="ansbox">${inlineRich(s.finalAnswer)}</div>` : ''}` : ''}
       ${open && sol.length ? `<details class="sol"><summary>Show full solution ▾</summary><div class="solbody qtext">${renderBlocks(sol)}</div></details>` : ''}
-      ${it ? `<button class="btn ghost sm askq" data-askq="${esc(ai.qid)}" data-qn="${idx + 1}">${ICON.chat} Ask ${esc(teacherWord())} about Q${idx + 1}</button>` : ''}</div>`;
+      ${it ? `<button class="btn ghost sm askq" data-askq="${esc(ai.qid)}" data-qn="${idx + 1}">${ICON.chat} Ask ${ASK_WORD} about Q${idx + 1}</button>` : ''}</div>`;
   });
   const box = $('#rqs'); box.innerHTML = rows.join('');
   fillImages(box);
@@ -3954,23 +4257,27 @@ async function showResult(att, test, opts = {}) {
   bindAskSol(att.tid, att.title);
   $$('[data-askq]', box).forEach(b => b.onclick = () => {
     const qid = b.dataset.askq, it = itemById[qid], resp = (att.responses || {})[qid];
-    askAboutQuestion({ src: 'test', tid: att.tid, title: att.title, aid: att.id, qid, qn: Number(b.dataset.qn), item: it,
+    askAboutQuestion({ src: 'test', tid: att.tid, title: att.title, aid: att.id, qid, qn: Number(b.dataset.qn), item: it, subj: t ? tSubj(t) : (it ? subjOf(it.chapter) : ''),
       order: it && it.type === 'MCQ' && it.options ? optOrder(it, S.sid, att.tid) : null, resp }, b);
   });
   if (opts.justSubmitted && waiting) {
     modal(`<div class="center" style="font-size:2.2rem">✅</div><h3 class="center" style="margin-top:4px">Test submitted</h3>
       <p class="center" style="margin:4px 0"><b>Your MCQ marks: ${fmtNum(sc.mcq)}/${sc.mcqMax}</b></p>
-      <p class="small center">Your <b>final marks</b> will be updated once ${esc(teacherWord())} checks your written answers. Please send clear photos of your working to ${esc(teacherWord())} on WhatsApp.</p>
+      <p class="small center">Your <b>final marks</b> will be updated once ${esc(marker)} checks your written answers. Please send clear photos of your working to ${esc(teacherWord())} on WhatsApp.</p>
       ${waBtn}<div class="sp"></div><button class="btn ghost block" data-c>OK</button>`, (m, close) => { m.querySelector('[data-c]').onclick = close; });
   }
 }
-// "Ask Sir about this question" -> the question goes to the teacher in Chat
-function askAboutQuestion(ctx, btn) {
+// "Ask Sir about this question" -> the question goes to the assigned teacher's chat (v10), or to the admin when there is none
+const ASK_WORD = 'Sir';          // the button always says "Ask Sir" (her request); the pop-up names who gets it
+async function askAboutQuestion(ctx, btn) {
   const it = ctx.item;
-  modal(`<h3>Ask ${esc(teacherWord())} about Q${ctx.qn}</h3><p class="small muted" style="margin-top:0">${esc(ctx.title)}</p>
+  // (when chat is only for course buyers and this student has no such course, the doubt takes the admin's route, which explains that)
+  const tch = chatPaidLocked() ? null : await myTeacherFor(ctx.tid, ctx.subj || (it ? subjOf(it.chapter) : ''), 'chat').catch(() => null);
+  const who = tch ? tch.name || 'your teacher' : teacherWord();
+  modal(`<h3>Ask ${ASK_WORD} about Q${ctx.qn}</h3><p class="small muted" style="margin-top:0">${esc(ctx.title)}</p>
     ${it ? `<div class="qtext" style="max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px">${questionHtml(it, { order: ctx.order, chosen: ctx.resp && ctx.resp.o, locked: true })}</div>` : ''}
     <label class="field"><span>Your doubt (optional)</span><textarea class="input" id="aqt" maxlength="800" style="min-height:70px" placeholder="e.g. I don't understand how to find the common difference."></textarea></label>
-    <p class="tiny muted" style="margin:-4px 0 10px">${esc(teacherWord())} gets this question in Messages and replies in your Chat.</p>
+    <div class="askto" id="askto">${tch ? `<span class="avatar sm">${faceHtml(tch.gender, tch.photo)}</span>` : '<span style="font-size:1.2rem">🧑‍🏫</span>'}<span class="grow">This doubt goes to <b>${esc(who)}</b>${tch ? ', your teacher' : ''}. The reply comes in your Chat.</span></div>
     <div class="row" style="justify-content:flex-end"><button class="btn sec" data-c>Cancel</button><button class="btn" id="aqs">${ICON.send} Send</button></div>`, (m, close) => {
     fillImages(m);
     m.querySelector('[data-c]').onclick = close;
@@ -3979,12 +4286,16 @@ function askAboutQuestion(ctx, btn) {
       const strip = x => String(x || '').replace(/\*\*|\*|\$/g, '');
       const opts = it && it.type === 'MCQ' && it.options ? '\n' + (ctx.order || it.options.map((_, i) => i)).map((oi, k) => `(${'abcd'[k]}) ${strip(it.options[oi])}`).join('   ') : '';
       const qx = it ? (plainText(it.stem || [], 400) + opts).slice(0, 600) : '';
-      try {
-        await sendStudentMsg(doubt, { kind: 'qref', tid: ctx.tid, title: ctx.title, qid: ctx.qid, qn: ctx.qn, qx, aid: ctx.aid, src: ctx.src, last: `❓ Q${ctx.qn} · ${ctx.title}: ${doubt}` });
-      } catch (e) { if (e && e.code === 'permission-denied') { close(); return toast(chatPaidLocked() ? `Doubts to ${teacherWord()} come with a course. See ⭐ Courses on Home.` : `Sending questions isn't switched on yet. Please tell ${teacherWord()}.`, 4500); } throw e; }
+      const msg = { kind: 'qref', tid: ctx.tid, title: ctx.title, qid: ctx.qid, qn: ctx.qn, qx, aid: ctx.aid, src: ctx.src, last: `❓ Q${ctx.qn} · ${ctx.title}: ${doubt}` };
+      let sentTo = '';
+      if (tch) { try { await sendTeacherMsg(tch, doubt, msg); sentTo = who; lsSet(chatWithKey(), `${tch.id}_${S.sid}`); } catch (e) { console.warn('teacher doubt', e && e.code); } }   // not possible (old rules, chat closed) -> the admin gets it
+      if (!sentTo) {
+        try { await sendStudentMsg(doubt, msg); sentTo = teacherWord(); lsDel(chatWithKey()); }
+        catch (e) { if (e && e.code === 'permission-denied') { close(); return toast(chatPaidLocked() ? `Doubts to ${teacherWord()} come with a course. See ⭐ Courses on Home.` : `Sending questions isn't switched on yet. Please tell ${teacherWord()}.`, 4500); } throw e; }
+      }
       close();
-      toast(`Sent to ${teacherWord()} ✓ The reply will come in Chat.`, 3500);
-      if (btn) { btn.outerHTML = `<div class="small" style="margin-top:10px;color:var(--green);font-weight:600">✓ Sent to ${esc(teacherWord())}. Check Chat for the reply.</div>`; }
+      toast(`Sent to ${sentTo} ✓ The reply will come in Chat.`, 3500);
+      if (btn) { btn.outerHTML = `<div class="small asksent" style="margin-top:10px;color:var(--green);font-weight:600">✓ Sent to ${esc(sentTo)}. Check Chat for the reply.</div>`; }
     });
   });
 }
@@ -4119,7 +4430,7 @@ function practiceReviewHtml(rec, itemById, keyItems, sid, askable) {
     return `<div class="rq ${cls}"><div class="hd"><b>Q${idx + 1}</b><span class="chip n">${chTag(it.chapter)}</span>${badge}</div>
       ${questionHtml(it, { order, chosen: r && r.o, reveal: !!k, answer: k && k.answer, locked: !k })}
       ${sol.length ? `<details class="sol" ${cls.includes('wrong') ? 'open' : ''}><summary>Show full solution ▾</summary><div class="solbody qtext">${renderBlocks(sol)}</div></details>` : ''}
-      ${askable ? `<button class="btn ghost sm askq" data-askq="${esc(qid)}" data-qn="${idx + 1}">${ICON.chat} Ask ${esc(teacherWord())} about Q${idx + 1}</button>` : ''}</div>`;
+      ${askable ? `<button class="btn ghost sm askq" data-askq="${esc(qid)}" data-qn="${idx + 1}">${ICON.chat} Ask ${ASK_WORD} about Q${idx + 1}</button>` : ''}</div>`;
   }).join('');
 }
 async function showPracticeResult(rec, items, keyItems) {
@@ -4194,8 +4505,10 @@ function chatTabsHtml() {
   if (!th.length) return '';
   const cur = lsGet(chatWithKey()) || '';
   const sirNew = S.thread && (S.thread.aAt || 0) > (S.thread.sRead || 0);
-  return `<div class="tchips" id="tchips"><button class="${cur ? '' : 'on'} ${sirNew ? 'dot' : ''}" data-cw="">🧑‍🏫 ${esc(teacherWord())}</button>${th.map(t => `<button class="${cur === t.id ? 'on' : ''} ${(t.tAt || 0) > (t.sRead || 0) ? 'dot' : ''}" data-cw="${esc(t.id)}">👩‍🏫 ${esc(t.tname || 'Teacher')}</button>`).join('')}</div>`;
+  return `<div class="tchips" id="tchips"><button class="${cur ? '' : 'on'} ${sirNew ? 'dot' : ''}" data-cw="">🧑‍🏫 ${esc(teacherWord())}</button>${th.map(t => `<button class="${cur === t.id ? 'on' : ''} ${(t.tAt || 0) > (t.sRead || 0) ? 'dot' : ''}" data-cw="${esc(t.id)}">${tabFace(t)} ${esc(t.tname || 'Teacher')}</button>`).join('')}</div>`;
 }
+// v10: the teacher's photo on their chat tab (from their card), else the emoji
+function tabFace(t) { const c = (SC.tcards || []).find(x => x.id === t.tid); return c && c.photo ? `<span class="avatar tabph">${faceHtml(c.gender, c.photo)}</span>` : '👩‍🏫'; }
 function bindChatTabs() { $$('[data-cw]').forEach(b => b.onclick = () => { lsSet(chatWithKey(), b.dataset.cw); sChat(); }); }
 function chatPaidLocked() { return S.settings && S.settings.chatPaid === true && !(Number(S.profile.chatUntil || 0) > now()); }
 async function sChat() {
@@ -4223,7 +4536,7 @@ async function sChat() {
   const paint = () => {
     box.innerHTML = (locked ? `<div class="card lockcard center" style="margin-top:6px"><div style="font-size:2rem">💬</div><b>Doubt chat with ${esc(teacherWord())} is part of our courses</b><p class="small muted" style="margin:6px 0 0">Buy a course that includes chat to send your doubts here. You can still tap 🔓 to ask for the solutions of a test.</p></div>` : '')
       + (msgs.length ? bubblesHtml(msgs, 's', reqCard, qrefCard, pick)
-      : locked ? '' : `<div class="card empty" style="margin-top:20px">Say hello! 👋<br><span class="small">Ask a doubt here, tap 🔓 to ask for the solutions of a test, or open a test result and tap “Ask ${esc(teacherWord())} about Q…” under any question.</span></div>`);
+      : locked ? '' : `<div class="card empty" style="margin-top:20px">Say hello! 👋<br><span class="small">Ask a doubt here, tap 🔓 to ask for the solutions of a test, or open a test result and tap “Ask ${ASK_WORD} about Q…” under any question.</span></div>`);
   };
   // deleting my own messages: only while the teacher allows it (students/{sid}.chatDelete)
   const addDeleteButton = () => {
@@ -4289,7 +4602,8 @@ async function sTeacherChat(th) {
   const box = $('#msgs'); let marked = 0;
   listen('view', query(C(`tchats/${th.id}/messages`), orderBy('at', 'desc'), limit(150)), snap => {
     const msgs = snapDocs(snap).reverse().map(m => ({ ...m, from: m.from === 't' ? 'a' : 's' }));
-    box.innerHTML = msgs.length ? bubblesHtml(msgs, 's') : '<div class="card empty" style="margin-top:20px">No messages yet.</div>';
+    const qrefCard = m => `❓ <b>Doubt on Q${esc(m.qn || '')}</b> · ${esc(m.title || '')}${m.qx ? `<div class="qx">${esc(m.qx)}</div>` : ''}<div class="dq">${esc(m.text)}</div>`;
+    box.innerHTML = msgs.length ? bubblesHtml(msgs, 's', null, qrefCard) : '<div class="card empty" style="margin-top:20px">No messages yet.</div>';
     window.scrollTo(0, document.body.scrollHeight);
     const t = (S.tthreads || []).find(x => x.id === th.id) || th;
     if ((t.tAt || 0) > (t.sRead || 0) && t.tAt !== marked) { marked = t.tAt; updateDoc(D('tchats/' + th.id), { sRead: now() }).catch(e => console.warn(e)); }
@@ -4317,8 +4631,9 @@ async function sRevise() {
     const used = [...Object.keys(rev).map(Number), ...res.map(r => Number(r.chapter))].filter(n => subjOf(n) === sj);
     const nums = chaptersOf(g, sj).length ? chapterNums(g, used, sj) : [...new Set(used)].sort((a, b) => a - b);
     if (!nums.length) { pg.innerHTML = `${subjBarHtml()}<div class="card empty">Your teacher hasn't added${subjWord()} revision notes for Class ${g} yet.</div>`; bindSubjBar(pg, () => sRevise()); return; }
-    const rated = nums.map(n => conf[confKey(g, n)]).filter(Boolean);
+    const rated = nums.map(n => conf[confKey(g, n)]).filter(c => prepStars(c) > 0);
     const avg = rated.length ? rated.reduce((a, c) => a + c.s, 0) / rated.length : 0;
+    const items = prepItems(), tickN = nums.reduce((a, n) => a + prepCount(conf[confKey(g, n)]), 0), tickMax = nums.length * items.length;
     const files = sFiles(res), vids = sVideos(res);
     const rowHtml = n => {
       const r = rev[n]; const nr = files.filter(x => Number(x.chapter) === n).length; const nv = vids.filter(x => Number(x.chapter) === n).length; const c = conf[confKey(g, n)];
@@ -4327,11 +4642,12 @@ async function sRevise() {
         r && (r.maps || []).length ? '🧠 Mind map' : '', nd ? `${nd} diagram${nd > 1 ? 's' : ''}` : '', nr ? `${nr} file${nr > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
       return `<div class="li" data-ch="${n}"><div class="grow"><div class="t">${chNo(n)}. ${esc(chName(g, n))}${partTag(g, n)}</div><div class="small muted">${info || (nv ? 'Video' : 'Nothing added yet')}</div></div>
         ${nv ? `<button class="vbtn" data-vch="${n}" aria-label="Watch the video for chapter ${chNo(n)}">${ICON.play}<span>Video</span></button>` : ''}
-        <div class="right">${c ? starsHtml(c.s, 'sm') : '<span class="tiny muted">Not rated</span>'}</div><span class="muted">›</span></div>`;
+        <div class="right">${prepStars(c) ? starsHtml(c.s, 'sm') : '<span class="tiny muted">Not rated</span>'}<div class="tiny pcount ${prepCount(c) === items.length ? 'all' : ''}">${prepCount(c) ? `✅ ${prepCount(c)}/${items.length}` : ''}</div></div><span class="muted">›</span></div>`;
     };
     // chapters stay in the order of the book (1, 2, 3 …); the tag on each row shows its part
     const nMaps = Object.values(rev).filter(r => r && (r.maps || []).length && subjOf(r.chapter) === sj).length;
-    pg.innerHTML = `${subjBarHtml()}${nMaps ? `<button class="card row prembar" id="mapsgo" style="border-color:#ddd6fe;background:#f5f3ff"><div style="font-size:1.4rem">🧠</div><div class="grow"><b>Mind maps</b><div class="small muted">${nMaps} chapter${nMaps === 1 ? '' : 's'} with a mind map</div></div><span class="muted">›</span></button>` : ''}<button class="card row prembar" id="premgo"><div style="font-size:1.4rem">⭐</div><div class="grow"><b>Sample papers & premium notes</b><div class="small muted">Board-pattern papers, notes and mind maps from ${esc(teacherWord())}</div></div><span class="muted">›</span></button><div class="card row"><div class="grow"><b>Your confidence</b><div class="small muted">${rated.length ? `${rated.length} of ${nums.length} chapters rated · average ${avg.toFixed(1)} ★` : 'Open a chapter and tap the stars to show how confident you feel.'}</div></div>${rated.length ? starsHtml(avg) : ''}</div>
+    pg.innerHTML = `${subjBarHtml()}${nMaps ? `<button class="card row prembar" id="mapsgo" style="border-color:#ddd6fe;background:#f5f3ff"><div style="font-size:1.4rem">🧠</div><div class="grow"><b>Mind maps</b><div class="small muted">${nMaps} chapter${nMaps === 1 ? '' : 's'} with a mind map</div></div><span class="muted">›</span></button>` : ''}<button class="card row prembar" id="premgo"><div style="font-size:1.4rem">⭐</div><div class="grow"><b>Sample papers & premium notes</b><div class="small muted">Board-pattern papers, notes and mind maps from ${esc(teacherWord())}</div></div><span class="muted">›</span></button><div class="card prepsum" id="prepsum"><div class="row"><div class="grow"><b>✅ Your preparation</b><div class="small muted">${tickN || rated.length ? `${tickN} of ${tickMax} boxes ticked${rated.length ? ` · ${rated.length} of ${nums.length} chapters rated · average ${avg.toFixed(1)} ★` : ''}` : 'Open a chapter, tick what you have done and rate yourself.'}</div></div>${rated.length ? starsHtml(avg) : ''}</div>
+        <div class="bar" style="margin-top:8px"><div style="width:${tickMax ? Math.round(tickN * 100 / tickMax) : 0}%;background:linear-gradient(90deg,#22c55e,#14b8a6)"></div></div></div>
       <div class="card" style="padding:4px 14px">${nums.map(rowHtml).join('')}</div>`;
     bindSubjBar(pg, () => sRevise());
     $('#premgo').onclick = () => sPremium(() => sRevise());
@@ -4352,22 +4668,41 @@ async function sChapter(n, tab, back) {
     tab = tab && segs.some(x => x[0] === tab) ? tab : (segs.find(x => x[2]) || segs[0])[0];
     const ct = tests.find(t => t.kind === 'chapter' && Number(t.chapter) === n);
     const inPool = pool.some(p => p.chapter === n && (p.items || []).length);
-    let cur = (conf[confKey(g, n)] || {}).s || 0;
-    pg.innerHTML = `<div class="card conf"><div class="small" style="font-weight:600">How confident are you in this chapter now?</div>
+    // v10: "Check your preparation" — tick boxes (the admin's list) + "Rate yourself" stars, saved together per chapter
+    const mine0 = conf[confKey(g, n)] || {}; const items = prepItems();
+    let cur = prepStars(mine0); const done = { ...(mine0.done || {}) };
+    const nDone = () => items.filter(i => done[i.id]).length;
+    pg.innerHTML = `<div class="card prep" id="prep"><div class="prephd"><div class="pring" id="pring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="t" cx="22" cy="22" r="18"/><circle class="p" id="pringp" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"/></svg><b id="pringn"></b></div>
+          <div class="grow"><div class="pt">Check your preparation</div><div class="small" id="prepsub"></div></div><div class="pbadge hidden" id="pbadge">🎉 Ready!</div></div>
+        <div class="preplist" id="preplist">${items.map((it, k) => `<button class="pitem" data-prep="${esc(it.id)}" aria-pressed="false" style="--i:${k}"><span class="pbox"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="pe">${esc(it.e || '✅')}</span><span class="pl">${esc(it.label)}</span></button>`).join('')}</div>
+        <div class="preprate"><div class="small" style="font-weight:700">⭐ Rate yourself in this chapter</div>
         <div class="starin" id="stin">${[1, 2, 3, 4, 5].map(i => `<button data-s="${i}" aria-label="${i} star${i > 1 ? 's' : ''}">★</button>`).join('')}</div>
-        <div class="small muted" id="stlab"></div></div>
+        <div class="small muted" id="stlab"></div></div></div>
       <div class="seg">${segs.map(([k, l]) => `<button data-seg="${k}">${l}</button>`).join('')}</div><div id="rc"></div>
       ${ct ? `<div class="sp"></div><button class="btn sec block wrapbtn" id="prac">${ICON.tests} Practise: ${esc(ct.title)}</button>` : ''}
       ${inPool ? `<div class="sp"></div><button class="btn sec block wrapbtn" id="pmock">${ICON.target} Make a practice mock on this chapter</button>` : ''}`;
-    const paint = () => { $$('#stin button').forEach(b => b.classList.toggle('on', Number(b.dataset.s) <= cur)); $('#stlab').textContent = CONF_LABEL[cur]; };
+    const paint = () => {
+      $$('#stin button').forEach(b => b.classList.toggle('on', Number(b.dataset.s) <= cur)); $('#stlab').textContent = CONF_LABEL[cur];
+      $$('[data-prep]', pg).forEach(b => { const on = !!done[b.dataset.prep]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      const k = nDone(), all = items.length > 0 && k === items.length;
+      $('#pringn').textContent = `${k}/${items.length}`; $('#pringp').style.strokeDashoffset = (113.1 * (1 - (items.length ? k / items.length : 0))).toFixed(1);
+      $('#prepsub').textContent = all ? (cur ? 'Everything done. Brilliant work!' : 'Everything ticked. Now rate yourself below.') : k ? `${items.length - k} more to go. Keep going!` : 'Tick each one when you finish it.';
+      $('#prep').classList.toggle('all', all); $('#pbadge').classList.toggle('hidden', !all);
+    };
     paint();
-    $$('#stin button').forEach(b => b.onclick = async () => {
-      cur = Number(b.dataset.s); paint();
+    const savePrep = async (msg) => {
       try {
-        const ratings = { ...(await sConf()), [confKey(g, n)]: { s: cur, at: now() } };
+        const d = {}; items.forEach(i => { if (done[i.id]) d[i.id] = true; });
+        const ratings = { ...(await sConf()), [confKey(g, n)]: { s: cur, at: now(), done: d } };
         await setDoc(D('confidence/' + S.sid), { sid: S.sid, grade: g, ratings, updatedAt: now() });
-        SC.conf = ratings; toast(`Saved: ${CONF_LABEL[cur]}`);
+        SC.conf = ratings; if (msg) toast(msg);
       } catch (e) { toast(errMsg(e), 4000); }
+    };
+    $$('#stin button').forEach(b => b.onclick = async () => { cur = Number(b.dataset.s); paint(); await savePrep(`Saved: ${CONF_LABEL[cur]}`); });
+    $$('[data-prep]', pg).forEach(b => b.onclick = async () => {
+      const id = b.dataset.prep; if (done[id]) delete done[id]; else done[id] = true;
+      paint(); if (done[id]) { b.classList.add('pop'); setTimeout(() => b.classList.remove('pop'), 500); try { navigator.vibrate && navigator.vibrate(20); } catch { } }
+      await savePrep(done[id] ? (nDone() === items.length ? '🎉 All done for this chapter!' : 'Ticked ✓') : '');
     });
     const draw = k => {
       $$('[data-seg]', pg).forEach(b => b.classList.toggle('on', b.dataset.seg === k));
@@ -4510,7 +4845,9 @@ const face = s => faceHtml(s && s.gender, s && AC.photos && AC.photos[s.id]);
 const aStudents = f => aLoad('students', async () => (isT() ? await tStudentsList() : await listC('students')).sort((a, b) => gradeOf(a) - gradeOf(b) || String(a.name || a.id).localeCompare(b.name || b.id)), f);
 const aAtts = f => aLoad('atts', () => isT() ? tAttemptsList() : listC('attempts'), f);
 const aRes = f => aLoad('res', () => listC('resources'), f);
-const aConf = f => aLoad('conf', async () => { const m = {}; if (isT()) return m; try { (await listC('confidence')).forEach(c => m[c.id] = c.ratings || {}); } catch (e) { console.warn(e); } return m; }, f);
+const aConf = f => aLoad('conf', async () => { const m = {};
+  if (isT()) { AC.confOk = true; await Promise.all((await aStudents()).slice(0, 120).map(async st => { try { const c = await getD('confidence/' + st.id); if (c) m[st.id] = c.ratings || {}; } catch (e) { if (e && e.code === 'permission-denied') AC.confOk = false; } })); return m; }
+  try { (await listC('confidence')).forEach(c => m[c.id] = c.ratings || {}); } catch (e) { console.warn(e); } return m; }, f);
 // premium tests keep their questions in testItems/{id}; everything else reads them from the test itself
 async function testItemsOf(t) {
   if (!t) return [];
@@ -4571,6 +4908,13 @@ async function adminStart() {
   // v9: teachers read the announcements of their classes; the rules need `grade` on every class announcement (older ones lack it)
   try { const old = (await listC('announcements')).filter(a => /^g\d+$/.test(a.audience || '') && a.grade == null);
     if (old.length) await commitOps(old.map(a => ['update', 'announcements/' + a.id, { grade: Number(a.audience.slice(1)) }])); } catch (e) { console.warn('announcement grades', e && e.code); }
+  // v10: teacher cards (name + photo, for students) and `grade` on class live classes (teachers read those of their classes)
+  syncTCards().catch(e => console.warn('teacher cards', e && e.code));
+  // attempts made before classes existed (v1) have no `grade`: teachers list attempts by class, so add it once
+  try { const [al, sl] = await Promise.all([aAtts(), aStudents()]); const old = al.filter(x => x.grade == null);
+    if (old.length) { await commitOps(old.map(x => ['update', 'attempts/' + x.id, { grade: gradeOf(sl.find(st => st.id === x.sid)) }])); AC.atts = undefined; } } catch (e) { console.warn('attempt grades', e && e.code); }
+  try { const old = (await listC('liveClasses')).filter(c => /^g\d+$/.test(c.audience || '') && c.grade == null);
+    if (old.length) await commitOps(old.map(c => ['update', 'liveClasses/' + c.id, { grade: Number(c.audience.slice(1)) }])); } catch (e) { console.warn('live class grades', e && e.code); }
   if ((S.settings.schema || 0) < 2) {
     try { await migrateV2(); }
     catch (e) {
@@ -4620,6 +4964,7 @@ function navItems() {
   const P = S.teacher.perms || {};
   return [['dash', 'Dashboard', ICON.home], ['students', 'My students', ICON.users], ...(P.att ? [['attendance', 'Attendance', ICON.users]] : []),
     ...(P.chat ? [['messages', 'Messages', ICON.chat]] : []), ...(P.mark ? [['marking', 'Marking', ICON.pen]] : []), ...(P.res ? [['results', 'Results', ICON.chart]] : []),
+    ...(P.live ? [['live', 'Live classes', ICON.clock]] : []),
     ['anns', 'Announcements', ICON.bell], ['courses', 'Courses', ICON.star],                 // v9: every teacher sees these (read only unless allowed)
     ...(P.vid || P.rev || P.notes ? [['study', 'Study material', ICON.rev]] : []),
     ...(P.test || P.assign ? [['tests', P.test ? 'My tests' : 'Tests', ICON.tests]] : []), ...(P.test ? [['questions', 'Question bank', ICON.q]] : []),
@@ -4854,11 +5199,12 @@ async function aStudentDetail(sid) {
         <div style="padding:10px 0"><button class="btn sec sm" id="give">+ Give a course</button>${purch.length ? ` <span class="tiny muted">· ${purch.length} payment${purch.length === 1 ? '' : 's'}: ${purch.map(p => `${esc(p.ctitle || p.cid)} ${rupees(p.amount)} (${p.status})`).join(', ')}</span>` : ''}</div></div>
         <div class="sectiontitle">👩‍🏫 Teachers who see this student</div><div class="card small">${myTeachers.length ? myTeachers.map(t => `<span class="chip ${t.active && !(t.until && t.until < now()) ? 'g' : 'n'}" style="margin:2px">${esc(t.name)}</span>`).join('') : '<span class="muted">No teacher. Add teachers in Teachers, or tick a teacher in Edit.</span>'}</div>`}
       ${can('att') ? `<div class="sectiontitle">📅 Attendance this month</div><div class="card">${attSummaryHtml(att)}<button class="btn ghost sm" id="attgo" style="margin-top:6px">Open the attendance register ›</button></div>` : ''}
-      ${chRows.length || !T ? `<div class="sectiontitle">Chapter-wise: score (official attempts)${T ? '' : " and the student's own confidence"}</div>
+      ${chRows.length || !T ? `<div class="sectiontitle">Chapter-wise: score (official attempts) and the student's own “Check your preparation”</div>
+      <div class="tiny muted" style="margin:-4px 0 6px">${prepItems().map(i => `${esc(i.e || '✅')} ${esc(i.label)}`).join(' · ')} · ★ = how the student rates themselves</div>
       <div class="card">${chRows.length ? chRows.map(c => { const v = perCh[c]; const cf = conf[confKey(g, c)]; const p = v && v.max ? pct(v.got, v.max) : null;
-        return `<div style="margin:10px 0"><div class="row small"><span class="grow">${chNo(c)}. ${esc(chName(g, c))}${sjTag(subjOf(c))}</span>${cf ? starsHtml(cf.s, 'sm') : T ? '' : '<span class="tiny muted">not rated</span>'}${p != null ? `<b style="min-width:42px;text-align:right">${p}%</b>` : '<span class="tiny muted" style="min-width:42px;text-align:right">no test</span>'}</div>
+        return `<div style="margin:10px 0"><div class="row small"><span class="grow">${chNo(c)}. ${esc(chName(g, c))}${sjTag(subjOf(c))}</span>${prepAny(cf) ? prepChipsHtml(cf) : ''}${prepStars(cf) ? starsHtml(cf.s, 'sm') : '<span class="tiny muted">not rated</span>'}${p != null ? `<b style="min-width:42px;text-align:right">${p}%</b>` : '<span class="tiny muted" style="min-width:42px;text-align:right">no test</span>'}</div>
           ${p != null ? `<div class="bar"><div style="width:${p}%;background:${p >= 75 ? 'var(--green)' : p >= 50 ? 'var(--amber)' : 'var(--red)'}"></div></div>` : ''}</div>`; }).join('')
-        : '<div class="empty">No marked attempts or confidence ratings yet.</div>'}</div>` : ''}
+        : '<div class="empty">No marked attempts yet, and the student has not ticked or rated any chapter.</div>'}</div>` : ''}
       ${!T || can('res') || can('mark') ? `<div class="sectiontitle">Attempts</div>
       <div class="card" style="padding:4px 14px">${mine.length ? mine.map(a => { const r = scoreAttempt(a, keys[a.tid]);
         return `<div class="li" data-att="${esc(a.id)}"><div class="grow"><div class="t">${esc(a.title)}</div><div class="small muted">Attempt ${a.n}${a.n === 1 ? ' (official)' : ' (practice)'} · ${fmtDate(a.submittedAt)}</div></div>
@@ -5002,7 +5348,8 @@ async function aAttempt(aid, back) {
       });
       if ($('#save')) $('#save').onclick = () => busy($('#save'), async () => {
         const done = (a.items || []).filter(i => i.type !== 'MCQ').every(i => grades[i.qid] != null);
-        await updateDoc(D('attempts/' + a.id), isT() ? { grades, gradedAt: now(), graded: done, markedBy: S.teacher.name || myTid() } : { grades, gradedAt: now(), graded: done });
+        await updateDoc(D('attempts/' + a.id), isT() ? { grades, gradedAt: now(), graded: done, markedBy: S.teacher.name || myTid() } : { grades, gradedAt: now(), graded: done, markedBy: '' });
+        a.markedBy = isT() ? S.teacher.name || myTid() : '';
         a.grades = { ...grades }; a.graded = done; toast(done ? 'Marks saved ✓' : 'Saved (some questions still unmarked)'); draw();
       });
     };
@@ -5031,7 +5378,8 @@ async function aResults() {
     const [atts, keys, tests, studs, confAll] = await Promise.all([aAtts(true), aKeys(), aTests(), aStudents(), aConf(true)]);
     const off = officialAttempts(atts);
     let mode = AC.rmode || 'tests', g = AC.g || 10;
-    if (isT()) { if (mode === 'conf') mode = 'tests'; if (!myGrades().includes(g)) g = myGrades()[0] || 10; }
+    const confTab = !isT() || AC.confOk === true;
+    if (isT()) { if (mode === 'conf' && !confTab) mode = 'tests'; if (!myGrades().includes(g)) g = myGrades()[0] || 10; }
     const draw = () => {
       const sj = aSubj();
       const cs = studs.filter(s => studentGrade(s) === g && hasSubj(s, sj));
@@ -5046,12 +5394,12 @@ async function aResults() {
             return `<td class="num" style="cursor:pointer" data-att="${esc(a.id)}"><b>${fmtNum(r.total)}</b>/${r.max}${r.pending ? '<span style="color:var(--purple)">*</span>' : ''}</td>`; }).join('')}</tr>`).join('')}</table>`;
       } else if (mode === 'conf') {
         const chs = confChapters(g, cs, confAll, sj);
-        const avgOf = c => { const v = cs.map(s => (confAll[s.id] || {})[confKey(g, c)]).filter(Boolean).map(x => x.s); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+        const avgOf = c => { const v = cs.map(s => (confAll[s.id] || {})[confKey(g, c)]).filter(x => prepStars(x) > 0).map(x => x.s); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
         table = chs.length ? `<table class="tbl"><tr><th>Student</th>${chs.map(c => `<th class="num" title="${esc(chName(g, c))}">Ch ${chNo(c)}</th>`).join('')}</tr>
           ${cs.map(s => `<tr><td><b>${esc(s.name)}</b><div class="tiny muted">${esc(s.id)}</div></td>${chs.map(c => { const r = (confAll[s.id] || {})[confKey(g, c)];
-            return r ? `<td class="num" style="background:${CONF_BG[r.s]}">${r.s}★</td>` : '<td class="num muted">–</td>'; }).join('')}</tr>`).join('')}
+            return prepAny(r) ? `<td class="num" style="background:${CONF_BG[prepStars(r)] || '#f4f5fa'}">${prepStars(r) ? prepStars(r) + '★' : '☆'}<div class="tiny ptick" title="${esc(prepItems().filter(i => r.done && r.done[i.id]).map(i => i.label).join(', ') || 'nothing ticked')}">✅ ${prepCount(r)}/${prepItems().length}</div></td>` : '<td class="num muted">–</td>'; }).join('')}</tr>`).join('')}
           <tr><td><b>Class average</b></td>${chs.map(c => { const a = avgOf(c); return `<td class="num"><b>${a == null ? '–' : a.toFixed(1) + '★'}</b></td>`; }).join('')}</tr></table>`
-          : '<div class="empty">No student has rated a chapter yet. Students rate chapters in Revise → a chapter → the stars.</div>';
+          : '<div class="empty">No student has ticked or rated a chapter yet. Students do it in Revise → a chapter → Check your preparation.</div>';
       } else {
         const chs = chapterNums(g, offG.flatMap(a => (a.items || []).map(i => i.chapter)), sj).filter(c => offG.some(a => (a.items || []).some(i => Number(i.chapter) === c)) || chNo(c) <= chaptersOf(g, sj).length);
         table = `<table class="tbl"><tr><th>Student</th>${chs.map(c => `<th class="num" title="${esc(chName(g, c))}">Ch ${chNo(c)}</th>`).join('')}<th class="num">Overall</th></tr>
@@ -5059,9 +5407,9 @@ async function aResults() {
             return `<tr><td><b>${esc(s.name)}</b><div class="tiny muted">${esc(s.id)}</div></td>${chs.map(c => { const v = pc[c]; if (!v || !v.max) return '<td class="num muted">–</td>'; G += v.got; M += v.max; const p = pct(v.got, v.max);
               return `<td class="num" style="background:${p >= 75 ? '#e3f6ec' : p >= 50 ? '#fdf3d8' : '#fde6e6'}">${p}%</td>`; }).join('')}<td class="num"><b>${M ? pct(G, M) + '%' : '–'}</b></td></tr>`; }).join('')}</table>`;
       }
-      pg.innerHTML = `${gradeChips(g)}${subjChips(sj)}<div class="row wrap"><button class="toggle ${mode === 'tests' ? 'on' : ''}" data-m="tests">Scores by test</button><button class="toggle ${mode === 'ch' ? 'on' : ''}" data-m="ch">Chapter-wise %</button>${isT() ? '' : `<button class="toggle ${mode === 'conf' ? 'on' : ''}" data-m="conf">Confidence ★</button>`}
-        <span class="grow"></span><button class="btn sm" id="x1">⬇ All results (CSV)</button><button class="btn sec sm" id="x2">⬇ Class ${g} chapter-wise (CSV)</button>${isT() ? '' : `<button class="btn sec sm" id="x3">⬇ Class ${g} confidence (CSV)</button>`}</div>
-        <p class="tiny muted">${mode === 'conf' ? `Class ${g}: how confident each student says they are, 1–5 stars, rated in Revise. Compare with Chapter-wise % to spot over- or under-confidence.` : `Class ${g}, official (first) attempts only. * = written questions not yet marked. Tap a score to open the attempt.`} CSV files open in Excel and Google Sheets.</p>
+      pg.innerHTML = `${gradeChips(g)}${subjChips(sj)}<div class="row wrap"><button class="toggle ${mode === 'tests' ? 'on' : ''}" data-m="tests">Scores by test</button><button class="toggle ${mode === 'ch' ? 'on' : ''}" data-m="ch">Chapter-wise %</button>${confTab ? `<button class="toggle ${mode === 'conf' ? 'on' : ''}" data-m="conf">Preparation ✅★</button>` : ''}
+        <span class="grow"></span><button class="btn sm" id="x1">⬇ All results (CSV)</button><button class="btn sec sm" id="x2">⬇ Class ${g} chapter-wise (CSV)</button>${confTab ? `<button class="btn sec sm" id="x3">⬇ Class ${g} preparation (CSV)</button>` : ''}</div>
+        <p class="tiny muted">${mode === 'conf' ? `Class ${g}: what each student ticked in “Check your preparation” (${esc(prepItems().map(i => i.label).join(', '))}) and how they rate themselves, 1–5 stars. Compare with Chapter-wise % to spot over- or under-confidence.` : `Class ${g}, official (first) attempts only. * = written questions not yet marked. Tap a score to open the attempt.`} CSV files open in Excel and Google Sheets.</p>
         <div class="tblwrap">${cs.length ? table : `<div class="empty">No ${SUBJ_NAME[sj]} students in Class ${g} yet.${sj === 'science' ? ' Give students Science in Students → 📚 Subjects.' : ''}</div>`}</div>`;
       bindGradeChips(pg, v => { g = AC.g = v; draw(); });
       bindSubjChips(pg, () => draw());
@@ -5083,10 +5431,12 @@ const sjFile = subj => subj === 'science' ? '-science' : '';
 function exportConfidence(studs, confAll, g, subj = 'maths') {
   const cs = studs.filter(s => studentGrade(s) === g && hasSubj(s, subj));
   const chs = confChapters(g, cs, confAll, subj);
-  const rows = [['Student ID', 'Name', ...chs.map(c => `Ch ${chNo(c)} ${chName(g, c)} (stars)`), 'Average']];
+  const items = prepItems();
+  const rows = [['Student ID', 'Name', ...chs.flatMap(c => [`Ch ${chNo(c)} ${chName(g, c)} (stars)`, `Ch ${chNo(c)} done (of ${items.length})`]), 'Average stars', 'Boxes ticked']];
   cs.forEach(s => { const r = confAll[s.id] || {}; const v = chs.map(c => (r[confKey(g, c)] || {}).s || '');
-    const got = v.filter(x => x !== ''); rows.push([s.id, s.name, ...v, got.length ? (got.reduce((a, b) => a + b, 0) / got.length).toFixed(1) : '']); });
-  download(`confidence-class${g}${sjFile(subj)}-${stamp()}.csv`, csv(rows), 'text/csv;charset=utf-8'); toast('Confidence exported');
+    const got = v.filter(x => x !== ''); const tk = chs.map(c => items.filter(i => ((r[confKey(g, c)] || {}).done || {})[i.id]).map(i => i.label).join('; '));
+    rows.push([s.id, s.name, ...chs.flatMap((c, k) => [v[k], tk[k]]), got.length ? (got.reduce((a, b) => a + b, 0) / got.length).toFixed(1) : '', chs.reduce((n, c) => n + prepCount(r[confKey(g, c)]), 0)]); });
+  download(`preparation-class${g}${sjFile(subj)}-${stamp()}.csv`, csv(rows), 'text/csv;charset=utf-8'); toast('Preparation exported');
 }
 function chapterWise(atts, keys) {
   const out = {};
@@ -5130,7 +5480,7 @@ function buildTestDocs(t, qmap) {
   return {
     test: clean({ title: t.title, kind: t.kind || 'custom', chapter: t.chapter ?? null, grade: Number(t.grade) || 10, subject: t.subject || (items[0] ? subjOf(items[0].chapter) : tSubj(t)), timer: Number(t.timer) || 0, order: t.order ?? 500, typeMarks: tm,
       qids, items: premium.length ? [] : items, count: items.length, totalMarks: items.reduce((s, i) => s + i.marks, 0), published: t.published !== false, solutionsOpen: t.solutionsOpen === true,
-      premium: premium.length ? premium : undefined, board: t.board === true ? true : undefined,
+      premium: premium.length ? premium : undefined, board: t.board === true ? true : undefined, secs: Array.isArray(t.secs) && t.secs.length ? t.secs.map(x => ({ t: String(x.t || ''), n: Number(x.n) || 0 })) : undefined,
       by: t.by || undefined, byName: t.by ? (t.byName || t.by) : undefined, forTchr: t.forTchr || undefined, updatedAt: now() }),
     items: premium.length ? clean({ items, updatedAt: now() }) : null,
     key: clean({ items: key, updatedAt: now() }),
@@ -5199,7 +5549,7 @@ async function aBuilder(existing) {
     const all = Object.values(qmap);
     const T = existing ? { id: existing.id, title: existing.title, timer: existing.timer || 0, kind: existing.kind, chapter: existing.chapter, order: existing.order, grade: gradeOf(existing), subject: tSubj(existing),
       published: existing.published !== false, solutionsOpen: existing.solutionsOpen === true, typeMarks: { ...TYPE_MARKS, ...(existing.typeMarks || {}) }, qids: (existing.qids || []).filter(id => qmap[id]),
-      premium: [...(existing.premium || [])], wasPremium: [...(existing.premium || [])], showCourses: (existing.premium || []).length > 0, board: existing.board === true,
+      premium: [...(existing.premium || [])], wasPremium: [...(existing.premium || [])], showCourses: (existing.premium || []).length > 0, board: existing.board === true, secs: existing.secs || undefined,
       by: existing.by, byName: existing.byName, forTchr: existing.forTchr }
       : { title: '', timer: 45, kind: 'custom', grade: AC.tg && AC.tg !== 'all' && myGrades().includes(AC.tg) ? AC.tg : (AC.g || myGrades()[0] || 10), subject: aSubj(), published: true, solutionsOpen: false, typeMarks: { ...TYPE_MARKS }, qids: [], premium: [], board: false };
     if (teach) Object.assign(T, teacherTestMark(), { premium: [], showCourses: false });   // a teacher's test: theirs, for their students, never a course test
@@ -5371,7 +5721,7 @@ async function importBank(file) {
   if (!data || data.format !== 'maths-by-ssk-question-bank') return toast('This is not a question bank file.');
   // a file may give Science questions as subject: 'science' with the plain chapter number (11) or the code (111)
   const fixCh = x => { const s = x.subject === 'science' || Number(x.chapter) > SCI ? 'science' : 'maths';
-    return clean({ ...x, subject: s, chapter: s === 'science' && Number(x.chapter) <= 40 ? chCode('science', x.chapter) : Number(x.chapter) }); };
+    return clean({ ...x, subject: s, chapter: s === 'science' && Number(x.chapter) <= 99 ? chCode('science', x.chapter) : Number(x.chapter) }); };
   data.questions = (data.questions || []).map(fixCh);
   data.tests = (data.tests || []).map(t => t.chapter == null ? { ...t, subject: t.subject || 'maths' } : fixCh(t));
   const existing = await aQ();
@@ -5482,7 +5832,7 @@ function parseBulkRows(table, qmap, dateCells = {}) {
     const subj = !sRaw || sRaw.startsWith('m') ? 'maths' : /^(s|p|c|b)/.test(sRaw) ? 'science' : null;
     if (!subj) probs.push('Subject must be Maths or Science');
     const chN = Number(get(r, 'Chapter').replace(/[^0-9]/g, ''));
-    if (!(chN >= 1 && chN <= 40)) probs.push('Chapter must be a number');
+    if (!(chN >= 1 && chN <= 99)) probs.push('Chapter must be a number');
     const ch = chCode(subj || 'maths', chN);
     const type = normType(get(r, 'Type'));
     if (!type) probs.push('Type must be MCQ, VSA, SA, LA or CASE');
@@ -5738,13 +6088,13 @@ async function aClasses() {
       const qs = Object.values(qmap).filter(q => gradeOf(q) === g && qSubj(q) === sj);
       const used = [...new Set(qs.map(q => chNo(q.chapter)))].sort((a, b) => a - b);
       const sci = sj === 'science' ? sciList(g).map(x => ({ ...x })) : null;
-      const sciRows = () => sci.map((x, i) => `<div class="scirow"><b>${i + 1}</b><input class="input grow" data-sn="${i}" value="${esc(x.n)}" placeholder="Chapter name"><select class="input" data-sp="${i}">${PARTS.map(([k, l]) => `<option value="${k}" ${x.p === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`).join('');
+      const sciRows = () => sci.map((x, i) => `<div class="scirow"><b>${i + 1}</b><input class="input grow" data-sn="${i}" value="${esc(x.n)}" placeholder="Chapter name"><select class="input" data-sp="${i}">${[...PARTS, ['', 'General']].map(([k, l]) => `<option value="${k}" ${(x.p || '') === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>`).join('');
       pg.innerHTML = `${gradeChips(g)}${subjChips(sj)}
         <div class="kpis"><div class="kpi"><b>${studs.filter(s => studentGrade(s) === g && hasSubj(s, sj)).length}</b><span>${SUBJ_NAME[sj]} students</span></div><div class="kpi"><b>${qs.length}</b><span>Questions</span></div><div class="kpi"><b>${tests.filter(t => gradeOf(t) === g && tSubj(t) === sj).length}</b><span>Tests</span></div></div>
         <div class="card" style="margin-top:12px"><h3>${SUBJ_NAME[sj]} chapters of Class ${g}</h3>
-        ${sj === 'science' ? `<p class="small muted" style="margin:0 0 8px">Type each chapter's name and choose Physics, Chemistry or Biology. Row 1 is Chapter 1, row 2 is Chapter 2, as in the Science book. You can rename chapters any time. Add new ones at the end; don't change the order of chapters that already have questions.${g === 10 && !(S.sci && S.sci['10'] && S.sci['10'].length) ? ' The 13 CBSE Class 10 chapters are filled in for you.' : ''}</p>
+        ${sj === 'science' ? `<p class="small muted" style="margin:0 0 8px">Type each chapter's name and choose Physics, Chemistry or Biology. Row 1 is Chapter 1, row 2 is Chapter 2, as in the Science book. You can rename chapters any time. Add new ones at the end; don't change the order of chapters that already have questions.${!(S.sci && S.sci[String(g)] && S.sci[String(g)].length) && sciList(g).length ? ` The ${sciList(g).length} NCERT Class ${g} chapters are filled in for you; tap Save to keep them as your own list.` : ''}${g === 11 || g === 12 ? ' Physics, Chemistry and Biology are numbered straight through, one after the other.' : ''}</p>
           <div id="scil">${sciRows()}</div><div class="row" style="margin:8px 0 12px"><button class="btn sec sm" id="sadd">+ Add chapter</button>${sci.length ? '<button class="btn ghost sm" id="sdel">Remove the last one</button>' : ''}</div>`
-        : `<p class="small muted" style="margin:0 0 8px">One chapter per line. Line 1 is Chapter 1, line 2 is Chapter 2, and so on. You can rename chapters any time. Add new ones at the end; don't change the order of chapters that already have questions.</p>
+        : `<p class="small muted" style="margin:0 0 8px">One chapter per line. Line 1 is Chapter 1, line 2 is Chapter 2, and so on.${[7, 8, 9].includes(g) ? ' The NCERT book comes in two parts; Part 2 carries on the numbering (Part 2, Chapter 1 comes after the last chapter of Part 1).' : ''} You can rename chapters any time. Add new ones at the end; don't change the order of chapters that already have questions.</p>
         <textarea class="input" id="chl" style="min-height:260px">${esc(list.join('\n'))}</textarea>`}
         ${used.length ? `<p class="tiny muted">Chapters used by questions: ${used.join(', ')}</p>` : ''}
         <div id="cherr"></div><button class="btn block" id="chs">Save chapters</button></div>`;
@@ -5761,7 +6111,7 @@ async function aClasses() {
           while (sci.length && !sci[sci.length - 1].n) sci.pop();
           if (sci.some(x => !x.n)) { $('#cherr').innerHTML = '<div class="err">Give every chapter a name (or remove the empty rows at the end).</div>'; return; }
           if (sci.length < maxUsed && !(await confirmBox('Some chapters have no name', `Questions use chapters up to ${maxUsed}, but you listed ${sci.length}. Chapters without a name show as “Chapter N”. Save anyway?`, 'Save'))) return;
-          S.sci = { ...(S.sci || {}), [String(g)]: sci.map(x => ({ n: x.n, p: PART_NAME[x.p] ? x.p : 'phy' })) };
+          S.sci = { ...(S.sci || {}), [String(g)]: sci.map(x => ({ n: x.n, p: PART_NAME[x.p] ? x.p : '' })) };
           await saveGrades(); toast(`Class ${g} Science chapters saved ✓`); draw();
         });
         return;
@@ -6030,8 +6380,10 @@ async function aSettings() {
     <div class="card"><h3>📆 Exam countdown</h3><p class="small muted">Students see “N days left” at the top of Home. Set the exam date for each class here; a student can also set their own date (theirs then shows instead). Leave a class empty to show nothing.</p>
       ${GRADES.map(g => { const e = ((S.settings.exams || {})[String(g)]) || {}; return `<div class="grid2" style="margin-bottom:6px"><label class="field" style="margin:0"><span>Class ${g} · date</span><input class="input" type="date" data-exd="${g}" value="${esc(e.date || '')}"></label><label class="field" style="margin:0"><span>Name</span><input class="input" data-exn="${g}" maxlength="40" value="${esc(e.title || '')}" placeholder="e.g. CBSE Board Exam"></label></div>`; }).join('')}
       <button class="btn" id="exsave" style="margin-top:8px">Save countdown dates</button></div>
+    <div class="card" id="prepcard"><h3>✅ Check your preparation</h3><p class="small muted">Students see these tick boxes at the top of every chapter in Revise, with a star rating. Change the words, add your own (e.g. “Class notes revised”, “Chapter test given”) or remove one. You and the student's teachers see what each student ticked (Student page, and Results → Preparation).</p>
+      <div id="prl"></div><div class="row wrap" style="margin-top:8px"><button class="btn sec sm" id="pradd">+ Add another</button><button class="btn ghost sm" id="prreset">Back to the first four</button><span class="grow"></span><button class="btn" id="prsave">Save list</button></div><div id="prerr"></div></div>
     <div class="card"><h3>Exports (open in Excel)</h3><p class="small muted">Backups are not available on the free Firebase plan, so download these regularly.</p>
-      <div class="row wrap"><button class="btn" id="ex1">⬇ All results (CSV)</button><button class="btn sec" id="ex5">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} confidence (CSV)</button><button class="btn sec" id="ex2">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} chapter-wise (CSV)</button><button class="btn sec" id="ex4">⬇ Student list (CSV)</button><button class="btn sec" id="ex3">⬇ Full backup (JSON)</button></div></div>
+      <div class="row wrap"><button class="btn" id="ex1">⬇ All results (CSV)</button><button class="btn sec" id="ex5">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} preparation (CSV)</button><button class="btn sec" id="ex2">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} chapter-wise (CSV)</button><button class="btn sec" id="ex4">⬇ Student list (CSV)</button><button class="btn sec" id="ex3">⬇ Full backup (JSON)</button></div></div>
     <div class="card"><h3>Your admin login</h3><p class="small">Admin ID: <b>${esc(S.adminDoc.loginId || '')}</b></p><button class="btn sec" id="cpw">Change password</button></div>
     <p class="tiny muted center">App version ${APP_VERSION}</p>
     <button class="btn danger block" id="so">${ICON.out} Sign out</button>`;
@@ -6041,8 +6393,23 @@ async function aSettings() {
   $('#ttsave').onclick = () => busy($('#ttsave'), async () => { const v = $('#tt').value.trim().slice(0, 20) || 'Sir'; await setDoc(D('config/settings'), { ...S.settings, teacherTitle: v, updatedAt: now() }); S.settings.teacherTitle = v; toast('Saved'); });
   $('#exsave').onclick = () => busy($('#exsave'), async () => {
     const exams = {};
-    GRADES.forEach(g => { const d = $(`[data-exd="${g}"]`).value, t = $(`[data-exn="${g}"]`).value.trim(); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) exams[String(g)] = { date: d, title: t || `Class ${g} board exam` }; });
+    // `at` = the day this date was set: the countdown ring is full on that day and empties as the exam comes closer
+    GRADES.forEach(g => { const d = $(`[data-exd="${g}"]`).value, t = $(`[data-exn="${g}"]`).value.trim(); const old = (S.settings.exams || {})[String(g)];
+      if (/^\d{4}-\d{2}-\d{2}$/.test(d)) exams[String(g)] = { date: d, title: t || `Class ${g} board exam`, at: old && old.date === d && old.at ? old.at : now() }; });
     await setDoc(D('config/settings'), { ...S.settings, exams, updatedAt: now() }); S.settings.exams = exams; toast('Countdown dates saved ✓');
+  });
+  // v10: the "Check your preparation" list
+  let prep = prepItems().map(x => ({ ...x }));
+  const drawPrep = () => { $('#prl').innerHTML = prep.map((it, i) => `<div class="row prow" style="margin-bottom:6px"><input class="input" data-pre="${i}" maxlength="4" value="${esc(it.e || '')}" style="width:58px;text-align:center" aria-label="Emoji"><input class="input grow" data-prl="${i}" maxlength="40" value="${esc(it.label)}" placeholder="e.g. Class notes revised"><button class="btn ghost sm" data-prx="${i}" aria-label="Remove">✕</button></div>`).join('') || '<div class="empty small">The list is empty: add at least one.</div>';
+    $$('[data-pre]').forEach(x => x.oninput = () => { prep[Number(x.dataset.pre)].e = x.value.trim(); }); $$('[data-prl]').forEach(x => x.oninput = () => { prep[Number(x.dataset.prl)].label = x.value; });
+    $$('[data-prx]').forEach(b => b.onclick = () => { prep.splice(Number(b.dataset.prx), 1); drawPrep(); }); };
+  drawPrep();
+  $('#pradd').onclick = () => { if (prep.length >= 10) return toast('Ten is the most: a short list gets ticked more often.', 3500); prep.push({ id: 'p' + now().toString(36) + prep.length, label: '', e: '✅' }); drawPrep(); const l = $$('[data-prl]').pop(); if (l) l.focus(); };
+  $('#prreset').onclick = () => { prep = PREP_DEFAULT.map(x => ({ ...x })); drawPrep(); };
+  $('#prsave').onclick = () => busy($('#prsave'), async () => {
+    const list = prep.map(x => ({ id: x.id, label: String(x.label || '').trim().slice(0, 40), e: String(x.e || '').trim().slice(0, 4) || '✅' })).filter(x => x.label);
+    if (!list.length) { $('#prerr').innerHTML = '<div class="err">Keep at least one item in the list.</div>'; return; }
+    $('#prerr').innerHTML = ''; await setDoc(D('config/settings'), { ...S.settings, prepItems: list, updatedAt: now() }); S.settings.prepItems = list; prep = list.map(x => ({ ...x })); drawPrep(); toast('Preparation list saved ✓');
   });
   $('#ex1').onclick = () => busy($('#ex1'), async () => { const [atts, keys, studs] = await Promise.all([aAtts(true), aKeys(), aStudents()]); exportResults(atts, keys, studs); });
   $('#ex2').onclick = () => busy($('#ex2'), async () => { const [atts, keys, studs] = await Promise.all([aAtts(true), aKeys(), aStudents()]); exportChapterwise(officialAttempts(atts), keys, studs, AC.g || 10, aSubj()); });
@@ -6050,7 +6417,7 @@ async function aSettings() {
   $('#ex5').onclick = () => busy($('#ex5'), async () => exportConfidence(await aStudents(), await aConf(true), AC.g || 10, aSubj()));
   $('#ex3').onclick = () => busy($('#ex3'), async () => {
     const names = ['questions', 'tests', 'testKeys', 'testSolutions', 'testItems', 'students', 'attempts', 'resources', 'announcements', 'images', 'content', 'config', 'revision', 'confidence', 'chats', 'reminders', 'practice', 'photos', 'liveClasses',
-      'teachers', 'tchats', 'attendance', 'courses', 'purchases', 'banners', 'premium', 'pub', 'pubimg'];
+      'teachers', 'tcards', 'tchats', 'attendance', 'courses', 'purchases', 'banners', 'premium', 'pub', 'pubimg'];
     const out = { app: APP_NAME, exportedAt: new Date().toISOString() };
     for (const n of names) out[n] = await listC(n).catch(() => []);
     out.chatMessages = {};
@@ -6676,24 +7043,32 @@ const timeStr = ms => { const d = new Date(ms); return `${pad(d.getHours())}:${p
 function lcShareText(c, st) {
   return `*${c.title || 'Class'}*\n🗓 ${lcWhen(st)}${c.repeat === 'weekly' ? ' (every week)' : ''}\n⏱ ${Number(c.mins) || 60} minutes · ${lcPlatform(c.link)}\n🔗 ${c.link}${c.note ? '\n' + c.note : ''}`;
 }
+// v10: a teacher with "Schedule live classes" has this page too: their own classes (to edit), and the admin's for their classes (to look at)
+async function tLiveList() {
+  const got = await Promise.all([listC('liveClasses', where('by', '==', myTid())), listC('liveClasses', where('audience', '==', 'all')).catch(() => []),
+    ...myGrades().map(g => listC('liveClasses', where('audience', '==', 'g' + g), where('grade', '==', g)).catch(() => []))]);
+  const seen = new Set(); return got.flat().filter(c => !seen.has(c.id) && seen.add(c.id));
+}
+const lcMine = c => !isT() || c.by === myTid();
 async function aLive() {
+  const T = isT();
   const pg = aShell('live', 'Live classes', spinner(), { action: `<button class="btn sm" id="newl" style="background:var(--accent);color:#1d2140">+ Schedule</button>` });
   $('#newl').onclick = () => liveForm(null);
   let list;
-  try { list = await listC('liveClasses'); }
-  catch (e) { pg.innerHTML = e && e.code === 'permission-denied' ? '<div class="err">Live classes need the new Firestore rules. Paste and publish firestore-rules.txt, then reload this page.</div>' : `<div class="card">${esc(errMsg(e))}</div>`; return; }
+  try { list = T ? await tLiveList() : await listC('liveClasses'); }
+  catch (e) { pg.innerHTML = e && e.code === 'permission-denied' ? `<div class="err">Live classes need the new Firestore rules. ${T ? 'Please ask the admin to publish them.' : 'Paste and publish firestore-rules.txt, then reload this page.'}</div>` : `<div class="card">${esc(errMsg(e))}</div>`; return; }
   AC.live = list;
   const ups = list.map(c => ({ c, st: lcNext(c) })).filter(x => x.st).sort((a, b) => a.st - b.st);
-  const past = list.filter(c => !lcNext(c)).sort((a, b) => (b.startAt || 0) - (a.startAt || 0));
-  const row = (c, st) => `<div class="lcard ${st ? lcState(c, st) : ''}" data-lc="${esc(c.id)}" style="cursor:pointer"><div class="when">${st ? (lcState(c, st) === 'live' ? '<span class="livedot"></span>Live now · ' : '') + esc(lcWhen(st)) : 'Finished · ' + esc(fmtDate(c.startAt))}</div>
-      <b>${esc(c.title || 'Class')}</b><div class="chips" style="margin-top:4px"><span class="chip p">${esc(lcAud(c))}</span><span class="chip">${esc(lcPlatform(c.link))}</span>${c.subject ? `<span class="chip n">${SUBJ_NAME[c.subject]}</span>` : ''}<span class="chip n">${Number(c.mins) || 60} min</span>${c.repeat === 'weekly' ? '<span class="chip n">Every week</span>' : ''}</div>
+  const past = list.filter(c => !lcNext(c) && lcMine(c)).sort((a, b) => (b.startAt || 0) - (a.startAt || 0));
+  const row = (c, st) => `<div class="lcard ${st ? lcState(c, st) : ''} ${lcMine(c) ? '' : 'ro'}" data-lc="${esc(c.id)}" style="cursor:${lcMine(c) ? 'pointer' : 'default'}"><div class="when">${st ? (lcState(c, st) === 'live' ? '<span class="livedot"></span>Live now · ' : '') + esc(lcWhen(st)) : 'Finished · ' + esc(fmtDate(c.startAt))}</div>
+      <b>${esc(c.title || 'Class')}</b><div class="chips" style="margin-top:4px"><span class="chip p">${esc(lcAud(c))}</span><span class="chip">${esc(lcPlatform(c.link))}</span>${c.subject ? `<span class="chip n">${SUBJ_NAME[c.subject]}</span>` : ''}<span class="chip n">${Number(c.mins) || 60} min</span>${c.repeat === 'weekly' ? '<span class="chip n">Every week</span>' : ''}${c.byName && !(T && c.by === myTid()) ? `<span class="chip g">👩‍🏫 ${esc(c.byName)}</span>` : T && !c.by ? '<span class="chip n">by the admin</span>' : ''}</div>
       ${c.note ? `<div class="lnote">${esc(c.note)}</div>` : ''}
-      ${st ? `<div class="row wrap" style="margin-top:10px"><a class="btn wa sm" target="_blank" rel="noopener" data-stop href="https://wa.me/?text=${encodeURIComponent(lcShareText(c, st))}">${ICON.wa} Share on WhatsApp</a><a class="btn sec sm" target="_blank" rel="noopener" data-stop href="${esc(c.link)}">Open link</a><span class="btn ghost sm">Edit</span></div>` : ''}</div>`;
-  pg.innerHTML = `<div class="info small">Paste your Zoom or Google Meet link and choose the day and time. Students see the class at the top of their <b>Home</b> page with a <b>Join class</b> button, and can add it to their phone's calendar for a reminder. Use <b>Share on WhatsApp</b> to send the details to your group as well.</div>
+      ${st ? `<div class="row wrap" style="margin-top:10px"><a class="btn wa sm" target="_blank" rel="noopener" data-stop href="https://wa.me/?text=${encodeURIComponent(lcShareText(c, st))}">${ICON.wa} Share on WhatsApp</a><a class="btn sec sm" target="_blank" rel="noopener" data-stop href="${esc(c.link)}">Open link</a>${lcMine(c) ? '<span class="btn ghost sm">Edit</span>' : ''}</div>` : ''}</div>`;
+  pg.innerHTML = `<div class="info small">Paste your Zoom or Google Meet link and choose the day and time. Students see the class at the top of their <b>Home</b> page with a <b>Join class</b> button, and can add it to their phone's calendar for a reminder. Use <b>Share on WhatsApp</b> to send the details to your group as well.${T ? ' You can change the classes you scheduled; the admin’s classes are shown for your information.' : ''}</div>
     <div class="sectiontitle">Coming up</div>${ups.length ? ups.map(x => row(x.c, x.st)).join('') : '<div class="card empty">No classes scheduled. Tap “+ Schedule”.</div>'}
     ${past.length ? `<div class="sectiontitle">Finished</div>${past.slice(0, 15).map(c => row(c, null)).join('')}${past.length > 1 ? '<div class="center" style="margin-top:10px"><button class="btn ghost sm" id="lclear">Delete all finished classes</button></div>' : ''}` : ''}`;
   $$('[data-stop]', pg).forEach(x => x.onclick = e => e.stopPropagation());
-  $$('[data-lc]', pg).forEach(el => el.onclick = () => liveForm(list.find(c => c.id === el.dataset.lc)));
+  $$('[data-lc]', pg).forEach(el => el.onclick = () => { const c = list.find(x => x.id === el.dataset.lc); if (c && lcMine(c)) liveForm(c); });
   if ($('#lclear')) $('#lclear').onclick = async () => { if (await confirmBox('Delete all finished classes?', `${past.length} finished classes will be removed from this list.`, 'Delete', true)) await busy(null, async () => { for (const c of past) await removeLive(c); toast('Deleted'); aLive(); }); };
 }
 async function saveLive(id, data, old) {
@@ -6702,16 +7077,17 @@ async function saveLive(id, data, old) {
   const newT = data.audience === 'some' ? data.targets : [];
   oldT.filter(s => !newT.includes(s)).forEach(s => ops.push(['delete', `students/${s}/liveClasses/${id}`]));
   newT.forEach(s => ops.push(['set', `students/${s}/liveClasses/${id}`, { ...data, targets: [] }]));
-  await commitOps(ops);
+  await commitOps(ops, isT() ? 6 : 15);          // a teacher's batches stay small (the rules look each student up)
 }
 async function removeLive(c) {
-  await commitOps([['delete', 'liveClasses/' + c.id], ...(c.audience === 'some' ? c.targets || [] : []).map(s => ['delete', `students/${s}/liveClasses/${c.id}`])]);
+  await commitOps([['delete', 'liveClasses/' + c.id], ...(c.audience === 'some' ? c.targets || [] : []).map(s => ['delete', `students/${s}/liveClasses/${c.id}`])], isT() ? 6 : 15);
 }
 async function liveForm(c) {
   const studs = await aStudents();
   const isNew = !c;
   const nextHour = () => { const d = new Date(); d.setMinutes(0, 0, 0); d.setHours(d.getHours() + 1); return d.getTime(); };
-  c = c || { title: '', subject: '', audience: 'g' + (AC.g || 10), targets: [], startAt: nextHour(), mins: 60, link: '', note: '', repeat: '' };
+  const T = isT(), onlyMine = T && S.teacher.scope === 'mine';          // a teacher with "only their own students" picks students
+  c = c || { title: '', subject: '', audience: onlyMine ? 'some' : 'g' + (T ? (myGrades().includes(AC.g) ? AC.g : myGrades()[0] || 10) : (AC.g || 10)), targets: [], startAt: nextHour(), mins: 60, link: '', note: '', repeat: '' };
   const mode0 = c.audience === 'all' ? 'all' : /^g\d+$/.test(c.audience) ? 'class' : 'some';
   const sel = new Set(c.targets || []); let listG = 'all';
   modal(`<h3>${isNew ? 'Schedule a class' : 'Edit class'}</h3>
@@ -6724,9 +7100,9 @@ async function liveForm(c) {
     <label class="field"><span>Subject</span><select class="input" id="lsj"><option value="">Any / not set</option>${subjectOptions(c.subject)}</select></label></div>
     <label class="row" style="margin-bottom:10px;cursor:pointer"><input type="checkbox" id="lrep" ${c.repeat === 'weekly' ? 'checked' : ''}> Repeat every week on this day and time</label>
     <label class="field ${c.repeat === 'weekly' ? '' : 'hidden'}" id="lunw"><span>Repeat until (optional)</span><input class="input" type="date" id="lun" value="${c.until ? dayStr(c.until) : ''}"></label>
-    <div class="field"><span>Who is it for</span><select class="input" id="la"><option value="class" ${mode0 === 'class' ? 'selected' : ''}>One class</option><option value="all" ${mode0 === 'all' ? 'selected' : ''}>All students</option><option value="some" ${mode0 === 'some' ? 'selected' : ''}>Only selected students</option></select></div>
+    <div class="field"><span>Who is it for</span><select class="input" id="la">${onlyMine ? '' : `<option value="class" ${mode0 === 'class' ? 'selected' : ''}>One class</option>`}${T ? '' : `<option value="all" ${mode0 === 'all' ? 'selected' : ''}>All students</option>`}<option value="some" ${mode0 === 'some' ? 'selected' : ''}>Only selected students${T ? ' of mine' : ''}</option></select></div>
     <label class="field ${mode0 === 'class' ? '' : 'hidden'}" id="lcls"><span>Class</span><select class="input" id="lg">${gradeOptions(mode0 === 'class' ? Number(c.audience.slice(1)) : (AC.g || 10))}</select></label>
-    <div id="lsw" class="${mode0 === 'some' ? '' : 'hidden'}"><select class="input" id="llf" style="margin-bottom:6px"><option value="all">Show all classes</option>${GRADES.map(g => `<option value="${g}">Show Class ${g}</option>`).join('')}</select>
+    <div id="lsw" class="${mode0 === 'some' ? '' : 'hidden'}"><select class="input" id="llf" style="margin-bottom:6px"><option value="all">Show all classes</option>${myGrades().map(g => `<option value="${g}">Show Class ${g}</option>`).join('')}</select>
       <div id="lsl" style="max-height:26vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-bottom:10px"></div></div>
     <label class="field"><span>Note for students (optional)</span><textarea class="input" id="ln" maxlength="300" style="min-height:64px" placeholder="e.g. Passcode 1234. Keep your notebook ready.">${esc(c.note || '')}</textarea></label>
     <div id="lerr"></div><div class="row" style="justify-content:flex-end">${isNew ? '' : '<button class="btn danger" id="ldel">Delete</button><span class="grow"></span>'}<button class="btn sec" data-c>Cancel</button><button class="btn" id="lsave">${isNew ? 'Schedule' : 'Save'}</button></div>`, (m, close) => {
@@ -6744,14 +7120,16 @@ async function liveForm(c) {
       const startAt = new Date(`${$('#ld', m).value}T${$('#ltm', m).value}`).getTime();
       const rep = $('#lrep', m).checked; const un = rep && $('#lun', m).value ? new Date($('#lun', m).value + 'T23:59:59').getTime() : null;
       const data = clean({ title: $('#lt', m).value.trim(), subject: $('#lsj', m).value, audience: mode === 'all' ? 'all' : mode === 'class' ? 'g' + $('#lg', m).value : 'some', targets: mode === 'some' ? [...sel] : [],
-        startAt, mins: Number($('#lm', m).value) || 60, link, note: $('#ln', m).value.trim(), repeat: rep ? 'weekly' : '', until: un, createdAt: c.createdAt || now(), updatedAt: now() });
+        startAt, mins: Number($('#lm', m).value) || 60, link, note: $('#ln', m).value.trim(), repeat: rep ? 'weekly' : '', until: un, createdAt: c.createdAt || now(), updatedAt: now(),
+        grade: mode === 'class' ? Number($('#lg', m).value) : undefined,                                   // v10: teachers read the classes of their class
+        by: T ? myTid() : c.by || undefined, byName: T ? S.teacher.name || myTid() : c.byName || undefined });   // v10: a teacher's class carries their name
       if (!data.title) return err('Give the class a title.');
       if (!/^https:\/\/\S+$/i.test(link)) return err('Paste the class link. It must start with https://');
       if (!startAt) return err('Choose the date and the start time.');
       if (!lcNext(data)) return err(rep ? 'The “repeat until” date is before the next class.' : 'This date and time has already passed.');
       if (mode === 'some' && !data.targets.length) return err('Select at least one student.');
       try { await saveLive(c.id || 'lc_' + now().toString(36), data, isNew ? null : c); }
-      catch (e) { if (e && e.code === 'permission-denied') return err('Live classes need the new Firestore rules. Paste and publish firestore-rules.txt first.'); throw e; }
+      catch (e) { if (e && e.code === 'permission-denied') return err(T ? 'This could not be saved. Ask the admin to tick “Schedule live classes” for you and to publish the new Firestore rules.' : 'Live classes need the new Firestore rules. Paste and publish firestore-rules.txt first.'); throw e; }
       close(); toast(isNew ? 'Class scheduled ✓ Students see it on Home' : 'Saved ✓'); aLive();
     });
     if (!isNew) $('#ldel', m).onclick = async () => { close(); if (await confirmBox('Delete this class?', 'Students will no longer see it.', 'Delete', true)) await busy(null, async () => { await removeLive(c); toast('Deleted'); aLive(); }); };
@@ -6910,13 +7288,15 @@ async function sAttendance(back, mk) {
 // v9: editAll (edit the details of students the admin added, not only the ones they added themselves);
 //     assign (assign the admin's ready-made tests to their students: the student gets a "Take the test" reminder on Home)
 // v9: every teacher sees the announcements of their classes and the course list (read only); no tick box needed.
+// v10: live (schedule live classes); a photo per teacher on their card tcards/{tid} (name, photo, classes: what students may see);
+//      doubts on a question go to the assigned teacher's chat; teachers see their students' "Check your preparation".
 const TPERMS = [['chat', '💬 Chat with their students'], ['att', '📅 Take attendance'], ['add', '➕ Add new students (and edit the students they added)'],
   ['editAll', '✏️ Edit the details of students you added too'],
-  ['mark', '✍️ Mark written answers'], ['res', '📊 See test results'], ['ann', '📣 Post announcements'],
+  ['mark', '✍️ Mark written answers'], ['res', '📊 See test results'], ['ann', '📣 Post announcements'], ['live', '🎥 Schedule live classes for their students'],
   ['vid', '▶️ See chapter videos'], ['rev', '📐 See summary, key points & mind maps'], ['notes', '📄 See notes & PDFs'],
   ['assign', '📋 Assign your ready-made tests to their students'], ['test', '📝 Create tests for their students']];
 // how the tick boxes are grouped on the teacher form
-const TPERM_GROUPS = [['What can they do?', ['chat', 'att', 'add', 'editAll', 'mark', 'res', 'ann'], 'Without “Edit the details of students you added”, a teacher can change only the students they added themselves; yours open read-only for them. Every teacher can read the announcements of their classes and see your courses.'],
+const TPERM_GROUPS = [['What can they do?', ['chat', 'att', 'add', 'editAll', 'mark', 'res', 'ann', 'live'], 'Without “Edit the details of students you added”, a teacher can change only the students they added themselves; yours open read-only for them. Every teacher can read the announcements of their classes and see your courses. With “Chat”, a doubt a student sends on a question (“Ask Sir about Q…”) goes to this teacher instead of you. With “Schedule live classes”, they add Zoom / Google Meet classes for their classes or chosen students.'],
   ['Study material of their classes', ['vid', 'rev', 'notes'], 'They open the same videos, summaries, key points (formulas), mind maps and notes your students see, for the classes and subjects ticked above. Only you add or change them.'],
   ['Tests', ['assign', 'test'], '“Assign”: they pick one of your visible tests for their class and send it to chosen students, who get a “Take the test” reminder on Home (with a finish-by date). “Create”: they make tests for their own students from your question bank (their classes and subjects only), and can add their own questions to the bank; they will see the answers and solutions of those questions, and can change only their own tests and questions.']];
 const myTid = () => S.teacher && S.teacher.tid;
@@ -6928,6 +7308,24 @@ function teacherBlocked(t) {
 }
 const tStatus = t => t.active !== true ? ['n', '⏸ Paused'] : t.until && t.until < now() ? ['r', `Ended ${fmtDob(ymd(new Date(t.until)))}`]
   : t.until ? ['a', `Until ${fmtDob(ymd(new Date(t.until)))}`] : ['g', 'Active'];
+// v10: teacher cards (tcards/{tid}); the admin keeps them in step with teachers/{tid}. {id: card}
+const aTCards = f => aLoad('tcards', async () => { try { return Object.fromEntries((await listC('tcards')).map(c => [c.id, c])); } catch (e) { console.warn('tcards', e && e.code); return {}; } }, f);
+const tPhoto = t => ((AC.tcards || {})[t && (t.id || t.tid)] || {}).photo || null;
+const tFace = t => faceHtml(t && t.gender, tPhoto(t));
+// write a teacher's card (never inside the main save: with the old rules still published it would stop the whole save)
+async function saveTCard(tid, t, photo) {
+  const d = { ...tcardData(t), photo: photo || '', updatedAt: now() };
+  try { await setDoc(D('tcards/' + tid), d); if (AC.tcards) AC.tcards[tid] = { id: tid, ...d }; return true; }
+  catch (e) { console.warn('tcard', e && e.code); return false; }
+}
+// make sure every teacher has an up-to-date card (runs when the admin opens the app)
+async function syncTCards() {
+  const [list, cards] = await Promise.all([listC('teachers'), aTCards(true)]);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  for (const t of list) { const want = tcardData(t), c = cards[t.id];
+    if (!c || Object.keys(want).some(k => !same(want[k], c[k]))) await saveTCard(t.id, t, c && c.photo); }
+  for (const id of Object.keys(cards)) if (!list.some(t => t.id === id)) { await deleteDoc(D('tcards/' + id)).catch(() => { }); delete cards[id]; }
+}
 const aTeachersList = f => aLoad('teachers', async () => (await listC('teachers')).sort((a, b) => String(a.name).localeCompare(b.name)), f);
 // the students a teacher can see, worked out the same way as the security rules
 const teacherSees = (t, s) => (t.scope !== 'mine' && (t.classes || []).map(Number).includes(studentGrade(s))) || (s.tchr || []).includes(t.id);
@@ -6940,10 +7338,10 @@ async function aTeachers() {
     let list;
     try { list = await aTeachersList(true); }
     catch (e) { pg.innerHTML = e && e.code === 'permission-denied' ? '<div class="err">Teachers need the new Firestore rules. Paste and publish firestore-rules.txt, then reload this page.</div>' : `<div class="card">${esc(errMsg(e))}</div>`; return; }
-    const studs = await aStudents();
+    const studs = await aStudents(); await aTCards();
     pg.innerHTML = `<div class="info small">A teacher gets their own login. You choose their classes, which students they see, what they may do, and until when the login works. You can read every chat they have with students.</div>
       ${list.length ? `<div class="card" style="padding:4px 14px">${list.map(t => { const [c, l] = tStatus(t); const n = studs.filter(s => teacherSees(t, s)).length;
-        return `<div class="li" data-t="${esc(t.id)}"><div class="avatar">${avatarSvg(t.gender)}</div><div class="grow" style="min-width:0"><div class="t">${esc(t.name)} <span class="chip ${c}" style="font-size:.7rem">${esc(l)}</span></div>
+        return `<div class="li" data-t="${esc(t.id)}"><div class="avatar">${tFace(t)}</div><div class="grow" style="min-width:0"><div class="t">${esc(t.name)} <span class="chip ${c}" style="font-size:.7rem">${esc(l)}</span></div>
           <div class="small muted">ID: ${esc(t.id)} · Class ${esc((t.classes || []).join(', ') || '–')} · ${n} student${n === 1 ? '' : 's'} · ${t.scope === 'mine' ? 'own students only' : 'whole classes'}</div>
           <div class="tiny muted">${TPERMS.filter(([k]) => (t.perms || {})[k]).map(([, l]) => l.split(' ')[0]).join(' ')}${t.lastSeen ? ' · last opened ' + fmtDate(t.lastSeen) : ' · not signed in yet'}</div></div><span class="muted">›</span></div>`; }).join('')}</div>`
         : '<div class="card empty">No teachers yet. Tap “+ Add” to make a teacher login.</div>'}`;
@@ -6958,7 +7356,10 @@ function teacherForm(t) {
       <label class="field"><span>Password (min 6)</span><input class="input" id="tpw" placeholder="give this to the teacher"></label></div>` : `<p class="muted small">Teacher ID: <b>${esc(t.id)}</b> (cannot be changed)</p>`}
     <div class="grid2"><label class="field"><span>Full name</span><input class="input" id="tn" value="${esc(t.name)}" placeholder="e.g. Mrs Rao"></label>
     <label class="field"><span>Mobile number</span><input class="input" id="tmob" inputmode="tel" value="${esc(t.mobile || '')}"></label></div>
-    <div class="field"><span>Avatar</span><div class="row"><label class="row" style="cursor:pointer"><input type="radio" name="tg" value="f" ${t.gender !== 'm' ? 'checked' : ''}><div class="avatar">${avatarSvg('f')}</div> Female</label>
+    <div class="field"><span>Photo (optional, made smaller than 20 KB)</span><div class="phedit"><div class="avatar lg" id="tphv"></div>
+        <div><label class="btn sec sm" style="cursor:pointer">📷 Choose photo<input type="file" id="tphf" accept="image/*" class="hidden"></label>
+        <button class="btn ghost sm" id="tphx">Remove photo</button><div class="tiny muted" id="tphs" style="margin-top:4px"></div></div></div></div>
+    <div class="field"><span>Avatar (shown when there is no photo)</span><div class="row"><label class="row" style="cursor:pointer"><input type="radio" name="tg" value="f" ${t.gender !== 'm' ? 'checked' : ''}><div class="avatar">${avatarSvg('f')}</div> Female</label>
       <label class="row" style="cursor:pointer;margin-left:14px"><input type="radio" name="tg" value="m" ${t.gender === 'm' ? 'checked' : ''}><div class="avatar">${avatarSvg('m')}</div> Male</label></div></div>
     <div class="field"><span>Subjects they teach</span><div class="row">${SUBJECTS.map(([k, l, e]) => `<label class="row" style="cursor:pointer;margin-right:14px"><input type="checkbox" data-tsj="${k}" ${(t.subjects || []).includes(k) ? 'checked' : ''}> ${e} ${l}</label>`).join('')}</div></div>
     <div class="field"><span>Classes</span><div class="chips">${GRADES.map(g => `<label class="toggle ${(t.classes || []).map(Number).includes(g) ? 'on' : ''}" style="cursor:pointer"><input type="checkbox" class="hidden" data-tcl="${g}" ${(t.classes || []).map(Number).includes(g) ? 'checked' : ''}>Class ${g}</label>`).join('')}</div></div>
@@ -6967,11 +7368,19 @@ function teacherForm(t) {
       <label class="row radcard" style="cursor:pointer"><input type="radio" name="tsc" value="mine" ${t.scope === 'mine' ? 'checked' : ''}><div><b>Only their own students</b><div class="tiny muted">Students they add themselves, and students you give them (Student → Edit → Teachers).</div></div></label></div>
     ${TPERM_GROUPS.map(([h, keys, hint]) => `<div class="field"><span>${esc(h)}</span>${keys.map(k => `<label class="row" style="cursor:pointer;padding:4px 0"><input type="checkbox" data-tp="${k}" ${(t.perms || {})[k] ? 'checked' : ''}> ${TPERMS.find(x => x[0] === k)[1]}</label>`).join('')}
       ${hint ? `<div class="tiny muted">${esc(hint)}</div>` : ''}</div>`).join('')}
-    <div class="tiny muted" style="margin:-6px 0 12px">Courses, payments, practice mocks, live classes and settings always stay with you.</div>
+    <div class="tiny muted" style="margin:-6px 0 12px">Courses, payments, practice mocks and settings always stay with you.</div>
     <div class="grid2"><label class="field"><span>Login</span><select class="input" id="tact"><option value="1" ${t.active !== false ? 'selected' : ''}>✅ Active</option><option value="0" ${t.active === false ? 'selected' : ''}>⏸ Paused (can't sign in)</option></select></label>
     <label class="field"><span>Login works until (empty = no end date)</span><input class="input" type="date" id="tun" value="${t.until ? ymd(new Date(t.until)) : ''}" min="${ymd(new Date())}"></label></div>
     <div id="terr"></div><button class="btn block" id="tsave">${isNew ? 'Create teacher login' : 'Save changes'}</button></div>`, { back: () => isNew ? aTeachers() : aTeacherDetail(t.id) });
   $$('[data-tcl]', pg).forEach(cb => cb.onchange = () => cb.parentElement.classList.toggle('on', cb.checked));
+  // v10: the teacher's photo (kept on their card, tcards/{tid}.photo)
+  let photo = isNew ? null : tPhoto(t), photoChanged = false;
+  const showPhoto = () => { $('#tphv').innerHTML = faceHtml($('input[name=tg]:checked').value, photo); $('#tphx').classList.toggle('hidden', !photo); $('#tphs').textContent = photo ? `${Math.round(photoBytes(photo) / 1024)} KB` : 'No photo: the avatar is shown.'; };
+  showPhoto(); $$('input[name=tg]', pg).forEach(r => r.onchange = showPhoto);
+  if (!isNew) aTCards().then(() => { if (!photoChanged && !photo && tPhoto(t)) { photo = tPhoto(t); showPhoto(); } });
+  $('#tphf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { photo = await photoFromFile(f); photoChanged = true; showPhoto(); } catch (er) { $('#terr').innerHTML = `<div class="err">${esc(er.message)}</div>`; } };
+  $('#tphx').onclick = () => { photo = null; photoChanged = true; showPhoto(); };
+  const cardNote = ok => ok ? '' : ' (the photo and doubts-to-teacher need the new Firestore rules: publish firestore-rules.txt)';
   $('#tsave').onclick = () => busy($('#tsave'), async () => {
     const err = m => $('#terr').innerHTML = `<div class="err">${esc(m)}</div>`;
     const un = $('#tun').value ? new Date($('#tun').value + 'T23:59:59').getTime() : 0;
@@ -6995,7 +7404,8 @@ function teacherForm(t) {
         tt.forEach(x => ops.push(['update', 'tests/' + x.id, { forTchr: d.scope === 'mine' ? t.id : '', byName: d.name }]));
         if (tt.length) AC.tests = undefined;
       }
-      await commitOps(ops); AC.teachers = undefined; toast('Saved ✓'); return aTeacherDetail(t.id);
+      await commitOps(ops); const okc = await saveTCard(t.id, { ...t, ...d }, photo);
+      AC.teachers = undefined; toast('Saved ✓' + cardNote(okc), okc ? 2200 : 6000); return aTeacherDetail(t.id);
     }
     const tid = normId($('#tid').value), pw = $('#tpw').value;
     if (!/^[a-z0-9][a-z0-9._-]{1,29}$/.test(tid)) return err('ID: 2–30 letters or numbers (dots, dashes and _ allowed), no spaces.');
@@ -7008,24 +7418,25 @@ function teacherForm(t) {
     try {
       await commitOps([['set', 'teachers/' + tid, { ...d, loginId: tid, uid, createdAt: now() }], ['set', 'users/' + uid, rulesDoc(tid, uid)], ['set', 'logins/' + tid, { email }]]);
     } catch (e) { if (e && e.code === 'permission-denied') return err('Teachers need the new Firestore rules. Paste and publish firestore-rules.txt first, then try again.'); throw e; }
+    const okc = await saveTCard(tid, d, photo); if (!okc && photo) toast('Teacher created' + cardNote(false), 6000);
     AC.teachers = undefined;
     aTeacherDetail(tid);
-    showIdCard(teacherCard({ ...d, id: tid }, pw), { title: 'Teacher login created ✓', lead: `Share the ID card with <b>${esc(d.name)}</b>.` });
+    showIdCard(teacherCard({ ...d, id: tid, photo }, pw), { title: 'Teacher login created ✓', lead: `Share the ID card with <b>${esc(d.name)}</b>.` });
   });
 }
-const teacherCard = (t, password) => ({ role: 'teacher', name: t.name, id: t.id, password, gender: t.gender, mobile: t.mobile,
+const teacherCard = (t, password) => ({ role: 'teacher', name: t.name, id: t.id, password, gender: t.gender, mobile: t.mobile, photo: t.photo || null,
   extra: [['Classes', (t.classes || []).map(g => 'Class ' + g).join(', ')], ['Subjects', (t.subjects || []).map(k => SUBJ_NAME[k]).join(' + ')]],
   footer: t.until ? `Valid till ${fmtDob(ymd(new Date(t.until)))}` : undefined });
 async function aTeacherDetail(tid) {
   const pg = aShell('teachers', 'Teacher', spinner(), { back: () => aTeachers() });
   guard(pg, async () => {
-    const [list, studs] = await Promise.all([aTeachersList(), aStudents()]);
+    const [list, studs] = await Promise.all([aTeachersList(), aStudents(), aTCards()]);
     const t = list.find(x => x.id === tid) || await getD('teachers/' + tid);
     if (!t) { pg.innerHTML = '<div class="card empty">Teacher not found.</div>'; return; }
     const [chats, anns] = await Promise.all([listC('tchats', where('tid', '==', tid)).catch(() => []), listC('announcements', where('by', '==', tid)).catch(() => [])]);
     const sees = studs.filter(s => teacherSees(t, s));
     const [c, l] = tStatus(t);
-    pg.innerHTML = `<div class="card"><div class="row"><div class="avatar lg">${avatarSvg(t.gender)}</div><div class="grow"><h2 style="margin:0">${esc(t.name)}</h2><div class="muted">Teacher ID: ${esc(t.id)}${t.mobile ? ' · ' + esc(t.mobile) : ''}</div>
+    pg.innerHTML = `<div class="card"><div class="row"><div class="avatar lg" id="tface">${tFace(t)}</div><div class="grow"><h2 style="margin:0">${esc(t.name)}</h2><div class="muted">Teacher ID: ${esc(t.id)}${t.mobile ? ' · ' + esc(t.mobile) : ''}</div>
         <div class="chips" style="margin-top:6px"><span class="chip ${c}">${esc(l)}</span><span class="chip n">Class ${esc((t.classes || []).join(', '))}</span><span class="chip n">${(t.subjects || []).map(k => SUBJ_NAME[k]).join(' + ')}</span></div></div></div>
       <p class="small" style="margin:12px 0 4px"><b>Students they see:</b> ${t.scope === 'mine' ? 'only their own students (ones they add, or you give them)' : 'all students of their classes, old and new'}.</p>
       <div class="small"><b>Allowed:</b> ${TPERMS.filter(([k]) => (t.perms || {})[k]).map(([, l]) => esc(l)).join(' · ') || 'only looking at their students'}</div>
@@ -7041,11 +7452,12 @@ async function aTeacherDetail(tid) {
       <div class="card" style="padding:4px 14px">${sees.length ? sees.map(s => `<div class="li" data-s="${esc(s.id)}"><div class="avatar">${face(s)}</div><div class="grow"><div class="t">${esc(s.name)}${s.addedBy === t.id ? ' <span class="chip g" style="font-size:.7rem">added by them</span>' : ''}</div><div class="tiny muted">Class ${studentGrade(s)} · ${esc(s.id)}</div></div><span class="muted">›</span></div>`).join('') : '<div class="empty">No students yet.</div>'}</div>
       ${anns.length ? `<div class="sectiontitle">📣 Their announcements (${anns.length})</div><div class="card" style="padding:4px 14px">${anns.map(a => `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(a.title)}</div><div class="tiny muted">${esc(audLabel(a))} · ${fmtDate(a.createdAt)}</div></div></div>`).join('')}</div>` : ''}`;
     $('#ted').onclick = () => teacherForm(t);
-    $('#tidc').onclick = () => showIdCard(teacherCard(t));
+    $('#tidc').onclick = () => showIdCard(teacherCard({ ...t, photo: tPhoto(t) }));
     $('#tpause').onclick = () => busy($('#tpause'), async () => {
       const v = t.active === false;
       const th = await listC('tchats', where('tid', '==', tid)).catch(() => []);
       await commitOps([['update', 'teachers/' + tid, { active: v, updatedAt: now() }], ...(t.uid ? [['update', 'users/' + t.uid, { active: v }]] : []), ...th.map(x => ['update', 'tchats/' + x.id, { closed: !v }])]);
+      await saveTCard(tid, { ...t, active: v }, tPhoto(t));
       AC.teachers = undefined; toast(v ? 'Login turned on' : 'Login paused: they can no longer sign in'); aTeacherDetail(tid);
     });
     $('#trp').onclick = () => resetTeacherPassword(t);
@@ -7069,7 +7481,7 @@ function resetTeacherPassword(t) {
       ops.push(['set', 'users/' + uid, { role: 'teacher', tid: t.id, name: t.name, classes: t.classes || [], scope: t.scope || 'class', perms: t.perms || {}, active: t.active !== false, until: t.until || 0 }],
         ['update', 'teachers/' + t.id, { uid, updatedAt: now() }], ['set', 'logins/' + t.id, { email }]);
       await commitOps(ops); AC.teachers = undefined; close();
-      showIdCard(teacherCard(t, pw), { title: 'Password reset ✓', lead: 'The teacher signs in with the same ID and this new password.' });
+      showIdCard(teacherCard({ ...t, photo: tPhoto(t) }, pw), { title: 'Password reset ✓', lead: 'The teacher signs in with the same ID and this new password.' });
       aTeacherDetail(t.id);
     });
   });
@@ -7082,7 +7494,8 @@ async function deleteTeacher(t, studs) {
     const ops = [['delete', 'teachers/' + t.id], ['delete', 'logins/' + t.id], ...(t.uid ? [['delete', 'users/' + t.uid]] : []), ...th.map(x => ['update', 'tchats/' + x.id, { closed: true }]),
       ...studs.filter(s => (s.tchr || []).includes(t.id)).map(s => ['update', 'students/' + s.id, { tchr: s.tchr.filter(x => x !== t.id) }]),
       ...tt.filter(x => x.forTchr).map(x => ['update', 'tests/' + x.id, { forTchr: '', published: false }])];
-    await commitOps(ops); AC.teachers = undefined; AC.students = undefined; AC.tests = undefined; toast('Teacher deleted'); aTeachers();
+    await commitOps(ops); await deleteDoc(D('tcards/' + t.id)).catch(e => console.warn('tcard', e && e.code)); if (AC.tcards) delete AC.tcards[t.id];
+    AC.teachers = undefined; AC.students = undefined; AC.tests = undefined; toast('Teacher deleted'); aTeachers();
   });
 }
 // the admin reads (and can delete) a chat between a teacher and a student
@@ -7093,7 +7506,7 @@ async function aTeacherThread(th, t, back) {
   let msgs = [];
   listen('view', query(C(`tchats/${th.id}/messages`), orderBy('at', 'desc'), limit(300)), snap => {
     msgs = snapDocs(snap).reverse();
-    $('#msgs').innerHTML = msgs.length ? bubblesHtml(msgs.map(m => ({ ...m, from: m.from === 't' ? 'a' : 's' })), 'a') : '<div class="card empty">No messages.</div>';
+    $('#msgs').innerHTML = msgs.length ? bubblesHtml(msgs.map(m => ({ ...m, from: m.from === 't' ? 'a' : 's' })), 'a', null, tQrefCard) : '<div class="card empty">No messages.</div>';
   }, () => { $('#msgs').innerHTML = '<div class="card">This chat could not be opened.</div>'; });
   $('#tdel').onclick = async () => {
     if (!(await confirmBox('Delete this whole chat?', `Every message between ${esc(t.name)} and ${esc(s.name)} will be deleted for everyone. This can't be undone.`, 'Delete chat', true))) return;
@@ -7101,6 +7514,11 @@ async function aTeacherThread(th, t, back) {
   };
 }
 
+// v10: a doubt a student sent on a question, as the teacher (and the admin reading the chat) sees it
+function tQrefCard(m) {
+  return `❓ <b>Doubt on Q${esc(m.qn || '')}</b> · ${esc(m.title || '')}${m.src === 'practice' ? ' <span class="chip n" style="font-size:.7rem">practice mock</span>' : ''}${m.qx ? `<div class="qx">${esc(m.qx)}</div>` : ''}<div class="dq">${esc(m.text)}</div>
+    ${isT() && m.src === 'test' && m.aid && (can('res') || can('mark')) ? `<button class="btn sec sm" data-openatt="${esc(m.aid)}" style="margin-top:6px">Open the student's answers</button>` : ''}`;
+}
 // ---------- THE TEACHER'S APP ----------
 async function teacherStart() {
   Object.keys(AC).forEach(k => delete AC[k]); AC.g = tClassList()[0] || 10;
@@ -7133,7 +7551,7 @@ async function tDash() {
     const [studs, atts] = await Promise.all([aStudents(), can('mark') ? aAtts() : []]);
     const pend = officialAttempts(atts).filter(a => pendingCount(a) > 0).length;
     const left = T.until ? Math.ceil((T.until - now()) / 864e5) : null;
-    pg.innerHTML = `<div class="hero tea"><div class="avatar lg">${avatarSvg(T.gender)}</div><div class="grow"><div style="font-size:.85rem;opacity:.85">Welcome</div><h2 style="color:#fff;margin:0">${esc(T.name || '')}</h2>
+    pg.innerHTML = `<div class="hero tea"><div class="avatar lg">${faceHtml(T.gender, S.photo)}</div><div class="grow"><div style="font-size:.85rem;opacity:.85">Welcome</div><h2 style="color:#fff;margin:0">${esc(T.name || '')}</h2>
         <div style="font-size:.85rem;opacity:.85">Teacher · Class ${esc(tClassList().join(', '))}</div></div></div>
       ${left != null && left <= 14 ? `<div class="info small">⏳ Your login works until <b>${esc(fmtDob(ymd(new Date(T.until))))}</b>${left <= 1 ? ' (ends soon)' : ` (${left} days left)`}. Ask the admin to extend it.</div>` : ''}
       <div class="kpis">
@@ -7142,6 +7560,7 @@ async function tDash() {
         ${can('att') ? '<button class="kpi" data-go="attendance"><b>📅</b><span>Take attendance</span></button>' : ''}
         ${can('mark') ? `<button class="kpi" data-go="marking"><b>${pend}</b><span>Attempts to mark</span></button>` : ''}
         ${can('res') ? '<button class="kpi" data-go="results"><b>📊</b><span>Results</span></button>' : ''}
+        ${can('live') ? '<button class="kpi" data-go="live"><b>🎥</b><span>Live classes</span></button>' : ''}
         <button class="kpi" data-go="anns"><b>📣</b><span>Announcements</span></button>
         <button class="kpi" data-go="courses"><b>⭐</b><span>Courses</span></button>
         ${tStudyPerms().length ? '<button class="kpi" data-go="study"><b>📚</b><span>Study material</span></button>' : ''}
@@ -7155,14 +7574,22 @@ async function tDash() {
 async function tSettings() {
   const T = S.teacher;
   const pg = aShell('settings', 'My login', '');
-  pg.innerHTML = `<div class="card"><div class="row"><div class="avatar lg">${avatarSvg(T.gender)}</div><div class="grow"><h2 style="margin:0">${esc(T.name || '')}</h2><div class="muted">Teacher ID: ${esc(T.tid)}</div></div></div>
+  pg.innerHTML = `<div class="card"><div class="row"><div class="avatar lg" id="myph">${faceHtml(T.gender, S.photo)}</div><div class="grow"><h2 style="margin:0">${esc(T.name || '')}</h2><div class="muted">Teacher ID: ${esc(T.tid)}</div>
+        <div class="row wrap" style="margin-top:6px"><label class="btn sec sm" style="cursor:pointer">📷 ${S.photo ? 'Change my photo' : 'Add my photo'}<input type="file" id="myphf" accept="image/*" class="hidden"></label>${S.photo ? '<button class="btn ghost sm" id="myphx">Remove photo</button>' : ''}</div><div id="mypherr"></div></div></div>
       <div class="small" style="margin-top:12px"><b>Classes:</b> ${esc(tClassList().join(', '))} · <b>Students:</b> ${T.scope === 'mine' ? 'your own students' : 'all students of your classes'}</div>
       <div class="small" style="margin-top:6px"><b>You can:</b> ${TPERMS.filter(([k]) => (T.perms || {})[k]).map(([, l]) => esc(l)).join(' · ') || 'see your students'}</div>
       <div class="small" style="margin-top:6px"><b>Login works until:</b> ${T.until ? esc(fmtDob(ymd(new Date(T.until)))) : 'no end date'}</div></div>
     <button class="btn sec block" id="tidc">🪪 My ID card</button><div class="sp"></div>
     <button class="btn sec block" id="cpw">Change password</button><div class="sp"></div><p class="tiny muted center">App version ${APP_VERSION}</p><button class="btn danger block" id="so">${ICON.out} Sign out</button>`;
-  $('#tidc').onclick = () => showIdCard(teacherCard({ ...T, id: T.tid }));
+  $('#tidc').onclick = () => showIdCard(teacherCard({ ...T, id: T.tid, photo: S.photo }));
   $('#cpw').onclick = changeOwnPassword; $('#so').onclick = doSignOut;
+  // v10: a teacher adds or changes their own photo (the rules let them change only the photo on their card)
+  const setPhoto = async photo => {
+    try { await updateDoc(D('tcards/' + T.tid), { photo: photo || '', updatedAt: now() }); S.photo = photo || null; toast(photo ? 'Photo saved ✓' : 'Photo removed'); tSettings(); }
+    catch (e) { $('#mypherr').innerHTML = `<div class="err">${e && (e.code === 'permission-denied' || e.code === 'not-found') ? 'Your photo can’t be saved yet. Ask the admin to open the app once (and to publish the new Firestore rules).' : esc(errMsg(e))}</div>`; }
+  };
+  $('#myphf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await setPhoto(await photoFromFile(f)); } catch (er) { $('#mypherr').innerHTML = `<div class="err">${esc(er.message)}</div>`; } };
+  if ($('#myphx')) $('#myphx').onclick = () => setPhoto(null);
 }
 async function tMessages() {
   const pg = aShell('messages', 'Messages', spinner(), { action: `<button class="btn sm" id="newm" style="background:var(--accent);color:#1d2140">+ New</button>` });
@@ -7176,7 +7603,7 @@ async function tMessages() {
     const draw = () => {
       if (!AC.tchats) { pg.innerHTML = spinner(); return; }
       const list = AC.tchats.slice().sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0));
-      pg.innerHTML = `<div class="info small">Start a chat with “+ New”. Your student can then reply in their Chat.</div><div class="card" style="padding:4px 14px">${list.length ? list.map(t => { const s = studs.find(x => x.id === t.sid) || {}; const un = (t.sAt || 0) > (t.tRead || 0);
+      pg.innerHTML = `<div class="info small">Start a chat with “+ New”. Your student can then reply in their Chat. A doubt a student sends on a test question (“Ask Sir about Q…”) also arrives here.</div><div class="card" style="padding:4px 14px">${list.length ? list.map(t => { const s = studs.find(x => x.id === t.sid) || {}; const un = (t.sAt || 0) > (t.tRead || 0);
         return `<div class="li" data-t="${esc(t.sid)}"><div class="avatar">${face(s.id ? s : { gender: 'm' })}</div><div class="grow" style="min-width:0"><div class="t">${esc(s.name || t.sname || t.sid)} <span class="tiny muted">Class ${esc(t.grade || '')}</span></div>
           <div class="small ${un ? '' : 'muted'}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${un ? 'font-weight:600' : ''}">${t.lastText ? (t.lastFrom === 't' ? 'You: ' : '') + esc(t.lastText) : '<i>No messages</i>'}</div></div>
           <div class="right"><div class="tiny muted">${fmtDayLabel(t.lastAt || 0) === 'Today' ? fmtTime(t.lastAt) : fmtDayLabel(t.lastAt || 0)}</div>${un ? '<span class="badge">New</span>' : ''}</div></div>`; }).join('') : '<div class="empty">No chats yet.</div>'}</div>`;
@@ -7198,7 +7625,8 @@ async function tThread(sid, back) {
   const ta = $('#ctext'), box = $('#msgs'); let marked = 0;
   ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; place(); };
   place();
-  const paint = msgs => { box.innerHTML = msgs.length ? bubblesHtml(msgs.map(m => ({ ...m, from: m.from === 't' ? 'a' : 's' })), 'a') : '<div class="card empty" style="margin-top:20px">No messages yet. Write the first one below.</div>'; window.scrollTo(0, document.body.scrollHeight); };
+  const paint = msgs => { box.innerHTML = msgs.length ? bubblesHtml(msgs.map(m => ({ ...m, from: m.from === 't' ? 'a' : 's' })), 'a', null, tQrefCard) : '<div class="card empty" style="margin-top:20px">No messages yet. Write the first one below.</div>'; window.scrollTo(0, document.body.scrollHeight);
+    $$('[data-openatt]', box).forEach(b => b.onclick = () => aAttempt(b.dataset.openatt, () => tThread(sid, back))); };
   const exists = (AC.tchats || []).some(x => x.id === id);
   if (!exists) paint([]);
   else listen('view', query(C(`tchats/${id}/messages`), orderBy('at', 'desc'), limit(150)), snap => {

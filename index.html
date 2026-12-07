@@ -771,6 +771,221 @@ button.prembar{width:100%;text-align:left;cursor:pointer;background:linear-gradi
 .cdown.ring .cset{z-index:3}
 .avatar.tabph{width:20px;height:20px;display:inline-grid;vertical-align:-4px;margin-right:2px}
 
+/* ================= v12 ================= */
+/* --- test screen: every question number on top, progress bar --- */
+.runtop{position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(30,40,120,.18)}
+.runner.v12 .runhead{position:static}
+.runprog{height:4px;background:#c9cdf6}
+.runprog i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#10b981);border-radius:0 4px 4px 0;transition:width .35s}
+.qstrip{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.qstrip::-webkit-scrollbar{display:none}
+.qn{flex:none;min-width:36px;height:36px;padding:0 6px;border-radius:11px;border:2px solid transparent;background:#eceef4;color:var(--ink2);font-weight:700;font-size:.88rem;cursor:pointer;position:relative;transition:transform .12s}
+.qn:active{transform:scale(.9)}
+.qn.ans{background:var(--green);color:#fff}
+.qn.skip{background:#fde3d6;color:#b4471d}
+.qn.rev,.qn.revans{background:var(--purple);color:#fff}
+.qn.revans::after{content:'';position:absolute;right:3px;top:3px;width:8px;height:8px;border-radius:50%;background:#6ee7b7}
+.qn.cur{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(67,56,202,.18);transform:scale(1.08)}
+.qsec{flex:none;font-family:var(--head);font-weight:700;font-size:.7rem;color:#fff;background:var(--brand2);border-radius:7px;padding:2px 6px;margin-left:4px}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qno{flex:none;font-family:var(--head);font-weight:700;background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;border-radius:12px;padding:6px 12px;font-size:.95rem}
+.runner.v12 .qcard{border-top:4px solid var(--brand2);animation:qin .25s ease-out}
+@keyframes qin{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+.runner.v12 .timer{display:flex;align-items:center;gap:5px}
+.runner.v12 .timer::before{content:'⏱';font-size:.9rem}
+.runner.v12 .timer.low{animation:pulse 1s infinite}
+/* --- six tabs --- */
+.bottomnav.n6 button{font-size:.66rem;min-width:0}
+.bottomnav.n6 button svg{width:22px;height:22px}
+.bottomnav button.livedot2::after{content:'';position:absolute;top:2px;left:calc(50% + 7px);width:10px;height:10px;border-radius:50%;background:#e5484d;border:2px solid #fff;animation:pulse 1.2s infinite}
+.livehero{border-radius:20px;padding:16px 18px;color:#fff;background:linear-gradient(120deg,#1e3a8a,#6d28d9);margin-bottom:12px;position:relative;overflow:hidden}
+.livehero.on{background:linear-gradient(120deg,#dc2626,#f97316)}
+.livehero::after{content:'🎥';position:absolute;right:10px;bottom:-12px;font-size:4.6rem;opacity:.16}
+.livehero .lh1{font-size:.8rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;opacity:.92;display:flex;align-items:center;gap:8px}
+.livehero .lh2{font-family:var(--head);font-weight:700;font-size:1.15rem;margin:4px 0 2px}
+.livehero .lh3{font-size:.85rem;opacity:.9}
+.livehero .pulse{width:10px;height:10px;border-radius:50%;background:#fff;animation:pulse 1.1s infinite}
+/* --- practice mock options --- */
+.stepper{display:flex;align-items:center;gap:8px}
+.stp{width:46px;height:46px;border-radius:14px;border:0;background:var(--slav);color:var(--brand2);font-size:1.5rem;font-weight:700;cursor:pointer;line-height:1}
+.stp:active{transform:scale(.92)} .stp:disabled{opacity:.4}
+.stpin{width:92px;text-align:center;font-family:var(--head);font-weight:700;font-size:1.3rem;padding:8px}
+.pmcard h3{display:flex;align-items:center;gap:8px}
+.pmsum{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:12px;align-items:center;background:linear-gradient(110deg,var(--brand1),var(--brand2));color:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 8px 24px rgba(30,40,120,.3);margin-top:6px}
+.pmsum .small{opacity:.9}
+.pmsum .btn{background:var(--accent);color:#1d2140;white-space:nowrap}
+.pmsum .btn:disabled{opacity:.6}
+.tbtns{display:flex;flex-direction:column;gap:6px;align-items:stretch;flex:none}
+/* --- fun zone on Home --- */
+.funzone{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.funcard{border:0;border-radius:18px;padding:14px;min-height:104px;color:#fff;text-align:left;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .15s}
+.funcard:active{transform:scale(.96)}
+.funcard b{font-family:var(--head);font-size:1.02rem;line-height:1.2} .funcard span{font-size:.78rem;opacity:.92}
+.funcard .fe{position:absolute;right:8px;top:4px;font-size:2.6rem;opacity:1;animation:gfloat 3s ease-in-out infinite}
+.funcard.f1{background:linear-gradient(135deg,#7c3aed,#ec4899)} .funcard.f2{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+@keyframes gfloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(5deg)}}
+/* --- games: shared --- */
+.ghero{display:flex;align-items:center;gap:12px;border-radius:20px;padding:16px;color:#fff;background:linear-gradient(120deg,#7c3aed,#db2777 60%,#f97316);margin-bottom:12px}
+.ghero b{font-family:var(--head);font-size:1.1rem} .ghero .small{opacity:.92}
+.gpad{font-size:2.6rem;animation:gfloat 2.6s ease-in-out infinite}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gtile{border:0;border-radius:20px;padding:14px 12px 12px;min-height:150px;color:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden;animation:gpop .4s both;transition:transform .15s}
+.gtile:active{transform:scale(.95)}
+.gtile .ge{font-size:2.5rem;line-height:1.1;display:block;animation:gfloat 3s ease-in-out infinite}
+.gtile b{font-family:var(--head);font-size:1rem;line-height:1.2;margin-top:4px} .gtile .gs{font-size:.76rem;opacity:.92;line-height:1.3}
+.gchip{display:inline-block;align-self:flex-start;margin-top:6px;background:rgba(255,255,255,.24);border-radius:999px;padding:2px 9px;font-size:.7rem;font-weight:600}
+.gtile.g1{background:linear-gradient(135deg,#f59e0b,#f97316)} .gtile.g2{background:linear-gradient(135deg,#6366f1,#8b5cf6)} .gtile.g3{background:linear-gradient(135deg,#06b6d4,#3b82f6)}
+.gtile.g4{background:linear-gradient(135deg,#10b981,#059669)} .gtile.g5{background:linear-gradient(135deg,#ec4899,#be185d)} .gtile.g6{background:linear-gradient(135deg,#ef4444,#f59e0b)}
+@keyframes gpop{from{opacity:0;transform:scale(.8) translateY(10px)}to{opacity:1;transform:none}}
+.gchips{margin-bottom:10px}
+.gbar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.gbar>div{background:#fff;border-radius:14px;padding:8px 6px;text-align:center;box-shadow:var(--shadow)}
+.gbar b{display:block;font-family:var(--head);font-size:1.15rem;color:var(--brand2);font-variant-numeric:tabular-nums} .gbar span{font-size:.7rem;color:var(--muted)}
+.gover{padding:22px 16px}
+.gbig{font-size:3.6rem;line-height:1.1} .gbig.pop{animation:gbig .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes gbig{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+.gstars{font-size:2.1rem;letter-spacing:6px;color:#e5e7eb;margin:2px 0 6px}
+.gstars .on{color:#fbbf24;display:inline-block;animation:gbig .5s cubic-bezier(.2,1.6,.4,1) both}
+.gstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.gstat div{background:var(--slav);border-radius:14px;padding:10px 4px} .gstat b{display:block;font-family:var(--head);font-size:1.15rem;color:var(--brand2)} .gstat span{font-size:.72rem;color:var(--muted)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+.confetti i{position:absolute;top:-20px;border-radius:2px;animation:conf 1.8s ease-in forwards}
+@keyframes conf{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(105vh) rotate(720deg);opacity:.7}}
+/* --- memory match --- */
+.mgrid{display:grid;gap:8px;margin:0 auto 10px;max-width:460px}
+.mgrid.c3{grid-template-columns:repeat(3,1fr);max-width:360px} .mgrid.c4{grid-template-columns:repeat(4,1fr)}
+.mcard{aspect-ratio:1;border:0;background:none;padding:0;cursor:pointer;perspective:600px;animation:gpop .35s both}
+.mcard .mi{display:block;width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.4,1.4,.5,1)}
+.mcard.up .mi{transform:rotateY(180deg)}
+.mcard .mf,.mcard .mb{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--shadow)}
+.mcard .mf{background:linear-gradient(135deg,#6366f1,#8b5cf6);color:rgba(255,255,255,.9);font-family:var(--head);font-weight:700;font-size:1.7rem;border:3px solid rgba(255,255,255,.35)}
+.mcard .mb{background:#fff;transform:rotateY(180deg);padding:8%;border:3px solid #e0e7ff}
+.mcard .mb.alt{background:#ecfeff;border-color:#a5f3fc} .mcard .mb.alt .smiley{filter:hue-rotate(150deg) saturate(1.2)}
+.mcard .smiley{width:100%;height:100%;flex:none;margin:0;filter:none}
+.mcard.ok .mb{border-color:#34d399;background:#ecfdf5;animation:mok .5s}
+.mcard.ok .mb.alt{background:#d1fae5}
+.mcard.no .mi{animation:mno .4s .35s}
+@keyframes mok{0%{transform:rotateY(180deg) scale(1)}50%{transform:rotateY(180deg) scale(1.12)}100%{transform:rotateY(180deg) scale(1)}}
+@keyframes mno{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
+/* --- daily puzzle --- */
+.pday{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(110deg,#6366f1,#8b5cf6);color:#fff;border-radius:16px;padding:10px 14px;font-family:var(--head);font-weight:700;margin-bottom:10px}
+.pzcard{text-align:center;padding:18px 10px}
+.pseq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.ptile{min-width:50px;height:54px;padding:0 10px;border-radius:14px;background:var(--slav);color:var(--brand2);font-family:var(--head);font-weight:700;font-size:1.25rem;display:grid;place-items:center;animation:gpop .4s both}
+.ptile.q{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#fff;animation:gpop .4s both,pq 1.2s 1s ease-in-out infinite}
+.ptile.right{background:var(--green);color:#fff} .ptile.wrong{background:var(--red);color:#fff}
+.ptile.flip{animation:pflip .5s both}
+@keyframes pq{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes pflip{from{transform:rotateY(90deg)}to{transform:none}}
+.popts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.popt{border:2px solid #e1e4ef;background:#fff;border-radius:16px;padding:16px 8px;font-family:var(--head);font-weight:700;font-size:1.3rem;color:var(--ink);cursor:pointer;animation:gpop .35s both;transition:transform .12s}
+.popt.sm{font-size:1rem;padding:14px 6px}
+.popt:active{transform:scale(.95)}
+.popt.right{background:var(--sgreen);border-color:var(--green);color:var(--ok)} .popt.wrong{background:var(--sred);border-color:var(--red);color:var(--red);animation:mno .35s}
+.pwin{background:#ecfdf5;border-color:#a7f3d0} .plose{background:#fff7ed;border-color:#fed7aa}
+.pstreak{font-family:var(--head);font-size:1.05rem;margin-top:8px}
+/* --- bubble buster --- */
+.bhud{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--shadow)}
+.bq{flex:1;font-family:var(--head);font-weight:700;font-size:1.6rem;color:var(--ink)} .bq b{color:var(--brand2)} .bq.pop{animation:gbig .35s cubic-bezier(.2,1.6,.4,1)}
+.bside{display:flex;flex-direction:column;align-items:flex-end;gap:2px} .bside #bscore{font-family:var(--head);font-weight:700;font-size:1.3rem;color:var(--brand2)} .bside #blives{font-size:.85rem;letter-spacing:1px}
+.btimebar,.qtime{height:8px;border-radius:8px;background:#e5e7eb;overflow:hidden;margin:8px 0}
+.btimebar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f43f5e,#f59e0b,#10b981);transition:width 1s linear}
+.qtime i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f43f5e,#f59e0b,#10b981);animation:qtime 12s linear forwards}
+@keyframes qtime{from{width:100%}to{width:0}}
+.barena{position:relative;height:min(58vh,520px);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#bae6fd 0%,#e0f2fe 55%,#f0f9ff 100%);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.barena::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.9) 0 40px,transparent 41px),radial-gradient(circle at 78% 30%,rgba(255,255,255,.7) 0 56px,transparent 57px)}
+.barena.shake{animation:mno .3s}
+.bub{position:absolute;bottom:-90px;border-radius:50%;border:0;color:#fff;font-family:var(--head);font-weight:700;cursor:pointer;animation:bubrise linear forwards;box-shadow:inset -6px -8px 14px rgba(0,0,0,.14),inset 6px 6px 12px rgba(255,255,255,.45),0 4px 10px rgba(0,0,0,.12);touch-action:manipulation}
+.bub::after{content:'';position:absolute;left:18%;top:14%;width:26%;height:18%;border-radius:50%;background:rgba(255,255,255,.65);transform:rotate(-30deg)}
+.bub.b1{background:#f43f5e}.bub.b2{background:#8b5cf6}.bub.b3{background:#0ea5e9}.bub.b4{background:#10b981}.bub.b5{background:#f59e0b}.bub.b6{background:#ec4899}
+@keyframes bubrise{0%{transform:translate(0,0)}25%{transform:translate(10px,-30vh)}50%{transform:translate(-8px,-52vh)}75%{transform:translate(8px,-72vh)}100%{transform:translate(0,-95vh)}}
+.bub.pop{animation:bubpop .3s ease-out forwards!important;background:#fde047!important;color:#713f12}
+@keyframes bubpop{0%{scale:1;opacity:1}60%{scale:1.5;opacity:.8}100%{scale:1.9;opacity:0}}
+.bub.bad{background:#64748b!important;animation-play-state:paused;opacity:.5}
+.bub.fade{opacity:0;transition:opacity .25s}
+.bcombo{position:absolute;left:0;right:0;top:12px;text-align:center;font-family:var(--head);font-weight:700;color:#be123c;font-size:1.15rem;opacity:0;z-index:2;pointer-events:none}
+.bcombo.show{animation:bcombo 1.1s}
+@keyframes bcombo{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.15)}80%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+/* --- sudoku --- */
+.ssizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ssize{border:2px solid #e1e4ef;background:#fff;border-radius:16px;padding:10px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ssize.on{border-color:var(--brand2);background:var(--slav)} .ssize b{font-family:var(--head)} .ssize span{font-size:.72rem;color:var(--muted)}
+.sprev{display:grid;gap:1px;width:44px;height:44px;margin-bottom:4px} .sprev i{background:#c7d2fe;border-radius:1px}
+.sprev.n4{grid-template-columns:repeat(4,1fr)} .sprev.n6{grid-template-columns:repeat(6,1fr)} .sprev.n9{grid-template-columns:repeat(9,1fr)}
+.sgrid{display:grid;max-width:440px;margin:0 auto;border:3px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--ink);gap:1px}
+.sc{aspect-ratio:1;border:0;background:#fff;font-family:var(--head);font-weight:700;color:var(--brand2);cursor:pointer;padding:0;font-size:1.25rem;display:grid;place-items:center}
+.sgrid.n4 .sc{font-size:1.7rem} .sgrid.n6 .sc{font-size:1.4rem} .sgrid.n9 .sc{font-size:1.1rem}
+.sc.given{color:var(--ink);background:#f1f3fa}
+.sc.peer{background:#eef2ff} .sc.given.peer{background:#e3e8fb}
+.sc.same{background:#c7d2fe} .sc.sel{background:#fde68a!important}
+.sc.bad{color:var(--red);background:#fee2e2}
+.sc.bt{box-shadow:inset 0 2px 0 var(--ink)} .sc.bl{box-shadow:inset 2px 0 0 var(--ink)} .sc.bt.bl{box-shadow:inset 2px 2px 0 var(--ink)}
+.sc.pop{animation:spop .3s} .sc.hinted{color:#059669}
+@keyframes spop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:none}}
+.spad{display:grid;gap:6px;max-width:440px;margin:12px auto 0}
+.spad.n4{grid-template-columns:repeat(4,1fr)} .spad.n6{grid-template-columns:repeat(6,1fr)} .spad.n9{grid-template-columns:repeat(9,1fr)}
+.sv{height:46px;border-radius:12px;border:0;background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;font-family:var(--head);font-weight:700;font-size:1.15rem;cursor:pointer;padding:0}
+.sv:active{transform:scale(.92)} .sv.full{opacity:.3}
+/* --- element symbols --- */
+.etiles{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}
+.etile{width:46px;height:52px;border-radius:10px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;animation:gpop .4s both}
+.etile i{position:absolute;left:5px;top:3px;font-size:.6rem;font-style:normal;opacity:.9} .etile b{font-family:var(--head);font-size:1.1rem}
+.etile.e0{background:#ef4444}.etile.e1{background:#f59e0b}.etile.e2{background:#10b981}.etile.e3{background:#3b82f6}.etile.e4{background:#8b5cf6}
+.etile.big{width:108px;height:120px;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.15)} .etile.big i{font-size:.95rem;left:10px;top:7px} .etile.big b{font-size:2.6rem} .etile.big u{text-decoration:none;font-size:.72rem;opacity:.95}
+.etile.flip{animation:pflip .4s both}
+.ecard .hl{color:var(--brand2)}
+/* --- true / false swipe --- */
+.swarena{position:relative;height:min(46vh,340px);margin:6px 0 12px;touch-action:none;user-select:none;-webkit-user-select:none}
+.swcard{position:absolute;inset:8px 18px;border-radius:24px;background:linear-gradient(135deg,#4338ca,#7c3aed);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;box-shadow:0 12px 28px rgba(67,56,202,.35);cursor:grab;z-index:2;touch-action:none}
+.swcard.in{animation:swin .25s ease-out}
+@keyframes swin{from{transform:scale(.9);opacity:.5}to{transform:none;opacity:1}}
+.swcard.back{z-index:1;transform:scale(.93) translateY(12px);opacity:.5;background:linear-gradient(135deg,#6366f1,#a78bfa);cursor:default}
+.swcard.back .swq{filter:blur(5px)}
+.swcard.good{background:linear-gradient(135deg,#059669,#10b981)} .swcard.oops{background:linear-gradient(135deg,#dc2626,#f97316)}
+.swq{font-family:var(--head);font-weight:700;font-size:1.6rem;line-height:1.3;overflow-wrap:anywhere}
+.swhint{position:absolute;top:50%;translate:0 -50%;font-size:2rem;font-weight:800;display:flex;flex-direction:column;align-items:center;opacity:.18;transition:opacity .15s,scale .15s;z-index:0}
+.swhint span{font-size:.62rem;letter-spacing:.08em} .swhint.l{left:-4px;color:var(--red)} .swhint.r{right:-4px;color:var(--ok)}
+.swarena.gl .swhint.l,.swarena.gr .swhint.r{opacity:1;scale:1.3;z-index:3}
+.swbtns .btn{padding:14px 8px;font-size:1.05rem}
+.swdemo{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0;font-weight:700}
+.swdemo .c{background:linear-gradient(135deg,#4338ca,#7c3aed);color:#fff;border-radius:14px;padding:12px 16px;font-family:var(--head);animation:swdemo 2.4s ease-in-out infinite}
+.swdemo .l{color:var(--red);font-size:.8rem} .swdemo .r{color:var(--ok);font-size:.8rem}
+@keyframes swdemo{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-18px) rotate(-6deg)}75%{transform:translateX(18px) rotate(6deg)}}
+/* --- manifestation board --- */
+.motiv{position:relative;border-radius:22px;padding:18px 18px 16px;color:#3b1d06;background:linear-gradient(135deg,#fde68a,#fdba74 55%,#f9a8d4);overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
+.motiv .msun{position:absolute;right:-6px;top:-10px;font-size:4rem;opacity:.5;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.motiv .mlab{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.motiv .mq{font-family:var(--head);font-weight:700;font-size:1.15rem;line-height:1.35;margin:6px 60px 8px 0}
+.motiv .mq.swap{animation:qin .35s}
+.motiv .mnote{background:rgba(255,255,255,.55);border-radius:12px;padding:8px 10px;font-size:.86rem;margin-bottom:8px}
+.motiv .mnext{border:0;background:rgba(255,255,255,.6);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:600;cursor:pointer;color:#3b1d06}
+.vhead{display:flex;align-items:center;gap:10px;margin:4px 4px 12px}
+.vhead b{font-family:var(--head);font-size:1.05rem}
+.vboard{columns:2;column-gap:12px;padding:6px 2px}
+.vcardb{display:block;width:100%;break-inside:avoid;margin:0 0 14px;border:0;border-radius:6px 6px 14px 6px;padding:16px 12px 14px;text-align:left;cursor:pointer;position:relative;transform:rotate(var(--tilt,0deg));box-shadow:2px 6px 14px rgba(40,30,10,.18);animation:vdrop .45s both;transition:transform .2s;color:#2b2410;font:inherit}
+.vcardb:hover,.vcardb:active{transform:rotate(0) scale(1.03);z-index:2}
+@keyframes vdrop{from{opacity:0;transform:translateY(-16px) rotate(0)}to{opacity:1;transform:rotate(var(--tilt,0deg))}}
+.vcardb .vpin{position:absolute;top:-9px;left:50%;translate:-50% 0;font-size:1.1rem;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.vcardb img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;margin-bottom:8px;border:3px solid rgba(255,255,255,.8)}
+.vcardb .vk{display:block;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+.vcardb .vx{display:block;font-family:var(--head);font-weight:600;font-size:.95rem;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}
+.v0{background:#fef08a}.v1{background:#fbcfe8}.v2{background:#bbf7d0}.v3{background:#bfdbfe}.v4{background:#fed7aa}.v5{background:#ddd6fe}
+.vdot{width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #d4d7e3;cursor:pointer;padding:0}
+.vdot.on{box-shadow:0 0 0 3px var(--brand2)}
+.vthumb{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none} .vthumb.none{background:var(--slav);display:grid;place-items:center;font-size:1.5rem}
+.vempty .vstars{font-size:2rem;animation:gfloat 3s ease-in-out infinite}
+@media (min-width:700px){.vboard{columns:3}.ggrid{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.gtile .ge,.funcard .fe,.gpad,.motiv .msun,.swdemo .c,.ptile.q,.vempty .vstars{animation:none}.confetti{display:none}.mcard .mi{transition-duration:.01s}}
+.funzone.one{grid-template-columns:1fr}.funzone.one .funcard{min-height:88px}
+.mktile{flex:none;width:52px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;margin-right:2px}
+.mktile small{font-size:.56rem;letter-spacing:.08em;opacity:.85} .mktile b{font-family:var(--head);font-size:.98rem}
+.mktile.sci{background:linear-gradient(135deg,#0d9488,#0891b2)} .mktile.lock{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.card.pcard.v12{background:linear-gradient(120deg,#4338ca,#7c3aed);color:#fff;border:0;cursor:pointer;position:relative;overflow:hidden}
+.card.pcard.v12 .small{color:rgba(255,255,255,.9)} .card.pcard.v12 .ricon{background:rgba(255,255,255,.18);color:#fff}
+.card.pcard.v12 .btn{background:var(--accent);color:#1d2140}
+.card.pcard.v12 .pmtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px} .card.pcard.v12 .pmtags span{background:rgba(255,255,255,.18);border-radius:999px;padding:2px 9px;font-size:.72rem;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -818,7 +1033,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '11';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '12';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -968,6 +1183,8 @@ async function busy(btn, fn) {
 }
 
 const ICON = {
+  live: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3z"/></svg>',
+  game: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3M16 11.5h.01M18.5 13.5h.01"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
   tests: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
   book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',
@@ -3634,10 +3851,24 @@ function bindLive(root, ups) {
     });
   });
 }
+// v12: Live classes have their own tab (her request). A red dot shows on the tab while a class is on.
+const liveNow = () => upcomingLive(SC.live || []).some(x => lcState(x.c, x.st) === 'live');
 async function sAllLive() {
-  const pg = sShell('home', 'Live classes', spinner(), { back: () => sHome(), sub: `Class ${myGrade()} · Zoom / Google Meet` });
-  try { const ups = upcomingLive(await sLive(true)); pg.innerHTML = ups.length ? ups.map(liveCardHtml).join('') : '<div class="card empty">No classes are scheduled right now.</div>'; bindLive(pg, ups); }
-  catch (e) { pg.innerHTML = `<div class="card">${esc(errMsg(e))}</div>`; }
+  const pg = sShell('live', 'Live classes', spinner(), { sub: `Class ${myGrade()} · Zoom / Google Meet / YouTube` });
+  try {
+    const ups = upcomingLive(await sLive(true));
+    const dayKey = st => new Date(st).toDateString(), today = new Date().toDateString(), tomorrow = new Date(now() + 864e5).toDateString();
+    const label = st => dayKey(st) === today ? 'Today' : dayKey(st) === tomorrow ? 'Tomorrow' : new Date(st).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' });
+    const on = ups.filter(u => lcState(u.c, u.st) === 'live'), rest = ups.filter(u => lcState(u.c, u.st) !== 'live');
+    let last = '';
+    pg.innerHTML = ups.length ? `<div class="livehero ${on.length ? 'on' : ''}"><div class="lh1">${on.length ? '<span class="pulse"></span> A class is live now' : '🎥 Your next class'}</div>
+        <div class="lh2">${on.length ? esc(on[0].c.title || 'Class') : esc(rest[0].c.title || 'Class') + ' · ' + esc(lcWhen(rest[0].st))}</div>
+        <div class="lh3">${ups.length} class${ups.length === 1 ? '' : 'es'} coming up${on.length ? '' : ` · starts in ${esc(lcIn(rest[0].st))}`}</div></div>
+      ${on.map(u => liveCardHtml(u)).join('')}${rest.map(u => { const l = label(u.st); const h = l !== last ? `<div class="sectiontitle">${esc(l)}</div>` : ''; last = l; return h + liveCardHtml(u); }).join('')}
+      <p class="tiny muted center" style="margin-top:14px">Tap <b>Join class</b> a few minutes before the time. “🔔 Remind me” adds the class to your phone's calendar.</p>`
+      : `<div class="card empty"><div style="font-size:2.4rem">🎥</div><b>No live classes are scheduled right now</b><div class="small muted" style="margin-top:4px">When ${esc(teacherWord())} schedules a class it shows here and on your Home page.</div></div>`;
+    bindLive(pg, ups);
+  } catch (e) { pg.innerHTML = `<div class="card">${esc(errMsg(e))}</div>`; }
 }
 const sFiles = res => res.filter(r => !isVideoRes(r));
 const sVideos = res => res.filter(isVideoRes).sort((a, b) => (a.order || 0) - (b.order || 0) || (a.createdAt || 0) - (b.createdAt || 0));
@@ -3706,12 +3937,12 @@ function markChatDot() {
 function sShell(tab, title, body, opts = {}) {
   stopView();
   S.view = tab;
-  const tabs = [['home', 'Home', ICON.home], ['tests', 'Tests', ICON.tests], ['rev', 'Revise', ICON.rev], ['guide', 'Exam Guide', ICON.guide], ['chat', 'Chat', ICON.chat]];
+  const tabs = [['home', 'Home', ICON.home], ['tests', 'Tests', ICON.tests], ['rev', 'Revise', ICON.rev], ['live', 'Live', ICON.live], ['guide', 'Guide', ICON.guide], ['chat', 'Chat', ICON.chat]];
   $('#app').innerHTML = `<div class="topbar">${opts.back ? `<button class="iconbtn" id="tbback">${ICON.back}</button>` : ''}
     <div class="grow"><h1>${esc(title)}</h1>${opts.sub ? `<div class="sub">${esc(opts.sub)}</div>` : ''}</div>
     ${tab === 'me' ? '' : `<button class="tbav" id="tbme" aria-label="My profile">${faceHtml(S.profile && S.profile.gender, S.photo)}</button>`}</div>
     <div class="page" id="pg">${body}</div>
-    <nav class="bottomnav">${tabs.map(([k, l, i]) => `<button data-nav="${k}" class="${k === tab ? 'on' : ''} ${k === 'chat' && tab !== 'chat' && chatUnread() ? 'dot' : ''}">${i}<span>${l}</span></button>`).join('')}</nav>`;
+    <nav class="bottomnav n6">${tabs.map(([k, l, i]) => `<button data-nav="${k}" class="${k === tab ? 'on' : ''} ${k === 'chat' && tab !== 'chat' && chatUnread() ? 'dot' : ''} ${k === 'live' && tab !== 'live' && liveNow() ? 'livedot2' : ''}">${i}<span>${l}</span></button>`).join('')}</nav>`;
   $$('[data-nav]').forEach(b => b.onclick = () => sNav(b.dataset.nav));
   if (opts.back) $('#tbback').onclick = opts.back;
   if ($('#tbme')) $('#tbme').onclick = () => sNav('me');
@@ -3723,6 +3954,7 @@ function sNav(tab) {
   if (tab === 'tests') return sTestsView();
   if (tab === 'rev' || tab === 'res') return sRevise();
   if (tab === 'guide') return sGuide();
+  if (tab === 'live') return sAllLive();
   if (tab === 'chat') return sChat();
   if (tab === 'me') return sProfile();
 }
@@ -3782,6 +4014,7 @@ async function sHome() {
       <div id="anns">${anns.length ? anns.map(a => annHtml(a, !seen.includes(a.id))).join('') : '<div class="card empty">No announcements yet.</div>'}</div>
       ${homeCoursesHtml(courses)}
       ${mediaSections(vids)}
+      ${funZoneHtml()}
       <div class="sectiontitle">🚀 Your progress</div>
       <div class="kpis fun"><button class="kpi c1" data-go="tests"><span class="em">📝</span><b>${tests.filter(t => doneTids.has(t.id)).length}/${tests.length}</b><span>tests attempted</span></button>
       <button class="kpi c2" data-go2="att"><span class="em">📅</span><b>${att.marked ? att.pct + '%' : '–'}</b><span>${att.marked ? `attendance this month · ${att.p + att.l}/${att.marked} days` : 'My attendance'}</span></button>
@@ -3793,6 +4026,7 @@ async function sHome() {
       <button class="kpi c7" data-go2="breathe"><span class="em">🧘</span><b>Breathe</b><span>1 or 2 minutes of calm</span></button>
       <button class="kpi c8" data-go="chat"><span class="em">💬</span><b>Chat</b><span>Ask your teacher</span></button></div>`;
     fillImages(pg);
+    { const lb = $('.bottomnav [data-nav="live"]'); if (lb) lb.classList.toggle('livedot2', liveNow()); }
     $('#homechat').onclick = () => sNav('chat');
     $('#exset').onclick = () => examDateForm(ex, exam, () => sHome());
     $('#moodbtn').onclick = () => moodPicker(moodDoc, () => sHome());
@@ -3806,9 +4040,9 @@ async function sHome() {
     $$('[data-pcourse]', pg).forEach(b => b.onclick = () => sCourse(b.dataset.pcourse, () => sHome()));
     $$('[data-marks]', pg).forEach(b => b.onclick = () => { const a = marked.find(x => x.id === b.dataset.marks); const m = lsGet(marksKey()) || {}; m[a.id] = a.gradedAt; lsSet(marksKey(), m); showResult(a); });
     $$('[data-hv]', pg).forEach(b => b.onclick = () => sChapter(Number(b.dataset.hv), 'v', () => sHome()));
-    bindLive(pg, ups); if ($('#alll')) $('#alll').onclick = () => sAllLive();
+    bindLive(pg, ups); if ($('#alll')) $('#alll').onclick = () => sNav('live');
     bindBanners(pg, banners); bindHomeCourses(pg);
-    bindDismiss(pg);
+    bindDismiss(pg); bindFunZone(pg);
     $$('[data-allv]', pg).forEach(b => b.onclick = () => sAllVideos(b.dataset.allv));
     $$('.ann', pg).forEach(el => el.onclick = async e => {
       if (e.target.closest('.annimg')) { viewImage(e.target.src); return; }
@@ -3939,13 +4173,15 @@ async function sTestsView(force) {
     const reminded = new Set(activeReminders(rems, tests, atts).filter(r => r.kind === 'test').map(r => r.tid));
     const groups = [['premium', '⭐ Premium tests'], ['chapter', 'Chapter tests'], ['mock', 'Mock tests'], ['custom', 'More tests']];
     const isPrem = t => (t.premium || []).length > 0;
-    const practiceCard = practiceOn() ? `<div class="card pcard" id="mkmock"><div class="row"><div class="ricon">${ICON.target}</div><div class="grow"><b>Make your own practice mock</b>
-        <div class="small muted">One chapter or mixed chapters. See your score and the detailed solutions as soon as you submit.</div></div><span class="btn sm">Start</span></div></div>` : '';
+    const practiceCard = practiceOn() ? `<div class="card pcard v12" id="mkmock"><div class="row"><div class="ricon">${ICON.target}</div><div class="grow"><b>Make your own practice mock</b>
+        <div class="small">One chapter or mixed chapters. See your score and the detailed solutions as soon as you submit.</div></div><span class="btn sm">Start</span></div>
+        <div class="pmtags"><span>📚 Your chapters</span><span>🔢 Any number of questions</span><span>⏱ Your timer</span></div></div>` : '';
     pg.innerHTML = subjBarHtml() + practiceCard + (groups.map(([k, label]) => {
       const list = tests.filter(t => k === 'premium' ? isPrem(t) : !isPrem(t) && (t.kind || 'custom') === k);
       if (!list.length) return '';
       return `<div class="sectiontitle">${label}</div><div class="card ${k === 'premium' ? 'premcard' : ''}" style="padding:4px 14px">${list.map(t => { const locked = isPrem(t) && !ownsAnyCourse(S.profile, t.premium);
-        return `<div class="li" data-t="${esc(t.id)}"><div class="grow"><div class="t">${locked ? '🔒 ' : ''}${esc(t.title)}</div>
+        const yr = (t.kind === 'mock' || t.board) ? (String(t.title).match(/\b(20\d\d)\b/) || [])[1] : '';
+        return `<div class="li" data-t="${esc(t.id)}">${t.kind === 'mock' || t.board ? `<div class="mktile ${locked ? 'lock' : sj === 'science' ? 'sci' : ''}">${yr ? `<small>${t.board ? 'BOARD' : 'MOCK'}</small><b>${yr}</b>` : `<small>FULL</small><b>${locked ? '🔒' : 'Mock'}</b>`}</div>` : ''}<div class="grow"><div class="t">${locked ? '🔒 ' : ''}${esc(t.title)}</div>
         <div class="small muted">${t.count} questions · ${t.totalMarks} marks${t.timer ? ` · ${t.timer} min` : ''}${t.board ? ' · board paper pattern' : ''}</div>
         <div class="chips" style="margin-top:4px">${locked ? '<span class="chip a">⭐ Unlock with a course</span>' : (reminded.has(t.id) ? '<span class="chip r">⏰ Teacher reminder</span>' : '') + testStatus(t, atts)}</div></div><span class="muted">›</span></div>`; }).join('')}</div>`;
     }).join('') || `<div class="card empty">No${subjWord()} tests for Class ${myGrade()} yet. Your teacher will add them soon.</div>`)
@@ -4070,14 +4306,19 @@ function runTest(t, n, mode = {}) {
     if (!st.visited.includes(it.qid)) { st.visited.push(it.qid); save(); }
     const r = st.responses[it.qid] || {};
     const order = it.type === 'MCQ' ? optOrder(it, S.sid, t.id) : null;
-    $('#app').innerHTML = `<div class="runner"><div class="runhead">
+    const cnt = counts();
+    // v12: every question number is always on screen (tap to jump); board papers show a small section letter where a section starts
+    const secOf = k => { if (!t.board) return ''; const ss = testSecs(t); if (ss) { let at = 0, j = 0; for (const x of ss) { if (k === at) return 'ABCDEFGH'[j] || ''; at += Number(x.n); j++; } return ''; } return k === 0 || items[k - 1].type !== items[k].type ? (TYPE_SECTION[items[k].type] || '') : ''; };
+    $('#app').innerHTML = `<div class="runner v12"><div class="runtop"><div class="runhead">
       <button class="iconbtn" id="rx">${ICON.back}</button>
-      <div class="grow" style="min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.title)}</div><div style="font-size:.75rem;opacity:.85">Question ${i + 1} of ${items.length}</div></div>
+      <div class="grow" style="min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.title)}</div><div style="font-size:.75rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Question ${i + 1} of ${items.length} · <span id="rdone">${cnt.ans}</span> done</div></div>
       ${st.deadline ? `<div class="timer" id="tm">--:--</div>` : ''}
-      <button class="iconbtn" id="pal">${ICON.grid}</button></div>
+      <button class="iconbtn" id="pal" aria-label="All questions">${ICON.grid}</button></div>
+      <div class="runprog" aria-hidden="true"><i style="width:${items.length ? Math.round(cnt.ans * 100 / items.length) : 0}%"></i></div>
+      <div class="qstrip" id="qstrip" role="tablist" aria-label="Jump to a question">${items.map((x, k) => `${secOf(k) ? `<span class="qsec">${secOf(k)}</span>` : ''}<button class="qn ${status(k)} ${k === i ? 'cur' : ''}" data-qn="${k}" aria-label="Question ${k + 1}">${k + 1}</button>`).join('')}</div></div>
       <div class="runbody">
-        <div class="chips" style="margin-bottom:10px"><span class="chip">Section ${TYPE_SECTION[it.type] || ''}</span><span class="chip n">${TYPE_NAME[it.type]}</span><span class="chip n">${it.marks} mark${it.marks > 1 ? 's' : ''}</span>${st.review.includes(it.qid) ? '<span class="chip p">Marked for review</span>' : ''}</div>
-        <div class="card">${questionHtml(it, { order, chosen: r.o })}
+        <div class="qhead"><span class="qno">Q${i + 1}</span><div class="chips grow"><span class="chip">Section ${TYPE_SECTION[it.type] || ''}</span><span class="chip n">${TYPE_NAME[it.type]}</span><span class="chip n">${it.marks} mark${it.marks > 1 ? 's' : ''}</span>${st.review.includes(it.qid) ? '<span class="chip p">Marked for review</span>' : ''}</div></div>
+        <div class="card qcard">${questionHtml(it, { order, chosen: r.o })}
         ${it.type !== 'MCQ' ? `<label class="field" style="margin-top:12px"><span>Your final answer (a number or one line)</span>
           <input class="input" id="wa" maxlength="200" value="${esc(r.t || '')}" placeholder="${subjOf(it.chapter) === 'science' ? 'e.g. 12 Ω, or one line' : 'e.g. 2520 cm, or x = 2, y = 3'}"></label>
           <p class="tiny muted" style="margin:0">Write the full working on paper. You'll send a photo of it to your teacher after submitting.</p>` : ''}
@@ -4091,13 +4332,16 @@ function runTest(t, n, mode = {}) {
       </div></div></div>`;
     fillImages($('#app'));
     $$('[data-opt]').forEach(b => b.onclick = () => { st.responses[it.qid] = { o: Number(b.dataset.opt) }; save(); render(); });
-    const wa = $('#wa'); if (wa) wa.oninput = () => { st.responses[it.qid] = { t: wa.value.slice(0, 200) }; save(); };
+    const wa = $('#wa'); if (wa) wa.oninput = () => { st.responses[it.qid] = { t: wa.value.slice(0, 200) }; save(); const qb = $('.qn.cur'); if (qb) qb.className = 'qn ' + status(i) + ' cur'; const rd = $('#rdone'); if (rd) rd.textContent = counts().ans; };
     if ($('#clr')) $('#clr').onclick = () => { delete st.responses[it.qid]; save(); render(); };
     $('#prev').onclick = () => { st.cur = Math.max(0, i - 1); save(); render(); };
     if ($('#next')) $('#next').onclick = () => { st.cur = i + 1; save(); render(); };
     if ($('#sub')) $('#sub').onclick = () => askSubmit();
     $('#rev').onclick = () => { const k = st.review.indexOf(it.qid); if (k >= 0) st.review.splice(k, 1); else st.review.push(it.qid); save(); render(); };
     $('#pal').onclick = openPalette;
+    $$('[data-qn]').forEach(b => b.onclick = () => { st.cur = Number(b.dataset.qn); save(); render(); });
+    const curBtn = $('.qn.cur'), strip = $('#qstrip');
+    if (curBtn && strip) strip.scrollLeft = Math.max(0, curBtn.offsetLeft - strip.clientWidth / 2 + curBtn.offsetWidth / 2);
     $('#rx').onclick = async () => { if (await confirmBox('Leave the test?', `Your answers stay saved on this phone and you can resume from the ${practice ? 'Home' : 'Tests'} page.` + (st.deadline ? ' The timer keeps running.' : ''), 'Leave')) { stopTimer(); S.view = 'tests'; sTestsView(); } };
     tick();
   }
@@ -4341,7 +4585,9 @@ function resumeSaved(tid, n) {
   if (v && v.practice && v.mock) return runTest({ id: tid, title: v.mock.title, kind: 'practice', timer: v.mock.timer, items: v.mock.items }, 1, { practice: true, chapters: v.mock.chapters });
   return openTestIntro(tid);
 }
-const PACES = [[0, 'No timer'], [1, '1 min per question'], [2, '2 min per question']];
+const PACES = [[0, 'No timer'], [0.5, '30 sec per question'], [1, '1 min per question'], [1.5, '1½ min per question'], [2, '2 min per question'], [-1, 'My own time']];
+// v12: the admin's limits for practice mocks (Practice mocks page): most questions, the number first shown, timer needed or not
+const pmSet = () => { const x = (S.settings && S.settings.pm) || {}; const max = Math.min(60, Math.max(5, Number(x.max) || 60)); return { max, def: Math.min(max, Math.max(1, Number(x.def) || 10)), timed: x.timed === true }; };
 async function sPracticeBuilder(preCh) {
   const g = myGrade();
   const pg = sShell('tests', 'Practice mock', spinner(), { back: () => sTestsView(), sub: `Class ${g} · make your own` });
@@ -4357,14 +4603,20 @@ async function sPracticeBuilder(preCh) {
   const seenQ = new Set(past.flatMap(p => p.qids || []));
   const going = inProgressList().filter(v => v.practice);
   const sel = new Set(preCh && pool.some(p => p.chapter === preCh) ? [preCh] : []);
-  let count = 10, pace = 1;
+  const PM = pmSet();
+  let count = PM.def, pace = 1, ownMin = 20;
   // Science: the chapters of one part (Physics / Chemistry / Biology), or of all three
   const partChapters = k => pool.filter(p => k === 'all' || partOf(g, p.chapter) === k).map(p => p.chapter);
   const presetOn = k => { const a = partChapters(k); return a.length && a.length === sel.size && a.every(c => sel.has(c)); };
   const presetName = () => [...PARTS.map(x => x[0]), 'all'].find(presetOn);
   const draw = () => {
     const avail = pool.filter(p => sel.has(p.chapter)).reduce((s, p) => s + p.items.length, 0);
+    const cap = Math.min(PM.max, avail || PM.max);
+    if (avail && count > cap) count = cap;
+    if (PM.timed && pace === 0) pace = 1;
     const n = Math.min(count, avail);
+    const mins = pace === -1 ? ownMin : pace > 0 ? Math.max(1, Math.ceil(pace * (n || count))) : 0;
+    const fmtMins = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}` : `${m} min`;
     const fresh = pool.filter(p => sel.has(p.chapter)).reduce((s, p) => s + p.items.filter(i => !seenQ.has(i.qid)).length, 0);
     pg.innerHTML = `${subjBarHtml()}${going.length ? going.map(v => `<div class="card row" style="cursor:pointer" data-resume="${esc(v.tid)}"><div class="grow"><b>${esc(v.title)}</b><div class="small muted">Practice mock in progress</div></div><span class="btn sm">Resume</span></div>`).join('') : ''}
       <div class="info small">🎯 Practice mocks are for you. They don't count in your results, and you see the answers and full solutions as soon as you submit.</div>
@@ -4373,10 +4625,15 @@ async function sPracticeBuilder(preCh) {
         <p class="tiny muted" style="margin:0 0 6px">${sj === 'science' ? 'Choose a subject above, or tick the chapters you want.' : 'Pick one chapter, or several for a mixed mock.'}</p>
         ${pool.map(p => `<label class="li pchk" style="cursor:pointer"><input type="checkbox" data-pc="${p.chapter}" ${sel.has(p.chapter) ? 'checked' : ''}>
           <div class="grow"><div class="t">${chNo(p.chapter)}. ${esc(chName(g, p.chapter))}${partTag(g, p.chapter)}</div><div class="tiny muted">${p.items.length} question${p.items.length === 1 ? '' : 's'}</div></div></label>`).join('')}</div>
-      <div class="card"><h3>2. How many questions?</h3><div class="chips">${[5, 10, 15, 20, 30, 50].map(k => `<button class="toggle ${count === k ? 'on' : ''}" data-cnt="${k}" ${avail && k > avail && k !== 5 ? 'disabled' : ''}>${k}</button>`).join('')}</div>
-        <p class="tiny muted" style="margin:8px 0 0">${sel.size ? `${avail} question${avail === 1 ? '' : 's'} in the chosen chapter${sel.size > 1 ? 's' : ''}${fresh < avail ? ` · ${fresh} you haven't practised yet (these come first)` : ''}.` : 'Choose at least one chapter.'}</p></div>
-      <div class="card"><h3>3. Timer</h3><div class="chips">${PACES.map(([k, l]) => `<button class="toggle ${pace === k ? 'on' : ''}" data-pace="${k}">${l}</button>`).join('')}</div></div>
-      <button class="btn block" id="pgo" ${n ? '' : 'disabled'}>${n ? `Start: ${n} questions${pace ? ` · ${n * pace} min` : ''}` : 'Choose a chapter'}</button>`;
+      <div class="card pmcard"><h3>2. How many questions?</h3>
+        <div class="stepper"><button class="stp" id="cminus" aria-label="Fewer questions" ${count <= 1 ? 'disabled' : ''}>−</button><input class="input stpin" id="cnum" type="number" inputmode="numeric" min="1" max="${cap}" value="${count}" aria-label="Number of questions"><button class="stp" id="cplus" aria-label="More questions" ${count >= cap ? 'disabled' : ''}>+</button></div>
+        <div class="chips" style="margin-top:10px">${[5, 10, 15, 20, 25, 30, 40, 50, 60].filter(k => k <= PM.max).map(k => `<button class="toggle ${count === k ? 'on' : ''}" data-cnt="${k}" ${avail && k > avail && k !== 5 ? 'disabled' : ''}>${k}</button>`).join('')}${avail && avail <= PM.max && ![5, 10, 15, 20, 25, 30, 40, 50, 60].includes(avail) ? `<button class="toggle ${count === avail ? 'on' : ''}" data-cnt="${avail}">All ${avail}</button>` : ''}</div>
+        <p class="tiny muted" style="margin:8px 0 0">${sel.size ? `${avail} question${avail === 1 ? '' : 's'} in the chosen chapter${sel.size > 1 ? 's' : ''}${fresh < avail ? ` · ${fresh} you haven't practised yet (these come first)` : ''}. You can take up to ${cap || PM.max}.` : `Choose at least one chapter. You can take any number up to ${PM.max}.`}</p></div>
+      <div class="card pmcard"><h3>3. Timer</h3><div class="chips">${PACES.filter(([k]) => k !== 0 || !PM.timed).map(([k, l]) => `<button class="toggle ${pace === k ? 'on' : ''}" data-pace="${k}">${l}</button>`).join('')}</div>
+        ${pace === -1 ? `<div class="stepper" style="margin-top:10px"><button class="stp" id="mminus" aria-label="Less time">−</button><input class="input stpin" id="mnum" type="number" inputmode="numeric" min="1" max="300" value="${ownMin}" aria-label="Minutes"><button class="stp" id="mplus" aria-label="More time">+</button><span class="small muted" style="margin-left:6px">minutes for the whole mock</span></div>` : ''}
+        <p class="tiny muted" style="margin:8px 0 0">${mins ? `You get <b>${fmtMins(mins)}</b> for ${n || count} question${(n || count) === 1 ? '' : 's'}${n ? ` (about ${Math.max(1, Math.round(mins * 60 / n))} seconds each)` : ''}. The mock is submitted by itself when the time ends.` : 'No timer: take as long as you like.'}</p></div>
+      <div class="pmsum"><div class="grow"><b>${n ? `${n} question${n === 1 ? '' : 's'}` : 'No questions yet'}</b><div class="small">${sel.size ? `${sel.size} chapter${sel.size === 1 ? '' : 's'}` : 'Choose a chapter'} · ${mins ? fmtMins(mins) : 'no timer'}</div></div>
+      <button class="btn" id="pgo" ${n ? '' : 'disabled'}>${n ? `Start: ${n} questions${mins ? ` · ${fmtMins(mins)}` : ''}` : 'Choose a chapter'}</button></div>`;
     $$('[data-resume]', pg).forEach(b => b.onclick = () => resumeSaved(b.dataset.resume, 1));
     bindSubjBar(pg, () => sPracticeBuilder());
     $$('[data-pc]', pg).forEach(cb => cb.onchange = () => { const c = Number(cb.dataset.pc); cb.checked ? sel.add(c) : sel.delete(c); draw(); });
@@ -4384,6 +4641,10 @@ async function sPracticeBuilder(preCh) {
     if ($('#pall')) $('#pall').onclick = () => { if (sel.size === pool.length) sel.clear(); else pool.forEach(p => sel.add(p.chapter)); draw(); };
     $$('[data-cnt]', pg).forEach(b => b.onclick = () => { count = Number(b.dataset.cnt); draw(); });
     $$('[data-pace]', pg).forEach(b => b.onclick = () => { pace = Number(b.dataset.pace); draw(); });
+    const setCount = v => { count = Math.min(cap, Math.max(1, Math.round(Number(v)) || 1)); draw(); };
+    $('#cminus').onclick = () => setCount(count - 1); $('#cplus').onclick = () => setCount(count + 1); $('#cnum').onchange = e => setCount(e.target.value);
+    const setMin = v => { ownMin = Math.min(300, Math.max(1, Math.round(Number(v)) || 1)); draw(); };
+    if ($('#mnum')) { $('#mminus').onclick = () => setMin(ownMin - 5); $('#mplus').onclick = () => setMin(ownMin + 5); $('#mnum').onchange = e => setMin(e.target.value); }
     $('#pgo').onclick = () => {
       const chosen = pool.filter(p => sel.has(p.chapter));
       const seed = Math.floor(Math.random() * 1e9);
@@ -4401,7 +4662,7 @@ async function sPracticeBuilder(preCh) {
         : chs.length === pool.length && pool.length > 2 ? `Practice · All ${sw}chapters`
         : `Practice · ${sw}Mixed (Ch ${chs.map(chNo).join(', ')})`;
       const mid = 'pm' + now().toString(36);
-      runTest({ id: mid, title, kind: 'practice', timer: pace * picked.length, items: picked.map(x => ({ ...x, marks: Number(x.marks) || 1 })) }, 1, { practice: true, chapters: chs });
+      runTest({ id: mid, title, kind: 'practice', timer: pace === -1 ? ownMin : pace > 0 ? Math.max(1, Math.ceil(pace * picked.length)) : 0, items: picked.map(x => ({ ...x, marks: Number(x.marks) || 1 })) }, 1, { practice: true, chapters: chs });
     };
   };
   draw();
@@ -4953,7 +5214,7 @@ async function migrateV2() {
 }
 
 const ANAV = [['#', 'Daily'], ['dash', 'Dashboard', ICON.home], ['messages', 'Messages', ICON.chat], ['payments', 'Payments', ICON.bell], ['attendance', 'Attendance', ICON.users], ['reminders', 'Reminders', ICON.clock],
-  ['#', 'Students & teachers'], ['students', 'Students', ICON.users], ['teachers', 'Teachers', ICON.user], ['results', 'Results & export', ICON.chart], ['marking', 'Marking', ICON.pen],
+  ['#', 'Students & teachers'], ['students', 'Students', ICON.users], ['teachers', 'Teachers', ICON.user], ['results', 'Results & export', ICON.chart], ['marking', 'Marking', ICON.pen], ['boards', 'Manifestation boards', ICON.star],
   ['#', 'Tests & content'], ['tests', 'Tests', ICON.tests], ['practice', 'Practice mocks', ICON.target], ['questions', 'Question bank', ICON.q], ['revision', 'Revision notes', ICON.rev], ['videos', 'Chapter videos', ICON.play], ['live', 'Live classes', ICON.clock],
   ['classes', 'Classes & chapters', ICON.book], ['resources', 'Resources', ICON.link], ['anns', 'Announcements', ICON.bell], ['guide', 'Exam Guide', ICON.guide],
   ['#', 'Selling'], ['courses', 'Courses', ICON.star], ['premium', 'Premium papers & notes', ICON.book], ['banners', 'Home banners', ICON.grid],
@@ -4993,7 +5254,7 @@ function aNav(sec, arg) {
   if (isT() && !navItems().some(x => x[0] === sec)) sec = 'dash';
   const f = { dash: isT() ? tDash : aDash, messages: isT() ? tMessages : aMessages, revision: aRevision, students: aStudentsView, results: aResults, marking: aMarking, tests: aTestsView, questions: aQuestionsView, classes: aClasses,
     resources: aResources, anns: aAnnsView, guide: aGuideEditor, settings: isT() ? tSettings : aSettings, reminders: aRemindersView, practice: aPracticeView, videos: aVideos, live: aLive,
-    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: isT() ? tCourses : aCourses, premium: aPremium, banners: aBanners, study: tStudy, breathe: aBreathe }[sec];
+    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: isT() ? tCourses : aCourses, premium: aPremium, banners: aBanners, study: tStudy, breathe: aBreathe, boards: aBoards }[sec];
   return f(arg);
 }
 async function guard(pg, fn) { try { await fn(); } catch (e) { console.error(e); pg.innerHTML = `<div class="card"><h3>Something went wrong</h3><p class="muted">${esc(errMsg(e))}</p><button class="btn" onclick="location.reload()">Reload</button></div>`; } }
@@ -5192,7 +5453,7 @@ async function aStudentDetail(sid) {
       <div class="row" style="margin-top:8px;padding:10px 12px;border-radius:12px;background:${s.chatDelete === true ? '#fdf8e4' : '#f4f5fa'}"><div class="grow small">${s.chatDelete === true ? '🗑 <b>The student can delete their own chat messages.</b>' : '🔒 Only you can delete chat messages.'}</div>
         <button class="btn sec sm" id="cdl">${s.chatDelete === true ? 'Remove access' : 'Let the student delete'}</button></div>`}
       ${T && can('add') && !tMayEdit(s) ? '<p class="tiny muted" style="margin:10px 0 0">🔒 This student was added by the admin, so only the admin can change these details.</p>' : ''}
-      <div class="row wrap" style="margin-top:14px">${!T || can('chat') ? `<button class="btn sm" id="msg">${ICON.chat} Message</button>` : ''}${!T || tMayEdit(s) ? '<button class="btn sec sm" id="ed">Edit</button>' : ''}<button class="btn sec sm" id="idc">🪪 ID card</button>
+      <div class="row wrap" style="margin-top:14px">${!T || can('chat') ? `<button class="btn sm" id="msg">${ICON.chat} Message</button>` : ''}${!T || tMayEdit(s) ? '<button class="btn sec sm" id="ed">Edit</button>' : ''}<button class="btn sec sm" id="idc">🪪 ID card</button>${T ? '' : '<button class="btn sec sm" id="sbd">✨ Board</button>'}
         ${T ? '' : '<button class="btn sec sm" id="rmd">⏰ Remind to update profile</button><button class="btn sec sm" id="rp">Reset password</button><button class="btn danger sm" id="del">Delete</button>'}</div></div>
       ${T ? '' : `<div class="sectiontitle">⭐ Courses</div><div class="card" style="padding:4px 14px">${owned.length ? owned.map(c => { const co = courses.find(x => x.id === c); const u = courseUntil(s, c);
           return `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(co ? co.title : c)}</div><div class="small ${u > now() ? 'muted' : ''}" style="${u > now() ? '' : 'color:var(--red)'}">${u > now() ? 'Unlocked · ' + untilLabel(u) : 'Ended on ' + fmtDob(new Date(u).toISOString().slice(0, 10))}</div></div><button class="btn ghost sm" data-uncourse="${esc(c)}">Remove</button></div>`; }).join('') : '<div class="empty small">No courses yet.</div>'}
@@ -5213,6 +5474,7 @@ async function aStudentDetail(sid) {
         <div class="right"><b>${p.score == null ? '–' : fmtNum(p.score) + '/' + p.max}</b></div></div>`).join('')}</div>` : ''}`;
     $$('[data-pm]', pg).forEach(el => el.onclick = () => aPracticeAttempt(prac.find(p => p.id === el.dataset.pm), () => aStudentDetail(sid)));
     $('#idc').onclick = () => showIdCard(studentCard({ ...s, photo: (AC.photos || {})[s.id] }));
+    if ($('#sbd')) $('#sbd').onclick = () => aBoardView(s.id, s.name, () => aStudentDetail(s.id));
     if ($('#attgo')) $('#attgo').onclick = () => aAttendance({ g, mode: 'reg' });
     if ($('#msg')) $('#msg').onclick = () => T ? tThread(s.id, () => aStudentDetail(sid)) : aThread(s.id, () => aStudentDetail(sid));
     if ($('#ed')) $('#ed').onclick = () => aStudentForm(s);
@@ -5525,17 +5787,41 @@ async function aTestsView() {
         return `<div class="sectiontitle">${l}</div><div class="card" style="padding:4px 14px">${list.map(t => `<div class="li" data-t="${esc(t.id)}"><div class="grow"><div class="t">${esc(t.title)}</div>
           <div class="small muted">Class ${gradeOf(t)}${sj === 'science' ? ' Science' : ''} · ${t.count} Qs · ${t.totalMarks} marks · ${t.timer ? t.timer + ' min' : 'no timer'} · ${atts.filter(a => a.tid === t.id && a.n === 1).length} taken</div>
           <div class="chips" style="margin-top:4px">${byChip(t)}${t.forTchr && !teach ? '<span class="chip n">Only their students</span>' : ''}${(t.premium || []).length ? '<span class="chip a">⭐ Premium</span>' : ''}${t.board ? '<span class="chip n">Board paper</span>' : ''}${t.published === false ? '<span class="chip n">Hidden</span>' : '<span class="chip g">Visible</span>'}${t.solutionsOpen ? '<span class="chip">🔓 Solutions open</span>' : '<span class="chip a">🔒 Solutions locked</span>'}</div></div>
-          <button class="btn ${t.solutionsOpen ? 'sec' : ''} sm" data-sol="${esc(t.id)}">${t.solutionsOpen ? 'Lock' : 'Open solutions'}</button></div>`).join('')}</div>`; }).join('')
+          <div class="tbtns"><button class="btn ${t.solutionsOpen ? 'sec' : ''} sm" data-sol="${esc(t.id)}">${t.solutionsOpen ? 'Lock' : 'Open solutions'}</button>${!teach && (t.kind === 'mock' || t.board) ? `<button class="btn sec sm" data-acc="${esc(t.id)}">${(t.premium || []).length ? '⭐ Premium' : '🆓 Free'} · change</button>` : ''}</div></div>`).join('')}</div>`; }).join('')
         : teach && !can('test') ? '' : `<div class="card empty">${teach ? `You haven't made any ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} yet. Tap “+ Create”.` : `No ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} yet. Tap “+ Create”${tests.length || sj === 'science' ? '' : ', or import the question bank (Question bank → Import) to add the 14 Class 10 chapter tests and 2 mocks'}.`}</div>`}`;
       bindGradeChips(pg, v => { g = AC.tg = v; draw(); });
       $$('[data-assign]', pg).forEach(b => b.onclick = () => tAssignForm(adminTests.find(t => t.id === b.dataset.assign), studs, () => aTestsView()));
       bindSubjChips(pg, () => draw());
       $$('[data-t]', pg).forEach(el => el.onclick = () => aBuilder(tests.find(t => t.id === el.dataset.t)));
+      $$('[data-acc]', pg).forEach(b => b.onclick = e => { e.stopPropagation(); mockAccessForm(tests.find(t => t.id === b.dataset.acc), () => aTestsView()); });
       $$('[data-sol]', pg).forEach(b => b.onclick = e => { e.stopPropagation(); busy(b, async () => {
         const t = tests.find(x => x.id === b.dataset.sol); const v = !(t.solutionsOpen === true);
         if (v && !(await confirmBox('Open solutions?', `Everyone who has submitted <b>${esc(t.title)}</b> will see the correct answers and detailed solutions. Students who haven't taken it yet will see them as soon as they submit.`, 'Open'))) return;
         await updateDoc(D('tests/' + t.id), { solutionsOpen: v }); t.solutionsOpen = v; toast(v ? 'Solutions opened' : 'Solutions locked'); draw();
       }); });
+    };
+    draw();
+  });
+}
+// v12: free or premium for a full mock, straight from the Tests list (the same setting as "Who can take it" inside the test)
+async function mockAccessForm(t, done) {
+  const courses = await aCoursesList().catch(() => []);
+  let prem = (t.premium || []).length > 0, cids = [...(t.premium || [])];
+  modal('<div id="maf"></div>', (m, close) => {
+    const draw = () => {
+      $('#maf', m).innerHTML = `<h3>Who can take this mock?</h3><p class="small muted" style="margin-top:0"><b>${esc(t.title)}</b></p>
+        <label class="row" style="cursor:pointer;padding:6px 0"><input type="radio" name="maf" value="0" ${prem ? '' : 'checked'}> 🆓 Everyone in the class (free)</label>
+        <label class="row" style="cursor:pointer;padding:6px 0"><input type="radio" name="maf" value="1" ${prem ? 'checked' : ''}> ⭐ Only students who bought a course</label>
+        ${prem ? `<div class="field" style="margin-top:6px"><span>Courses that unlock it (up to 5)</span>${courses.length ? courses.map(c => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-mc="${esc(c.id)}" ${cids.includes(c.id) ? 'checked' : ''}> ${esc(c.title)}</label>`).join('') : '<div class="small muted">Make a course first (Courses → + New).</div>'}</div>` : ''}
+        <p class="tiny muted">Other students see a premium mock with a lock and the courses that open it. To change the timer, the questions or the marks, tap the test itself.</p>
+        <div id="maferr"></div><div class="row" style="justify-content:flex-end"><button class="btn sec" id="mafx">Cancel</button><button class="btn" id="mafs">Save</button></div>`;
+      $$('[name="maf"]', m).forEach(r => r.onchange = () => { prem = r.value === '1'; draw(); });
+      $$('[data-mc]', m).forEach(cb => cb.onchange = () => { cids = $$('[data-mc]', m).filter(x => x.checked).map(x => x.dataset.mc).slice(0, 5); });
+      $('#mafx', m).onclick = close;
+      $('#mafs', m).onclick = () => {
+        if (prem && !cids.length) { $('#maferr', m).innerHTML = '<div class="err">Tick the course(s) that unlock this mock, or choose “Everyone in the class”.</div>'; return; }
+        busy($('#mafs', m), async () => { await saveTests([{ ...t, premium: prem ? cids : [], wasPremium: t.premium || [] }]); close(); toast(prem ? 'This mock is now premium ⭐' : 'This mock is now free for the class'); done(); });
+      };
     };
     draw();
   });
@@ -6382,6 +6668,7 @@ async function aSettings() {
       <button class="btn" id="exsave" style="margin-top:8px">Save countdown dates</button></div>
     <div class="card" id="prepcard"><h3>✅ Check your preparation</h3><p class="small muted">Students see these tick boxes at the top of every chapter in Revise, with a star rating. Change the words, add your own (e.g. “Class notes revised”, “Chapter test given”) or remove one. You and the student's teachers see what each student ticked (Student page, and Results → Preparation).</p>
       <div id="prl"></div><div class="row wrap" style="margin-top:8px"><button class="btn sec sm" id="pradd">+ Add another</button><button class="btn ghost sm" id="prreset">Back to the first four</button><span class="grow"></span><button class="btn" id="prsave">Save list</button></div><div id="prerr"></div></div>
+    ${funSettingsHtml()}
     <div class="card"><h3>Exports (open in Excel)</h3><p class="small muted">Backups are not available on the free Firebase plan, so download these regularly.</p>
       <div class="row wrap"><button class="btn" id="ex1">⬇ All results (CSV)</button><button class="btn sec" id="ex5">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} preparation (CSV)</button><button class="btn sec" id="ex2">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} chapter-wise (CSV)</button><button class="btn sec" id="ex4">⬇ Student list (CSV)</button><button class="btn sec" id="ex3">⬇ Full backup (JSON)</button></div></div>
     <div class="card"><h3>Your admin login</h3><p class="small">Admin ID: <b>${esc(S.adminDoc.loginId || '')}</b></p><button class="btn sec" id="cpw">Change password</button></div>
@@ -6398,6 +6685,7 @@ async function aSettings() {
       if (/^\d{4}-\d{2}-\d{2}$/.test(d)) exams[String(g)] = { date: d, title: t || `Class ${g} board exam`, at: old && old.date === d && old.at ? old.at : now() }; });
     await setDoc(D('config/settings'), { ...S.settings, exams, updatedAt: now() }); S.settings.exams = exams; toast('Countdown dates saved ✓');
   });
+  bindFunSettings().catch(e => console.warn('fun settings', e));
   // v10: the "Check your preparation" list
   let prep = prepItems().map(x => ({ ...x }));
   const drawPrep = () => { $('#prl').innerHTML = prep.map((it, i) => `<div class="row prow" style="margin-bottom:6px"><input class="input" data-pre="${i}" maxlength="4" value="${esc(it.e || '')}" style="width:58px;text-align:center" aria-label="Emoji"><input class="input grow" data-prl="${i}" maxlength="40" value="${esc(it.label)}" placeholder="e.g. Class notes revised"><button class="btn ghost sm" data-prx="${i}" aria-label="Remove">✕</button></div>`).join('') || '<div class="empty small">The list is empty: add at least one.</div>';
@@ -6417,11 +6705,13 @@ async function aSettings() {
   $('#ex5').onclick = () => busy($('#ex5'), async () => exportConfidence(await aStudents(), await aConf(true), AC.g || 10, aSubj()));
   $('#ex3').onclick = () => busy($('#ex3'), async () => {
     const names = ['questions', 'tests', 'testKeys', 'testSolutions', 'testItems', 'students', 'attempts', 'resources', 'announcements', 'images', 'content', 'config', 'revision', 'confidence', 'chats', 'reminders', 'practice', 'photos', 'liveClasses',
-      'teachers', 'tcards', 'tchats', 'attendance', 'courses', 'purchases', 'banners', 'premium', 'pub', 'pubimg'];
+      'teachers', 'tcards', 'tchats', 'attendance', 'courses', 'purchases', 'banners', 'premium', 'pub', 'pubimg', 'boards'];
     const out = { app: APP_NAME, exportedAt: new Date().toISOString() };
     for (const n of names) out[n] = await listC(n).catch(() => []);
     out.chatMessages = {};
     for (const t of out.chats) out.chatMessages[t.id] = await listC(`chats/${t.id}/messages`).catch(() => []);
+    out.boardCards = {};
+    for (const t of out.boards) out.boardCards[t.id] = await listC(`boards/${t.id}/cards`).catch(() => []);
     out.teacherChatMessages = {};
     for (const t of out.tchats) out.teacherChatMessages[t.id] = await listC(`tchats/${t.id}/messages`).catch(() => []);
     download(`maths-by-ssk-backup-${stamp()}.json`, JSON.stringify(out), 'application/json'); toast('Backup downloaded');
@@ -6913,6 +7203,7 @@ async function aPracticeView() {
     let pools = null, recent = [];
     try { pools = await listC('pool'); recent = await listC('practice', orderBy('submittedAt', 'desc'), limit(60)); } catch (e) { console.warn(e); }
     const on = S.settings.practiceOn === true;
+    const pmx = S.settings.pm || {}; const pmNow = { max: Math.min(60, Math.max(10, Number(pmx.max) || 60)), def: Number(pmx.def) || 10, timed: pmx.timed === true };
     const rows = GRADES.map(g => {
       const elig = poolEligible(qmap, tests, g); const mcq = Object.values(qmap).filter(q => gradeOf(q) === g && q.type === 'MCQ').length;
       const ps = (pools || []).filter(p => gradeOf(p) === g);
@@ -6927,6 +7218,11 @@ async function aPracticeView() {
           <li>The app marks it at once and shows the correct answers with your detailed solutions.</li>
           <li>Practice mocks don't count in Results, Marking or exports of tests. You can see each student's practice below and on their student page.</li>
           <li>Turn it off any time: students stop seeing the option straight away.</li></ul></div>
+      <div class="card" id="pmopt"><h3>Options students get</h3><p class="small muted">In a practice mock a student chooses any number of questions (with + and −) and a timer: none, 30 seconds, 1, 1½ or 2 minutes per question, or their own number of minutes. Set your limits here.</p>
+        <div class="grid2"><label class="field" style="margin:0"><span>Most questions in one mock</span><select class="input" id="pmmax">${[10, 15, 20, 25, 30, 40, 50, 60].map(k => `<option ${pmNow.max === k ? 'selected' : ''}>${k}</option>`).join('')}</select></label>
+        <label class="field" style="margin:0"><span>Number shown first</span><select class="input" id="pmdef">${[5, 10, 15, 20, 25, 30].map(k => `<option ${pmNow.def === k ? 'selected' : ''}>${k}</option>`).join('')}</select></label></div>
+        <label class="row" style="cursor:pointer;margin-top:10px"><input type="checkbox" id="pmtimed" ${pmNow.timed ? 'checked' : ''}> Every practice mock must have a timer (hide “No timer”)</label>
+        <button class="btn" id="pmsave" style="margin-top:10px">Save options</button></div>
       <div class="card"><div class="row"><h3 class="grow" style="margin:0">Questions students can practise</h3><button class="btn sec sm" id="pupd" ${pools === null ? 'disabled' : ''}>Update now</button></div>
         <p class="small muted">Only <b>MCQs that are not in any of your tests</b> are used, so practice never gives away test answers. When practice is on, this list updates by itself whenever you add or change questions or tests.</p>
         ${rows.length ? `<div class="tblwrap"><table class="tbl"><tr><th>Class</th><th class="num">MCQs</th><th class="num">Not in a test</th><th class="num">Students see</th></tr>
@@ -6938,6 +7234,8 @@ async function aPracticeView() {
         return `<div class="li" data-pm="${esc(p.id)}"><div class="avatar">${face(s)}</div><div class="grow" style="min-width:0"><div class="t">${esc(s ? s.name : p.sid)}</div>
           <div class="small muted">Class ${gradeOf(s || p)} · ${esc(p.title)} · ${fmtDate(p.submittedAt)}</div></div><div class="right"><b>${p.score == null ? '–' : fmtNum(p.score) + '/' + p.max}</b><div class="tiny muted">${pct(p.score || 0, p.max || 1)}%</div></div></div>`; }).join('')
         : '<div class="empty">No practice mocks yet.</div>'}</div>`;
+    $('#pmsave').onclick = () => busy($('#pmsave'), async () => { const max = Number($('#pmmax').value) || 60; const pm = { max, def: Math.min(max, Number($('#pmdef').value) || 10), timed: $('#pmtimed').checked };
+      await setDoc(D('config/settings'), { ...S.settings, pm, updatedAt: now() }); S.settings.pm = pm; toast('Practice mock options saved ✓'); });
     $('#ptog').onclick = () => busy($('#ptog'), async () => {
       if (!on) {
         const grades = GRADES.filter(g => Object.values(qmap).some(q => gradeOf(q) === g && q.type === 'MCQ'));
@@ -8320,6 +8618,567 @@ async function premiumForm(p, g0) {
       await commitOps(ops); AC.prem = undefined; toast('Deleted'); aPremium();
     });
   };
+}
+
+// ============ GAMES (v12, her request) ============
+// Six small brain games for students. Nothing goes to Firebase: best scores, the daily-puzzle streak and
+// today's play time stay on the phone (localStorage ssk_games_{sid}). The admin switches games on / off and
+// sets a daily play limit in Settings → 🎮 Games (config/settings.games = {on, limit}).
+const GAMES = [['memory', '🙂', 'Memory Match', 'Find the matching smiley faces', 'g1'], ['daily', '🧩', 'Daily Puzzle', 'What comes next? A new puzzle every day', 'g2'],
+  ['bubbles', '🫧', 'Bubble Buster', 'Tables and sums: tap the right bubble', 'g3'], ['sudoku', '🔢', 'Sudoku', '4 × 4, 6 × 6 or 9 × 9', 'g4'],
+  ['elements', '⚗️', 'Element Symbols', 'Na? K? Fe? A quick-fire quiz', 'g5'], ['swipe', '👉', 'True or False', 'Swipe right for true, left for false', 'g6']];
+const gamesSet = () => { const x = (S.settings && S.settings.games) || {}; return { on: x.on !== false, limit: Math.max(0, Math.min(240, Number(x.limit) || 0)) }; };
+const gKey = () => `ssk_games_${S.sid || 'x'}`;
+const gDay = (t = now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+function gState() { const d = lsGet(gKey()) || {}; if (d.day !== gDay()) { d.day = gDay(); d.secs = 0; } d.best = d.best || {}; return d; }
+const gSave = d => lsSet(gKey(), d);
+// keeps the best score of a game on this phone; true when it is a new best
+function gBest(k, v, lower) { const d = gState(); const o = d.best[k]; const better = o == null || (lower ? v < o : v > o); if (better) { d.best[k] = v; gSave(d); } return better && o != null; }
+const gBestOf = k => gState().best[k];
+const gLeft = () => { const { limit } = gamesSet(); return limit ? Math.max(0, limit * 60 - (gState().secs || 0)) : Infinity; };
+const gBuzz = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch { } };
+const gRand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const gPick = arr => arr[Math.floor(Math.random() * arr.length)];
+const gMix = arr => shuffled(arr, Math.floor(Math.random() * 1e9) + 1);
+function gConfetti(n = 40) {
+  const box = document.createElement('div'); box.className = 'confetti'; const cols = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6', '#ec4899', '#fbbf24'];
+  for (let i = 0; i < n; i++) { const p = document.createElement('i'); p.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};animation-delay:${(Math.random() * .35).toFixed(2)}s;animation-duration:${(1.3 + Math.random()).toFixed(2)}s;width:${6 + Math.random() * 6}px;height:${8 + Math.random() * 8}px`; box.appendChild(p); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 2800);
+}
+// every game page: the Home tab with a back arrow to the list of games; counts today's play time
+function gShell(title, sub, back) {
+  const pg = sShell('home', title, '', { back: back || (() => sGames()), sub });
+  let n = 0;
+  const iv = setInterval(() => {
+    if (document.hidden) return; n++;
+    if (n % 5 === 0) { const d = gState(); d.secs = (d.secs || 0) + 5; gSave(d); if (gLeft() <= 0) { stopView(); gLimitCard(pg); } }
+  }, 1000);
+  LSN.view.push(() => { clearInterval(iv); const d = gState(); d.secs = (d.secs || 0) + (n % 5); gSave(d); });
+  return pg;
+}
+function gLimitCard(pg) {
+  pg.innerHTML = `<div class="card center gover"><div class="gbig">⏰</div><h3>That's your play time for today</h3><p class="muted">You have played ${gamesSet().limit} minutes today. The games open again tomorrow. Time for a chapter?</p>
+    <button class="btn block" id="glrev">Open Revise</button><div class="sp"></div><button class="btn ghost block" id="glhome">Home</button></div>`;
+  $('#glrev', pg).onclick = () => sNav('rev'); $('#glhome', pg).onclick = () => sHome();
+}
+// the card at the end of a game
+function gDone(pg, o) {
+  if (o.win) { gConfetti(); gBuzz([30, 40, 30]); }
+  pg.innerHTML = `<div class="card center gover"><div class="gbig pop">${o.emoji}</div><h3>${esc(o.title)}</h3>${o.stars ? `<div class="gstars">${[1, 2, 3].map(i => `<span class="${i <= o.stars ? 'on' : ''}" style="animation-delay:${i * .15}s">★</span>`).join('')}</div>` : ''}
+    <div class="gstat">${o.stats.map(([l, v]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>${o.best ? '<div class="chip a" style="margin:4px auto 0">🏆 New best on this phone!</div>' : ''}${o.note ? `<p class="small muted">${o.note}</p>` : ''}
+    <div class="sp"></div><button class="btn block" id="gagain">${esc(o.againLabel || 'Play again')}</button><div class="sp"></div><button class="btn ghost block" id="gall">All games</button></div>`;
+  $('#gagain', pg).onclick = o.again; $('#gall', pg).onclick = () => sGames();
+}
+function sGames(back) {
+  if (back) SC.gamesBack = back;
+  const pg = sShell('home', 'Games', '', { back: SC.gamesBack || (() => sHome()), sub: 'Short brain breaks' });
+  const st = gamesSet(), d = gState();
+  if (!st.on) { pg.innerHTML = `<div class="card empty"><div style="font-size:2.4rem">🎮</div><b>Games are switched off at the moment</b><div class="small muted" style="margin-top:4px">${esc(teacherWord())} will switch them on again.</div></div>`; return; }
+  if (gLeft() <= 0) return gLimitCard(pg);
+  const dd = d.daily && d.daily.date === gDay() ? d.daily : null;
+  const best = { memory: gBestOf('mem1') != null ? `Best ${gBestOf('mem1')} moves` : '', daily: d.streak ? `🔥 ${d.streak} day${d.streak === 1 ? '' : 's'} in a row` : '', bubbles: Math.max(gBestOf('bubT') || 0, gBestOf('bubM') || 0) ? `Best ${Math.max(gBestOf('bubT') || 0, gBestOf('bubM') || 0)}` : '',
+    sudoku: d.sdk ? 'Game in progress' : gBestOf('sdk9_0') != null ? `Best ${fmtDur(gBestOf('sdk9_0'))}` : '', elements: gBestOf('elem') != null ? `Best ${gBestOf('elem')}` : '', swipe: gBestOf('swipe') != null ? `Best ${gBestOf('swipe')}` : '' };
+  pg.innerHTML = `<div class="ghero"><div class="grow"><b>Play a little, learn a lot</b><div class="small">${st.limit ? `Play time left today: <b id="gleft">${Math.ceil(gLeft() / 60)} min</b> of ${st.limit}` : 'Take a short brain break, then get back to your chapter.'}</div></div><div class="gpad">🎮</div></div>
+    <div class="ggrid">${GAMES.map(([k, e, n, s, c], i) => `<button class="gtile ${c}" data-game="${k}" style="animation-delay:${i * .06}s"><span class="ge">${e}</span><b>${n}</b><span class="gs">${s}</span>${k === 'daily' ? `<span class="gchip">${dd ? '✅ Done today' : '🆕 Today’s puzzle'}</span>` : ''}${best[k] ? `<span class="gchip">${esc(best[k])}</span>` : ''}</button>`).join('')}</div>
+    <p class="tiny muted center" style="margin-top:14px">Your best scores are kept on this phone only.</p>`;
+  $$('[data-game]', pg).forEach(b => b.onclick = () => ({ memory: gMemory, daily: gDaily, bubbles: gBubbles, sudoku: gSudoku, elements: gElements, swipe: gSwipe })[b.dataset.game]());
+}
+
+// ---------- 1. Memory Match (the eight mood faces, in two colours) ----------
+function gMemory(level) {
+  const d0 = gState(); if (level == null) level = d0.memLevel ?? 1; d0.memLevel = level; gSave(d0);
+  const [pairs, cols, name] = [[6, 3, 'Easy'], [8, 4, 'Medium'], [12, 4, 'Hard']][level];
+  const pg = gShell('Memory Match', `${name} · ${pairs} pairs`);
+  const faces = level < 2 ? gMix(MOODS.map(m => [m[0], 0])).slice(0, pairs) : gMix([...MOODS.map(m => [m[0], 0]), ...MOODS.map(m => [m[0], 1])]).slice(0, pairs);
+  const deck = gMix([...faces, ...faces]);
+  let open = [], done = 0, moves = 0, t0 = 0, lock = false, iv = null;
+  pg.innerHTML = `<div class="chips gchips">${['Easy', 'Medium', 'Hard'].map((l, i) => `<button class="toggle ${i === level ? 'on' : ''}" data-ml="${i}">${l}</button>`).join('')}</div>
+    <div class="gbar"><div><b id="mmoves">0</b><span>moves</span></div><div><b id="mpairs">0/${pairs}</b><span>pairs</span></div><div><b id="mtime">00:00</b><span>time</span></div></div>
+    <div class="mgrid c${cols}">${deck.map((f, i) => `<button class="mcard" data-m="${i}" aria-label="Card ${i + 1}" style="animation-delay:${i * .025}s"><span class="mi"><span class="mf">?</span><span class="mb ${f[1] ? 'alt' : ''}">${smileySvg(f[0])}</span></span></button>`).join('')}</div>
+    <p class="tiny muted center">Tap two cards. If the faces match, they stay open.</p>`;
+  $$('[data-ml]', pg).forEach(b => b.onclick = () => gMemory(Number(b.dataset.ml)));
+  const stop = () => { if (iv) clearInterval(iv); iv = null; };
+  LSN.view.push(stop);
+  $$('[data-m]', pg).forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.m);
+    if (lock || b.classList.contains('up')) return;
+    if (!t0) { t0 = now(); iv = setInterval(() => { const el = $('#mtime'); if (el) el.textContent = fmtDur((now() - t0) / 1000); }, 500); }
+    b.classList.add('up'); open.push(i);
+    if (open.length < 2) return;
+    moves++; $('#mmoves').textContent = moves;
+    const [a, c] = open; open = [];
+    const A = $(`[data-m="${a}"]`, pg), C = $(`[data-m="${c}"]`, pg);
+    if (deck[a][0] === deck[c][0] && deck[a][1] === deck[c][1]) {
+      A.classList.add('ok'); C.classList.add('ok'); done++; $('#mpairs').textContent = `${done}/${pairs}`; gBuzz(20);
+      if (done === pairs) {
+        stop(); const secs = Math.round((now() - t0) / 1000); const stars = moves <= pairs + 3 ? 3 : moves <= pairs * 2 ? 2 : 1; const nb = gBest('mem' + level, moves, true);
+        setTimeout(() => gDone(pg, { win: true, emoji: '🎉', title: 'All pairs found!', stars, best: nb, stats: [['moves', String(moves)], ['time', fmtDur(secs)], ['level', name]], again: () => gMemory(level) }), 700);
+      }
+    } else { lock = true; A.classList.add('no'); C.classList.add('no'); setTimeout(() => { A.classList.remove('up', 'no'); C.classList.remove('up', 'no'); lock = false; }, 850); }
+  });
+}
+
+// ---------- 2. Daily Puzzle: what comes next? ----------
+// one puzzle from a seed (the day gives the same puzzle to everyone); r() is a seeded random number
+function gPuzzle(seed) {
+  const r = rng(seed || 1), ri = (a, b) => a + Math.floor(r() * (b - a + 1));
+  const kind = ri(0, 11); let seq, ans, rule, opts;
+  const numOpts = a => { const s = new Set([a]); const ds = [1, -1, 2, -2, 3, 5, -5, 10, -10, 4, 6]; let k = 0; while (s.size < 4 && k < 60) { const v = a + ds[ri(0, ds.length - 1)] * (k > 20 ? 2 : 1); if (v !== a && v >= 0) s.add(v); k++; } let x = a + 7; while (s.size < 4) s.add(x++); return shuffled([...s], seed + 5).map(String); };
+  if (kind === 0) { const a = ri(1, 30), dd = ri(2, 9) * (r() < .3 ? -1 : 1), st = dd < 0 ? a + 60 : a; seq = [0, 1, 2, 3, 4].map(i => st + i * dd); ans = st + 5 * dd; rule = `${dd > 0 ? 'Add' : 'Subtract'} ${Math.abs(dd)} each time.`; }
+  else if (kind === 1) { const a = ri(1, 5), m = ri(2, 3); seq = [0, 1, 2, 3].map(i => a * m ** i); ans = a * m ** 4; rule = `Multiply by ${m} each time.`; }
+  else if (kind === 2) { const k = ri(1, 7); seq = [0, 1, 2, 3, 4].map(i => (k + i) ** 2); ans = (k + 5) ** 2; rule = `Square numbers: ${k}², ${k + 1}², ${k + 2}² …`; }
+  else if (kind === 3) { const k = ri(1, 3); seq = [0, 1, 2, 3].map(i => (k + i) ** 3); ans = (k + 4) ** 3; rule = `Cube numbers: ${k}³, ${k + 1}³, ${k + 2}³ …`; }
+  else if (kind === 4) { const a = ri(1, 12), st = ri(1, 3); seq = [a]; for (let i = 1; i < 5; i++) seq.push(seq[i - 1] + st * i); ans = seq[4] + st * 5; rule = `The jump grows each time: +${st}, +${st * 2}, +${st * 3} …`; }
+  else if (kind === 5) { const a = ri(1, 5), b = ri(1, 6); seq = [a, b]; for (let i = 2; i < 6; i++) seq.push(seq[i - 1] + seq[i - 2]); ans = seq[5] + seq[4]; rule = 'Each number is the sum of the two before it.'; }
+  else if (kind === 6) { const a = ri(1, 4), p = ri(1, 3); seq = [a]; for (let i = 1; i < 6; i++) seq.push(i % 2 ? seq[i - 1] * 2 : seq[i - 1] + p); ans = seq[5] + p; rule = `Two steps repeat: × 2, then + ${p}.`; }
+  else if (kind === 7) { const P = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53], k = ri(0, 9); seq = P.slice(k, k + 5); ans = P[k + 5]; rule = 'Prime numbers, in order.'; }
+  else if (kind === 8) { const st = ri(0, 5), stp = ri(2, 4), L = i => String.fromCharCode(65 + st + i * stp); seq = [0, 1, 2, 3].map(L); ans = L(4); rule = `Letters of the alphabet, jumping ${stp} each time.`; const near = [1, -1, 2, -2, 3, -3, 4, -4, 5].map(o => String.fromCharCode(ans.charCodeAt(0) + o)).filter(x => x >= 'A' && x <= 'Z').slice(0, 3); opts = shuffled([ans, ...near], seed + 5); }
+  else if (kind === 9) { const a = ri(1, 5), b = ri(2, 4) * 5; seq = [a, b, a + 1, b * 2, a + 2, b * 3]; ans = a + 3; rule = `Two patterns take turns: ${a}, ${a + 1}, ${a + 2} … and ${b}, ${b * 2}, ${b * 3} …`; }
+  else if (kind === 10) { const S2 = shuffled(['🔺', '🔵', '🟩', '⭐', '🟧', '💜'], seed + 2), n = ri(2, 3), unit = n === 2 ? [S2[0], S2[1], S2[1]] : [S2[0], S2[1], S2[2]]; seq = [0, 1, 2, 3, 4, 5, 6].map(i => unit[i % 3]); ans = unit[7 % 3]; rule = `The group ${unit.join(' ')} repeats.`; opts = shuffled([...new Set([ans, ...S2])].slice(0, 4), seed + 5); }
+  else { const k = ri(1, 4); seq = [0, 1, 2, 3, 4].map(i => (k + i) * (k + i + 1)); ans = (k + 5) * (k + 6); rule = `${k} × ${k + 1}, ${k + 1} × ${k + 2}, ${k + 2} × ${k + 3} …`; }
+  return { seq: seq.map(String), ans: String(ans), opts: opts || numOpts(ans), rule };
+}
+function gDaily(extra) {
+  const d = gState(), today = gDay();
+  const played = d.daily && d.daily.date === today ? d.daily : null;
+  const seed = extra ? Math.floor(Math.random() * 1e9) + 7 : hashStr('ssk-daily-' + today);
+  const P = gPuzzle(seed);
+  const pg = gShell(extra ? 'Puzzle practice' : 'Daily Puzzle', extra ? 'Just for fun' : new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' }));
+  const reveal = pick => {
+    const ok = pick === P.ans; const q = $('.ptile.q', pg);
+    q.textContent = P.ans; q.classList.remove('q'); q.classList.add(ok ? 'right' : 'wrong', 'flip');
+    $$('[data-po]', pg).forEach(b => { b.disabled = true; if (b.dataset.po === P.ans) b.classList.add('right'); else if (b.dataset.po === pick) b.classList.add('wrong'); });
+    const s = gState();
+    $('#pafter', pg).innerHTML = `<div class="card ${ok ? 'pwin' : 'plose'}"><b>${ok ? '🎉 Correct!' : `Not this time. The answer is ${esc(P.ans)}.`}</b><div class="small" style="margin-top:4px">💡 ${esc(P.rule)}</div>
+      ${extra ? '' : `<div class="pstreak">🔥 <b>${s.streak || 0}</b> day${(s.streak || 0) === 1 ? '' : 's'} in a row${(s.bestStreak || 0) > 1 ? ` · best ${s.bestStreak}` : ''}</div><div class="small muted">A new puzzle comes tomorrow.</div>`}</div>
+      <button class="btn block" id="pmore">${extra ? 'Next puzzle' : 'Practise more puzzles'}</button><div class="sp"></div><button class="btn ghost block" id="pall">All games</button>`;
+    $('#pmore', pg).onclick = () => gDaily(true); $('#pall', pg).onclick = () => sGames();
+  };
+  pg.innerHTML = `${extra ? '' : `<div class="pday"><span>🧩 Puzzle of the day</span><span>🔥 ${d.streak || 0}</span></div>`}
+    <div class="card pzcard"><div class="small muted">What comes next?</div><div class="pseq">${P.seq.map((x, i) => `<span class="ptile" style="animation-delay:${i * .12}s">${esc(x)}</span>`).join('')}<span class="ptile q" style="animation-delay:${P.seq.length * .12}s">?</span></div></div>
+    <div class="popts">${P.opts.map((o, i) => `<button class="popt" data-po="${esc(o)}" style="animation-delay:${.5 + i * .07}s">${esc(o)}</button>`).join('')}</div><div id="pafter"></div>`;
+  if (!extra && played) return reveal(played.pick);
+  $$('[data-po]', pg).forEach(b => b.onclick = () => {
+    const pick = b.dataset.po, ok = pick === P.ans;
+    if (!extra) { const s = gState(); const yest = gDay(now() - 864e5); s.streak = ok ? ((s.lastDaily === yest ? s.streak || 0 : 0) + 1) : 0; if (ok) s.lastDaily = today; s.bestStreak = Math.max(s.bestStreak || 0, s.streak); s.daily = { date: today, pick, ok }; gSave(s); }
+    if (ok) { gConfetti(28); gBuzz(30); } else gBuzz([60, 40, 60]);
+    reveal(pick);
+  });
+}
+
+// ---------- 3. Bubble Buster: tables and quick sums ----------
+function gBubbles() {
+  const d = gState(); let mode = d.bubMode || 'T', table = d.bubTable || 0;
+  const pg = gShell('Bubble Buster', 'Tap the bubble with the right answer');
+  const draw = () => {
+    pg.innerHTML = `<div class="card"><h3>What do you want to practise?</h3><div class="chips">${[['T', '✖️ Tables'], ['A', '➕ Add & subtract'], ['M', '🎲 Everything mixed']].map(([k, l]) => `<button class="toggle ${mode === k ? 'on' : ''}" data-bm="${k}">${l}</button>`).join('')}</div>
+      ${mode === 'T' ? `<p class="small muted" style="margin:12px 0 6px">Which table?</p><div class="chips">${[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(k => `<button class="toggle ${table === k ? 'on' : ''}" data-bt="${k}">${k || 'Mixed 2–12'}</button>`).join('')}</div>` : ''}
+      <p class="tiny muted" style="margin:12px 0 0">60 seconds · 3 lives · a wrong bubble costs a life. ${gBestOf('bub' + mode) ? `Your best: <b>${gBestOf('bub' + mode)}</b>` : ''}</p></div>
+      <button class="btn block" id="bgo">Start</button>`;
+    $$('[data-bm]', pg).forEach(b => b.onclick = () => { mode = b.dataset.bm; draw(); });
+    $$('[data-bt]', pg).forEach(b => b.onclick = () => { table = Number(b.dataset.bt); draw(); });
+    $('#bgo', pg).onclick = () => { const s = gState(); s.bubMode = mode; s.bubTable = table; gSave(s); play(); };
+  };
+  const makeQ = () => {
+    const kind = mode === 'T' ? 'x' : mode === 'A' ? gPick(['+', '-']) : gPick(['+', '-', 'x', 'x', '÷']);
+    if (kind === 'x') { const a = mode === 'T' && table ? table : gRand(2, 12), b = gRand(1, mode === 'T' ? 10 : 12); return { text: `${a} × ${b}`, ans: a * b, near: [a * (b + 1), a * (b - 1) || a * (b + 2), a * b + gPick([1, 2, -1, -2, 10, -10]), (a + 1) * b, a * b + a + 1] }; }
+    if (kind === '÷') { const a = gRand(2, 12), b = gRand(2, 10); return { text: `${a * b} ÷ ${a}`, ans: b, near: [b + 1, b - 1, b + 2, a, b + 10] }; }
+    if (kind === '+') { const a = gRand(11, 89), b = gRand(6, 79); return { text: `${a} + ${b}`, ans: a + b, near: [a + b + 10, a + b - 10, a + b + 1, a + b - 1, a + b + 2] }; }
+    const a = gRand(30, 99), b = gRand(6, a - 5); return { text: `${a} − ${b}`, ans: a - b, near: [a - b + 10, a - b - 10, a - b + 1, a - b - 1, a - b + 2] };
+  };
+  const play = () => {
+    let score = 0, lives = 3, time = 60, combo = 0, q = null, over = false, right = 0;
+    pg.innerHTML = `<div class="bhud"><div class="bq" id="bq"></div><div class="bside"><span id="bscore">0</span><span id="blives">❤️❤️❤️</span></div></div>
+      <div class="btimebar"><i id="btbar"></i></div><div class="barena" id="barena"><div class="bcombo" id="bcombo"></div></div>`;
+    const arena = $('#barena', pg);
+    const hud = () => { $('#bscore', pg).textContent = score; $('#blives', pg).textContent = '❤️'.repeat(lives) + '🤍'.repeat(3 - lives); $('#btbar', pg).style.width = (time / 60 * 100) + '%'; };
+    const newQ = () => { q = makeQ(); const el = $('#bq', pg); el.innerHTML = `${esc(q.text)} = <b>?</b>`; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
+    const end = () => {
+      if (over) return; over = true; stopAll();
+      const nb = gBest('bub' + mode, score, false);
+      gDone(pg, { win: score >= 100, emoji: score >= 150 ? '🏆' : score >= 60 ? '🎈' : '🫧', title: lives ? "Time's up!" : 'No lives left', best: nb, stats: [['score', String(score)], ['right answers', String(right)], ['best', String(gBestOf('bub' + mode) || score)]], again: play });
+    };
+    const spawn = () => {
+      if (over) return;
+      const hasRight = $$('.bub', arena).some(b => Number(b.dataset.v) === q.ans && !b.classList.contains('pop'));
+      const v = !hasRight && Math.random() < .55 ? q.ans : (Math.random() < .12 ? q.ans : gPick(q.near.filter(x => x > 0 && x !== q.ans)) ?? q.ans + 3);
+      const b = document.createElement('button'); b.className = 'bub b' + gRand(1, 6); b.dataset.v = v; b.textContent = v;
+      const size = gRand(58, 78), dur = Math.max(3.6, 7.5 - score / 60) + Math.random() * 1.5;
+      b.style.cssText = `left:${gRand(2, 80)}%;width:${size}px;height:${size}px;animation-duration:${dur.toFixed(2)}s;font-size:${size > 68 ? 1.25 : 1.05}rem`;
+      b.addEventListener('animationend', e => { if (e.animationName === 'bubrise' || e.animationName === 'bubpop') b.remove(); });
+      b.addEventListener('pointerdown', e => {
+        e.preventDefault(); if (over || b.classList.contains('pop')) return;
+        if (Number(b.dataset.v) === q.ans) {
+          combo++; right++; score += 10 + Math.min(10, (combo - 1) * 2); gBuzz(15); b.classList.add('pop');
+          const c = $('#bcombo', pg); if (combo >= 3) { c.textContent = `${combo} in a row! 🔥`; c.classList.remove('show'); void c.offsetWidth; c.classList.add('show'); }
+          $$('.bub', arena).forEach(x => { if (x !== b) x.classList.add('fade'); }); setTimeout(() => $$('.bub.fade', arena).forEach(x => x.remove()), 260);
+          hud(); newQ();
+        } else { combo = 0; lives--; gBuzz(80); b.classList.add('bad'); arena.classList.remove('shake'); void arena.offsetWidth; arena.classList.add('shake'); setTimeout(() => b.remove(), 350); hud(); if (lives <= 0) end(); }
+      });
+      arena.appendChild(b);
+    };
+    const i1 = setInterval(spawn, 620), i2 = setInterval(() => { time--; hud(); if (time <= 0) end(); }, 1000);
+    const stopAll = () => { clearInterval(i1); clearInterval(i2); };
+    LSN.view.push(stopAll);
+    hud(); newQ(); spawn(); setTimeout(spawn, 250);
+  };
+  draw();
+}
+
+// ---------- 4. Sudoku: 4 × 4, 6 × 6 and 9 × 9 ----------
+const SDK = { 4: [2, 2, 'Starter'], 6: [2, 3, 'Medium'], 9: [3, 3, 'Classic'] };          // size: [rows in a box, columns in a box]
+const SDK_HOLES = { 4: [6, 8, 10], 6: [14, 18, 22], 9: [36, 45, 52] };
+function sdkCands(g, N, br, bc, i) {
+  const r = Math.floor(i / N), c = i % N, used = new Set();
+  for (let k = 0; k < N; k++) { used.add(g[r * N + k]); used.add(g[k * N + c]); }
+  const r0 = r - r % br, c0 = c - c % bc;
+  for (let y = 0; y < br; y++) for (let x = 0; x < bc; x++) used.add(g[(r0 + y) * N + c0 + x]);
+  const out = []; for (let v = 1; v <= N; v++) if (!used.has(v)) out.push(v); return out;
+}
+// number of solutions (stops at `limit`); always works on the emptiest cell first, so it is quick
+function sdkCount(g, N, br, bc, limit = 2, order = null) {
+  let best = -1, bc2 = null;
+  for (let i = 0; i < N * N; i++) if (!g[i]) { const c = sdkCands(g, N, br, bc, i); if (!c.length) return 0; if (!bc2 || c.length < bc2.length) { best = i; bc2 = c; if (c.length === 1) break; } }
+  if (best < 0) return 1;
+  let n = 0; const list = order ? order(bc2) : bc2;
+  for (const v of list) { g[best] = v; n += sdkCount(g, N, br, bc, limit - n, order); if (n >= limit) { if (order) return n; break; } }
+  g[best] = 0; return n;
+}
+function sdkMake(N, level) {
+  const [br, bc] = SDK[N]; const sol = new Array(N * N).fill(0);
+  sdkCount(sol, N, br, bc, 1, gMix);                  // a full random grid (with `order`, the grid is left filled)
+  const puz = sol.slice(); let holes = SDK_HOLES[N][level], t0 = now();
+  for (const i of gMix([...Array(N * N).keys()])) {
+    if (holes <= 0 || now() - t0 > 1500) break;
+    const keep = puz[i]; puz[i] = 0;
+    if (sdkCount(puz.slice(), N, br, bc, 2) === 1) holes--; else puz[i] = keep;
+  }
+  return { N, level, sol, puz, cur: puz.slice(), secs: 0, hints: 3, miss: 0 };
+}
+function gSudoku() {
+  const pg = gShell('Sudoku', 'Fill every row, column and box');
+  const d = gState(); let N = d.sdkN || 4, level = d.sdkLevel || 0;
+  const menu = () => {
+    const saved = gState().sdk;
+    pg.innerHTML = `${saved ? `<div class="card row" style="cursor:pointer" id="sresume"><div style="font-size:1.6rem">⏯️</div><div class="grow"><b>Continue your ${saved.N} × ${saved.N} game</b><div class="small muted">${['Easy', 'Medium', 'Hard'][saved.level]} · ${fmtDur(saved.secs)} played</div></div><span class="btn sm">Resume</span></div>` : ''}
+      <div class="card"><h3>Size</h3><div class="ssizes">${[4, 6, 9].map(n => `<button class="ssize ${N === n ? 'on' : ''}" data-sn="${n}"><span class="sprev n${n}">${Array(n * n).fill('<i></i>').join('')}</span><b>${n} × ${n}</b><span>${SDK[n][2]}</span></button>`).join('')}</div>
+        <h3 style="margin-top:14px">Level</h3><div class="chips">${['Easy', 'Medium', 'Hard'].map((l, i) => `<button class="toggle ${level === i ? 'on' : ''}" data-sl="${i}">${l}</button>`).join('')}</div>
+        <p class="tiny muted" style="margin:10px 0 0">Use the numbers 1 to ${N}. Each number comes once in every row, every column and every ${SDK[N][0]} × ${SDK[N][1]} box.${gBestOf(`sdk${N}_${level}`) != null ? ` Your best time: <b>${fmtDur(gBestOf(`sdk${N}_${level}`))}</b>.` : ''}</p></div>
+      <button class="btn block" id="sgo">New ${N} × ${N} game</button>`;
+    $$('[data-sn]', pg).forEach(b => b.onclick = () => { N = Number(b.dataset.sn); menu(); });
+    $$('[data-sl]', pg).forEach(b => b.onclick = () => { level = Number(b.dataset.sl); menu(); });
+    if ($('#sresume', pg)) $('#sresume', pg).onclick = () => play(gState().sdk);
+    $('#sgo', pg).onclick = () => { const s = gState(); s.sdkN = N; s.sdkLevel = level; gSave(s); play(sdkMake(N, level)); };
+  };
+  const play = G => {
+    const n = G.N, [br, bc] = SDK[n]; let sel = -1, iv = null, finished = false;
+    const persist = () => { const s = gState(); s.sdk = finished ? undefined : G; if (finished) delete s.sdk; gSave(s); };
+    const stop = () => { if (iv) clearInterval(iv); iv = null; };
+    const paint = () => {
+      const sr = sel < 0 ? -1 : Math.floor(sel / n), sc = sel < 0 ? -1 : sel % n, sv = sel < 0 ? 0 : G.cur[sel];
+      $$('[data-sc]', pg).forEach(b => {
+        const i = Number(b.dataset.sc), r = Math.floor(i / n), c = i % n, v = G.cur[i];
+        b.textContent = v || '';
+        const peer = sel >= 0 && (r === sr || c === sc || (r - r % br === sr - sr % br && c - c % bc === sc - sc % bc));
+        b.className = `sc ${G.puz[i] ? 'given' : ''} ${i === sel ? 'sel' : peer ? 'peer' : ''} ${v && sv && v === sv && i !== sel ? 'same' : ''} ${v && !G.puz[i] && v !== G.sol[i] ? 'bad' : ''} ${r % br === 0 && r ? 'bt' : ''} ${c % bc === 0 && c ? 'bl' : ''}`;
+      });
+      $('#shint', pg).textContent = `💡 Hint (${G.hints})`; $('#shint', pg).disabled = G.hints <= 0; $('#smiss', pg).textContent = G.miss;
+      $$('[data-sv]', pg).forEach(b => { const v = Number(b.dataset.sv); b.classList.toggle('full', v > 0 && G.cur.filter((x, i) => x === v && x === G.sol[i]).length === n); });
+    };
+    const check = () => {
+      if (G.cur.every((v, i) => v === G.sol[i])) {
+        finished = true; stop(); persist(); const nb = gBest(`sdk${n}_${G.level}`, G.secs, true);
+        setTimeout(() => gDone(pg, { win: true, emoji: '🧠', title: 'Sudoku solved!', stars: G.miss === 0 ? 3 : G.miss <= 3 ? 2 : 1, best: nb, stats: [['time', fmtDur(G.secs)], ['mistakes', String(G.miss)], ['size', `${n} × ${n}`]], again: () => gSudoku() }), 500);
+      }
+    };
+    const put = v => {
+      if (sel < 0 || G.puz[sel] || finished) return;
+      if (v && v !== G.sol[sel] && G.cur[sel] !== v) { G.miss++; gBuzz(50); }
+      G.cur[sel] = v; persist(); paint(); const cell = $(`[data-sc="${sel}"]`, pg); if (cell && v) { cell.classList.add('pop'); } check();
+    };
+    pg.innerHTML = `<div class="gbar"><div><b id="stime">${fmtDur(G.secs)}</b><span>time</span></div><div><b id="smiss">${G.miss}</b><span>mistakes</span></div><div><b>${['Easy', 'Medium', 'Hard'][G.level]}</b><span>${n} × ${n}</span></div></div>
+      <div class="sgrid n${n}" style="grid-template-columns:repeat(${n},1fr)">${G.cur.map((v, i) => `<button class="sc" data-sc="${i}" aria-label="Row ${Math.floor(i / n) + 1}, column ${i % n + 1}"></button>`).join('')}</div>
+      <div class="spad n${n}">${[...Array(n).keys()].map(k => `<button class="sv" data-sv="${k + 1}">${k + 1}</button>`).join('')}</div>
+      <div class="row" style="margin-top:10px"><button class="btn sec grow" data-sv="0">⌫ Erase</button><button class="btn sec grow" id="shint">💡 Hint</button><button class="btn ghost" id="snew">New game</button></div>
+      <p class="tiny muted center">Tap a box, then tap a number. A wrong number turns red.</p>`;
+    $$('[data-sc]', pg).forEach(b => b.onclick = () => { sel = Number(b.dataset.sc); paint(); });
+    $$('[data-sv]', pg).forEach(b => b.onclick = () => put(Number(b.dataset.sv)));
+    $('#shint', pg).onclick = () => {
+      if (G.hints <= 0 || finished) return;
+      const empty = G.cur.map((v, i) => v !== G.sol[i] ? i : -1).filter(i => i >= 0); if (!empty.length) return;
+      const i = sel >= 0 && G.cur[sel] !== G.sol[sel] ? sel : gPick(empty); G.hints--; G.cur[i] = G.sol[i]; sel = i; persist(); paint(); $(`[data-sc="${i}"]`, pg).classList.add('pop', 'hinted'); check();
+    };
+    $('#snew', pg).onclick = async () => { if (await confirmBox('Start a new game?', 'This game will be cleared.', 'New game')) { stop(); const s = gState(); delete s.sdk; gSave(s); menu(); } };
+    iv = setInterval(() => { if (document.hidden || finished) return; G.secs++; const el = $('#stime', pg); if (el) el.textContent = fmtDur(G.secs); if (G.secs % 5 === 0) persist(); }, 1000);
+    LSN.view.push(() => { stop(); if (!finished) persist(); });
+    persist(); paint();
+  };
+  menu();
+}
+
+// ---------- 5a. Element symbols quiz ----------
+const ELEMENTS = [[1, 'H', 'Hydrogen'], [2, 'He', 'Helium'], [3, 'Li', 'Lithium'], [4, 'Be', 'Beryllium'], [5, 'B', 'Boron'], [6, 'C', 'Carbon'], [7, 'N', 'Nitrogen'], [8, 'O', 'Oxygen'], [9, 'F', 'Fluorine'], [10, 'Ne', 'Neon'],
+  [11, 'Na', 'Sodium'], [12, 'Mg', 'Magnesium'], [13, 'Al', 'Aluminium'], [14, 'Si', 'Silicon'], [15, 'P', 'Phosphorus'], [16, 'S', 'Sulphur'], [17, 'Cl', 'Chlorine'], [18, 'Ar', 'Argon'], [19, 'K', 'Potassium'], [20, 'Ca', 'Calcium'],
+  [21, 'Sc', 'Scandium'], [22, 'Ti', 'Titanium'], [23, 'V', 'Vanadium'], [24, 'Cr', 'Chromium'], [25, 'Mn', 'Manganese'], [26, 'Fe', 'Iron'], [27, 'Co', 'Cobalt'], [28, 'Ni', 'Nickel'], [29, 'Cu', 'Copper'], [30, 'Zn', 'Zinc'],
+  [35, 'Br', 'Bromine'], [36, 'Kr', 'Krypton'], [47, 'Ag', 'Silver'], [50, 'Sn', 'Tin'], [53, 'I', 'Iodine'], [56, 'Ba', 'Barium'], [74, 'W', 'Tungsten'], [78, 'Pt', 'Platinum'], [79, 'Au', 'Gold'], [80, 'Hg', 'Mercury'], [82, 'Pb', 'Lead'], [92, 'U', 'Uranium']];
+function gElements() {
+  const pg = gShell('Element Symbols', '10 questions · 12 seconds each');
+  let set = gState().elemSet || 0;
+  const menu = () => {
+    pg.innerHTML = `<div class="card"><h3>Which elements?</h3><div class="chips">${['First 20', 'First 30', `All ${ELEMENTS.length} (with Ag, Au, Hg, Pb …)`].map((l, i) => `<button class="toggle ${set === i ? 'on' : ''}" data-es="${i}">${l}</button>`).join('')}</div>
+      <div class="etiles">${ELEMENTS.slice(0, 6).map((e, i) => `<span class="etile e${i % 5}" style="animation-delay:${i * .08}s"><i>${e[0]}</i><b>${e[1]}</b></span>`).join('')}</div>
+      <p class="tiny muted" style="margin:6px 0 0">Answer fast for bonus points. ${gBestOf('elem') != null ? `Your best: <b>${gBestOf('elem')}</b>` : ''}</p></div><button class="btn block" id="ego">Start the quiz</button>`;
+    $$('[data-es]', pg).forEach(b => b.onclick = () => { set = Number(b.dataset.es); menu(); });
+    $('#ego', pg).onclick = () => { const s = gState(); s.elemSet = set; gSave(s); play(); };
+  };
+  const play = () => {
+    const pool = ELEMENTS.slice(0, [20, 30, ELEMENTS.length][set]); const qs = gMix(pool).slice(0, 10);
+    let k = 0, score = 0, right = 0, t0 = 0, to = null, locked = false;
+    LSN.view.push(() => clearTimeout(to));
+    const next = () => {
+      if (k >= qs.length) { const nb = gBest('elem', score, false); return gDone(pg, { win: right >= 8, emoji: right === 10 ? '🏆' : right >= 7 ? '⚗️' : '📚', title: right === 10 ? 'Perfect score!' : right >= 7 ? 'Well done!' : 'Keep practising', stars: right === 10 ? 3 : right >= 7 ? 2 : right >= 4 ? 1 : 0, best: nb, stats: [['right', `${right}/10`], ['score', String(score)], ['best', String(gBestOf('elem') || score)]], again: play }); }
+      const e = qs[k], type = set === 0 ? gRand(0, 2) : gRand(0, 1); locked = false;
+      const others = gMix(pool.filter(x => x[1] !== e[1])).slice(0, 3);
+      const opts = gMix([e, ...others]), show = type === 0 ? x => x[1] : x => x[2];
+      pg.innerHTML = `<div class="gbar"><div><b>${k + 1}/10</b><span>question</span></div><div><b>${score}</b><span>score</span></div><div><b>${right}</b><span>right</span></div></div><div class="qtime"><i id="etb"></i></div>
+        <div class="card center ecard"><span class="etile big e${k % 5}"><i>${type === 2 ? '?' : e[0]}</i><b>${type === 0 ? '?' : type === 1 ? e[1] : e[0]}</b></span>
+          <h3 style="margin:10px 0 0">${type === 0 ? `What is the symbol of <span class="hl">${e[2]}</span>?` : type === 1 ? `Which element has the symbol <span class="hl">${e[1]}</span>?` : `Which element has atomic number <span class="hl">${e[0]}</span>?`}</h3></div>
+        <div class="popts">${opts.map((o, i) => `<button class="popt ${type === 0 ? '' : 'sm'}" data-eo="${o[1]}" style="animation-delay:${i * .05}s">${show(o)}</button>`).join('')}</div>`;
+      t0 = now(); clearTimeout(to); to = setTimeout(() => answer(null), 12000);
+      $$('[data-eo]', pg).forEach(b => b.onclick = () => answer(b.dataset.eo));
+    };
+    const answer = pick => {
+      if (locked) return; locked = true; clearTimeout(to);
+      const e = qs[k], ok = pick === e[1]; const bar = $('#etb', pg); if (bar) bar.style.animationPlayState = 'paused';
+      if (ok) { right++; score += 10 + Math.max(0, Math.round(5 - (now() - t0) / 2400)); gBuzz(15); } else gBuzz(70);
+      $$('[data-eo]', pg).forEach(b => { b.disabled = true; if (b.dataset.eo === e[1]) b.classList.add('right'); else if (b.dataset.eo === pick) b.classList.add('wrong'); });
+      const big = $('.etile.big', pg); if (big) { big.innerHTML = `<i>${e[0]}</i><b>${e[1]}</b><u>${e[2]}</u>`; big.classList.add('flip'); }
+      k++; to = setTimeout(next, ok ? 800 : 1500);
+    };
+    next();
+  };
+  menu();
+}
+
+// ---------- 5b. True or False: swipe the card ----------
+const TF_FACTS = [['The sum of the angles of a triangle is 180°', 1], ['π is a rational number', 0], ['Every square is a rectangle', 1], ['0 is a natural number', 0], ['2 is the only even prime number', 1], ['A triangle can have two right angles', 0],
+  ['The diameter is the longest chord of a circle', 1], ['The probability of an event can be 1.5', 0], ['(−3) × (−4) = −12', 0], ['1 is a prime number', 0], ['Every rectangle is a square', 0], ['A straight angle is 180°', 1],
+  ['The HCF of 12 and 18 is 6', 1], ['The LCM of 4 and 6 is 24', 0], ['√2 is an irrational number', 1], ['A hexagon has 8 sides', 0], ['The area of a circle is πr²', 1], ['The perimeter of a square of side 5 cm is 25 cm', 0],
+  ['(−5) + 8 = 3', 1], ['0.5 is the same as ½', 1], ['A cube has 6 faces', 1], ['A cube has 10 edges', 0], ['An obtuse angle is less than 90°', 0], ['All sides of a rhombus are equal', 1],
+  ['sin 30° = ½', 1], ['tan 45° = 1', 1], ['cos 0° = 0', 0], ['The mode is the value that comes most often', 1], ['The median is the middle value of ordered data', 1], ['Parallel lines meet at one point', 0]];
+function gTF() {
+  const k = gRand(0, 9), t = Math.random() < .5; let text, v;
+  const wrong = (a, ds) => a + gPick(ds.filter(x => a + x > 0));
+  if (k <= 2) { const a = gRand(2, 15), b = gRand(2, 12); v = a * b; text = `${a} × ${b} = ${t ? v : wrong(v, [a, -a, 1, -1, 2, 10, -10])}`; }
+  else if (k === 3) { const a = gRand(12, 79), b = gRand(8, 69); v = a + b; text = `${a} + ${b} = ${t ? v : wrong(v, [10, -10, 1, -1, 2])}`; }
+  else if (k === 4) { const a = gRand(40, 99), b = gRand(8, 38); v = a - b; text = `${a} − ${b} = ${t ? v : wrong(v, [10, -10, 1, -1, 2])}`; }
+  else if (k === 5) { const a = gRand(4, 20); v = a * a; text = Math.random() < .5 ? `${a}² = ${t ? v : wrong(v, [a, -a, 1, -1, 10])}` : `√${v} = ${t ? a : wrong(a, [1, -1, 2])}`; }
+  else if (k === 6) { const P = [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97], C = [21, 27, 33, 39, 49, 51, 57, 63, 69, 77, 81, 87, 91, 93, 99]; text = `${t ? gPick(P) : gPick(C)} is a prime number`; }
+  else if (k === 7) { const p = gPick([10, 20, 25, 50, 75]), n = gPick([40, 60, 80, 120, 200, 240, 400]); v = p * n / 100; text = `${p}% of ${n} = ${t ? v : wrong(v, [5, -5, 10, -10, 2])}`; }
+  else if (k === 8) { const a = gRand(2, 12), b = gRand(2, 10); text = `${a * b} ÷ ${a} = ${t ? b : wrong(b, [1, -1, 2])}`; }
+  else { const f = gPick(TF_FACTS); return { text: f[0], ok: !!f[1] }; }
+  return { text, ok: t };
+}
+function gSwipe() {
+  const pg = gShell('True or False', 'Swipe right ✓ true · left ✗ false');
+  const play = () => {
+    let score = 0, right = 0, wrongN = 0, combo = 0, bestCombo = 0, time = 45, over = false, cur = gTF(), nxt = gTF(), drag = null;
+    pg.innerHTML = `<div class="gbar"><div><b id="wscore">0</b><span>score</span></div><div><b id="wcombo">0</b><span>in a row</span></div><div><b id="wtime">45</b><span>seconds</span></div></div><div class="btimebar"><i id="wbar" style="width:100%"></i></div>
+      <div class="swarena" id="swarena"><div class="swhint l">✗<span>FALSE</span></div><div class="swhint r">✓<span>TRUE</span></div><div class="swcard back" id="swback"></div><div class="swcard" id="swcard" tabindex="0"></div></div>
+      <div class="row swbtns"><button class="btn danger grow" id="wno">✗ False</button><button class="btn green grow" id="wyes">✓ True</button></div>
+      <p class="tiny muted center">Drag the card, tap a button, or use the ← → keys.</p>`;
+    const card = () => $('#swcard', pg), arena = $('#swarena', pg);
+    const show = () => { card().innerHTML = `<div class="swq">${esc(cur.text)}</div><div class="tiny" style="opacity:.75;margin-top:10px">True or false?</div>`; $('#swback', pg).innerHTML = `<div class="swq">${esc(nxt.text)}</div>`; card().style.transition = 'none'; card().style.transform = ''; card().className = 'swcard in'; arena.classList.remove('gl', 'gr'); };
+    const hud = () => { $('#wscore', pg).textContent = score; $('#wcombo', pg).textContent = combo; $('#wtime', pg).textContent = time; $('#wbar', pg).style.width = (time / 45 * 100) + '%'; };
+    const end = () => { if (over) return; over = true; clearInterval(iv); document.removeEventListener('keydown', onKey); const nb = gBest('swipe', score, false);
+      gDone(pg, { win: score >= 15, emoji: score >= 25 ? '🏆' : score >= 12 ? '⚡' : '👍', title: "Time's up!", best: nb, stats: [['score', String(score)], ['right / wrong', `${right} / ${wrongN}`], ['best run', String(bestCombo)]], again: play }); };
+    const answer = say => {
+      if (over || card().classList.contains('fly')) return;
+      const ok = say === cur.ok; const c = card();
+      if (ok) { combo++; right++; bestCombo = Math.max(bestCombo, combo); score += 1 + (combo >= 5 ? 1 : 0); gBuzz(12); } else { combo = 0; wrongN++; gBuzz(70); }
+      c.style.transition = 'transform .28s ease-in, opacity .28s'; c.classList.add('fly', ok ? 'good' : 'oops'); c.style.transform = `translate(${say ? 130 : -130}%, 30px) rotate(${say ? 24 : -24}deg)`; c.style.opacity = '0';
+      hud(); setTimeout(() => { if (over) return; cur = nxt; nxt = gTF(); c.style.opacity = '1'; show(); }, 290);
+    };
+    const onKey = e => { if (!document.body.contains(arena)) return document.removeEventListener('keydown', onKey); if (e.key === 'ArrowRight') answer(true); if (e.key === 'ArrowLeft') answer(false); };
+    document.addEventListener('keydown', onKey);
+    arena.addEventListener('pointerdown', e => { if (over || !e.target.closest('#swcard')) return; drag = { x: e.clientX, y: e.clientY, dx: 0 }; card().style.transition = 'none'; try { card().setPointerCapture(e.pointerId); } catch { } });
+    arena.addEventListener('pointermove', e => { if (!drag) return; drag.dx = e.clientX - drag.x; const dy = (e.clientY - drag.y) * .25; card().style.transform = `translate(${drag.dx}px, ${dy}px) rotate(${drag.dx / 16}deg)`; arena.classList.toggle('gr', drag.dx > 30); arena.classList.toggle('gl', drag.dx < -30); });
+    const up = () => { if (!drag) return; const dx = drag.dx; drag = null; if (Math.abs(dx) > 70) answer(dx > 0); else { card().style.transition = 'transform .25s'; card().style.transform = ''; arena.classList.remove('gl', 'gr'); } };
+    arena.addEventListener('pointerup', up); arena.addEventListener('pointercancel', up);
+    $('#wyes', pg).onclick = () => answer(true); $('#wno', pg).onclick = () => answer(false);
+    const iv = setInterval(() => { if (document.hidden) return; time--; hud(); if (time <= 0) end(); }, 1000);
+    LSN.view.push(() => { clearInterval(iv); document.removeEventListener('keydown', onKey); });
+    show(); hud();
+  };
+  const b = gBestOf('swipe');
+  pg.innerHTML = `<div class="card center"><div class="gbig">👉</div><h3>True or False?</h3><p class="muted">A maths statement comes on a card. Swipe it <b>right</b> if it is true and <b>left</b> if it is false. You have 45 seconds: how many can you get right?</p>
+    <div class="swdemo"><span class="l">✗ false</span><span class="c">7 × 8 = 54</span><span class="r">true ✓</span></div>${b != null ? `<p class="small">Your best: <b>${b}</b></p>` : ''}</div><button class="btn block" id="wgo">Start</button>`;
+  $('#wgo', pg).onclick = play;
+}
+
+// ============ MANIFESTATION BOARD + MOTIVATION CARD (v12, her request) ============
+// A student's own board of cards: a goal, "I am…", a dream, something to be grateful for… each with words and an optional
+// small picture (square JPEG under 20 KB, like the profile photo; no Firebase Storage).
+// The admin decides who has it in Settings → ✨ Manifestation board: config/settings.board = {mode: 'off' | 'free' | 'paid', cids, note}.
+// Data: boards/{sid} = {sid, name, grade, count, updatedAt} (what the admin's list reads) and boards/{sid}/cards/{id} = {k, x, c, img, at}.
+// Only the admin and that student can read a board; the student is told so on the page.
+const BOARD_MAX = 12, BOARD_TEXT = 240;
+const BOARD_KINDS = [['goal', '🎯', 'My goal', 'I will score 95% in Maths in the board exam.'], ['iam', '💪', 'I am', 'I am calm and confident in every exam.'], ['dream', '🌟', 'My dream', 'One day I will be a doctor.'],
+  ['thanks', '🙏', 'I am grateful for', 'My family, who believe in me.'], ['week', '📅', 'This week I will', 'Finish two chapters and one mock test.'], ['why', '❤️', 'Why I study', 'To make my parents proud and to stand on my own feet.']];
+const boardKind = k => BOARD_KINDS.find(x => x[0] === k) || BOARD_KINDS[0];
+const QUOTES = ['Small steps every day add up to big results.', 'You don’t have to be perfect. You just have to begin.', 'A little progress each day is still progress.', 'Mistakes are proof that you are trying.',
+  'Believe you can, and you are halfway there.', 'The expert in anything was once a beginner.', 'Don’t watch the clock; do what it does. Keep going.', 'Hard work beats talent when talent doesn’t work hard.',
+  'Your only limit is the one you set yourself.', 'Dream big. Start small. Act now.', 'It always seems impossible until it is done.', 'Success is the sum of small efforts, repeated day after day.',
+  'One chapter at a time. One question at a time.', 'Today’s effort is tomorrow’s result.', 'Be proud of how hard you are trying.', 'Doubt kills more dreams than failure ever will.',
+  'You are capable of more than you know.', 'Discipline is choosing what you want most over what you want now.', 'Every expert was once confused by the same question.', 'Fall seven times, stand up eight.',
+  'Learning is never wasted.', 'Focus on the step in front of you, not the whole staircase.', 'Your future self will thank you for today.', 'Practice makes progress.',
+  'Stay patient and trust your journey.', 'The secret of getting ahead is getting started.', 'You didn’t come this far to only come this far.', 'Slow progress is better than no progress.',
+  'A calm mind solves problems faster.', 'Work hard in silence; let your marks make the noise.', 'When you feel like stopping, remember why you started.'];
+const boardSet = () => { const b = (S.settings && S.settings.board) || {}; return { mode: ['free', 'paid'].includes(b.mode) ? b.mode : 'off', cids: (b.cids || []).slice(0, 5), note: String(b.note || '') }; };
+// 'off' (not shown), 'open', or 'locked' (part of a course the student has not bought)
+function boardAccess() { const b = boardSet(); if (b.mode === 'off') return 'off'; if (b.mode === 'free') return 'open'; return ownsAnyCourse(S.profile, b.cids) ? 'open' : 'locked'; }
+const quoteOfDay = (shift = 0) => QUOTES[(hashStr('q' + gDay()) + shift) % QUOTES.length];
+function motivationCardHtml(shift = 0) {
+  const b = boardSet();
+  return `<div class="motiv" id="motiv"><div class="msun">☀️</div><div class="mlab">Today’s motivation</div><div class="mq" id="mq">“${esc(quoteOfDay(shift))}”</div>
+    ${b.note ? `<div class="mnote">💌 ${esc(teacherWord())} says: ${esc(b.note)}</div>` : ''}<button class="mnext" id="mnext" aria-label="Another line">🔀 Another</button></div>`;
+}
+function boardCardHtml(c, i) {
+  const k = boardKind(c.k);
+  return `<button class="vcardb v${Number(c.c) % 6} ${c.img ? 'pic' : ''}" data-vc="${esc(c.id)}" style="--tilt:${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg;animation-delay:${i * .06}s"><span class="vpin">📌</span>
+    ${c.img ? `<img src="${esc(c.img)}" alt="">` : ''}<span class="vk">${k[1]} ${esc(k[2])}</span><span class="vx">${esc(c.x)}</span></button>`;
+}
+async function sBoard(back) {
+  if (back) SC.boardBack = back;
+  const pg = sShell('home', 'Manifestation board', spinner(), { back: SC.boardBack || (() => sHome()), sub: 'My goals, my dreams, my words' });
+  const acc = boardAccess();
+  if (acc === 'off') { pg.innerHTML = '<div class="card empty">The manifestation board is not switched on at the moment.</div>'; return; }
+  if (acc === 'locked') {
+    const b = boardSet(); const courses = (await sCourseList(true).catch(() => [])).filter(c => b.cids.includes(c.id) && c.active !== false);
+    pg.innerHTML = `${motivationCardHtml()}<div class="card center"><div style="font-size:2.6rem">🔒✨</div><h3>The manifestation board is part of a course</h3><p class="muted small">Write your goals and dreams, add pictures, and read them every day. It opens when you join ${courses.length === 1 ? 'this course' : 'one of these courses'}.</p>
+      ${courses.map(c => `<button class="li" data-bcourse="${esc(c.id)}" style="width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line)"><div class="ricon sm">${ICON.star}</div><div class="grow"><div class="t">${esc(c.title)}</div><div class="small muted">${rupees(c.price)}</div></div><span class="muted">›</span></button>`).join('') || '<p class="small muted">Ask your teacher about it.</p>'}</div>`;
+    $$('[data-bcourse]', pg).forEach(x => x.onclick = () => sCourse(x.dataset.bcourse, () => sBoard()));
+    bindMotiv(pg); return;
+  }
+  let cards;
+  try { cards = (await listC(`boards/${S.sid}/cards`)).sort((a, b) => (a.at || 0) - (b.at || 0)); }
+  catch (e) { pg.innerHTML = `<div class="card">${e && e.code === 'permission-denied' ? 'The manifestation board is not ready yet. Please ask your teacher (the app’s new rules have to be published).' : esc(errMsg(e))}</div>`; return; }
+  const draw = () => {
+    pg.innerHTML = `${motivationCardHtml()}
+      <div class="vhead"><div class="grow"><b>✨ My board</b><div class="small muted">${cards.length ? `${cards.length} of ${BOARD_MAX} cards · read them every morning` : 'Write what you want as if it is already on its way.'}</div></div>${cards.length < BOARD_MAX ? '<button class="btn sm" id="vadd">+ Add a card</button>' : ''}</div>
+      ${cards.length ? `<div class="vboard">${cards.map(boardCardHtml).join('')}</div>` : `<div class="card center vempty"><div class="vstars">✨🌟💫</div><b>Your board is empty</b><p class="small muted">Start with one card: a goal for this year, or a line about the person you are becoming.</p>
+        <div class="chips" style="justify-content:center">${BOARD_KINDS.slice(0, 4).map(k => `<button class="toggle" data-vnew="${k[0]}">${k[1]} ${k[2]}</button>`).join('')}</div></div>`}
+      <p class="tiny muted center" style="margin-top:14px">👀 Only you and ${esc(teacherWord())} can see your board.</p>`;
+    bindMotiv(pg);
+    const save = async () => { await setDoc(D('boards/' + S.sid), { sid: S.sid, name: S.profile.name || S.sid, grade: myGrade(), count: cards.length, updatedAt: now() }).catch(e => console.warn('board', e && e.code)); draw(); };
+    if ($('#vadd', pg)) $('#vadd', pg).onclick = () => boardCardForm(null, cards, save);
+    $$('[data-vnew]', pg).forEach(b => b.onclick = () => boardCardForm({ k: b.dataset.vnew }, cards, save));
+    $$('[data-vc]', pg).forEach(b => b.onclick = () => boardCardForm(cards.find(c => c.id === b.dataset.vc), cards, save));
+  };
+  draw();
+}
+function bindMotiv(root) { let n = 0; const b = $('#mnext', root); if (b) b.onclick = () => { n++; const q = $('#mq', root); q.classList.remove('swap'); void q.offsetWidth; q.textContent = `“${quoteOfDay(n)}”`; q.classList.add('swap'); }; }
+// add or change one card (card.id is missing for a new one); `cards` is the list on the page, changed in place
+function boardCardForm(card, cards, done) {
+  const isNew = !(card && card.id);
+  const T = { k: (card && card.k) || 'goal', x: (card && card.x) || '', c: card && card.c != null ? Number(card.c) % 6 : cards.length % 6, img: (card && card.img) || '' };
+  modal('<div id="vform"></div>', (m, close) => {
+    const draw = () => {
+      const k = boardKind(T.k);
+      $('#vform', m).innerHTML = `<h3>${isNew ? 'New card' : 'Change this card'}</h3>
+        <div class="chips">${BOARD_KINDS.map(x => `<button class="toggle ${T.k === x[0] ? 'on' : ''}" data-vk="${x[0]}">${x[1]} ${x[2]}</button>`).join('')}</div>
+        <label class="field" style="margin-top:10px"><span>${k[1]} ${esc(k[2])} …</span><textarea class="input" id="vx" rows="3" maxlength="${BOARD_TEXT}" placeholder="${esc(k[3])}">${esc(T.x)}</textarea></label>
+        <div class="row"><span class="small muted grow">Card colour</span>${[0, 1, 2, 3, 4, 5].map(i => `<button class="vdot v${i} ${T.c === i ? 'on' : ''}" data-vcol="${i}" aria-label="Colour ${i + 1}"></button>`).join('')}</div>
+        <div class="row" style="margin-top:12px;align-items:center">${T.img ? `<img src="${esc(T.img)}" alt="" class="vthumb">` : '<div class="vthumb none">🖼️</div>'}<div class="grow"><label class="btn sec sm" style="cursor:pointer">${T.img ? 'Change picture' : 'Add a picture'}<input type="file" accept="image/*" id="vfile" hidden></label>
+          ${T.img ? ' <button class="btn ghost sm" id="vnoimg">Remove</button>' : ''}<div class="tiny muted" style="margin-top:4px">Optional. The app makes it small for you (under 20 KB).</div></div></div>
+        <div id="verr"></div><div class="row" style="margin-top:14px">${isNew ? '' : '<button class="btn danger sm" id="vdel">Delete</button>'}<span class="grow"></span><button class="btn sec" id="vcancel">Cancel</button><button class="btn" id="vsave">Save</button></div>`;
+      const keep = () => { T.x = $('#vx', m).value; };
+      $$('[data-vk]', m).forEach(b => b.onclick = () => { keep(); T.k = b.dataset.vk; draw(); });
+      $$('[data-vcol]', m).forEach(b => b.onclick = () => { keep(); T.c = Number(b.dataset.vcol); draw(); });
+      $('#vfile', m).onchange = async e => { keep(); try { T.img = await photoFromFile(e.target.files[0]); draw(); } catch (er) { $('#verr', m).innerHTML = `<div class="err">${esc(errMsg(er))}</div>`; } };
+      if ($('#vnoimg', m)) $('#vnoimg', m).onclick = () => { keep(); T.img = ''; draw(); };
+      $('#vcancel', m).onclick = close;
+      if ($('#vdel', m)) $('#vdel', m).onclick = async () => { if (!(await confirmBox('Delete this card?', 'It will be removed from your board.', 'Delete', true))) return; await busy($('#vdel', m), async () => { await deleteDoc(D(`boards/${S.sid}/cards/${card.id}`)); cards.splice(cards.findIndex(c => c.id === card.id), 1); close(); toast('Card deleted'); done(); }); };
+      $('#vsave', m).onclick = () => {
+        keep(); const x = T.x.trim().slice(0, BOARD_TEXT);
+        if (!x) { $('#verr', m).innerHTML = '<div class="err">Write a few words on the card first.</div>'; return; }
+        if (isNew && cards.length >= BOARD_MAX) { $('#verr', m).innerHTML = `<div class="err">A board holds ${BOARD_MAX} cards. Delete one to add another.</div>`; return; }
+        busy($('#vsave', m), async () => {
+          const id = isNew ? 'c' + now().toString(36) : card.id; const rec = { k: T.k, x, c: T.c, img: T.img || '', at: isNew ? now() : (card.at || now()) };
+          try { await setDoc(D(`boards/${S.sid}/cards/${id}`), rec); }
+          catch (e) { $('#verr', m).innerHTML = `<div class="err">${e && e.code === 'permission-denied' ? 'This could not be saved. The board may have been switched off, or your course may have ended.' : esc(errMsg(e))}</div>`; return; }
+          if (isNew) cards.push({ id, ...rec }); else Object.assign(card, rec);
+          close(); toast(isNew ? 'Added to your board ✨' : 'Saved'); done();
+        });
+      };
+    };
+    draw();
+  });
+}
+// Home: the two "fun" cards (shown only when the admin has them on)
+function funZoneHtml() {
+  const g = gamesSet().on, b = boardAccess();
+  if (!g && b === 'off') return '';
+  return `<div class="sectiontitle">🌈 Fun zone</div><div class="funzone ${g && b !== 'off' ? '' : 'one'}">${g ? `<button class="funcard f1" id="fgames"><span class="fe">🎮</span><b>Games</b><span>Memory, puzzles, bubbles, sudoku…</span></button>` : ''}
+    ${b !== 'off' ? `<button class="funcard f2" id="fboard"><span class="fe">✨</span><b>Manifestation board</b><span>${b === 'locked' ? '🔒 Part of a course' : 'My goals and dreams'}</span></button>` : ''}</div>`;
+}
+function bindFunZone(root) { if ($('#fgames', root)) $('#fgames', root).onclick = () => sGames(() => sHome()); if ($('#fboard', root)) $('#fboard', root).onclick = () => sBoard(() => sHome()); }
+
+// ---------- admin: Settings cards for Games and the Manifestation board ----------
+function funSettingsHtml() {
+  const g = gamesSet(), b = boardSet();
+  return `<div class="card" id="gamecard"><h3>🎮 Games for students</h3><p class="small muted">Six short brain games on the student's Home page (Memory Match, Daily Puzzle, Bubble Buster, Sudoku, Element Symbols, True or False). Scores stay on the student's phone.</p>
+      <div class="grid2"><label class="field" style="margin:0"><span>Games</span><select class="input" id="gon"><option value="1" ${g.on ? 'selected' : ''}>On</option><option value="0" ${g.on ? '' : 'selected'}>Off</option></select></label>
+      <label class="field" style="margin:0"><span>Play time each day</span><select class="input" id="glim">${[0, 10, 15, 20, 30, 45, 60].map(m => `<option value="${m}" ${g.limit === m ? 'selected' : ''}>${m ? m + ' minutes' : 'No limit'}</option>`).join('')}</select></label></div>
+      <button class="btn" id="gsave" style="margin-top:10px">Save games settings</button></div>
+    <div class="card" id="boardcard"><h3>✨ Manifestation board</h3><p class="small muted">A student's own board of goals, dreams and “I am…” cards, with a daily motivation line. A student can add a small picture to a card (the app makes it under 20 KB). You can read every student's board in <b>Manifestation boards</b> (menu).</p>
+      <label class="field"><span>Who gets it</span><select class="input" id="bmode"><option value="off" ${b.mode === 'off' ? 'selected' : ''}>Nobody (switched off)</option><option value="free" ${b.mode === 'free' ? 'selected' : ''}>All students (free)</option><option value="paid" ${b.mode === 'paid' ? 'selected' : ''}>⭐ Only students who bought a course</option></select></label>
+      <div id="bcourses"></div>
+      <label class="field"><span>A line from you on every student's motivation card (optional)</span><input class="input" id="bnote" maxlength="120" value="${esc(b.note)}" placeholder="e.g. I believe in every one of you."></label>
+      <div id="berr"></div><button class="btn" id="bsave2">Save board settings</button></div>`;
+}
+async function bindFunSettings() {
+  $('#gsave').onclick = () => busy($('#gsave'), async () => { const games = { on: $('#gon').value === '1', limit: Number($('#glim').value) || 0 }; await setDoc(D('config/settings'), { ...S.settings, games, updatedAt: now() }); S.settings.games = games; toast('Games settings saved ✓'); });
+  const courses = await aCoursesList().catch(() => []); let cids = boardSet().cids;
+  const drawC = () => { $('#bcourses').innerHTML = $('#bmode').value === 'paid' ? `<div class="field"><span>Courses that unlock the board (up to 5)</span>${courses.length ? courses.map(c => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-bdc="${esc(c.id)}" ${cids.includes(c.id) ? 'checked' : ''}> ${esc(c.title)}</label>`).join('') : '<div class="small muted">Make a course first (Courses → + New).</div>'}</div>` : '';
+    $$('[data-bdc]').forEach(cb => cb.onchange = () => { cids = $$('[data-bdc]').filter(x => x.checked).map(x => x.dataset.bdc).slice(0, 5); }); };
+  $('#bmode').onchange = drawC; drawC();
+  $('#bsave2').onclick = () => {
+    const mode = $('#bmode').value;
+    if (mode === 'paid' && !cids.length) { $('#berr').innerHTML = '<div class="err">Tick the course(s) that unlock the board, or choose “All students”.</div>'; return; }
+    $('#berr').innerHTML = '';
+    busy($('#bsave2'), async () => { const board = { mode, cids: mode === 'paid' ? cids : [], note: $('#bnote').value.trim().slice(0, 120) }; await setDoc(D('config/settings'), { ...S.settings, board, updatedAt: now() }); S.settings.board = board; toast('Board settings saved ✓'); });
+  };
+}
+// ---------- admin: read the students' boards ----------
+async function aBoards() {
+  const pg = aShell('boards', 'Manifestation boards', spinner());
+  guard(pg, async () => {
+    const b = boardSet(); let list;
+    try { list = (await listC('boards')).filter(x => Number(x.count) > 0).sort((a, c) => (c.updatedAt || 0) - (a.updatedAt || 0)); }
+    catch (e) { if (e && e.code === 'permission-denied') { pg.innerHTML = '<div class="err">This page needs the new Firestore rules. Publish the new firestore-rules.txt (Firebase → Firestore Database → Rules), then reload.</div>'; return; } throw e; }
+    pg.innerHTML = `<div class="info small">${b.mode === 'off' ? '✨ The board is <b>switched off</b>. Turn it on in Settings → Manifestation board.' : b.mode === 'free' ? '✨ The board is <b>on for all students</b> (free).' : '✨ The board is for <b>students who bought a course</b>.'} Students are told that you can see their board.</div>
+      ${list.length ? `<div class="card" style="padding:4px 14px">${list.map(x => `<div class="li" data-bd="${esc(x.id)}"><div class="ricon sm">✨</div><div class="grow"><div class="t">${esc(x.name || x.id)}</div><div class="small muted">Class ${esc(x.grade || '')} · ${x.count} card${x.count === 1 ? '' : 's'} · updated ${fmtDay(x.updatedAt)}</div></div><span class="muted">›</span></div>`).join('')}</div>`
+      : '<div class="card empty">No student has written on their board yet.</div>'}`;
+    $$('[data-bd]', pg).forEach(el => el.onclick = () => { const x = list.find(y => y.id === el.dataset.bd); aBoardView(x.id, x.name, () => aBoards()); });
+  });
+}
+async function aBoardView(sid, name, back) {
+  const pg = aShell('boards', `${name || sid}`, spinner(), { back });
+  guard(pg, async () => {
+    let cards = (await listC(`boards/${sid}/cards`)).sort((a, b) => (a.at || 0) - (b.at || 0));
+    const draw = () => {
+      pg.innerHTML = `<div class="info small">✨ ${esc(name || sid)}'s manifestation board. Tap a card to read it in full; you can remove a card that should not be there.</div>
+        ${cards.length ? `<div class="vboard">${cards.map(boardCardHtml).join('')}</div>` : '<div class="card empty">Nothing on this board yet.</div>'}`;
+      $$('[data-vc]', pg).forEach(b => b.onclick = () => { const c = cards.find(x => x.id === b.dataset.vc), k = boardKind(c.k);
+        modal(`<h3>${k[1]} ${esc(k[2])}</h3>${c.img ? `<img src="${esc(c.img)}" alt="" style="width:100%;max-width:260px;border-radius:12px;display:block;margin:0 auto 10px">` : ''}<p style="white-space:pre-wrap">${esc(c.x)}</p><p class="tiny muted">Written ${fmtDay(c.at)}</p>
+          <div class="row"><button class="btn danger sm" id="vrm">Remove this card</button><span class="grow"></span><button class="btn sec" data-c>Close</button></div>`, (m, close) => {
+          m.querySelector('[data-c]').onclick = close;
+          $('#vrm', m).onclick = async () => { if (!(await confirmBox('Remove this card?', 'It will be deleted from the student’s board.', 'Remove', true))) return; await busy($('#vrm', m), async () => { await deleteDoc(D(`boards/${sid}/cards/${c.id}`)); cards = cards.filter(x => x.id !== c.id); await updateDoc(D('boards/' + sid), { count: cards.length }).catch(() => {}); close(); toast('Removed'); draw(); }); };
+        }); });
+    };
+    draw();
+  });
 }
 
 </script>

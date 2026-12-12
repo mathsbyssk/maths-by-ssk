@@ -1181,7 +1181,9 @@ label.btn.busy{opacity:.55;pointer-events:none}
 body.th-plain,.lookstage.th-plain{background:#fafafa}
 .th-plain .topbar{background:#fff;color:var(--ink);box-shadow:none;border-bottom:1px solid var(--line)}
 .th-plain .topbar .iconbtn{background:#f1f1f4;color:var(--ink)} .th-plain .tbav{border-color:var(--line)}
-.th-plain .card,.th-plain .ann,.th-plain .lcard,.th-plain .lcard.v10,.th-plain .qotd{border:1px solid var(--line);box-shadow:none;background:#fff}
+/* v16: a look never repaints a card that has its own colours (Breathe, My awards, the practice-mock card…): plain cards take --card */
+.th-plain .card{box-shadow:none;border-color:var(--line)}
+.th-plain .ann:not(.pin),.th-plain .lcard,.th-plain .lcard.v10,.th-plain .qotd{border:1px solid var(--line);box-shadow:none;background:#fff}
 .th-plain .lcard.v10::before,.th-plain .cdown.ring::after{display:none}
 .th-plain .lcard.v10.live{background:#fff5f5;color:var(--ink);border-color:#fecaca} .th-plain .lcard.v10.live .when,.th-plain .lcard.v10.live .lnote{color:#b91c1c}
 .th-plain .lcard.v10.live .chip{background:#fee2e2;color:#b91c1c}
@@ -1197,9 +1199,8 @@ body.th-plain,.lookstage.th-plain{background:#fafafa}
 .th-plain .stile b,.th-plain .funcard b{color:var(--ink)} .th-plain .stile>span:last-child,.th-plain .funcard span:not(.fe){color:var(--muted);opacity:1}
 .th-plain .stile .cnt{background:#ef4444;color:#fff}
 .th-plain .sectiontitle{font-family:var(--body);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.th-plain .btn{border-radius:10px} .th-plain .btn.sec{background:#f1f1f4}
+.th-plain .btn{border-radius:10px}
 .th-plain .instcard,.th-plain .lreqcard{background:#fff}
-.th-plain .livehero,.th-plain .ghero,.th-plain .scorehero{background:#fff;color:var(--ink);border:1px solid var(--line)} .th-plain .livehero.on{background:#fff5f5;border-color:#fecaca}
 
 /* ---- look: Colourful ---- */
 .th-bright{--bg:#fff7ed;--r:22px;--shadow:0 5px 0 rgba(27,31,59,.07)}
@@ -1229,7 +1230,8 @@ body.th-glass::before{content:'';position:fixed;inset:0;z-index:-1;pointer-event
 body.th-glass::before,.lookstage.th-glass{background:radial-gradient(70% 45% at 8% 0%,#a5b4fc 0,transparent 70%),radial-gradient(60% 45% at 100% 22%,#f9a8d4 0,transparent 70%),radial-gradient(75% 50% at 0% 72%,#7dd3fc 0,transparent 70%),radial-gradient(60% 42% at 100% 100%,#c4b5fd 0,transparent 70%),#eef2ff}
 .th-glass .topbar{background:rgba(255,255,255,.5);color:var(--ink);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 1px 0 rgba(255,255,255,.7),0 8px 24px rgba(31,38,135,.08)}
 .th-glass .topbar .iconbtn{background:rgba(255,255,255,.65);color:var(--ink)} .th-glass .tbav{border-color:#fff}
-.th-glass .card,.th-glass .ann,.th-glass .lcard,.th-glass .qotd,.th-glass .awstrip,.th-glass .cdown,.th-glass .kpis.fun .kpi,.th-glass .stile,.th-glass .funcard{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 30px rgba(31,38,135,.1),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px;color:var(--ink)}
+.th-glass .card{border-color:rgba(255,255,255,.85);box-shadow:0 8px 30px rgba(31,38,135,.1),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px}
+.th-glass .ann:not(.pin),.th-glass .lcard,.th-glass .qotd,.th-glass .awstrip,.th-glass .cdown,.th-glass .kpis.fun .kpi,.th-glass .stile,.th-glass .funcard{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 30px rgba(31,38,135,.1),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px;color:var(--ink)}
 .th-glass .lcard.v10::before,.th-glass .cdown.ring::after{display:none}
 .th-glass .lcard.v10.live{background:linear-gradient(135deg,rgba(225,29,72,.88),rgba(249,115,22,.82))!important;color:#fff}
 .th-glass .hero{background:linear-gradient(135deg,var(--brand2),var(--brand1));background:linear-gradient(135deg,color-mix(in srgb,var(--brand2) 82%,transparent),color-mix(in srgb,var(--brand1) 70%,transparent));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.45);border-radius:28px;box-shadow:0 14px 36px rgba(31,38,135,.25),inset 0 1px 0 rgba(255,255,255,.35)}
@@ -1244,10 +1246,9 @@ body.th-glass::before,.lookstage.th-glass{background:radial-gradient(70% 45% at 
 .th-glass .bottomnav button.on::before{content:'';position:absolute;inset:0 4px;border-radius:18px;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(31,38,135,.12);z-index:-1}
 .th-glass .page{padding-bottom:124px}
 .th-glass .btn{border-radius:16px;box-shadow:0 6px 16px rgba(67,56,202,.22)} .th-glass .btn.ghost{box-shadow:none}
-.th-glass .btn.sec{background:rgba(255,255,255,.75);box-shadow:0 2px 10px rgba(31,38,135,.08);border:1px solid rgba(255,255,255,.9)}
+.th-glass .btn.sec{box-shadow:none}
 .th-glass .modal{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
 .th-glass .input,.th-glass select.input,.th-glass textarea.input{background:rgba(255,255,255,.75)}
-.th-glass .seg{background:rgba(255,255,255,.5)} .th-glass .toggle{background:rgba(255,255,255,.7)} .th-glass .toggle.on{background:var(--brand2)}
 .th-glass .lookstage .bottomnav,.lookstage.th-glass .bottomnav{left:12px;right:12px;bottom:10px}
 
 /* ---- games: Bubble Buster (livelier), Colour Sort, Mandala ---- */
@@ -1346,7 +1347,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '15';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '16';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -2102,29 +2103,36 @@ function cacheModeOk(staff) {
   $('#app').innerHTML = `<div class="loginwrap">${spinner()}</div>`;
   location.reload(); return false;
 }
+const PAUSED_MSG = 'Your login is paused for now. Please ask your teacher.';
+// users/{uid} for a student: what the rules read (class, and active: false while the login is paused)
+const studentLogin = (s, grade) => ({ role: 'student', sid: s.id, grade: grade ?? gradeOf(s), ...(s.paused === true ? { active: false } : {}) });
 async function routeUser(u) {
   stopAllListeners();
   S.user = u; S.role = null; S.sid = null; S.profile = null; S.thread = null; S.photo = null; S.teacher = null;
   if (!u) { bootedOnce = true; return showLogin(); }
   $('#app').innerHTML = spinner();
   try {
-    S.adminDoc = await getD('config/admin');
+    // v16: what sign-in needs is asked for together, not one after the other (fewer trips to Firebase = a shorter wait)
+    const [adminDoc, ud0] = await Promise.all([getD('config/admin'), getD('users/' + u.uid).catch(() => null)]);
+    S.adminDoc = adminDoc;
     if (S.adminDoc && S.adminDoc.uid === u.uid) {
       if (!cacheModeOk(true)) return;
       S.role = 'admin';
-      S.settings = (await getD('config/settings').catch(() => null)) || {};
-      await loadGrades();
+      const [st] = await Promise.all([getD('config/settings').catch(() => null), loadGrades()]);
+      S.settings = st || {};
       return adminStart();
     }
-    const ud = await getD('users/' + u.uid);
+    const ud = ud0;
     if (ud && ud.role === 'student') {
+      // v16: the admin paused this student's login (Student page → Pause login)
+      if (ud.active === false) { S.loginMsg = PAUSED_MSG; await signOut(auth); return showLogin(S.loginMsg); }
       if (!cacheModeOk(false)) return;
       S.role = 'student'; S.sid = ud.sid;
-      S.profile = await getD('students/' + ud.sid);
+      const [prof, ph, st] = await Promise.all([getD('students/' + ud.sid), getD('photos/' + ud.sid).catch(() => null), getD('config/settings').catch(() => null), loadGrades()]);
+      S.profile = prof;
       if (!S.profile) throw new Error('profile');
-      S.photo = ((await getD('photos/' + ud.sid).catch(() => null)) || {}).data || null;
-      S.settings = (await getD('config/settings').catch(() => null)) || {};
-      await loadGrades();
+      S.photo = (ph || {}).data || null;
+      S.settings = st || {};
       return studentStart();
     }
     if (ud && ud.role === 'teacher') {               // v7: a teacher login made by the admin
@@ -4403,6 +4411,7 @@ async function sHome() {
   const pg = sShell('home', APP_NAME, spinner());
   try {
     const [anns, seen, atts, conf, rems, fresh, live, dis, exam, moodDoc] = await Promise.all([sAnnouncements(), sSeen(), sAttempts(), sConf(), sReminders(true), getD('students/' + S.sid).catch(() => null), sLive(true).catch(() => []), sDismissed(true).catch(() => []), sExam(true).catch(() => null), sMood().catch(() => null)]);
+    if (!fresh && await pausedCheck()) return;          // v16: the admin paused this login while the app was open
     // v15: the admin changed this student's class: forget what was loaded for the old class and draw Home again
     if (fresh && gradeOf(fresh) !== myGrade()) { S.profile = fresh; Object.keys(SC).forEach(k => delete SC[k]); toast(`You are now in Class ${myGrade()} 🎓`, 4000); return sHome(); }
     if (fresh) { if (JSON.stringify(subjectsOf(fresh)) !== JSON.stringify(mySubjects())) { SC.tests = undefined; SC.res = undefined; } S.profile = fresh; }
@@ -5671,15 +5680,20 @@ async function adminStart() {
     }, () => { AC.pendPay = []; });
   } catch (e) { console.warn(e); }
   // v9: teachers read the announcements of their classes; the rules need `grade` on every class announcement (older ones lack it)
+  // v16: these three small checks run together (they used to run one after the other before the dashboard could open)
+  await Promise.all([(async () => {
   try { const old = (await listC('announcements')).filter(a => /^g\d+$/.test(a.audience || '') && a.grade == null);
     if (old.length) await commitOps(old.map(a => ['update', 'announcements/' + a.id, { grade: Number(a.audience.slice(1)) }])); } catch (e) { console.warn('announcement grades', e && e.code); }
+  })(), (async () => {
   // v10: teacher cards (name + photo, for students) and `grade` on class live classes (teachers read those of their classes)
   syncTCards().catch(e => console.warn('teacher cards', e && e.code));
   // attempts made before classes existed (v1) have no `grade`: teachers list attempts by class, so add it once
   try { const [al, sl] = await Promise.all([aAtts(), aStudents()]); const old = al.filter(x => x.grade == null);
     if (old.length) { await commitOps(old.map(x => ['update', 'attempts/' + x.id, { grade: gradeOf(sl.find(st => st.id === x.sid)) }])); AC.atts = undefined; } } catch (e) { console.warn('attempt grades', e && e.code); }
+  })(), (async () => {
   try { const old = (await listC('liveClasses')).filter(c => /^g\d+$/.test(c.audience || '') && c.grade == null);
     if (old.length) await commitOps(old.map(c => ['update', 'liveClasses/' + c.id, { grade: Number(c.audience.slice(1)) }])); } catch (e) { console.warn('live class grades', e && e.code); }
+  })()]);
   hwPicsDaily();          // v15: homework photos whose days are over
   if ((S.settings.schema || 0) < 2) {
     try { await migrateV2(); }
@@ -5703,7 +5717,7 @@ async function migrateV2() {
     (await listC('students')).forEach(s => {
       const g = gradeOf(s);
       if (s.grade == null) ops.push(['update', 'students/' + s.id, { grade: g }]);
-      if (s.uid) ops.push(['set', 'users/' + s.uid, { role: 'student', sid: s.id, grade: g }]);
+      if (s.uid) ops.push(['set', 'users/' + s.uid, studentLogin(s, g)]);
     });
     (await listC('resources')).filter(r => r.grade == null).forEach(r => ops.push(['update', 'resources/' + r.id, { grade: 10 }]));
     say('Adding classes to questions, students and resources…');
@@ -5773,13 +5787,15 @@ function pendingCount(a) { return (a.items || []).filter(i => i.type !== 'MCQ' &
 async function aDash() {
   const pg = aShell('dash', 'Dashboard', spinner());
   guard(pg, async () => {
-    const [q, tests, studs, atts] = await Promise.all([aQ(), aTests(), aStudents(), aAtts()]);
-    teacherPoolCatchUp(q, tests).catch(e => console.warn('pool catch-up', e));
-    const nq = Object.keys(q).length;
+    // v16: the dashboard no longer loads the whole question bank (hundreds of reads at every sign-in): it opens with the tests,
+    // students and attempts, and the number of questions shows once the bank has been opened (Question bank, Tests, Homework…)
+    const [tests, studs, atts] = await Promise.all([aTests(), aStudents(), aAtts()]);
+    teacherPoolCatchUp(null, tests).catch(e => console.warn('pool catch-up', e));
+    const nq = AC.q ? Object.keys(AC.q).length : null;
     const pend = officialAttempts(atts).filter(a => pendingCount(a) > 0).length;
     const byClass = GRADES.map(g => [g, studs.filter(s => studentGrade(s) === g).length]).filter(([, n]) => n);
     const steps = [
-      [nq > 0, 'Import the question bank', 'Choose the file question-bank.json (140 questions, 16 tests), then pyq-mcqs-class10.json (140 PYQ MCQs).', 'questions'],
+      [nq > 0 || tests.length > 0, 'Import the question bank', 'Choose the file question-bank.json (140 questions, 16 tests), then pyq-mcqs-class10.json (140 PYQ MCQs).', 'questions'],
       [studs.length > 0, 'Add your students', 'Give each student an ID, password and class.', 'students'],
       [!!(S.settings.whatsapp), 'Add your WhatsApp number', 'Students get a button to send you photos of their working.', 'settings']];
     pg.innerHTML = `${steps.some(s => !s[0]) ? `<div class="card"><h3>Getting started</h3>${steps.map(([done, t, d, go]) => `
@@ -5799,7 +5815,7 @@ async function aDash() {
         <button class="kpi" data-go="marking"><b>${pend}</b><span>Attempts to mark</span></button>
         <button class="kpi" data-go="results"><b>${atts.length}</b><span>Attempts submitted</span></button>
         <button class="kpi" data-go="tests"><b>${tests.length}</b><span>Tests</span></button>
-        <button class="kpi" data-go="questions"><b>${nq}</b><span>Questions</span></button>
+        <button class="kpi" data-go="questions"><b>${nq == null ? '❓' : nq}</b><span>${nq == null ? 'Question bank' : 'Questions'}</span></button>
         <button class="kpi" data-go="live"><b>🎥</b><span>Live classes · Zoom / Meet</span></button>
         <button class="kpi" data-go="reminders"><b>⏰</b><span>Reminders</span></button>
         <button class="kpi" data-go="practice"><b>🎯</b><span>Practice mocks · ${S.settings.practiceOn ? 'on' : 'off'}</span></button>
@@ -5835,7 +5851,7 @@ async function aStudentsView() {
     const draw = () => {
       const list = studs.filter(s => (g === 'all' || studentGrade(s) === g) && (!f || [s.id, s.name, s.school, s.mobile].join(' ').toLowerCase().includes(f)));
       $('#sl').innerHTML = list.length ? list.map(s => `<div class="li" data-s="${esc(s.id)}"><div class="avatar">${face(s)}</div>
-        <div class="grow"><div class="t">${esc(s.name || s.id)}${!isT() && s.profileEdit === true ? ' <span class="chip" style="font-size:.7rem">✏️ can edit profile</span>' : ''}${!isT() && s.chatDelete === true ? ' <span class="chip a" style="font-size:.7rem">🗑 can delete chat</span>' : ''}${!isT() && Object.keys(s.courses || {}).some(c => ownsCourse(s, c)) ? ' <span class="chip g" style="font-size:.7rem">⭐ course</span>' : ''}</div><div class="small muted">Class ${studentGrade(s)}${subjLabel(s) !== 'Maths' ? ' · ' + subjLabel(s) : ''} · ID: ${esc(s.id)}${s.school ? ' · ' + esc(s.school) : ''}</div></div><span class="muted">›</span></div>`).join('')
+        <div class="grow"><div class="t">${esc(s.name || s.id)}${!isT() && s.profileEdit === true ? ' <span class="chip" style="font-size:.7rem">✏️ can edit profile</span>' : ''}${!isT() && s.chatDelete === true ? ' <span class="chip a" style="font-size:.7rem">🗑 can delete chat</span>' : ''}${s.paused === true ? ' <span class="chip n" style="font-size:.7rem">⏸ login paused</span>' : ''}${!isT() && Object.keys(s.courses || {}).some(c => ownsCourse(s, c)) ? ' <span class="chip g" style="font-size:.7rem">⭐ course</span>' : ''}</div><div class="small muted">Class ${studentGrade(s)}${subjLabel(s) !== 'Maths' ? ' · ' + subjLabel(s) : ''} · ID: ${esc(s.id)}${s.school ? ' · ' + esc(s.school) : ''}</div></div><span class="muted">›</span></div>`).join('')
         : `<div class="empty">${studs.length ? 'No students match.' : isT() ? (can('add') ? 'No students yet. Tap “+ Add”.' : 'No students are given to you yet. Ask the admin.') : 'No students yet. Tap “+ Add”.'}</div>`;
       $$('[data-s]', pg).forEach(el => el.onclick = () => aStudentDetail(el.dataset.s));
     };
@@ -5909,7 +5925,7 @@ function aStudentForm(s) {
     if (!isNew) {
       if (T) { await updateDoc(D('students/' + s.id), base); AC.students = undefined; toast('Saved'); return aStudentDetail(s.id); }
       const ops = [['update', 'students/' + s.id, data]];
-      if (s.uid) ops.push(['set', 'users/' + s.uid, { role: 'student', sid: s.id, grade: data.grade }]);   // keeps the class the security rules see in step
+      if (s.uid) ops.push(['set', 'users/' + s.uid, studentLogin(s, data.grade)]);   // keeps the class the security rules see in step
       if (data.grade !== studentGrade(s)) { ops.push(...(await classExtraOps(s, data.grade))); AC.atts = undefined; }          // v15: chat, fees, attendance … follow the student
       if (photoChanged) ops.push(photoOp(s.id));
       await commitOps(ops); AC.students = undefined; if (photoChanged) rememberPhoto(s.id); toast('Saved'); return aStudentDetail(s.id);
@@ -5963,7 +5979,8 @@ async function aStudentDetail(sid) {
         <button class="btn sec sm" id="cdl">${s.chatDelete === true ? 'Remove access' : 'Let the student delete'}</button></div>`}
       ${T && can('add') && !tMayEdit(s) ? '<p class="tiny muted" style="margin:10px 0 0">🔒 This student was added by the admin, so only the admin can change these details.</p>' : ''}
       <div class="row wrap" style="margin-top:14px">${!T || can('chat') ? `<button class="btn sm" id="msg">${ICON.chat} Message</button>` : ''}${!T || tMayEdit(s) ? '<button class="btn sec sm" id="ed">Edit</button>' : ''}<button class="btn sec sm" id="idc">🪪 ID card</button>${T ? '' : '<button class="btn sec sm" id="chg">🔁 Change class</button><button class="btn sec sm" id="sbd">✨ Board</button><button class="btn sec sm" id="saw">🏅 Awards</button>'}
-        ${T ? '' : '<button class="btn sec sm" id="rmd">⏰ Remind to update profile</button><button class="btn sec sm" id="rp">Reset password</button><button class="btn danger sm" id="del">Delete</button>'}</div></div>
+        ${T ? '' : '<button class="btn sec sm" id="rmd">⏰ Remind to update profile</button><button class="btn sec sm" id="rp">Reset password</button>' + `<button class="btn ${s.paused === true ? 'green' : 'sec'} sm" id="spz">${s.paused === true ? '▶ Resume login' : '⏸ Pause login'}</button>` + '<button class="btn danger sm" id="del">Delete</button>'}</div>
+        ${!T && s.paused === true ? `<div class="info small" id="spzn" style="margin:10px 0 0;background:var(--syellow);color:#7a5b00">⏸ <b>This login is paused${s.pausedAt ? ' since ' + esc(fmtDay(s.pausedAt)) : ''}.</b> The student cannot sign in or open anything until you tap “Resume login”. Nothing is deleted.</div>` : ''}</div>
       ${T ? '' : `<div class="sectiontitle">⭐ Courses</div><div class="card" style="padding:4px 14px">${owned.length ? owned.map(c => { const co = courses.find(x => x.id === c); const u = courseUntil(s, c);
           return `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(co ? co.title : c)}</div><div class="small ${u > now() ? 'muted' : ''}" style="${u > now() ? '' : 'color:var(--red)'}">${u > now() ? 'Unlocked · ' + untilLabel(u) : 'Ended on ' + fmtDob(new Date(u).toISOString().slice(0, 10))}</div></div><button class="btn ghost sm" data-uncourse="${esc(c)}">Remove</button></div>`; }).join('') : '<div class="empty small">No courses yet.</div>'}
         <div style="padding:10px 0"><button class="btn sec sm" id="give">+ Give a course</button>${purch.length ? ` <span class="tiny muted">· ${purch.length} payment${purch.length === 1 ? '' : 's'}: ${purch.map(p => `${esc(p.ctitle || p.cid)} ${rupees(p.amount)} (${p.status})`).join(', ')}</span>` : ''}</div></div>
@@ -5985,6 +6002,7 @@ async function aStudentDetail(sid) {
     $('#idc').onclick = () => showIdCard(studentCard({ ...s, photo: (AC.photos || {})[s.id] }));
     if ($('#sbd')) $('#sbd').onclick = () => aBoardView(s.id, s.name, () => aStudentDetail(s.id));
     if ($('#chg')) $('#chg').onclick = () => classChangeForm(s, () => aStudentDetail(s.id));
+    if ($('#spz')) $('#spz').onclick = () => pauseStudentLogin(s, () => aStudentDetail(s.id));
     if ($('#saw')) $('#saw').onclick = () => busy($('#saw'), () => aAwardsView(s));
     if ($('#attgo')) $('#attgo').onclick = () => aAttendance({ g, mode: 'reg' });
     if ($('#msg')) $('#msg').onclick = () => T ? tThread(s.id, () => aStudentDetail(sid)) : aThread(s.id, () => aStudentDetail(sid));
@@ -6043,7 +6061,7 @@ function resetStudentPassword(s) {
       const uid = await createLogin(email, pw);
       const ops = [];
       if (s.uid) ops.push(['delete', 'users/' + s.uid]);
-      ops.push(['set', 'users/' + uid, { role: 'student', sid: s.id, grade: studentGrade(s) }], ['update', 'students/' + s.id, { uid, updatedAt: now() }], ['set', 'logins/' + s.id, { email }]);
+      ops.push(['set', 'users/' + uid, studentLogin(s)], ['update', 'students/' + s.id, { uid, updatedAt: now() }], ['set', 'logins/' + s.id, { email }]);
       await commitOps(ops);
       AC.students = undefined; close();
       showIdCard(studentCard({ ...s, photo: (AC.photos || {})[s.id] }, pw), { title: 'Password reset ✓', lead: 'The student signs in with the same ID and this new password.' });
@@ -6499,8 +6517,10 @@ async function aQuestionsView() {
         $('#ql').innerHTML = list.length ? list.slice(0, 400).map(q => `<div class="qrow" style="cursor:pointer" data-q="${esc(q.id)}"><span class="chip n">${q.type}</span><div class="qx">
           <div class="tiny muted">Class ${gradeOf(q)} · Ch ${chNo(q.chapter)} · Q${q.num || '–'} · ${q.marks} mark${q.marks > 1 ? 's' : ''} · ${esc(q.difficulty || '')} ${qTags(q.tags).map(t => `<span class="qtag">${esc(t)}</span>`).join(' ')} ${byChip(q)}${teach && q.by === myTid() ? '<span class="chip g" style="font-size:.7rem">✏️ Yours</span>' : ''}</div><div class="clip">${esc(plainText(q.stem, 160))}</div></div></div>`).join('')
           + (list.length > 400 ? `<div class="empty">Showing 400 of ${list.length}. Use the filters to narrow down.</div>` : '')
+          + (!teach && list.length > 1 && (f.tag || f.ch || f.type || f.diff || f.s) ? `<div class="center" style="padding:12px 0"><button class="btn danger sm" id="qdelall">🗑 Delete these ${list.length} questions</button></div>` : '')
           : `<div class="empty">${teach ? (inG.length ? 'No questions match.' : 'No questions here yet. Tap “+ Add” to add your own.') : sj === 'science' && !inG.length ? 'No Science questions here yet. Tap “+ Add”, or “Bulk add from Excel” (write Science in the Subject column).' : all.length ? 'No questions match.' : 'The bank is empty. Tap “Import bank file” and choose question-bank.json, or “Bulk add from Excel”.'}</div>`;
         $$('[data-q]', pg).forEach(el => el.onclick = () => aQEditor(qmap[el.dataset.q]));
+        if ($('#qdelall')) $('#qdelall').onclick = () => deleteQuestions(list, () => aQuestionsView());
       };
       bindGradeChips(pg, v => { f.g = v; f.ch = ''; if (v !== 'all') AC.g = v; shell(); });
       bindSubjChips(pg, () => { f.ch = ''; shell(); });
@@ -7713,7 +7733,9 @@ async function syncPool(grades, chs) {          // keeps the practice pool in st
 async function teacherPoolCatchUp(qmap, tests) {
   if (isT() || !S.settings.practiceOn) return;
   const last = S.settings.tPoolAt || 0;
-  const fresh = [...tests.filter(t => t.by), ...Object.values(qmap).filter(q => q.by)].filter(x => (x.updatedAt || 0) > last);
+  // v16: only the teachers' own questions are read for this (not the whole bank)
+  const tq = qmap ? Object.values(qmap).filter(q => q.by) : await listC('questions', where('by', '!=', '')).catch(() => []);
+  const fresh = [...tests.filter(t => t.by), ...tq].filter(x => (x.updatedAt || 0) > last);
   if (!fresh.length) return;
   await buildPools([...new Set(fresh.map(x => gradeOf(x)))]);
   const at = now(); await updateDoc(D('config/settings'), { tPoolAt: at }); S.settings.tPoolAt = at;
@@ -11094,7 +11116,7 @@ async function classExtraOps(s, g) {
 }
 async function moveStudentClass(s, g) {
   const ops = [['update', 'students/' + s.id, { grade: g, updatedAt: now() }]];
-  if (s.uid) ops.push(['set', 'users/' + s.uid, { role: 'student', sid: s.id, grade: g }]);
+  if (s.uid) ops.push(['set', 'users/' + s.uid, studentLogin(s, g)]);
   await commitOps([...ops, ...(await classExtraOps(s, g))]);
   s.grade = g;
 }
@@ -11551,6 +11573,44 @@ function gMandala() {
     };
   };
   draw();
+}
+
+// ================= v16 (her requests): pause a student's login · delete many questions at once =================
+// students/{sid}.paused (+ pausedAt) and users/{uid}.active = false: the rules stop a paused student from reading anything,
+// and the app signs them out with a message. Nothing is deleted; "Resume login" brings everything back.
+async function pauseStudentLogin(s, done) {
+  const v = s.paused !== true;
+  if (!(await confirmBox(v ? 'Pause this login?' : 'Resume this login?', v ? `<b>${esc(s.name || s.id)}</b> will not be able to sign in or open anything until you resume the login. Marks, attendance, fees and everything else stay saved.` : `<b>${esc(s.name || s.id)}</b> can sign in again with the same ID and password.`, v ? 'Pause login' : 'Resume login'))) return;
+  await busy($('#spz'), async () => {
+    const ops = [['update', 'students/' + s.id, { paused: v, pausedAt: v ? now() : 0, updatedAt: now() }]];
+    if (s.uid) ops.push(['set', 'users/' + s.uid, studentLogin({ ...s, paused: v })]);
+    await commitOps(ops); s.paused = v; AC.students = undefined;
+    toast(v ? 'Login paused ⏸' : 'Login resumed ▶'); done();
+  });
+}
+// the student's open app: when its own profile can no longer be read, see whether the login was paused
+async function pausedCheck() {
+  try { const ud = await getD('users/' + S.user.uid); if (ud && ud.active === false) { S.loginMsg = PAUSED_MSG; await signOut(auth); return true; } } catch (e) { console.warn('paused?', e && e.code); }
+  return false;
+}
+// Question bank → filter (a tag, a chapter, a type…) → "Delete these N questions"
+async function deleteQuestions(list, done) {
+  const ids = new Set(list.map(q => q.id)); const tests = await aTests();
+  const hit = tests.filter(t => (t.qids || []).some(id => ids.has(id)));
+  const gone = hit.filter(t => t.qids.every(id => ids.has(id))), cut = hit.filter(t => !gone.includes(t));
+  if (!(await confirmBox(`Delete ${list.length} questions?`, `This cannot be undone.${gone.length ? `<br><b>${gone.length} test${gone.length === 1 ? '' : 's'}</b> made only of these questions will be deleted too${gone.length <= 4 ? ': ' + gone.map(t => esc(t.title)).join(', ') : ''}.` : ''}${cut.length ? `<br>${cut.length} other test${cut.length === 1 ? '' : 's'} will lose these questions: ${cut.slice(0, 4).map(t => esc(t.title)).join(', ')}${cut.length > 4 ? '…' : ''}.` : ''}<br>Attempts students have already made stay in Results.`, 'Delete', true))) return;
+  const close = modal(`<h3>Deleting…</h3><p class="muted" id="dqp">Starting</p>${spinner()}<p class="tiny muted">Keep this page open.</p>`);
+  const say = t => { const el = $('#dqp'); if (el) el.textContent = t; };
+  try {
+    const all = [...ids];
+    for (let i = 0; i < all.length; i += 14) { await commitOps(all.slice(i, i + 14).map(id => ['delete', 'questions/' + id])); say(`Questions ${Math.min(i + 14, all.length)}/${all.length}`); }
+    const qmap = await aQ(); all.forEach(id => delete qmap[id]);
+    if (gone.length) { say('Tests…'); await commitOps(gone.flatMap(t => [['delete', 'tests/' + t.id], ['delete', 'testKeys/' + t.id], ['delete', 'testSolutions/' + t.id], ...((t.premium || []).length ? [['delete', 'testItems/' + t.id]] : [])]), 12); }
+    if (cut.length) { say('Updating the other tests…'); await saveTests(cut.map(t => ({ ...t, qids: t.qids.filter(id => !ids.has(id)) }))); }
+    AC.tests = undefined; AC.keys = undefined;
+    if (S.settings.practiceOn) { say('Practice questions…'); await syncPool([...new Set(list.map(q => gradeOf(q)))]); }
+    close(); toast(`${all.length} questions deleted ✓${gone.length ? ` · ${gone.length} test${gone.length === 1 ? '' : 's'} deleted` : ''}`, 4000); done();
+  } catch (e) { close(); console.error(e); AC.q = undefined; AC.tests = undefined; toast('Deleting stopped: ' + errMsg(e), 6000); done(); }
 }
 
 </script>

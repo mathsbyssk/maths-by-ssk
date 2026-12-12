@@ -1129,6 +1129,172 @@ body.isoff{padding-top:26px} body.isoff .topbar,body.isoff .runtop{top:26px}
 .awstrip{margin-top:10px}
 .fmodes{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 
+/* ================= v15 ================= */
+.hero h2{color:#fff}
+/* live-class requests */
+.lreqcard{border-color:#c7d2fe;background:linear-gradient(120deg,#eef2ff,#fdf4ff);margin-top:14px}
+.lreqcard .lrem{font-size:1.7rem;line-height:1}
+.lreq{border-left:5px solid #f59e0b} .lreq.ok{border-left-color:var(--green)} .lreq.no{border-left-color:#cbd5e1}
+.lreq+.lreq{margin-top:10px}
+.lreq .lnote{white-space:pre-wrap;color:var(--ink2);font-size:.86rem;margin-top:6px;background:#f8fafc;border-radius:10px;padding:6px 10px}
+.lreqnote{position:relative;padding-right:40px;border-color:#bfe6cf;background:#eefaf3} .lreqnote.no{border-color:#e2e8f0;background:#f8fafc}
+/* homework photos */
+.hwpics{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:6px 0 8px}
+.hwpics:empty{display:none}
+.hwpic{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f1f5f9}
+.hwpic img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.hwpic .xbtn2{position:absolute;top:4px;right:4px;background:rgba(15,23,42,.65);color:#fff}
+label.btn.busy{opacity:.55;pointer-events:none}
+/* question tags */
+.qtags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.qtag{display:inline-block;font-size:.68rem;font-weight:700;border-radius:999px;padding:2px 8px;background:#eef2ff;color:#3730a3;white-space:nowrap}
+.qtag.k{background:#fef3c7;color:#92400e}
+/* settings: looks and the Home page */
+.looks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:560px){.looks{grid-template-columns:repeat(2,1fr)}}
+.lookopt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px 6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;position:relative}
+.lookopt.on{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(67,56,202,.15)}
+.lookopt b{font-family:var(--head);font-size:.92rem;margin-top:6px}
+.looknowchip{position:absolute;top:6px;right:6px;font-size:.62rem;padding:2px 7px}
+.lookthumb{display:block;width:124px;height:216px;border-radius:14px;overflow:hidden;border:1px solid #d9dceb;position:relative;background:#fff}
+.lookthumb .lookstage{transform:scale(.318);transform-origin:0 0;pointer-events:none}
+.lookstage{width:390px;height:680px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);text-align:left;font-size:16px;line-height:1.5}
+.lookstage .topbar{position:static} .lookstage .page{padding:16px 14px 90px}
+.lookstage .bottomnav{position:absolute}
+.lookstage.big{width:100%;height:min(70vh,700px);overflow-y:auto}
+.lookstage.big .bottomnav{position:sticky}
+.lookphone{max-width:390px;margin:0 auto;border-radius:30px;overflow:hidden;border:7px solid #0f172a;box-shadow:0 12px 40px rgba(15,23,42,.3)}
+.pals{display:flex;gap:10px;flex-wrap:wrap}
+.pal{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d9dceb;cursor:pointer;padding:0}
+.pal.on{box-shadow:0 0 0 3px var(--ink)}
+.hsrow{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:.92rem}
+.hsrow:last-child{border-bottom:0} .hsrow.off .grow,.hsrow.off .hse{opacity:.4}
+.hsrow .hse{width:26px;text-align:center;flex:none} .hsrow .btn{min-height:30px;padding:2px 9px}
+.swi{position:relative;display:inline-block;width:42px;height:24px;flex:none}
+.swi input{opacity:0;width:0;height:0;position:absolute}
+.swi span{position:absolute;inset:0;border-radius:999px;background:#cbd5e1;transition:background .2s;cursor:pointer}
+.swi span::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.swi input:checked+span{background:var(--green)} .swi input:checked+span::after{transform:translateX(18px)}
+
+/* ---- look: Plain ---- */
+.th-plain{--bg:#fafafa;--line:#e7e7ec;--shadow:none;--r:14px}
+body.th-plain,.lookstage.th-plain{background:#fafafa}
+.th-plain .topbar{background:#fff;color:var(--ink);box-shadow:none;border-bottom:1px solid var(--line)}
+.th-plain .topbar .iconbtn{background:#f1f1f4;color:var(--ink)} .th-plain .tbav{border-color:var(--line)}
+.th-plain .card,.th-plain .ann,.th-plain .lcard,.th-plain .lcard.v10,.th-plain .qotd{border:1px solid var(--line);box-shadow:none;background:#fff}
+.th-plain .lcard.v10::before,.th-plain .cdown.ring::after{display:none}
+.th-plain .lcard.v10.live{background:#fff5f5;color:var(--ink);border-color:#fecaca} .th-plain .lcard.v10.live .when,.th-plain .lcard.v10.live .lnote{color:#b91c1c}
+.th-plain .lcard.v10.live .chip{background:#fee2e2;color:#b91c1c}
+.th-plain .hero{background:#fff;color:var(--ink);border:1px solid var(--line)} .th-plain .hero h2{color:var(--ink)}
+.th-plain .hero .avatar{background:#f1f1f4} .th-plain .moodbtn{color:var(--ink)} .th-plain .moodtag{background:#f1f1f4}
+.th-plain .awstrip{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none} .th-plain .awstrip>span:last-child{color:var(--muted)!important}
+.th-plain .awbar{background:#ececf1} .th-plain .awbar i{background:var(--brand2)}
+.th-plain .cdown{background:#fff!important;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.th-plain .cring .trk{stroke:#ececf1} .th-plain .cring .arc{stroke:var(--brand2);filter:none} .th-plain .cring .trk2{stroke:#f4f4f6} .th-plain .cring .arc2{stroke:#f59e0b}
+.th-plain .cdown .cset,.th-plain .cdown .cchip,.th-plain .cdown .chip{background:#f1f1f4;color:var(--ink2)}
+.th-plain .kpis.fun .kpi,.th-plain .stile,.th-plain .funcard{background:#fff!important;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.th-plain .kpis.fun .kpi b{color:var(--brand2)} .th-plain .kpis.fun .kpi span{color:var(--muted)}
+.th-plain .stile b,.th-plain .funcard b{color:var(--ink)} .th-plain .stile>span:last-child,.th-plain .funcard span:not(.fe){color:var(--muted);opacity:1}
+.th-plain .stile .cnt{background:#ef4444;color:#fff}
+.th-plain .sectiontitle{font-family:var(--body);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.th-plain .btn{border-radius:10px} .th-plain .btn.sec{background:#f1f1f4}
+.th-plain .instcard,.th-plain .lreqcard{background:#fff}
+.th-plain .livehero,.th-plain .ghero,.th-plain .scorehero{background:#fff;color:var(--ink);border:1px solid var(--line)} .th-plain .livehero.on{background:#fff5f5;border-color:#fecaca}
+
+/* ---- look: Colourful ---- */
+.th-bright{--bg:#fff7ed;--r:22px;--shadow:0 5px 0 rgba(27,31,59,.07)}
+body.th-bright{background:#fff7ed}
+body.th-bright::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none}
+body.th-bright::before,.lookstage.th-bright{background:linear-gradient(180deg,#ffe4e6 0,#fef9c3 34%,#cffafe 68%,#ede9fe 100%)}
+.th-bright .topbar{background:linear-gradient(100deg,var(--brand2),#ec4899 62%,#f59e0b);box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.th-bright .hero{background:linear-gradient(120deg,var(--brand2),#ec4899 58%,#f59e0b);border-radius:26px;box-shadow:0 7px 0 rgba(0,0,0,.1)}
+.th-bright .card,.th-bright .ann{border:2px solid rgba(27,31,59,.08);border-radius:22px;box-shadow:0 5px 0 rgba(27,31,59,.07)}
+.th-bright .sectiontitle{width:fit-content;background:#fff;border:2px solid rgba(27,31,59,.1);border-radius:999px;padding:3px 14px;box-shadow:0 3px 0 rgba(27,31,59,.07);color:var(--ink)}
+.th-bright .row>.sectiontitle.grow{flex:0 1 auto;margin-right:auto}
+.th-bright .kpis.fun .kpi,.th-bright .stile,.th-bright .funcard,.th-bright .awstrip,.th-bright .cdown{border-radius:24px;box-shadow:0 6px 0 rgba(0,0,0,.13)}
+.th-bright .kpis.fun .kpi:nth-child(odd),.th-bright .stile:nth-child(odd){rotate:-.8deg} .th-bright .kpis.fun .kpi:nth-child(even),.th-bright .stile:nth-child(even){rotate:.8deg}
+.th-bright .btn{border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.16)} .th-bright .btn.sm{box-shadow:0 3px 0 rgba(0,0,0,.14)} .th-bright .btn.ghost{box-shadow:none}
+.th-bright .btn:active{translate:0 2px;box-shadow:0 1px 0 rgba(0,0,0,.16)}
+.th-bright .btn.sec{background:#fff;border:2px solid rgba(27,31,59,.1);box-shadow:0 3px 0 rgba(27,31,59,.08)}
+.th-bright .bottomnav{border-top:0;border-radius:22px 22px 0 0;box-shadow:0 -4px 0 rgba(27,31,59,.06)}
+.th-bright .bottomnav button.on{color:var(--brand2)}
+.th-bright .bottomnav button.on::before{content:'';position:absolute;inset:0 5px;border-radius:14px;background:#fde68a;z-index:-1}
+.th-bright .chip{border:1.5px solid rgba(27,31,59,.08)}
+.th-bright .toggle.on{box-shadow:0 3px 0 rgba(0,0,0,.15)}
+
+/* ---- look: Glass ---- */
+.th-glass{--bg:#e8edff;--card:rgba(255,255,255,.62);--line:rgba(148,163,184,.28);--shadow:0 8px 30px rgba(31,38,135,.1);--r:22px}
+body.th-glass{background:#e8edff}
+body.th-glass::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none}
+body.th-glass::before,.lookstage.th-glass{background:radial-gradient(70% 45% at 8% 0%,#a5b4fc 0,transparent 70%),radial-gradient(60% 45% at 100% 22%,#f9a8d4 0,transparent 70%),radial-gradient(75% 50% at 0% 72%,#7dd3fc 0,transparent 70%),radial-gradient(60% 42% at 100% 100%,#c4b5fd 0,transparent 70%),#eef2ff}
+.th-glass .topbar{background:rgba(255,255,255,.5);color:var(--ink);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:0 1px 0 rgba(255,255,255,.7),0 8px 24px rgba(31,38,135,.08)}
+.th-glass .topbar .iconbtn{background:rgba(255,255,255,.65);color:var(--ink)} .th-glass .tbav{border-color:#fff}
+.th-glass .card,.th-glass .ann,.th-glass .lcard,.th-glass .qotd,.th-glass .awstrip,.th-glass .cdown,.th-glass .kpis.fun .kpi,.th-glass .stile,.th-glass .funcard{background:rgba(255,255,255,.6)!important;border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 30px rgba(31,38,135,.1),inset 0 1px 0 rgba(255,255,255,.9);border-radius:22px;color:var(--ink)}
+.th-glass .lcard.v10::before,.th-glass .cdown.ring::after{display:none}
+.th-glass .lcard.v10.live{background:linear-gradient(135deg,rgba(225,29,72,.88),rgba(249,115,22,.82))!important;color:#fff}
+.th-glass .hero{background:linear-gradient(135deg,var(--brand2),var(--brand1));background:linear-gradient(135deg,color-mix(in srgb,var(--brand2) 82%,transparent),color-mix(in srgb,var(--brand1) 70%,transparent));-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.45);border-radius:28px;box-shadow:0 14px 36px rgba(31,38,135,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.th-glass .awstrip>span:last-child{color:var(--muted)!important}
+.th-glass .awbar{background:rgba(15,23,42,.08)} .th-glass .awbar i{background:linear-gradient(90deg,var(--brand2),#ec4899)}
+.th-glass .cring .trk{stroke:rgba(15,23,42,.08)} .th-glass .cring .arc{stroke:var(--brand2);filter:none} .th-glass .cring .trk2{stroke:rgba(15,23,42,.05)} .th-glass .cring .arc2{stroke:#f59e0b}
+.th-glass .cdown .cset,.th-glass .cdown .chip{background:rgba(255,255,255,.8);color:var(--ink2)}
+.th-glass .kpis.fun .kpi b{color:var(--brand2)} .th-glass .kpis.fun .kpi span{color:var(--ink2)}
+.th-glass .stile b,.th-glass .funcard b{color:var(--ink)} .th-glass .stile>span:last-child,.th-glass .funcard span:not(.fe){color:var(--ink2);opacity:1}
+.th-glass .stile .cnt{background:#ef4444;color:#fff}
+.th-glass .bottomnav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:26px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px rgba(31,38,135,.18);padding:6px}
+.th-glass .bottomnav button.on::before{content:'';position:absolute;inset:0 4px;border-radius:18px;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(31,38,135,.12);z-index:-1}
+.th-glass .page{padding-bottom:124px}
+.th-glass .btn{border-radius:16px;box-shadow:0 6px 16px rgba(67,56,202,.22)} .th-glass .btn.ghost{box-shadow:none}
+.th-glass .btn.sec{background:rgba(255,255,255,.75);box-shadow:0 2px 10px rgba(31,38,135,.08);border:1px solid rgba(255,255,255,.9)}
+.th-glass .modal{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+.th-glass .input,.th-glass select.input,.th-glass textarea.input{background:rgba(255,255,255,.75)}
+.th-glass .seg{background:rgba(255,255,255,.5)} .th-glass .toggle{background:rgba(255,255,255,.7)} .th-glass .toggle.on{background:var(--brand2)}
+.th-glass .lookstage .bottomnav,.lookstage.th-glass .bottomnav{left:12px;right:12px;bottom:10px}
+
+/* ---- games: Bubble Buster (livelier), Colour Sort, Mandala ---- */
+.gtile.g7{background:linear-gradient(135deg,#06b6d4,#6366f1)} .gtile.g8{background:linear-gradient(135deg,#f472b6,#a855f7)}
+.barena.v15{background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 45%,#e0f2fe 100%)}
+.barena.v15::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgba(255,255,255,.14) 0 40px,transparent 40px 120px);animation:brays 9s linear infinite;pointer-events:none}
+@keyframes brays{from{background-position:0 0}to{background-position:240px 0}}
+.bdeco{position:absolute;inset:0;pointer-events:none}
+.bdeco i{position:absolute;bottom:-30px;border-radius:50%;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);animation:bdeco linear infinite}
+@keyframes bdeco{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}50%{transform:translate(14px,-32vh)}100%{transform:translate(-8px,-66vh);opacity:0}}
+.barena.v15 .bub{animation:bubrise15 linear forwards,bubwob ease-in-out .4s infinite,bubin ease-out;box-shadow:inset -8px -10px 18px rgba(0,0,0,.16),inset 8px 8px 16px rgba(255,255,255,.5),0 6px 14px rgba(2,132,199,.22);background-image:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55) 0 12%,transparent 34%),radial-gradient(circle at 70% 78%,rgba(255,255,255,.22) 0 10%,transparent 30%);z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.barena.v15 .bub::after{left:16%;top:12%;width:30%;height:20%;background:rgba(255,255,255,.75);filter:blur(1px)}
+@keyframes bubrise15{0%{translate:0 0}20%{translate:var(--sway,10px) -19vh}40%{translate:calc(var(--sway,10px) * -.8) -38vh}60%{translate:var(--sway,10px) -57vh}80%{translate:calc(var(--sway,10px) * -.6) -76vh}100%{translate:0 -96vh}}
+@keyframes bubwob{0%,100%{transform:scale(1,1) rotate(-3deg)}50%{transform:scale(1.06,.94) rotate(3deg)}}
+@keyframes bubin{0%{scale:.2;opacity:0}70%{scale:1.12;opacity:1}100%{scale:1}}
+.barena.v15 .bub.pop{animation:bubpop15 .32s ease-out forwards!important}
+@keyframes bubpop15{0%{scale:1;opacity:1}45%{scale:1.35;opacity:.9}100%{scale:1.7;opacity:0}}
+.barena.v15 .bub.bad{animation:bubsink .45s ease-in forwards!important;background:#64748b!important;opacity:.7}
+@keyframes bubsink{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(-10deg)}100%{transform:translateY(60px) rotate(12deg);opacity:0}}
+.bburst{position:absolute;width:0;height:0;z-index:3;pointer-events:none}
+.bburst b{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:3px solid var(--c,#fff);animation:bring .5s ease-out forwards}
+@keyframes bring{from{transform:scale(.4);opacity:.9}to{transform:scale(2);opacity:0}}
+.bburst i{position:absolute;left:0;top:0;border-radius:50%;background:var(--c,#fff);animation:bdrop .6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes bdrop{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 14px)) scale(.3);opacity:0}}
+.bburst span{position:absolute;left:-30px;top:-14px;width:60px;text-align:center;font-family:var(--head);font-weight:700;font-size:1.25rem;color:#15803d;text-shadow:0 1px 0 #fff,0 0 8px #fff;animation:bplus .85s ease-out forwards}
+@keyframes bplus{0%{transform:translateY(0) scale(.6);opacity:0}25%{transform:translateY(-10px) scale(1.15);opacity:1}100%{transform:translateY(-52px) scale(1);opacity:0}}
+.btimebar.hurry i{animation:bhurry .5s infinite alternate} @keyframes bhurry{from{opacity:1}to{opacity:.45}}
+.sortbar{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 14px;box-shadow:var(--shadow);margin-bottom:10px} .sortbar b{font-family:var(--head);font-size:1.1rem}
+.sortarea{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 12px;padding:26px 8px 16px;border-radius:22px;background:linear-gradient(180deg,#f0f9ff,#eef2ff);min-height:230px}
+.sortarea.n9{gap:22px 10px}
+.tube{width:46px;height:158px;border:3px solid #94a3b8;border-top:0;border-radius:0 0 24px 24px;background:rgba(255,255,255,.75);display:flex;flex-direction:column-reverse;padding:0;overflow:hidden;cursor:pointer;transition:transform .18s,border-color .18s;position:relative;box-shadow:inset 6px 0 8px rgba(255,255,255,.7)}
+.tube::before{content:'';position:absolute;left:5px;top:6px;bottom:22px;width:5px;border-radius:4px;background:rgba(255,255,255,.55);z-index:1}
+.tube i{display:block;height:36px;flex:none;border-top:1px solid rgba(255,255,255,.35)}
+.tube i.in{animation:tubein .32s ease-out}
+@keyframes tubein{from{transform:translateY(-110px);opacity:.3}to{transform:none;opacity:1}}
+.tube.sel{transform:translateY(-16px);border-color:var(--brand2)}
+.tube.full{border-color:#16a34a} .tube.full::after{content:'✓';position:absolute;top:2px;left:0;right:0;text-align:center;color:#fff;font-weight:700;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.tube.no{animation:mno .3s}
+.mandwrap{background:#fff;border-radius:22px;padding:10px;box-shadow:var(--shadow);max-width:460px;margin:0 auto}
+.mandala{display:block;width:100%;height:auto;touch-action:manipulation}
+.mandala path{stroke:#94a3b8;stroke-width:.6;stroke-linejoin:round;cursor:pointer;transition:fill .35s ease}
+.mandala path.tap{animation:mtap .35s ease-out} @keyframes mtap{0%{stroke-width:2.4;stroke:#1e293b}100%{stroke-width:.6;stroke:#94a3b8}}
+.mandpal{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+.mandpal button{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #cbd5e1;cursor:pointer;padding:0;font-size:1rem;line-height:1;transition:transform .15s}
+.mandpal button.on{transform:scale(1.18);box-shadow:0 0 0 3px var(--ink)}
+.mandpal .erase{background:#fff}
+
 </style>
 </head>
 <body>
@@ -1180,7 +1346,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '14';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '15';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -1875,7 +2041,7 @@ const prepAny = c => !!c && (prepStars(c) > 0 || prepCount(c) > 0);
 function prepChipsHtml(c) { return `<span class="pchips">${prepItems().map(i => `<i class="${c && c.done && c.done[i.id] ? 'on' : ''}" title="${esc(i.label)}${c && c.done && c.done[i.id] ? ' ✓' : ''}">${esc(i.e || '✅')}</i>`).join('')}</span>`; }
 // ---------- v10: teacher cards — tcards/{tid}: what students may see of a teacher (name, photo, classes, whether they chat) ----------
 const tcardData = t => ({ name: t.name || '', gender: t.gender || 'f', subjects: t.subjects || [], classes: (t.classes || []).map(Number), scope: t.scope || 'class',
-  chat: !!(t.perms && t.perms.chat), mark: !!(t.perms && t.perms.mark), active: t.active !== false, until: t.until || 0 });
+  chat: !!(t.perms && t.perms.chat), mark: !!(t.perms && t.perms.mark), live: !!(t.perms && t.perms.live), active: t.active !== false, until: t.until || 0 });
 const tcardLive = c => !!c && c.active === true && (!c.until || c.until > now());
 // does this teacher teach this student? (the same test the security rules use)
 const tcardSees = (c, s) => !!c && !!s && ((c.scope !== 'mine' && (c.classes || []).map(Number).includes(gradeOf(s))) || (s.tchr || []).includes(c.id));
@@ -1983,6 +2149,7 @@ async function routeUser(u) {
 }
 
 async function showLogin(errText = '') {
+  clearLook();
   errText = errText || S.loginMsg || '';          // a message stays until the next sign-in attempt (signing out redraws this page)
   $('#app').innerHTML = `<div class="loginwrap">${spinner()}</div>`;
   let adminExists = true;
@@ -2138,9 +2305,12 @@ function remapOptionLetters(text, order) {    // "Option (c)" in solution text -
 }
 
 // ================= QUESTION VIEW (used by runner, results, admin preview) =================
+const qTags = t => (Array.isArray(t) ? t : String(t || '').split(',')).map(x => String(x).trim().slice(0, 40)).filter(Boolean).slice(0, 6);
+const qTagsHtml = t => { const l = qTags(t); return l.length ? `<div class="qtags">${l.map((x, i) => `<span class="qtag ${i ? '' : 'k'}">${esc(x)}</span>`).join('')}</div>` : ''; };
 function questionHtml(item, opts = {}) {
   const { order, chosen, reveal, answer, showParts = true, locked } = opts;
-  let h = `<div class="qtext">${renderBlocks(item.stem)}</div>`;
+  // v15: tags on a question (e.g. NEET · Physics · the topic) show as small chips above it
+  let h = `${qTagsHtml(item.tags)}<div class="qtext">${renderBlocks(item.stem)}</div>`;
   if (item.parts && item.parts.length && showParts) {
     h += `<ul class="parts qtext">${item.parts.map(p => `<li>(${esc(p.label)}) ${inlineRich(p.x)} <span class="pm">[${esc(p.marks)}]</span></li>`).join('')}</ul>`;
   }
@@ -4125,6 +4295,7 @@ async function sAllLive() {
       <p class="tiny muted center" style="margin-top:14px">Tap <b>Join class</b> a few minutes before the time. “🔔 Remind me” adds the class to your phone's calendar.</p>`
       : `<div class="card empty"><div style="font-size:2.4rem">🎥</div><b>No live classes are scheduled right now</b><div class="small muted" style="margin-top:4px">When ${esc(teacherWord())} schedules a class it shows here and on your Home page.</div></div>`;
     bindLive(pg, ups);
+    pg.insertAdjacentHTML('beforeend', '<div id="lreqbox"></div>'); liveReqBox($('#lreqbox', pg)).catch(e => console.warn('liveReqs', e));          // v15
   } catch (e) { pg.innerHTML = `<div class="card">${esc(errMsg(e))}</div>`; }
 }
 const sFiles = res => res.filter(r => !isVideoRes(r));
@@ -4193,7 +4364,7 @@ function markChatDot() {
 
 function sShell(tab, title, body, opts = {}) {
   stopView();
-  S.view = tab;
+  S.view = tab; applyLook();          // v15: the look the admin chose for the students' app
   const tabs = [['home', 'Home', ICON.home], ['tests', 'Tests', ICON.tests], ['rev', 'Revise', ICON.rev], ['live', 'Live', ICON.live], ['guide', 'Guide', ICON.guide], ['chat', 'Chat', ICON.chat]];
   $('#app').innerHTML = `<div class="topbar">${opts.back ? `<button class="iconbtn" id="tbback">${ICON.back}</button>` : ''}
     <div class="grow"><h1>${esc(title)}</h1>${opts.sub ? `<div class="sub">${esc(opts.sub)}</div>` : ''}</div>
@@ -4232,8 +4403,10 @@ async function sHome() {
   const pg = sShell('home', APP_NAME, spinner());
   try {
     const [anns, seen, atts, conf, rems, fresh, live, dis, exam, moodDoc] = await Promise.all([sAnnouncements(), sSeen(), sAttempts(), sConf(), sReminders(true), getD('students/' + S.sid).catch(() => null), sLive(true).catch(() => []), sDismissed(true).catch(() => []), sExam(true).catch(() => null), sMood().catch(() => null)]);
+    // v15: the admin changed this student's class: forget what was loaded for the old class and draw Home again
+    if (fresh && gradeOf(fresh) !== myGrade()) { S.profile = fresh; Object.keys(SC).forEach(k => delete SC[k]); toast(`You are now in Class ${myGrade()} 🎓`, 4000); return sHome(); }
     if (fresh) { if (JSON.stringify(subjectsOf(fresh)) !== JSON.stringify(mySubjects())) { SC.tests = undefined; SC.res = undefined; } S.profile = fresh; }
-    const [tests, res, banners, courses, purch, attM, hws, fees] = await Promise.all([sTests(), sRes().catch(() => []), sBanners(true).catch(() => []), sCourseList(true).catch(() => []), sPurchases(true).catch(() => []), sAttMonth(monthKey(new Date())).catch(() => []), sHw(true), sFees(true)]);
+    const [tests, res, banners, courses, purch, attM, hws, fees, lreqs] = await Promise.all([sTests(), sRes().catch(() => []), sBanners(true).catch(() => []), sCourseList(true).catch(() => []), sPurchases(true).catch(() => []), sAttMonth(monthKey(new Date())).catch(() => []), sHw(true), sFees(true), sLiveReqs(true).catch(() => null)]);
     const ups = upcomingLive(live).filter(x => !isDismissed(`l:${x.c.id}:${x.st}`));
     // tests Sir has finished marking in the last 14 days that this student hasn't opened or removed (at most 3)
     const seenMarks = lsGet(marksKey()) || {};
@@ -4255,37 +4428,36 @@ async function sHome() {
     const prog = progAll.filter(v => !hid.includes(`${v.tid}_${v.n || 1}`));
     const att = attTotals(attM);
     const chatKey = 'c:' + Math.max((S.thread && S.thread.aAt) || 0, ...(S.tthreads || []).map(x => x.tAt || 0));
-    pg.innerHTML = `<div class="hero v9"><div class="avatar lg">${faceHtml(S.profile.gender, S.photo)}</div><div class="grow">
-        <div class="greet" id="greet">${esc(greet)} ${gem}</div><h2 style="color:#fff;margin:0">${esc(firstName(p.name) || S.sid)}</h2>
-        <div style="font-size:.85rem;opacity:.85">Class ${myGrade()}${mySubjects().join() !== 'maths' ? ' · ' + mySubjects().map(k => SUBJ_NAME[k]).join(' & ') : ''}${p.school ? ' · ' + esc(p.school) : ''}</div></div><button class="moodbtn" id="moodbtn" aria-label="How do you feel? Tap to change">${smileySvg(mood[0])}<span class="moodtag" id="moodtag">${moodDoc && moodDoc.m ? esc(mood[2]) : 'My mood'} ▾</span></button></div>
-      <div id="moodline">${moodLineHtml(moodDoc)}</div>
-      ${awardsStripHtml()}
-      ${ex ? countdownHtml(ex, `<button class="cset" id="exset">${ex.mine ? '✏️ My date' : '✏️ Change'}</button>`) : `<button class="card row" id="exset" style="width:100%;text-align:left;cursor:pointer;border-color:#c7d2fe;background:var(--sblue)"><div style="font-size:1.5rem">📆</div><div class="grow"><b>Exam countdown</b><div class="small muted">Set your exam date and see how many days are left, right here.</div></div><span class="btn sm">Set</span></button>`}
-      ${bannersHtml(banners)}
-      <div id="qotd"></div>
-      ${isStandalone() || lsGet('ssk_noinst') ? '' : `<div class="card row instcard" data-instcard><button class="xbtn" id="instx" aria-label="Not now" title="Not now">✕</button><div style="font-size:1.6rem">📲</div><div class="grow"><b>Install the app</b><div class="small muted">Opens full screen from your home screen, and works even without internet.</div></div><button class="btn sm" id="instgo">Install</button></div>`}
+    // v15: Home is built part by part, so the admin can change the order or switch a part off (Settings → Students' Home page)
+    const sec = {
+      awards: awardsStripHtml(),
+      exam: `${ex ? countdownHtml(ex, `<button class="cset" id="exset">${ex.mine ? '✏️ My date' : '✏️ Change'}</button>`) : `<button class="card row" id="exset" style="width:100%;text-align:left;cursor:pointer;border-color:#c7d2fe;background:var(--sblue)"><div style="font-size:1.5rem">📆</div><div class="grow"><b>Exam countdown</b><div class="small muted">Set your exam date and see how many days are left, right here.</div></div><span class="btn sm">Set</span></button>`}`,
+      banners: bannersHtml(banners),
+      qotd: '<div id="qotd"></div>',
+      notices: `${isStandalone() || lsGet('ssk_noinst') ? '' : `<div class="card row instcard" data-instcard><button class="xbtn" id="instx" aria-label="Not now" title="Not now">✕</button><div style="font-size:1.6rem">📲</div><div class="grow"><b>Install the app</b><div class="small muted">Opens full screen from your home screen, and works even without internet.</div></div><button class="btn sm" id="instgo">Install</button></div>`}
       <div id="homechat" data-card class="card row ${chatUnread() && !isDismissed(chatKey) ? '' : 'hidden'}" style="cursor:pointer;border-color:#c9cdf6;background:var(--sblue)">${xBtn(chatKey)}<div style="font-size:1.5rem">💬</div><div class="grow"><b>New message from your teacher</b><div class="small muted">Tap to open Chat</div></div><span class="muted">›</span></div>
       ${payNotes.map(x => `<div class="card row paynote ${x.status === 'approved' ? '' : 'no'}" data-card data-pcourse="${esc(x.cid)}" style="cursor:pointer">${xBtn(`p:${x.id}:${x.status}`)}<div style="font-size:1.5rem">${x.status === 'approved' ? '🎉' : '⚠️'}</div>
         <div class="grow"><b>${x.status === 'approved' ? `${esc(x.ctitle)} is unlocked` : `Payment not confirmed: ${esc(x.ctitle)}`}</b><div class="small">${x.status === 'approved' ? 'Your payment was confirmed. Tap to open the course.' : esc(x.reason || `${teacherWord()} could not find this payment. Please message ${teacherWord()}.`)}</div></div></div>`).join('')}
       ${feesHomeHtml(fees)}
       ${payWait.length ? `<div class="card row small" style="background:var(--syellow);border-color:#f3e3a1"><div style="font-size:1.3rem">⏳</div><div class="grow">Your payment for <b>${esc(payWait[0].ctitle)}</b> is being checked by ${esc(teacherWord())}. The course opens as soon as it is confirmed.</div></div>` : ''}
-      ${ups.length ? `<div data-sec><div class="row"><div class="sectiontitle grow">🎥 Live classes</div>${ups.length > 3 ? '<button class="btn ghost sm" id="alll">See all ›</button>' : ''}</div><div id="hlive">${ups.slice(0, 3).map(u => liveCardHtml(u, true)).join('')}</div></div>` : ''}
-      ${todo.length ? `<div data-sec><div class="sectiontitle">⏰ Reminders</div><div id="rems">${todo.map(reminderHtml).join('')}</div></div>` : ''}
-      ${hwHomeHtml(hws)}
-      ${prog.length || hid.length ? `<div id="contsec"><div class="row"><div class="sectiontitle grow">Continue</div>${prog.length > 1 ? '<button class="btn ghost sm" id="progclear">Remove all</button>' : ''}</div>
+      ${liveReqHomeHtml(lreqs)}`,
+      live: `${ups.length ? `<div data-sec><div class="row"><div class="sectiontitle grow">🎥 Live classes</div>${ups.length > 3 ? '<button class="btn ghost sm" id="alll">See all ›</button>' : ''}</div><div id="hlive">${ups.slice(0, 3).map(u => liveCardHtml(u, true)).join('')}</div></div>` : ''}`,
+      rem: `${todo.length ? `<div data-sec><div class="sectiontitle">⏰ Reminders</div><div id="rems">${todo.map(reminderHtml).join('')}</div></div>` : ''}`,
+      hw: hwHomeHtml(hws),
+      cont: `${prog.length || hid.length ? `<div id="contsec"><div class="row"><div class="sectiontitle grow">Continue</div>${prog.length > 1 ? '<button class="btn ghost sm" id="progclear">Remove all</button>' : ''}</div>
         ${prog.map((v, i) => `<div class="card row progcard ${i >= 3 ? 'hidden more' : ''}" data-card style="cursor:pointer" data-resume="${esc(v.tid)}" data-n="${esc(v.n || 1)}"><button class="xbtn" data-progx="${esc(v.tid)}_${esc(v.n || 1)}" aria-label="Remove from Home" title="Remove from Home">✕</button>
         <div class="grow"><b>${esc(v.title || v.tid)}</b><div class="small muted">${v.practice ? 'Practice mock · ' : ''}In progress · saved on this phone</div></div><span class="btn sm">Resume</span></div>`).join('')}
         ${prog.length > 3 ? `<button class="btn ghost sm block" id="progmore">Show ${prog.length - 3} more</button>` : ''}
-        ${hid.length ? `<div class="tiny muted center" id="proghid">${hid.length} removed from this list · still saved, resume from Tests · <button class="linkbtn" id="progback">show again</button></div>` : ''}</div>` : ''}
-      ${marked.length ? `<div id="marks" data-sec>${marked.map(a => `<div class="card row" data-card style="cursor:pointer;border-color:#bfe6cf;background:#eefaf3" data-marks="${esc(a.id)}">${xBtn(`m:${a.id}:${a.gradedAt}`)}<div style="font-size:1.5rem">✅</div>
-        <div class="grow"><b>Final marks are ready</b><div class="small">${esc(a.markedBy || teacherWord())} has checked your written answers for <b>${esc(a.title)}</b>.</div></div><span class="btn sm green">See</span></div>`).join('')}</div>` : ''}
-      <div class="sectiontitle">Announcements</div>
-      <div id="anns">${anns.length ? anns.map(a => annHtml(a, !seen.includes(a.id))).join('') : '<div class="card empty">No announcements yet.</div>'}</div>
-      ${homeCoursesHtml(courses)}
-      ${mediaSections(vids)}
-      ${studyTilesHtml()}
-      ${funZoneHtml()}
-      <div class="sectiontitle">🚀 Your progress</div>
+        ${hid.length ? `<div class="tiny muted center" id="proghid">${hid.length} removed from this list · still saved, resume from Tests · <button class="linkbtn" id="progback">show again</button></div>` : ''}</div>` : ''}`,
+      marks: `${marked.length ? `<div id="marks" data-sec>${marked.map(a => `<div class="card row" data-card style="cursor:pointer;border-color:#bfe6cf;background:#eefaf3" data-marks="${esc(a.id)}">${xBtn(`m:${a.id}:${a.gradedAt}`)}<div style="font-size:1.5rem">✅</div>
+        <div class="grow"><b>Final marks are ready</b><div class="small">${esc(a.markedBy || teacherWord())} has checked your written answers for <b>${esc(a.title)}</b>.</div></div><span class="btn sm green">See</span></div>`).join('')}</div>` : ''}`,
+      anns: `<div class="sectiontitle">Announcements</div>
+      <div id="anns">${anns.length ? anns.map(a => annHtml(a, !seen.includes(a.id))).join('') : '<div class="card empty">No announcements yet.</div>'}</div>`,
+      courses: homeCoursesHtml(courses),
+      videos: mediaSections(vids),
+      study: studyTilesHtml(),
+      fun: funZoneHtml(),
+      prog: `<div class="sectiontitle">🚀 Your progress</div>
       <div class="kpis fun"><button class="kpi c1" data-go="tests"><span class="em">📝</span><b>${tests.filter(t => doneTids.has(t.id)).length}/${tests.length}</b><span>tests attempted</span></button>
       <button class="kpi c2" data-go2="att"><span class="em">📅</span><b>${att.marked ? att.pct + '%' : '–'}</b><span>${att.marked ? `attendance this month · ${att.p + att.l}/${att.marked} days` : 'My attendance'}</span></button>
       <button class="kpi c3" data-go="rev"><span class="em">⭐</span><b>${rated.length ? avg.toFixed(1) + ' ★' : '☆'}</b><span>${rated.length ? `preparation · ${rated.length}${nCh ? '/' + nCh : ''} chapters rated` : 'Check your preparation'}${ticks ? ` · ${ticks} ✅` : ''}</span></button>
@@ -4294,11 +4466,17 @@ async function sHome() {
       <button class="kpi c5" data-go="guide"><span class="em">📘</span><b>Guide</b><span>Exam guide & marks plan</span></button>
       <button class="kpi c9" data-go2="prem"><span class="em">🏆</span><b>Premium</b><span>Sample papers & notes</span></button>
       <button class="kpi c7" data-go2="breathe"><span class="em">🧘</span><b>Breathe</b><span>1 or 2 minutes of calm</span></button>
-      <button class="kpi c8" data-go="chat"><span class="em">💬</span><b>Chat</b><span>Ask your teacher</span></button></div>`;
+      <button class="kpi c8" data-go="chat"><span class="em">💬</span><b>Chat</b><span>Ask your teacher</span></button></div>`
+    };
+    pg.innerHTML = `<div class="hero v9"><div class="avatar lg">${faceHtml(S.profile.gender, S.photo)}</div><div class="grow">
+        <div class="greet" id="greet">${esc(greet)} ${gem}</div><h2 style="margin:0">${esc(firstName(p.name) || S.sid)}</h2>
+        <div style="font-size:.85rem;opacity:.85">Class ${myGrade()}${mySubjects().join() !== 'maths' ? ' · ' + mySubjects().map(k => SUBJ_NAME[k]).join(' & ') : ''}${p.school ? ' · ' + esc(p.school) : ''}</div></div><button class="moodbtn" id="moodbtn" aria-label="How do you feel? Tap to change">${smileySvg(mood[0])}<span class="moodtag" id="moodtag">${moodDoc && moodDoc.m ? esc(mood[2]) : 'My mood'} ▾</span></button></div>
+      <div id="moodline">${moodLineHtml(moodDoc)}</div>
+      ${homeOrder().map(k => sec[k] || '').join('\n      ')}`;
     fillImages(pg);
     { const lb = $('.bottomnav [data-nav="live"]'); if (lb) lb.classList.toggle('livedot2', liveNow()); }
     $('#homechat').onclick = () => sNav('chat');
-    $('#exset').onclick = () => examDateForm(ex, exam, () => sHome());
+    if ($('#exset')) $('#exset').onclick = () => examDateForm(ex, exam, () => sHome());
     $('#moodbtn').onclick = () => moodPicker(moodDoc, () => sHome());
     if ($('#moodbr')) $('#moodbr').onclick = () => sBreathe(() => sHome());
     $$('[data-go]', pg).forEach(b => b.onclick = () => sNav(b.dataset.go));
@@ -4308,7 +4486,9 @@ async function sHome() {
     if ($('#progclear')) $('#progclear').onclick = () => { lsSet(progHideKey(), progAll.map(v => `${v.tid}_${v.n || 1}`)); toast('Removed from Home. They are still saved: resume them from Tests.', 3500); sHome(); };
     if ($('#progmore')) $('#progmore').onclick = () => { $$('.progcard.more', pg).forEach(x => x.classList.remove('hidden')); $('#progmore').remove(); };
     if ($('#progback')) $('#progback').onclick = () => { lsDel(progHideKey()); sHome(); };
-    $('#awgo').onclick = () => sAwards(() => sHome());
+    if ($('#awgo')) $('#awgo').onclick = () => sAwards(() => sHome());
+    $$('[data-lrgo]', pg).forEach(b => b.onclick = e => { if (e.target.closest('[data-dis]')) return; sNav('live'); });
+    hwPicsStudentSweep(hws).catch(e => console.warn(e));
     bindHwHome(pg, hws, () => sHome()); $$('[data-fee]', pg).forEach(b => b.onclick = e => { if (e.target.closest('[data-dis]')) return; sMyFees(() => sHome()); });
     feesPopup(fees);
     $$('[data-go-test]', pg).forEach(b => b.onclick = () => openTestIntro(b.dataset.goTest));
@@ -4320,7 +4500,7 @@ async function sHome() {
     bindLive(pg, ups); if ($('#alll')) $('#alll').onclick = () => sNav('live');
     bindBanners(pg, banners); bindHomeCourses(pg);
     bindDismiss(pg); bindFunZone(pg); bindStudyTiles(pg, () => sHome());
-    drawQotd($('#qotd')).catch(e => console.warn('qotd', e));
+    if ($('#qotd')) drawQotd($('#qotd')).catch(e => console.warn('qotd', e));
     if ($('#instgo')) { $('#instgo').onclick = () => installApp(); $('#instx').onclick = e => { e.stopPropagation(); lsSet('ssk_noinst', 1); $('[data-instcard]').remove(); }; }
     $$('[data-allv]', pg).forEach(b => b.onclick = () => sAllVideos(b.dataset.allv));
     $$('.ann', pg).forEach(el => el.onclick = async e => {
@@ -5500,6 +5680,7 @@ async function adminStart() {
     if (old.length) { await commitOps(old.map(x => ['update', 'attempts/' + x.id, { grade: gradeOf(sl.find(st => st.id === x.sid)) }])); AC.atts = undefined; } } catch (e) { console.warn('attempt grades', e && e.code); }
   try { const old = (await listC('liveClasses')).filter(c => /^g\d+$/.test(c.audience || '') && c.grade == null);
     if (old.length) await commitOps(old.map(c => ['update', 'liveClasses/' + c.id, { grade: Number(c.audience.slice(1)) }])); } catch (e) { console.warn('live class grades', e && e.code); }
+  hwPicsDaily();          // v15: homework photos whose days are over
   if ((S.settings.schema || 0) < 2) {
     try { await migrateV2(); }
     catch (e) {
@@ -5558,7 +5739,7 @@ function navItems() {
 }
 const navBadge = k => k === 'messages' ? (isT() ? tUnread().length : unreadChats().length) : k === 'payments' ? (AC.pendPay || []).length : 0;
 function aShell(sec, title, body, opts = {}) {
-  stopView();
+  stopView(); clearLook();
   S.view = 'admin-' + sec;
   $('#app').innerHTML = `<div class="topbar ${isT() ? 'tbar' : ''}">${opts.back ? `<button class="iconbtn" id="tbback">${ICON.back}</button>` : `<button class="iconbtn" id="menu">${ICON.menu}</button>`}
     <div class="grow"><h1>${esc(title)}</h1><div class="sub">${isT() ? 'Teacher · ' + esc(S.teacher.name || '') : 'Admin · ' + APP_NAME}</div></div>${opts.action || ''}</div>
@@ -5638,6 +5819,7 @@ async function aDash() {
       }).join('') : '<div class="empty">No submissions yet.</div>'}</div>`;
     $$('[data-go]', pg).forEach(b => b.onclick = () => aNav(b.dataset.go));
     $$('[data-att]', pg).forEach(b => b.onclick = () => aAttempt(b.dataset.att, () => aDash()));
+    liveReqDash(pg);
   });
 }
 
@@ -5660,7 +5842,7 @@ async function aStudentsView() {
     const shell = () => {
       const editors = isT() ? [] : studs.filter(s => s.profileEdit === true);
       pg.innerHTML = `${gradeChips(g, true)}${editors.length ? `<div class="info small row" style="gap:10px"><span class="grow">✏️ <b>${editors.length}</b> student${editors.length === 1 ? ' is' : 's are'} allowed to edit their own profile.</span><button class="btn sec sm" id="revall">Remove access from all</button></div>` : ''}
-        <div class="row"><input class="input grow" id="sf" placeholder="Search by name, ID, school…" value="${esc(f)}">${isT() ? '' : '<button class="btn sec sm" id="sbj">📚 Subjects</button>'}<button class="btn sec sm" id="sx">⬇ List (CSV)</button></div><div class="sp"></div><div class="card" style="padding:4px 14px" id="sl"></div>`;
+        <div class="row"><input class="input grow" id="sf" placeholder="Search by name, ID, school…" value="${esc(f)}">${isT() ? '' : '<button class="btn sec sm" id="sbj">📚 Subjects</button><button class="btn sec sm" id="mvc">🎓 Move class</button>'}<button class="btn sec sm" id="sx">⬇ List (CSV)</button></div><div class="sp"></div><div class="card" style="padding:4px 14px" id="sl"></div>`;
       bindGradeChips(pg, v => { g = AC.sg = v; shell(); });
       if ($('#revall')) $('#revall').onclick = async () => {
         if (!(await confirmBox('Remove profile editing from everyone?', `${editors.length} student${editors.length === 1 ? '' : 's'} will no longer be able to change their details. You can still edit them yourself.`, 'Remove access'))) return;
@@ -5669,6 +5851,7 @@ async function aStudentsView() {
       $('#sf').oninput = e => { f = e.target.value.trim().toLowerCase(); draw(); };
       $('#sx').onclick = () => exportStudents(studs);
       if ($('#sbj')) $('#sbj').onclick = () => subjectsTool(studs, g, () => aStudentsView());
+      if ($('#mvc')) $('#mvc').onclick = () => classMoveTool(studs, g, () => aStudentsView());
       draw();
     };
     shell();
@@ -5727,6 +5910,7 @@ function aStudentForm(s) {
       if (T) { await updateDoc(D('students/' + s.id), base); AC.students = undefined; toast('Saved'); return aStudentDetail(s.id); }
       const ops = [['update', 'students/' + s.id, data]];
       if (s.uid) ops.push(['set', 'users/' + s.uid, { role: 'student', sid: s.id, grade: data.grade }]);   // keeps the class the security rules see in step
+      if (data.grade !== studentGrade(s)) { ops.push(...(await classExtraOps(s, data.grade))); AC.atts = undefined; }          // v15: chat, fees, attendance … follow the student
       if (photoChanged) ops.push(photoOp(s.id));
       await commitOps(ops); AC.students = undefined; if (photoChanged) rememberPhoto(s.id); toast('Saved'); return aStudentDetail(s.id);
     }
@@ -5778,7 +5962,7 @@ async function aStudentDetail(sid) {
       <div class="row" style="margin-top:8px;padding:10px 12px;border-radius:12px;background:${s.chatDelete === true ? '#fdf8e4' : '#f4f5fa'}"><div class="grow small">${s.chatDelete === true ? '🗑 <b>The student can delete their own chat messages.</b>' : '🔒 Only you can delete chat messages.'}</div>
         <button class="btn sec sm" id="cdl">${s.chatDelete === true ? 'Remove access' : 'Let the student delete'}</button></div>`}
       ${T && can('add') && !tMayEdit(s) ? '<p class="tiny muted" style="margin:10px 0 0">🔒 This student was added by the admin, so only the admin can change these details.</p>' : ''}
-      <div class="row wrap" style="margin-top:14px">${!T || can('chat') ? `<button class="btn sm" id="msg">${ICON.chat} Message</button>` : ''}${!T || tMayEdit(s) ? '<button class="btn sec sm" id="ed">Edit</button>' : ''}<button class="btn sec sm" id="idc">🪪 ID card</button>${T ? '' : '<button class="btn sec sm" id="sbd">✨ Board</button><button class="btn sec sm" id="saw">🏅 Awards</button>'}
+      <div class="row wrap" style="margin-top:14px">${!T || can('chat') ? `<button class="btn sm" id="msg">${ICON.chat} Message</button>` : ''}${!T || tMayEdit(s) ? '<button class="btn sec sm" id="ed">Edit</button>' : ''}<button class="btn sec sm" id="idc">🪪 ID card</button>${T ? '' : '<button class="btn sec sm" id="chg">🔁 Change class</button><button class="btn sec sm" id="sbd">✨ Board</button><button class="btn sec sm" id="saw">🏅 Awards</button>'}
         ${T ? '' : '<button class="btn sec sm" id="rmd">⏰ Remind to update profile</button><button class="btn sec sm" id="rp">Reset password</button><button class="btn danger sm" id="del">Delete</button>'}</div></div>
       ${T ? '' : `<div class="sectiontitle">⭐ Courses</div><div class="card" style="padding:4px 14px">${owned.length ? owned.map(c => { const co = courses.find(x => x.id === c); const u = courseUntil(s, c);
           return `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(co ? co.title : c)}</div><div class="small ${u > now() ? 'muted' : ''}" style="${u > now() ? '' : 'color:var(--red)'}">${u > now() ? 'Unlocked · ' + untilLabel(u) : 'Ended on ' + fmtDob(new Date(u).toISOString().slice(0, 10))}</div></div><button class="btn ghost sm" data-uncourse="${esc(c)}">Remove</button></div>`; }).join('') : '<div class="empty small">No courses yet.</div>'}
@@ -5800,6 +5984,7 @@ async function aStudentDetail(sid) {
     $$('[data-pm]', pg).forEach(el => el.onclick = () => aPracticeAttempt(prac.find(p => p.id === el.dataset.pm), () => aStudentDetail(sid)));
     $('#idc').onclick = () => showIdCard(studentCard({ ...s, photo: (AC.photos || {})[s.id] }));
     if ($('#sbd')) $('#sbd').onclick = () => aBoardView(s.id, s.name, () => aStudentDetail(s.id));
+    if ($('#chg')) $('#chg').onclick = () => classChangeForm(s, () => aStudentDetail(s.id));
     if ($('#saw')) $('#saw').onclick = () => busy($('#saw'), () => aAwardsView(s));
     if ($('#attgo')) $('#attgo').onclick = () => aAttendance({ g, mode: 'reg' });
     if ($('#msg')) $('#msg').onclick = () => T ? tThread(s.id, () => aStudentDetail(sid)) : aThread(s.id, () => aStudentDetail(sid));
@@ -6060,7 +6245,7 @@ function exportStudents(studs) {
 function buildTestDocs(t, qmap) {
   const tm = { ...TYPE_MARKS, ...(t.typeMarks || {}) };
   const qids = t.qids.filter(id => qmap[id]);
-  const items = qids.map(id => { const q = qmap[id]; return { qid: id, chapter: q.chapter, type: q.type, marks: Number(tm[q.type] ?? q.marks), stem: q.stem || [], options: q.options || null, parts: q.parts || null, fixed: q.fixed === true ? true : undefined }; });
+  const items = qids.map(id => { const q = qmap[id]; return { qid: id, chapter: q.chapter, type: q.type, marks: Number(tm[q.type] ?? q.marks), stem: q.stem || [], options: q.options || null, parts: q.parts || null, fixed: q.fixed === true ? true : undefined, tags: qTags(q.tags).length ? qTags(q.tags) : undefined }; });
   const key = {}, sol = {};
   qids.forEach(id => { const q = qmap[id]; key[id] = { answer: q.type === 'MCQ' ? (q.answer ?? null) : null }; sol[id] = { solution: q.solution || [], finalAnswer: q.finalAnswer || '' }; });
   // v7: a premium test (premium = course IDs) keeps its questions in testItems/{id}, which only buyers can open
@@ -6271,7 +6456,7 @@ function pickByHand(all, T, counts, redraw) {
     <div id="pcnt" class="chips" style="margin:10px 0"></div><div id="plist" style="max-height:48vh;overflow:auto"></div><div class="sp"></div><button class="btn block" data-c>Done</button>`, (m, close) => {
     const draw = () => {
       $('#pcnt', m).innerHTML = TYPES.map(k => { const n = T.qids.filter(id => all.find(q => q.id === id && q.type === k)).length; return `<span class="chip ${n === counts[k] ? 'g' : 'n'}">${k} ${n}/${counts[k]}</span>`; }).join('');
-      const list = all.filter(q => (!f.type || q.type === f.type) && (!f.ch || q.chapter === Number(f.ch)) && (!f.diff || q.difficulty === f.diff) && (!f.s || plainText(q.stem, 999).toLowerCase().includes(f.s))).sort(qSort);
+      const list = all.filter(q => (!f.type || q.type === f.type) && (!f.ch || q.chapter === Number(f.ch)) && (!f.diff || q.difficulty === f.diff) && (!f.tag || qTags(q.tags).includes(f.tag)) && (!f.s || plainText(q.stem, 999).toLowerCase().includes(f.s))).sort(qSort);
       $('#plist', m).innerHTML = list.map(q => `<label class="qrow" style="cursor:pointer"><input type="checkbox" data-q="${esc(q.id)}" ${T.qids.includes(q.id) ? 'checked' : ''}>
         <div class="qx"><div class="tiny muted">${q.type} · Ch ${chNo(q.chapter)} · ${esc(q.difficulty || '')} · ${esc(q.id)}</div><div class="clip">${esc(plainText(q.stem, 160))}</div></div></label>`).join('') || '<div class="empty">No questions match.</div>';
       $$('[data-q]', m).forEach(cb => cb.onchange = () => { if (cb.checked) T.qids.push(cb.dataset.q); else T.qids = T.qids.filter(x => x !== cb.dataset.q); draw(); });
@@ -6292,7 +6477,7 @@ async function aQuestionsView() {
     let qmap;
     try { qmap = await aQ(); } catch (e) { if (teach && tNeedsRules(e)) { pg.innerHTML = tNeedsRules(e); return; } throw e; }
     const all = Object.values(qmap).filter(q => !teach || mySubjs().includes(qSubj(q)));
-    const f = AC.qf || (AC.qf = { g: AC.g || 10, type: '', ch: '', diff: '', s: '' });
+    const f = AC.qf || (AC.qf = { g: AC.g || 10, type: '', ch: '', diff: '', s: '', tag: '' });
     if (f.g !== 'all' && !myGrades().includes(f.g)) f.g = myGrades()[0] || 10;
     const shell = () => {
       const sj = f.subj = aSubj();
@@ -6305,13 +6490,14 @@ async function aQuestionsView() {
         <div class="sp"></div>${gradeChips(f.g, true)}${subjChips(sj)}
         <div class="grid2"><select class="input" id="ft"><option value="">All types</option>${TYPES.map(k => `<option value="${k}" ${f.type === k ? 'selected' : ''}>${TYPE_NAME[k]}</option>`).join('')}</select>
         <select class="input" id="fc" ${f.g === 'all' ? 'disabled' : ''}><option value="">All chapters</option>${chs.map(c => `<option value="${c}" ${String(f.ch) === String(c) ? 'selected' : ''}>${chNo(c)}. ${esc(chName(f.g, c))}</option>`).join('')}</select>
+        ${(() => { const tg = [...new Set(inG.flatMap(q => qTags(q.tags)))].sort(); if (f.tag && !tg.includes(f.tag)) f.tag = ''; return tg.length ? `<select class="input" id="ftag" style="grid-column:1/-1"><option value="">🏷 Any tag</option>${tg.map(t => `<option ${f.tag === t ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>` : ''; })()}
         <select class="input" id="fd"><option value="">Any difficulty</option>${['Easy', 'Medium', 'Hard'].map(d => `<option ${f.diff === d ? 'selected' : ''}>${d}</option>`).join('')}</select><input class="input" id="fs" placeholder="Search" value="${esc(f.s)}"></div>
         <div class="sp"></div><div class="card" style="padding:4px 14px" id="ql"></div>`;
       const draw = () => {
-        const list = inG.filter(q => (!f.type || q.type === f.type) && (f.g === 'all' || !f.ch || q.chapter === Number(f.ch)) && (!f.diff || q.difficulty === f.diff) && (!f.s || (q.id + ' ' + plainText(q.stem, 999)).toLowerCase().includes(f.s)))
+        const list = inG.filter(q => (!f.type || q.type === f.type) && (f.g === 'all' || !f.ch || q.chapter === Number(f.ch)) && (!f.diff || q.difficulty === f.diff) && (!f.tag || qTags(q.tags).includes(f.tag)) && (!f.s || (q.id + ' ' + plainText(q.stem, 999)).toLowerCase().includes(f.s)))
           .sort((a, b) => gradeOf(a) - gradeOf(b) || a.chapter - b.chapter || (a.num || 0) - (b.num || 0));
         $('#ql').innerHTML = list.length ? list.slice(0, 400).map(q => `<div class="qrow" style="cursor:pointer" data-q="${esc(q.id)}"><span class="chip n">${q.type}</span><div class="qx">
-          <div class="tiny muted">Class ${gradeOf(q)} · Ch ${chNo(q.chapter)} · Q${q.num || '–'} · ${q.marks} mark${q.marks > 1 ? 's' : ''} · ${esc(q.difficulty || '')} ${byChip(q)}${teach && q.by === myTid() ? '<span class="chip g" style="font-size:.7rem">✏️ Yours</span>' : ''}</div><div class="clip">${esc(plainText(q.stem, 160))}</div></div></div>`).join('')
+          <div class="tiny muted">Class ${gradeOf(q)} · Ch ${chNo(q.chapter)} · Q${q.num || '–'} · ${q.marks} mark${q.marks > 1 ? 's' : ''} · ${esc(q.difficulty || '')} ${qTags(q.tags).map(t => `<span class="qtag">${esc(t)}</span>`).join(' ')} ${byChip(q)}${teach && q.by === myTid() ? '<span class="chip g" style="font-size:.7rem">✏️ Yours</span>' : ''}</div><div class="clip">${esc(plainText(q.stem, 160))}</div></div></div>`).join('')
           + (list.length > 400 ? `<div class="empty">Showing 400 of ${list.length}. Use the filters to narrow down.</div>` : '')
           : `<div class="empty">${teach ? (inG.length ? 'No questions match.' : 'No questions here yet. Tap “+ Add” to add your own.') : sj === 'science' && !inG.length ? 'No Science questions here yet. Tap “+ Add”, or “Bulk add from Excel” (write Science in the Subject column).' : all.length ? 'No questions match.' : 'The bank is empty. Tap “Import bank file” and choose question-bank.json, or “Bulk add from Excel”.'}</div>`;
         $$('[data-q]', pg).forEach(el => el.onclick = () => aQEditor(qmap[el.dataset.q]));
@@ -6319,6 +6505,7 @@ async function aQuestionsView() {
       bindGradeChips(pg, v => { f.g = v; f.ch = ''; if (v !== 'all') AC.g = v; shell(); });
       bindSubjChips(pg, () => { f.ch = ''; shell(); });
       $('#ft').onchange = e => { f.type = e.target.value; draw(); }; $('#fc').onchange = e => { f.ch = e.target.value; draw(); };
+      if ($('#ftag')) $('#ftag').onchange = e => { f.tag = e.target.value; draw(); };
       $('#fd').onchange = e => { f.diff = e.target.value; draw(); }; $('#fs').oninput = e => { f.s = e.target.value.trim().toLowerCase(); draw(); };
       if ($('#imp')) $('#imp').onchange = e => { const file = e.target.files[0]; if (file) importBank(file); };
       if ($('#bulk')) $('#bulk').onclick = () => bulkImport();
@@ -6595,6 +6782,7 @@ function aQEditor(q) {
         <label class="field"><span>Type</span><select class="input" id="qt">${TYPES.map(k => `<option value="${k}" ${Q.type === k ? 'selected' : ''}>${TYPE_NAME[k]}</option>`).join('')}</select></label>
         <label class="field"><span>Marks</span><input class="input" id="qm" type="number" min="0.5" step="0.5" value="${Q.marks}"></label>
         <label class="field"><span>Difficulty</span><select class="input" id="qd">${['Easy', 'Medium', 'Hard', ''].map(d => `<option value="${d}" ${Q.difficulty === d ? 'selected' : ''}>${d || '(not set)'}</option>`).join('')}</select></label></div>
+        <label class="field"><span>Tags (optional, with commas between them)</span><input class="input" id="qtg" maxlength="200" value="${esc(qTags(Q.tags).join(', '))}" placeholder="e.g. NEET, Physics, Projectile motion"></label>
       <details class="sol"><summary>How to type maths and figures ▾</summary><div class="small muted">
         Each line is a paragraph. Put maths between dollar signs, e.g. <code>$\\frac{1}{x} + x^2 = \\sqrt{5}$</code>.
         A table: lines starting with <code>|</code>, e.g. <code>| Class | 0–10 | 10–20 |</code>.
@@ -6615,7 +6803,7 @@ function aQEditor(q) {
       <div id="qerr"></div><button class="btn block" id="qsave">Save question</button>
       ${isNew ? '' : '<div class="sp"></div><button class="btn danger block" id="qdel">Delete question</button>'}`;
     const read = () => {
-      Q.grade = Number($('#qg').value); Q.chapter = Number($('#qc').value); Q.type = $('#qt').value; Q.marks = Number($('#qm').value) || 1; Q.difficulty = $('#qd').value;
+      Q.grade = Number($('#qg').value); Q.chapter = Number($('#qc').value); Q.type = $('#qt').value; Q.marks = Number($('#qm').value) || 1; Q.difficulty = $('#qd').value; Q.tags = qTags($('#qtg').value);
       Q.stem = textToBlocks($('#qs').value); Q.solution = textToBlocks($('#qsol').value);
       if ($('[data-o]')) { Q.options = $$('[data-o]').map(i => i.value.trim()); const r = $('input[name=ans]:checked'); Q.answer = r ? Number(r.value) : null; }
       if ($('#qfix')) Q.fixed = $('#qfix').checked;
@@ -6653,7 +6841,7 @@ function aQEditor(q) {
       const data = clean({
         grade: Q.grade, chapter: Q.chapter, subject: subjOf(Q.chapter), num: Q.num || null, type: Q.type, marks: Q.marks, difficulty: Q.difficulty || '', stem: Q.stem,
         options: Q.type === 'MCQ' ? Q.options : null, answer: Q.type === 'MCQ' ? Q.answer : null,
-        parts: Q.type === 'CASE' ? Q.parts : null, solution: Q.solution, fixed: Q.type === 'MCQ' && Q.fixed ? true : undefined, source: q.source,
+        parts: Q.type === 'CASE' ? Q.parts : null, solution: Q.solution, fixed: Q.type === 'MCQ' && Q.fixed ? true : undefined, source: q.source, tags: qTags(Q.tags).length ? qTags(Q.tags) : undefined,
         finalAnswer: Q.type === 'MCQ' ? '' : Q.solution.filter(b => b.t === 'ans').map(b => b.x).join(' · '),
         by: teach ? myTid() : q.by, byName: teach ? (S.teacher.name || myTid()) : q.byName, updatedAt: now()       // v8: who added it (a teacher)
       });
@@ -6994,7 +7182,7 @@ async function aSettings() {
       <button class="btn" id="exsave" style="margin-top:8px">Save countdown dates</button></div>
     <div class="card" id="prepcard"><h3>✅ Check your preparation</h3><p class="small muted">Students see these tick boxes at the top of every chapter in Revise, with a star rating. Change the words, add your own (e.g. “Class notes revised”, “Chapter test given”) or remove one. You and the student's teachers see what each student ticked (Student page, and Results → Preparation).</p>
       <div id="prl"></div><div class="row wrap" style="margin-top:8px"><button class="btn sec sm" id="pradd">+ Add another</button><button class="btn ghost sm" id="prreset">Back to the first four</button><span class="grow"></span><button class="btn" id="prsave">Save list</button></div><div id="prerr"></div></div>
-    ${funSettingsHtml()}${studySettingsHtml()}
+    ${lookSettingsHtml()}${hwPicSettingsHtml()}${funSettingsHtml()}${studySettingsHtml()}
     <div class="card"><h3>Exports (open in Excel)</h3><p class="small muted">Backups are not available on the free Firebase plan, so download these regularly.</p>
       <div class="row wrap"><button class="btn" id="ex1">⬇ All results (CSV)</button><button class="btn sec" id="ex5">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} preparation (CSV)</button><button class="btn sec" id="ex2">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} chapter-wise (CSV)</button><button class="btn sec" id="ex4">⬇ Student list (CSV)</button><button class="btn sec" id="ex3">⬇ Full backup (JSON)</button></div></div>
     <div class="card"><h3>Your admin login</h3><p class="small">Admin ID: <b>${esc(S.adminDoc.loginId || '')}</b></p><button class="btn sec" id="cpw">Change password</button></div>
@@ -7011,7 +7199,7 @@ async function aSettings() {
       if (/^\d{4}-\d{2}-\d{2}$/.test(d)) exams[String(g)] = { date: d, title: t || `Class ${g} board exam`, at: old && old.date === d && old.at ? old.at : now() }; });
     await setDoc(D('config/settings'), { ...S.settings, exams, updatedAt: now() }); S.settings.exams = exams; toast('Countdown dates saved ✓');
   });
-  bindFunSettings().catch(e => console.warn('fun settings', e)); bindStudySettings();
+  bindFunSettings().catch(e => console.warn('fun settings', e)); bindStudySettings(); bindLookSettings(); bindHwPicSettings();
   // v10: the "Check your preparation" list
   let prep = prepItems().map(x => ({ ...x }));
   const drawPrep = () => { $('#prl').innerHTML = prep.map((it, i) => `<div class="row prow" style="margin-bottom:6px"><input class="input" data-pre="${i}" maxlength="4" value="${esc(it.e || '')}" style="width:58px;text-align:center" aria-label="Emoji"><input class="input grow" data-prl="${i}" maxlength="40" value="${esc(it.label)}" placeholder="e.g. Class notes revised"><button class="btn ghost sm" data-prx="${i}" aria-label="Remove">✕</button></div>`).join('') || '<div class="empty small">The list is empty: add at least one.</div>';
@@ -7506,7 +7694,7 @@ async function buildPools(grades, onlyCh) {
       let list = (byCh[c] || []).sort(qSort);
       if (!list.length) { if (existing.some(d => Number(d.chapter) === c)) ops.push(['delete', 'pool/' + id], ['delete', 'poolKeys/' + id]); continue; }
       const mk = l => [clean({ grade: g, chapter: c, count: l.length, updatedAt: now(),
-          items: l.map(q => ({ qid: q.id, chapter: c, type: 'MCQ', marks: Number(q.marks) || 1, stem: q.stem || [], options: q.options, fixed: q.fixed === true ? true : undefined })) }),
+          items: l.map(q => clean({ qid: q.id, chapter: c, type: 'MCQ', marks: Number(q.marks) || 1, stem: q.stem || [], options: q.options, fixed: q.fixed === true ? true : undefined, tags: qTags(q.tags).length ? qTags(q.tags) : undefined })) }),
         clean({ grade: g, chapter: c, updatedAt: now(), items: Object.fromEntries(l.map(q => [q.id, { answer: q.answer, solution: q.solution || [] }])) })];
       let [p, k] = mk(list);
       while (list.length > 1 && (JSON.stringify(p).length > 900000 || JSON.stringify(k).length > 900000)) { list = list.slice(0, Math.floor(list.length * 0.8)); [p, k] = mk(list); }   // stay under Firestore's 1 MB per document
@@ -7696,9 +7884,10 @@ async function aLive() {
       <b>${esc(c.title || 'Class')}</b><div class="chips" style="margin-top:4px"><span class="chip p">${esc(lcAud(c))}</span><span class="chip">${esc(lcPlatform(c.link))}</span>${c.subject ? `<span class="chip n">${SUBJ_NAME[c.subject]}</span>` : ''}<span class="chip n">${Number(c.mins) || 60} min</span>${c.repeat === 'weekly' ? '<span class="chip n">Every week</span>' : ''}${c.byName && !(T && c.by === myTid()) ? `<span class="chip g">👩‍🏫 ${esc(c.byName)}</span>` : T && !c.by ? '<span class="chip n">by the admin</span>' : ''}</div>
       ${c.note ? `<div class="lnote">${esc(c.note)}</div>` : ''}
       ${st ? `<div class="row wrap" style="margin-top:10px"><a class="btn wa sm" target="_blank" rel="noopener" data-stop href="https://wa.me/?text=${encodeURIComponent(lcShareText(c, st))}">${ICON.wa} Share on WhatsApp</a><a class="btn sec sm" target="_blank" rel="noopener" data-stop href="${esc(c.link)}">Open link</a>${lcMine(c) ? '<span class="btn ghost sm">Edit</span>' : ''}</div>` : ''}</div>`;
-  pg.innerHTML = `<div class="info small">Paste your Zoom or Google Meet link and choose the day and time. Students see the class at the top of their <b>Home</b> page with a <b>Join class</b> button, and can add it to their phone's calendar for a reminder. Use <b>Share on WhatsApp</b> to send the details to your group as well.${T ? ' You can change the classes you scheduled; the admin’s classes are shown for your information.' : ''}</div>
+  pg.innerHTML = `<div id="lreqs"></div><div class="info small">Paste your Zoom or Google Meet link and choose the day and time. Students see the class at the top of their <b>Home</b> page with a <b>Join class</b> button, and can add it to their phone's calendar for a reminder. Use <b>Share on WhatsApp</b> to send the details to your group as well.${T ? ' You can change the classes you scheduled; the admin’s classes are shown for your information.' : ''}</div>
     <div class="sectiontitle">Coming up</div>${ups.length ? ups.map(x => row(x.c, x.st)).join('') : '<div class="card empty">No classes scheduled. Tap “+ Schedule”.</div>'}
     ${past.length ? `<div class="sectiontitle">Finished</div>${past.slice(0, 15).map(c => row(c, null)).join('')}${past.length > 1 ? '<div class="center" style="margin-top:10px"><button class="btn ghost sm" id="lclear">Delete all finished classes</button></div>' : ''}` : ''}`;
+  liveReqsStaff($('#lreqs', pg), () => aLive()).catch(e => console.warn('liveReqs', e));          // v15: students ask for a class
   $$('[data-stop]', pg).forEach(x => x.onclick = e => e.stopPropagation());
   $$('[data-lc]', pg).forEach(el => el.onclick = () => { const c = list.find(x => x.id === el.dataset.lc); if (c && lcMine(c)) liveForm(c); });
   if ($('#lclear')) $('#lclear').onclick = async () => { if (await confirmBox('Delete all finished classes?', `${past.length} finished classes will be removed from this list.`, 'Delete', true)) await busy(null, async () => { for (const c of past) await removeLive(c); toast('Deleted'); aLive(); }); };
@@ -7714,15 +7903,15 @@ async function saveLive(id, data, old) {
 async function removeLive(c) {
   await commitOps([['delete', 'liveClasses/' + c.id], ...(c.audience === 'some' ? c.targets || [] : []).map(s => ['delete', `students/${s}/liveClasses/${c.id}`])], isT() ? 6 : 15);
 }
-async function liveForm(c) {
+async function liveForm(c, o = {}) {          // v15: o.pre = values to start a new class with (a student's request), o.after(id) runs once it is saved
   const studs = await aStudents();
   const isNew = !c;
   const nextHour = () => { const d = new Date(); d.setMinutes(0, 0, 0); d.setHours(d.getHours() + 1); return d.getTime(); };
   const T = isT(), onlyMine = T && S.teacher.scope === 'mine';          // a teacher with "only their own students" picks students
-  c = c || { title: '', subject: '', audience: onlyMine ? 'some' : 'g' + (T ? (myGrades().includes(AC.g) ? AC.g : myGrades()[0] || 10) : (AC.g || 10)), targets: [], startAt: nextHour(), mins: 60, link: '', note: '', repeat: '' };
+  c = c || { title: '', subject: '', audience: onlyMine ? 'some' : 'g' + (T ? (myGrades().includes(AC.g) ? AC.g : myGrades()[0] || 10) : (AC.g || 10)), targets: [], startAt: nextHour(), mins: 60, link: '', note: '', repeat: '', ...(o.pre || {}) };
   const mode0 = c.audience === 'all' ? 'all' : /^g\d+$/.test(c.audience) ? 'class' : 'some';
   const sel = new Set(c.targets || []); let listG = 'all';
-  modal(`<h3>${isNew ? 'Schedule a class' : 'Edit class'}</h3>
+  modal(`<h3>${isNew ? 'Schedule a class' : 'Edit class'}</h3>${o.lead ? `<div class="info small">${o.lead}</div>` : ''}
     <label class="field"><span>Title</span><input class="input" id="lt" maxlength="80" value="${esc(c.title)}" placeholder="e.g. Trigonometry doubt class"></label>
     <label class="field"><span>Zoom or Google Meet link</span><input class="input" id="ll" inputmode="url" autocapitalize="none" value="${esc(c.link)}" placeholder="https://meet.google.com/… or https://zoom.us/j/…"></label>
     <div id="lpf" class="tiny muted" style="margin:-6px 0 10px"></div>
@@ -7760,7 +7949,8 @@ async function liveForm(c) {
       if (!startAt) return err('Choose the date and the start time.');
       if (!lcNext(data)) return err(rep ? 'The “repeat until” date is before the next class.' : 'This date and time has already passed.');
       if (mode === 'some' && !data.targets.length) return err('Select at least one student.');
-      try { await saveLive(c.id || 'lc_' + now().toString(36), data, isNew ? null : c); }
+      const lid = c.id || 'lc_' + now().toString(36);
+      try { await saveLive(lid, data, isNew ? null : c); if (o.after) await o.after(lid, data); }
       catch (e) { if (e && e.code === 'permission-denied') return err(T ? 'This could not be saved. Ask the admin to tick “Schedule live classes” for you and to publish the new Firestore rules.' : 'Live classes need the new Firestore rules. Paste and publish firestore-rules.txt first.'); throw e; }
       close(); toast(isNew ? 'Class scheduled ✓ Students see it on Home' : 'Saved ✓'); aLive();
     });
@@ -8160,6 +8350,7 @@ async function teacherStart() {
   if (can('chat')) {
     try { listen('global', query(C('tchats'), where('tid', '==', myTid())), snap => { AC.tchats = snapDocs(snap); markAdminDot(); if (S.view === 'admin-messages' && AC.redrawThreads) AC.redrawThreads(); }, () => { AC.tchats = []; }); } catch (e) { console.warn(e); }
   }
+  hwPicsDaily();          // v15: homework photos whose days are over
   aNav('dash');
 }
 const tUnread = () => (AC.tchats || []).filter(t => (t.sAt || 0) > (t.tRead || 0));
@@ -8204,6 +8395,7 @@ async function tDash() {
         <button class="kpi" data-go="settings"><b>🔑</b><span>My login</span></button></div>
       <p class="tiny muted center" style="margin-top:16px">The admin decides what you can do in this app${T.scope === 'mine' ? ' and which students you see' : ''}.</p>`;
     $$('[data-go]', pg).forEach(b => b.onclick = () => aNav(b.dataset.go));
+    liveReqDash(pg);
   });
 }
 async function tSettings() {
@@ -8962,12 +9154,13 @@ async function premiumForm(p, g0) {
 }
 
 // ============ GAMES (v12, her request) ============
-// Six small brain games for students. Nothing goes to Firebase: best scores, the daily-puzzle streak and
+// Eight small games for students (v15: Colour Sort and Mandala Colouring, two calm ones without a timer). Nothing goes to Firebase: best scores, the daily-puzzle streak and
 // today's play time stay on the phone (localStorage ssk_games_{sid}). The admin switches games on / off and
 // sets a daily play limit in Settings → 🎮 Games (config/settings.games = {on, limit}).
 const GAMES = [['memory', '🙂', 'Memory Match', 'Find the matching smiley faces', 'g1'], ['daily', '🧩', 'Daily Puzzle', 'What comes next? A new puzzle every day', 'g2'],
   ['bubbles', '🫧', 'Bubble Buster', 'Tables and sums: tap the right bubble', 'g3'], ['sudoku', '🔢', 'Sudoku', '4 × 4, 6 × 6 or 9 × 9', 'g4'],
-  ['elements', '⚗️', 'Element Symbols', 'Na? K? Fe? A quick-fire quiz', 'g5'], ['swipe', '👉', 'True or False', 'Swipe right for true, left for false', 'g6']];
+  ['elements', '⚗️', 'Element Symbols', 'Na? K? Fe? A quick-fire quiz', 'g5'], ['swipe', '👉', 'True or False', 'Swipe right for true, left for false', 'g6'],
+  ['sort', '🧪', 'Colour Sort', 'Calm puzzle: pour until every tube has one colour', 'g7'], ['mandala', '🌸', 'Mandala Colouring', 'Relax: tap to colour, no timer, no score', 'g8']];
 const gamesSet = () => { const x = (S.settings && S.settings.games) || {}; return { on: x.on !== false, limit: Math.max(0, Math.min(240, Number(x.limit) || 0)) }; };
 const gKey = () => `ssk_games_${S.sid || 'x'}`;
 const gDay = (t = now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -9018,11 +9211,12 @@ function sGames(back) {
   if (gLeft() <= 0) return gLimitCard(pg);
   const dd = d.daily && d.daily.date === gDay() ? d.daily : null;
   const best = { memory: gBestOf('mem1') != null ? `Best ${gBestOf('mem1')} moves` : '', daily: d.streak ? `🔥 ${d.streak} day${d.streak === 1 ? '' : 's'} in a row` : '', bubbles: Math.max(gBestOf('bubT') || 0, gBestOf('bubM') || 0) ? `Best ${Math.max(gBestOf('bubT') || 0, gBestOf('bubM') || 0)}` : '',
-    sudoku: d.sdk ? 'Game in progress' : gBestOf('sdk9_0') != null ? `Best ${fmtDur(gBestOf('sdk9_0'))}` : '', elements: gBestOf('elem') != null ? `Best ${gBestOf('elem')}` : '', swipe: gBestOf('swipe') != null ? `Best ${gBestOf('swipe')}` : '' };
+    sudoku: d.sdk ? 'Game in progress' : gBestOf('sdk9_0') != null ? `Best ${fmtDur(gBestOf('sdk9_0'))}` : '', elements: gBestOf('elem') != null ? `Best ${gBestOf('elem')}` : '', swipe: gBestOf('swipe') != null ? `Best ${gBestOf('swipe')}` : '',
+    sort: d.sortWon ? `${d.sortWon} solved` : '', mandala: d.mandala && Object.keys(d.mandala.fills || {}).length ? 'Picture in progress' : '' };
   pg.innerHTML = `<div class="ghero"><div class="grow"><b>Play a little, learn a lot</b><div class="small">${st.limit ? `Play time left today: <b id="gleft">${Math.ceil(gLeft() / 60)} min</b> of ${st.limit}` : 'Take a short brain break, then get back to your chapter.'}</div></div><div class="gpad">🎮</div></div>
     <div class="ggrid">${GAMES.map(([k, e, n, s, c], i) => `<button class="gtile ${c}" data-game="${k}" style="animation-delay:${i * .06}s"><span class="ge">${e}</span><b>${n}</b><span class="gs">${s}</span>${k === 'daily' ? `<span class="gchip">${dd ? '✅ Done today' : '🆕 Today’s puzzle'}</span>` : ''}${best[k] ? `<span class="gchip">${esc(best[k])}</span>` : ''}</button>`).join('')}</div>
     <p class="tiny muted center" style="margin-top:14px">Your best scores are kept on this phone only.</p>`;
-  $$('[data-game]', pg).forEach(b => b.onclick = () => ({ memory: gMemory, daily: gDaily, bubbles: gBubbles, sudoku: gSudoku, elements: gElements, swipe: gSwipe })[b.dataset.game]());
+  $$('[data-game]', pg).forEach(b => b.onclick = () => ({ memory: gMemory, daily: gDaily, bubbles: gBubbles, sudoku: gSudoku, elements: gElements, swipe: gSwipe, sort: gSort, mandala: gMandala })[b.dataset.game]());
 }
 
 // ---------- 1. Memory Match (the eight mood faces, in two colours) ----------
@@ -9113,16 +9307,23 @@ function gBubbles() {
   const pg = gShell('Bubble Buster', 'Tap the bubble with the right answer');
   const draw = () => {
     pg.innerHTML = `<div class="card"><h3>What do you want to practise?</h3><div class="chips">${[['T', '✖️ Tables'], ['A', '➕ Add & subtract'], ['M', '🎲 Everything mixed']].map(([k, l]) => `<button class="toggle ${mode === k ? 'on' : ''}" data-bm="${k}">${l}</button>`).join('')}</div>
-      ${mode === 'T' ? `<p class="small muted" style="margin:12px 0 6px">Which table?</p><div class="chips">${[0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(k => `<button class="toggle ${table === k ? 'on' : ''}" data-bt="${k}">${k || 'Mixed 2–12'}</button>`).join('')}</div>` : ''}
+      ${mode === 'T' ? `<p class="small muted" style="margin:12px 0 6px">Which table?</p><div class="chips">${[0, 1, ...Array.from({ length: 24 }, (_, i) => i + 2)].map(k => `<button class="toggle ${table === k ? 'on' : ''}" data-bt="${k}">${k > 1 ? k : k ? 'Mixed 13–25' : 'Mixed 2–12'}</button>`).join('')}</div>` : ''}
       <p class="tiny muted" style="margin:12px 0 0">60 seconds · 3 lives · a wrong bubble costs a life. ${gBestOf('bub' + mode) ? `Your best: <b>${gBestOf('bub' + mode)}</b>` : ''}</p></div>
       <button class="btn block" id="bgo">Start</button>`;
     $$('[data-bm]', pg).forEach(b => b.onclick = () => { mode = b.dataset.bm; draw(); });
     $$('[data-bt]', pg).forEach(b => b.onclick = () => { table = Number(b.dataset.bt); draw(); });
     $('#bgo', pg).onclick = () => { const s = gState(); s.bubMode = mode; s.bubTable = table; gSave(s); play(); };
   };
+  // v15: a ring, a spray of droplets and "+12" where the right bubble was
+  const bubBurst = (arena, b, gain) => {
+    const r = b.getBoundingClientRect(), a = arena.getBoundingClientRect(); const col = getComputedStyle(b).backgroundColor;
+    const el = document.createElement('div'); el.className = 'bburst'; el.style.cssText = `left:${r.left - a.left + r.width / 2}px;top:${r.top - a.top + r.height / 2}px;--c:${col}`;
+    el.innerHTML = `<b></b>${Array.from({ length: 10 }, (_, i) => { const an = i / 10 * Math.PI * 2 + Math.random() * .5, d = 34 + Math.random() * 30; return `<i style="--dx:${(Math.cos(an) * d).toFixed(0)}px;--dy:${(Math.sin(an) * d).toFixed(0)}px;width:${6 + Math.random() * 7}px;height:${6 + Math.random() * 7}px"></i>`; }).join('')}<span>+${gain}</span>`;
+    arena.appendChild(el); setTimeout(() => el.remove(), 900);
+  };
   const makeQ = () => {
     const kind = mode === 'T' ? 'x' : mode === 'A' ? gPick(['+', '-']) : gPick(['+', '-', 'x', 'x', '÷']);
-    if (kind === 'x') { const a = mode === 'T' && table ? table : gRand(2, 12), b = gRand(1, mode === 'T' ? 10 : 12); return { text: `${a} × ${b}`, ans: a * b, near: [a * (b + 1), a * (b - 1) || a * (b + 2), a * b + gPick([1, 2, -1, -2, 10, -10]), (a + 1) * b, a * b + a + 1] }; }
+    if (kind === 'x') { const a = mode === 'T' && table > 1 ? table : mode === 'T' && table === 1 ? gRand(13, 25) : gRand(2, 12), b = gRand(1, mode === 'T' ? 10 : 12); return { text: `${a} × ${b}`, ans: a * b, near: [a * (b + 1), a * (b - 1) || a * (b + 2), a * b + gPick([1, 2, -1, -2, 10, -10]), (a + 1) * b, a * b + a + 1] }; }
     if (kind === '÷') { const a = gRand(2, 12), b = gRand(2, 10); return { text: `${a * b} ÷ ${a}`, ans: b, near: [b + 1, b - 1, b + 2, a, b + 10] }; }
     if (kind === '+') { const a = gRand(11, 89), b = gRand(6, 79); return { text: `${a} + ${b}`, ans: a + b, near: [a + b + 10, a + b - 10, a + b + 1, a + b - 1, a + b + 2] }; }
     const a = gRand(30, 99), b = gRand(6, a - 5); return { text: `${a} − ${b}`, ans: a - b, near: [a - b + 10, a - b - 10, a - b + 1, a - b - 1, a - b + 2] };
@@ -9130,9 +9331,9 @@ function gBubbles() {
   const play = () => {
     let score = 0, lives = 3, time = 60, combo = 0, q = null, over = false, right = 0;
     pg.innerHTML = `<div class="bhud"><div class="bq" id="bq"></div><div class="bside"><span id="bscore">0</span><span id="blives">❤️❤️❤️</span></div></div>
-      <div class="btimebar"><i id="btbar"></i></div><div class="barena" id="barena"><div class="bcombo" id="bcombo"></div></div>`;
+      <div class="btimebar"><i id="btbar"></i></div><div class="barena v15" id="barena"><div class="bdeco" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<i style="left:${(i * 37 + 9) % 96}%;width:${10 + (i * 7) % 16}px;height:${10 + (i * 7) % 16}px;animation-duration:${9 + (i * 5) % 8}s;animation-delay:-${(i * 3) % 9}s"></i>`).join('')}</div><div class="bcombo" id="bcombo"></div></div>`;
     const arena = $('#barena', pg);
-    const hud = () => { $('#bscore', pg).textContent = score; $('#blives', pg).textContent = '❤️'.repeat(lives) + '🤍'.repeat(3 - lives); $('#btbar', pg).style.width = (time / 60 * 100) + '%'; };
+    const hud = () => { $('#bscore', pg).textContent = score; $('#blives', pg).textContent = '❤️'.repeat(lives) + '🤍'.repeat(3 - lives); $('#btbar', pg).style.width = (time / 60 * 100) + '%'; $('#btbar', pg).parentElement.classList.toggle('hurry', time <= 10); };
     const newQ = () => { q = makeQ(); const el = $('#bq', pg); el.innerHTML = `${esc(q.text)} = <b>?</b>`; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
     const end = () => {
       if (over) return; over = true; stopAll();
@@ -9144,13 +9345,14 @@ function gBubbles() {
       const hasRight = $$('.bub', arena).some(b => Number(b.dataset.v) === q.ans && !b.classList.contains('pop'));
       const v = !hasRight && Math.random() < .55 ? q.ans : (Math.random() < .12 ? q.ans : gPick(q.near.filter(x => x > 0 && x !== q.ans)) ?? q.ans + 3);
       const b = document.createElement('button'); b.className = 'bub b' + gRand(1, 6); b.dataset.v = v; b.textContent = v;
-      const size = gRand(58, 78), dur = Math.max(3.6, 7.5 - score / 60) + Math.random() * 1.5;
-      b.style.cssText = `left:${gRand(2, 80)}%;width:${size}px;height:${size}px;animation-duration:${dur.toFixed(2)}s;font-size:${size > 68 ? 1.25 : 1.05}rem`;
-      b.addEventListener('animationend', e => { if (e.animationName === 'bubrise' || e.animationName === 'bubpop') b.remove(); });
+      const size = gRand(60, 82), dur = Math.max(3.6, 7.5 - score / 60) + Math.random() * 1.5;
+      // v15: each bubble pops in, sways and wobbles on its own rhythm while it rises
+      b.style.cssText = `left:${gRand(2, 78)}%;width:${size}px;height:${size}px;--sway:${gRand(-16, 16)}px;animation-duration:${dur.toFixed(2)}s,${(2 + Math.random() * 1.6).toFixed(2)}s,.4s;font-size:${size > 70 ? 1.3 : 1.08}rem`;
+      b.addEventListener('animationend', e => { if (/^bub(rise|pop|sink)/.test(e.animationName)) b.remove(); });
       b.addEventListener('pointerdown', e => {
         e.preventDefault(); if (over || b.classList.contains('pop')) return;
         if (Number(b.dataset.v) === q.ans) {
-          combo++; right++; score += 10 + Math.min(10, (combo - 1) * 2); gBuzz(15); b.classList.add('pop');
+          combo++; right++; const gain = 10 + Math.min(10, (combo - 1) * 2); score += gain; gBuzz(15); bubBurst(arena, b, gain); b.classList.add('pop');
           const c = $('#bcombo', pg); if (combo >= 3) { c.textContent = `${combo} in a row! 🔥`; c.classList.remove('show'); void c.offsetWidth; c.classList.add('show'); }
           $$('.bub', arena).forEach(x => { if (x !== b) x.classList.add('fade'); }); setTimeout(() => $$('.bub.fade', arena).forEach(x => x.remove()), 260);
           hud(); newQ();
@@ -9467,7 +9669,7 @@ function bindFunZone(root) { if ($('#fgames', root)) $('#fgames', root).onclick 
 // ---------- admin: Settings cards for Games and the Manifestation board ----------
 function funSettingsHtml() {
   const g = gamesSet(), b = boardSet();
-  return `<div class="card" id="gamecard"><h3>🎮 Games for students</h3><p class="small muted">Six short brain games on the student's Home page (Memory Match, Daily Puzzle, Bubble Buster, Sudoku, Element Symbols, True or False). Scores stay on the student's phone.</p>
+  return `<div class="card" id="gamecard"><h3>🎮 Games for students</h3><p class="small muted">Eight short games on the student's Home page (Memory Match, Daily Puzzle, Bubble Buster, Sudoku, Element Symbols, True or False, and two calm ones: Colour Sort and Mandala Colouring). Scores stay on the student's phone.</p>
       <div class="grid2"><label class="field" style="margin:0"><span>Games</span><select class="input" id="gon"><option value="1" ${g.on ? 'selected' : ''}>On</option><option value="0" ${g.on ? '' : 'selected'}>Off</option></select></label>
       <label class="field" style="margin:0"><span>Play time each day</span><select class="input" id="glim">${[0, 10, 15, 20, 30, 45, 60].map(m => `<option value="${m}" ${g.limit === m ? 'selected' : ''}>${m ? m + ' minutes' : 'No limit'}</option>`).join('')}</select></label></div>
       <button class="btn" id="gsave" style="margin-top:10px">Save games settings</button></div>
@@ -10551,6 +10753,7 @@ async function aHomework() {
   $('#newhw').onclick = () => hwForm();
   guard(pg, async () => {
     let list; try { list = await aHwList(true); } catch (e) { if (e && e.code === 'permission-denied') { pg.innerHTML = `<div class="err">${hwRules}</div>`; return; } throw e; }
+    hwPicsSweep(list).catch(e => console.warn(e));          // v15: photos whose days are over
     pg.innerHTML = `<div class="info small">📚 Give homework to chosen students: a <b>picture</b> (a photo of the page or your own sheet), <b>questions from the question bank</b>, or both. Each student sees it on Home, answers and taps “Done”. You then see who has done it, check it and send it back with a remark.</div>
       ${list.length ? `<div class="card" style="padding:4px 14px">${list.map(h => `<div class="li" data-hw="${esc(h.id)}"><div class="ricon sm note">📚</div><div class="grow" style="min-width:0"><div class="t c1l">${esc(h.title)}</div>
         <div class="chips" style="margin-top:4px"><span class="chip n">Class ${h.grade}</span><span class="chip n">${(h.targets || []).length} student${(h.targets || []).length === 1 ? '' : 's'}</span>${h.img ? '<span class="chip n">🖼 picture</span>' : ''}${(h.items || []).length ? `<span class="chip n">${h.items.length} question${h.items.length === 1 ? '' : 's'}</span>` : ''}${dueChip(h.due)}${!isT() && h.by !== 'admin' ? `<span class="chip g" style="font-size:.7rem">👩‍🏫 ${esc(h.byName || h.by)}</span>` : ''}</div></div><span class="muted">›</span></div>`).join('')}</div>`
@@ -10601,7 +10804,7 @@ async function hwForm() {
       try {
         if (pic) { img = 'hwi_' + now().toString(36); $('#hwprog').textContent = 'Saving the picture…'; await setDoc(D('images/' + img), isT() ? { data: pic, by: myTid() } : { data: pic }); IMG[img] = pic; }
         const qs = qsel.map(q => qmap[q]).filter(Boolean);
-        const items = qs.map(q => clean({ qid: q.id, chapter: q.chapter, type: q.type, marks: Number(q.marks) || TYPE_MARKS[q.type] || 1, stem: q.stem || [], options: q.options || null, parts: q.parts || null, fixed: q.fixed === true ? true : undefined }));
+        const items = qs.map(q => clean({ qid: q.id, chapter: q.chapter, type: q.type, marks: Number(q.marks) || TYPE_MARKS[q.type] || 1, stem: q.stem || [], options: q.options || null, parts: q.parts || null, fixed: q.fixed === true ? true : undefined, tags: qTags(q.tags).length ? qTags(q.tags) : undefined }));
         const key = {}; qs.forEach(q => { key[q.id] = clean({ a: q.type === 'MCQ' && q.answer != null ? Number(q.answer) : undefined, fa: q.finalAnswer || undefined }); });
         const copy = clean({ title, note, due, img, items, grade: g, subject: sj, by: hwBy(), byName: hwByName(), createdAt: now() });
         const targets = [...sel];
@@ -10643,6 +10846,8 @@ async function hwDetail(h) {
     const studs = await aStudents(); const name = sid => (studs.find(s => s.id === sid) || {}).name || sid;
     const copies = {}; await Promise.all((h.targets || []).map(async sid => { copies[sid] = await getD(`students/${sid}/homework/${h.id}`).catch(() => null); }));
     const mine = !isT() || h.by === myTid();
+    if (mine) await hwPicsSweep([h]).catch(e => console.warn(e));
+    const tidyPics = () => Object.keys(copies).forEach(x => { const cc = copies[x]; if (cc && cc.checked && (cc.pics || []).length && !(h.picx || {})[x]) { cc.pics = []; cc.picsGone = true; } });
     const draw = () => {
       const done = (h.targets || []).filter(sid => copies[sid] && copies[sid].done), checked = done.filter(sid => copies[sid].checked);
       pg.innerHTML = `<div class="card"><div class="chips"><span class="chip n">Class ${h.grade} ${SUBJ_NAME[h.subject] || ''}</span>${dueChip(h.due)}<span class="chip n">Given ${fmtDay(h.createdAt)}</span>${!isT() && h.by !== 'admin' ? `<span class="chip g">👩‍🏫 ${esc(h.byName || h.by)}</span>` : ''}</div>
@@ -10657,19 +10862,24 @@ async function hwDetail(h) {
                 const ans = it.type === 'MCQ' ? (r && r.o != null ? `(${'abcd'[r.o]}) ${inlineRich((it.options || [])[r.o] || '')}` : '<i class="muted">no answer</i>') : (r && r.t ? esc(r.t) : '<i class="muted">no answer</i>');
                 const okc = it.type === 'MCQ' && k.a != null ? (r && r.o === k.a ? 'r' : 'w') : 'a';
                 return `<div class="row small" style="padding:4px 0;align-items:flex-start"><span class="qc ${okc}">Q${i + 1}${okc === 'r' ? ' ✓' : okc === 'w' ? ' ✗' : ''}</span><span class="grow qtext">${ans}${it.type !== 'MCQ' && k.fa ? `<span class="tiny muted" style="display:block">Answer: ${inlineRich(k.fa)}</span>` : ''}</span></div>`; }).join('')}
-              ${c.snote ? `<div class="small" style="background:var(--sblue);border-radius:10px;padding:6px 10px;margin:6px 0">💬 ${esc(c.snote)}</div>` : ''}
+              ${c.snote ? `<div class="small" style="background:var(--sblue);border-radius:10px;padding:6px 10px;margin:6px 0">💬 ${esc(c.snote)}</div>` : ''}${hwPicsStaffHtml(c, sid)}
               ${mine ? `<div class="row" style="margin-top:8px"><input class="input grow" data-hwr="${esc(sid)}" maxlength="200" placeholder="A remark (optional), e.g. Good work!" value="${esc(c.remark || '')}"><button class="btn sm ${c.checked ? 'sec' : 'green'}" data-hwc="${esc(sid)}">${c.checked ? 'Update' : '✓ Checked'}</button></div>` : ''}</div>` : ''}</div>`; }).join('')}</div>
         ${mine ? `<div class="sp"></div>${done.length > checked.length ? `<button class="btn green block" id="hwcall">✓ Mark all ${done.length - checked.length} done ones as checked</button><div class="sp"></div>` : ''}<button class="btn danger block" id="hwdel">Delete this homework</button>` : ''}`;
       fillImages(pg); $$('img[data-zoom]', pg).forEach(i => i.onclick = () => viewImage(i.src));
       $$('[data-hws]', pg).forEach(r => r.onclick = e => { if (e.target.closest('input,button')) return; const a = $('.hwans', r); if (a) a.classList.toggle('hidden'); });
+      bindHwPicsStaff(pg, copies);
       const check = async (sid, remark) => { const c = copies[sid]; const sc = hwScore(h, c);
-        const upd = { checked: true, checkedAt: now(), remark: String(remark || '').trim().slice(0, 200), score: sc ? `${sc.right}/${sc.of}` : '', key: h.key || {} };
-        await updateDoc(D(`students/${sid}/homework/${h.id}`), upd); Object.assign(c, upd); };
+        const pic = hwPicsOnCheck(h, sid, c);          // v15: the photos get their last day
+        const upd = { checked: true, checkedAt: now(), remark: String(remark || '').trim().slice(0, 200), score: sc ? `${sc.right}/${sc.of}` : '', key: h.key || {}, ...pic };
+        await updateDoc(D(`students/${sid}/homework/${h.id}`), upd); Object.assign(c, upd);
+        if (pic.picsUntil) { await updateDoc(D('homework/' + h.id), { picx: h.picx }); if (pic.picsUntil <= now()) { await hwPicsSweep([h]); tidyPics(); } } };
       $$('[data-hwc]', pg).forEach(b => b.onclick = () => busy(b, async () => { const sid = b.dataset.hwc; await check(sid, $(`[data-hwr="${sid}"]`, pg).value); toast('Checked and sent back ✓'); draw(); }));
       if ($('#hwcall')) $('#hwcall').onclick = () => busy($('#hwcall'), async () => { for (const sid of done) if (!copies[sid].checked) await check(sid, copies[sid].remark || ''); toast('All checked ✓'); draw(); });
       if ($('#hwdel')) $('#hwdel').onclick = async () => {
         if (!(await confirmBox('Delete this homework?', 'It disappears for every student, with what they handed in.', 'Delete', true))) return;
         await busy($('#hwdel'), async () => {
+          const picOps = (h.targets || []).filter(sid => copies[sid] && !copies[sid].picsGone).flatMap(sid => (copies[sid].pics || []).map(id => ['delete', hwPicPath(sid, id)]));
+          await commitOps(picOps, 6).catch(e => console.warn('homework photos', e && e.code));
           await commitOps([...(h.targets || []).filter(sid => copies[sid]).map(sid => ['delete', `students/${sid}/homework/${h.id}`]), ['delete', 'homework/' + h.id]], isT() ? 6 : 10);
           if (h.img) await deleteDoc(D('images/' + h.img)).catch(e => console.warn('homework picture', e && e.code));
           AC.hw = undefined; toast('Deleted'); aHomework();
@@ -10718,9 +10928,11 @@ function sHwOpen(h, back) {
         return `<div class="rq all" data-hq="${esc(it.qid)}"><div class="hd"><b>Q${i + 1}</b><span class="chip n">${TYPE_NAME[it.type] || it.type}</span>${lock && mcq && k.a != null ? (r.o === k.a ? '<span class="chip g">Correct</span>' : `<span class="chip r">${r.o == null ? 'Not answered' : 'Wrong'}</span>`) : ''}</div>
           ${questionHtml(it, { order: order(it), chosen: r.o, reveal: lock && mcq && k.a != null, answer: k.a, locked: lock })}
           ${mcq ? '' : `<label class="field" style="margin-top:10px"><span>Your final answer (a number or one line)</span><input class="input" data-hwt="${esc(it.qid)}" maxlength="200" value="${esc(r.t || '')}" ${lock ? 'disabled' : ''}></label>${lock && k.fa ? `<div class="ansbox">${inlineRich(k.fa)}</div>` : ''}`}</div>`; }).join('')}
+      ${hwPicsStudentHtml(h, lock)}
       ${lock ? '' : `<div class="card"><label class="field" style="margin:0"><span>A note for ${esc(h.byName || 'your teacher')} (optional)</span><textarea class="input" id="hwsn" maxlength="300" style="min-height:56px" placeholder="e.g. I could not do Q4.">${esc(h.snote || '')}</textarea></label></div>
         <div id="hwserr"></div><button class="btn green block" id="hwdone">${h.done ? 'Send my changes' : `✓ I have done it · send to ${esc(h.byName || 'my teacher')}`}</button>`}`;
     fillImages(pg); $$('img[data-zoom]', pg).forEach(i => i.onclick = () => viewImage(i.src));
+    bindHwPicsStudent(pg, h, lock, () => { if ($('#hwsn')) h.snote = $('#hwsn').value; const y = window.scrollY; draw(); window.scrollTo(0, y); }).catch(e => console.warn(e));
     if (lock) return;
     $$('[data-hq]', pg).forEach(box => $$('[data-opt]', box).forEach(b => b.onclick = () => { const note = $('#hwsn').value; resp[box.dataset.hq] = { o: Number(b.dataset.opt) }; h.snote = note; const y = window.scrollY; draw(); window.scrollTo(0, y); }));
     $$('[data-hwt]', pg).forEach(inp => inp.oninput = () => { const v = inp.value.trim().slice(0, 200); if (v) resp[inp.dataset.hwt] = { t: v }; else delete resp[inp.dataset.hwt]; });
@@ -10858,6 +11070,487 @@ async function sMyFees(back) {
       ${x.b.note ? `<div class="small" style="margin-top:6px">${esc(x.b.note)}</div>` : ''}${x.d.payNote ? `<div class="small" style="margin-top:6px">💳 ${esc(x.d.payNote)}</div>` : ''}</div>`).join('')}` : '<div class="card small center">🎉 No fees due.</div>'}
     ${paid.length ? `<div class="sectiontitle">Paid</div><div class="card" style="padding:4px 14px">${paid.map(x => `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(monthName(x.m))}</div><div class="tiny muted">${esc(feeWho(x.d))}${x.b.paidAt ? ' · paid ' + fmtDay(x.b.paidAt) : ''}</div></div><span class="chip g">✓ ${rupees(x.b.amt)}</span></div>`).join('')}</div>` : ''}`
     : '<div class="card empty"><div style="font-size:2rem">💰</div>Nothing here yet. Fee reminders from your teacher show here.</div>';
+}
+
+// ================= v15 (her requests): change a student's class · students ask for a live class ·
+// photos of homework that delete themselves · looks for the students' app + an editable Home · two calm games · question tags =================
+
+// ---------------------------------------------------------------- 1. Change a student's class
+// The class lives in students/{sid}.grade and users/{uid}.grade (what the rules read). These are the other places that carry it,
+// so the student's chat, preparation, board, fees, teacher chats and this month's attendance follow the student to the new class.
+async function classExtraOps(s, g) {
+  const sid = s.id, mk = monthKey(new Date()), ops = [];
+  const [chat, conf, board, fees, tch, am, as] = await Promise.all([getD('chats/' + sid).catch(() => null), getD('confidence/' + sid).catch(() => null), getD('boards/' + sid).catch(() => null),
+    listC('fees', where('sid', '==', sid)).catch(() => []), listC('tchats', where('sid', '==', sid)).catch(() => []),
+    getD('attendance/' + attId(sid, mk, 'maths')).catch(() => null), getD('attendance/' + attId(sid, mk, 'science')).catch(() => null)]);
+  if (chat) ops.push(['update', 'chats/' + sid, { grade: g }]);
+  if (conf) ops.push(['update', 'confidence/' + sid, { grade: g }]);
+  if (board) ops.push(['update', 'boards/' + sid, { grade: g }]);
+  fees.forEach(f => ops.push(['update', 'fees/' + f.id, { grade: g }]));
+  tch.forEach(t => ops.push(['update', 'tchats/' + t.id, { grade: g }]));
+  if (am) ops.push(['update', 'attendance/' + attId(sid, mk, 'maths'), { grade: g }]);
+  if (as) ops.push(['update', 'attendance/' + attId(sid, mk, 'science'), { grade: g }]);
+  return ops;
+}
+async function moveStudentClass(s, g) {
+  const ops = [['update', 'students/' + s.id, { grade: g, updatedAt: now() }]];
+  if (s.uid) ops.push(['set', 'users/' + s.uid, { role: 'student', sid: s.id, grade: g }]);
+  await commitOps([...ops, ...(await classExtraOps(s, g))]);
+  s.grade = g;
+}
+const CLASS_MOVE_NOTE = `<div class="info small" style="margin:10px 0"><b>From now on</b> the student gets the tests, Revise chapters, live classes, announcements and homework of the new class, and teachers of that class see the student.<br>
+  <b>Nothing is lost:</b> old marks, attempts and attendance stay saved (in Results, choose the old class to see them). The ID, password, courses and fees stay as they are.</div>`;
+function classChangeForm(s, done) {
+  const g0 = studentGrade(s);
+  modal(`<h3>🔁 Change class</h3><p class="small muted" style="margin-top:0"><b>${esc(s.name || s.id)}</b> is in <b>Class ${g0}</b> now.</p>
+    <label class="field"><span>New class</span><select class="input" id="ccg">${GRADES.filter(g => g !== g0).map(g => `<option value="${g}" ${g === g0 + 1 ? 'selected' : ''}>Class ${g}</option>`).join('')}</select></label>
+    ${CLASS_MOVE_NOTE}<div id="ccerr"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn sec" data-c>Cancel</button><button class="btn" id="ccsave">Change class</button></div>`, (m, close) => {
+    m.querySelector('[data-c]').onclick = close;
+    $('#ccsave', m).onclick = () => busy($('#ccsave', m), async () => {
+      const g = Number($('#ccg', m).value);
+      try { await moveStudentClass(s, g); } catch (e) { $('#ccerr', m).innerHTML = `<div class="err">${esc(errMsg(e))}</div>`; return; }
+      AC.students = undefined; AC.atts = undefined; close(); toast(`${s.name || s.id} is now in Class ${g} ✓`); done();
+    });
+  });
+}
+// Students → 🎓 Move class: move several students at once (a new school year)
+function classMoveTool(studs, g0, done) {
+  let from = g0 === 'all' ? (GRADES.find(g => studs.some(s => studentGrade(s) === g)) || 10) : g0; const sel = new Set();
+  modal(`<h3>🎓 Move students to another class</h3><p class="small muted" style="margin-top:0">For a new school year, or when a student joins another class. Tick the students and choose the new class.</p>
+    <div class="grid2"><label class="field"><span>From</span><select class="input" id="mvf">${GRADES.map(g => `<option value="${g}" ${g === from ? 'selected' : ''}>Class ${g} (${studs.filter(s => studentGrade(s) === g).length})</option>`).join('')}</select></label>
+    <label class="field"><span>To</span><select class="input" id="mvt"></select></label></div>
+    <div class="row small" style="margin-bottom:6px"><b class="grow" id="mvn"></b><button class="btn ghost sm" id="mvall">All</button><button class="btn ghost sm" id="mvnone">None</button></div>
+    <div id="mvl" style="max-height:32vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:6px 10px"></div>
+    ${CLASS_MOVE_NOTE}<div id="mverr"></div><div id="mvp" class="small muted"></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn sec" data-c>Close</button><button class="btn" id="mvgo">Move</button></div>`, (m, close) => {
+    const list = () => studs.filter(s => studentGrade(s) === from);
+    const count = () => { $('#mvn', m).textContent = `${sel.size} of ${list().length} ticked`; };
+    const draw = (all) => {
+      $('#mvt', m).innerHTML = GRADES.filter(g => g !== from).map(g => `<option value="${g}" ${g === from + 1 ? 'selected' : ''}>Class ${g}</option>`).join('');
+      if (all) { sel.clear(); list().forEach(s => sel.add(s.id)); }
+      const box = $('#mvl', m); box.innerHTML = list().length ? pickerHtml(list(), sel) : '<div class="empty small">No students in this class.</div>'; bindPicker(box, sel, count); count();
+    };
+    draw(true);
+    $('#mvf', m).onchange = e => { from = Number(e.target.value); draw(true); };
+    $('#mvall', m).onclick = () => draw(true); $('#mvnone', m).onclick = () => { sel.clear(); draw(false); };
+    m.querySelector('[data-c]').onclick = close;
+    $('#mvgo', m).onclick = () => busy($('#mvgo', m), async () => {
+      const to = Number($('#mvt', m).value), ids = [...sel];
+      if (!ids.length) { $('#mverr', m).innerHTML = '<div class="err">Tick at least one student.</div>'; return; }
+      if (!(await confirmBox(`Move ${ids.length} student${ids.length === 1 ? '' : 's'} to Class ${to}?`, `From Class ${from} to Class ${to}. You can move a student back the same way.`, 'Move'))) return;
+      let n = 0;
+      try { for (const sid of ids) { await moveStudentClass(studs.find(s => s.id === sid), to); n++; $('#mvp', m).textContent = `Moved ${n} of ${ids.length}…`; } }
+      catch (e) { $('#mverr', m).innerHTML = `<div class="err">Stopped after ${n}: ${esc(errMsg(e))}</div>`; AC.students = undefined; return; }
+      AC.students = undefined; AC.atts = undefined; close(); toast(`${n} student${n === 1 ? '' : 's'} moved to Class ${to} ✓`); done();
+    });
+  });
+}
+
+// ---------------------------------------------------------------- 2. A student asks for a live class
+// liveReqs/{id}: {sid, sname, grade, to ('admin' or a teacher ID), toName, subject, topic, when, note, st 'new'|'ok'|'no', at}
+//                + the answer {reply, decidedAt, lcid (the class that was scheduled), byName}
+const LREQ_MAX = 3;                                        // waiting requests a student may have at one time
+const LREQ_RULES = 'Requests for a live class need the new Firestore rules. Paste and publish firestore-rules.txt, then reload this page.';
+// null = the new rules are not published yet (the box is then left out)
+const sLiveReqs = f => sLoad('lreq', async () => { try { return (await listC('liveReqs', where('sid', '==', S.sid))).sort((a, b) => (b.at || 0) - (a.at || 0)); } catch (e) { console.warn('liveReqs', e && e.code); return null; } }, f);
+const lreqChip = r => r.st === 'ok' ? '<span class="chip g">✅ Class scheduled</span>' : r.st === 'no' ? '<span class="chip n">Not this time</span>' : '<span class="chip a">⏳ Waiting</span>';
+const lreqShown = r => r.st === 'new' || (r.decidedAt || 0) > now() - 14 * 864e5;            // answered ones stay for two weeks
+async function liveReqBox(box) {
+  const [reqs, cards] = await Promise.all([sLiveReqs(true), sTCards().catch(() => [])]);
+  if (reqs === null) { box.innerHTML = ''; return; }
+  const show = reqs.filter(lreqShown), waiting = reqs.filter(r => r.st === 'new').length;
+  box.innerHTML = `<div class="card row lreqcard"><div class="lrem">🙋</div><div class="grow"><b>Want a class on a topic?</b><div class="small muted">Ask ${esc(teacherWord())} or your teacher for a live class.</div></div><button class="btn sm" id="lrnew">Ask for a class</button></div>
+    ${show.length ? `<div class="sectiontitle">My requests</div>${show.map(r => `<div class="card lreq ${r.st}" data-lr="${esc(r.id)}"><div class="row"><div class="grow" style="min-width:0"><b class="c2l" style="display:block">${esc(r.topic)}</b>
+        <div class="small muted">To ${esc(r.toName || teacherWord())}${r.subject ? ' · ' + esc(SUBJ_NAME[r.subject] || '') : ''}${r.when ? ' · ' + esc(r.when) : ''} · asked ${esc(fmtDay(r.at))}</div></div>${lreqChip(r)}</div>
+        ${r.st === 'ok' ? `<div class="small" style="margin-top:6px">🎥 ${esc(r.byName || r.toName || teacherWord())} has scheduled it. Look for the class above${r.reply ? ` · “${esc(r.reply)}”` : ''}.</div>` : ''}
+        ${r.st === 'no' ? `<div class="small" style="margin-top:6px">${r.reply ? `“${esc(r.reply)}”` : 'It could not be arranged this time. You can ask again later.'}</div>` : ''}
+        ${r.st === 'new' ? `<div style="margin-top:6px"><button class="btn ghost sm" data-lrx="${esc(r.id)}">Take back this request</button></div>` : ''}</div>`).join('')}` : ''}`;
+  $('#lrnew', box).onclick = () => { if (waiting >= LREQ_MAX) return toast(`You already have ${LREQ_MAX} requests waiting. Wait for an answer first.`, 4000); liveReqForm(cards, () => liveReqBox(box)); };
+  $$('[data-lrx]', box).forEach(b => b.onclick = async () => {
+    if (!(await confirmBox('Take back this request?', 'It is removed and nobody is asked any more.', 'Take back'))) return;
+    await busy(b, async () => { try { await deleteDoc(D('liveReqs/' + b.dataset.lrx)); toast('Request taken back'); } catch (e) { toast(e && e.code === 'permission-denied' ? 'It has just been answered.' : errMsg(e), 4000); } liveReqBox(box); });
+  });
+}
+function liveReqForm(cards, done) {
+  // the admin, and my teachers who may schedule live classes
+  const who = [['admin', teacherWord()], ...cards.filter(c => tcardLive(c) && c.live === true && tcardSees(c, S.profile)).map(c => [c.id, c.name || 'Teacher'])];
+  const subs = mySubjects(); const today = ymd(new Date());
+  modal(`<h3>🙋 Ask for a live class</h3><p class="small muted" style="margin-top:0">Say what you want to learn or revise. You will see the answer here, and the class on Home when it is scheduled.</p>
+    <label class="field ${who.length > 1 ? '' : 'hidden'}"><span>Ask</span><select class="input" id="lqto">${who.map(([k, l]) => `<option value="${esc(k)}">${esc(l)}</option>`).join('')}</select></label>
+    <label class="field ${subs.length > 1 ? '' : 'hidden'}"><span>Subject</span><select class="input" id="lqsj">${subs.map(k => `<option value="${k}" ${k === curSubj() ? 'selected' : ''}>${SUBJ_NAME[k]}</option>`).join('')}</select></label>
+    <label class="field"><span>Topic</span><input class="input" id="lqt" maxlength="120" placeholder="e.g. Trigonometry: heights and distances"></label>
+    <div class="grid2"><label class="field"><span>Day you would like (optional)</span><input class="input" type="date" id="lqd" min="${today}"></label>
+    <label class="field"><span>Time</span><select class="input" id="lqs"><option value="">Any time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label></div>
+    <label class="field"><span>Anything else? (optional)</span><textarea class="input" id="lqn" maxlength="300" style="min-height:60px" placeholder="e.g. I could not understand Example 5 and Exercise 9.1."></textarea></label>
+    <div id="lqerr"></div><div class="row" style="justify-content:flex-end"><button class="btn sec" data-c>Cancel</button><button class="btn" id="lqgo">Send request</button></div>`, (m, close) => {
+    m.querySelector('[data-c]').onclick = close;
+    $('#lqgo', m).onclick = () => busy($('#lqgo', m), async () => {
+      const err = t => { $('#lqerr', m).innerHTML = `<div class="err">${esc(t)}</div>`; };
+      const topic = $('#lqt', m).value.trim(), to = $('#lqto', m).value, d = $('#lqd', m).value, slot = $('#lqs', m).value;
+      if (topic.length < 2) return err('Write the topic you want the class on.');
+      const when = [d ? new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }) : '', slot].filter(Boolean).join(' · ');
+      const rec = clean({ sid: S.sid, sname: (S.profile.name || S.sid).slice(0, 120), grade: myGrade(), to, toName: (who.find(w => w[0] === to) || [])[1] || '', subject: $('#lqsj', m).value || subs[0], topic, when, note: $('#lqn', m).value.trim() || undefined, st: 'new', at: now() });
+      try { await setDoc(D('liveReqs/' + newId('lr')), rec); }
+      catch (e) { return err(e && e.code === 'permission-denied' ? 'This could not be sent. Please tell your teacher the app needs its new rules.' : errMsg(e)); }
+      SC.lreq = undefined; close(); toast(`Request sent to ${rec.toName} ✓`); done();
+    });
+  });
+}
+// Home: an answer to a request (for a week, until the student removes it)
+function liveReqHomeHtml(reqs) {
+  return (reqs || []).filter(r => r.st !== 'new' && (r.decidedAt || 0) > now() - 7 * 864e5 && !isDismissed(`lr:${r.id}:${r.st}`)).slice(0, 2).map(r => `<div class="card row lreqnote ${r.st}" data-card data-lrgo style="cursor:pointer">${xBtn(`lr:${r.id}:${r.st}`)}<div style="font-size:1.5rem">${r.st === 'ok' ? '🎥' : '🙋'}</div>
+    <div class="grow"><b>${r.st === 'ok' ? 'Your class is scheduled' : 'About the class you asked for'}</b><div class="small">${esc(r.topic)}${r.reply ? ` · “${esc(r.reply)}”` : r.st === 'ok' ? ` · by ${esc(r.byName || r.toName || teacherWord())}` : ' · not this time'}</div></div></div>`).join('');
+}
+// ---- the admin and teachers (the Live classes page) ----
+const aLiveReqs = async () => { const l = isT() ? await listC('liveReqs', where('to', '==', myTid())) : await listC('liveReqs'); return l.sort((a, b) => (b.at || 0) - (a.at || 0)); };
+async function liveReqsStaff(box, redo) {
+  let reqs; try { reqs = await aLiveReqs(); } catch (e) { box.innerHTML = e && e.code === 'permission-denied' && !isT() ? `<div class="err">${LREQ_RULES}</div>` : ''; return; }
+  const fresh = reqs.filter(r => r.st === 'new'), old = reqs.filter(r => r.st !== 'new');
+  const card = r => `<div class="card lreq ${r.st}" data-lq="${esc(r.id)}"><div class="row"><div class="grow" style="min-width:0"><b>${esc(r.sname || r.sid)}</b> <span class="tiny muted">Class ${esc(r.grade)}${r.subject ? ' · ' + esc(SUBJ_NAME[r.subject] || '') : ''}</span>
+      <div class="c2l" style="font-weight:600;margin-top:2px">${esc(r.topic)}</div><div class="small muted">${r.when ? 'Would like: ' + esc(r.when) + ' · ' : ''}asked ${esc(fmtDate(r.at))}</div></div>${r.st === 'new' ? '' : lreqChip(r)}</div>
+    ${r.note ? `<div class="lnote">${esc(r.note)}</div>` : ''}${!isT() && r.to !== 'admin' ? `<div class="chips" style="margin-top:6px"><span class="chip g" style="font-size:.7rem">👩‍🏫 asked ${esc(r.toName || r.to)}</span></div>` : ''}
+    ${r.st === 'new' ? `<div class="row wrap" style="margin-top:10px"><button class="btn green sm" data-lqok="${esc(r.id)}">🎥 Schedule this class</button><button class="btn sec sm" data-lqno="${esc(r.id)}">Not now</button></div>`
+      : `<div class="row" style="margin-top:6px"><span class="tiny muted grow">${r.reply ? `“${esc(r.reply)}” · ` : ''}answered ${esc(fmtDay(r.decidedAt))}${r.byName ? ' by ' + esc(r.byName) : ''}</span><button class="btn ghost sm" data-lqdel="${esc(r.id)}">Remove</button></div>`}</div>`;
+  box.innerHTML = fresh.length || old.length ? `<div class="sectiontitle">🙋 Students asked for a class${fresh.length ? ` <span class="cnt">${fresh.length}</span>` : ''}</div>
+    ${fresh.length ? fresh.map(card).join('') : '<div class="card small center muted">No request is waiting.</div>'}
+    ${old.length ? `<details class="sol"><summary>${old.length} answered ▾</summary><div>${old.slice(0, 30).map(card).join('')}</div></details>` : ''}` : '';
+  const by = () => isT() ? (S.teacher.name || myTid()) : teacherWord();
+  const find = id => reqs.find(r => r.id === id);
+  $$('[data-lqok]', box).forEach(b => b.onclick = () => { const r = find(b.dataset.lqok);
+    liveForm(null, { pre: { title: r.topic.slice(0, 80), subject: r.subject || '', audience: 'some', targets: [r.sid] }, lead: `For <b>${esc(r.sname || r.sid)}</b> (Class ${esc(r.grade)})${r.when ? `, who would like: ${esc(r.when)}` : ''}. The student is ticked; choose “One class” to open it for the whole class.`,
+      after: async id => { await updateDoc(D('liveReqs/' + r.id), { st: 'ok', decidedAt: now(), lcid: id, byName: by() }).catch(e => console.warn('liveReq', e && e.code)); } }); });
+  $$('[data-lqno]', box).forEach(b => b.onclick = () => { const r = find(b.dataset.lqno);
+    modal(`<h3>Not now</h3><p class="small muted" style="margin-top:0">${esc(r.sname || r.sid)} asked for: <b>${esc(r.topic)}</b>. The student sees your answer in the Live tab and on Home.</p>
+      <label class="field"><span>A line for the student (optional)</span><input class="input" id="lqr" maxlength="200" placeholder="e.g. We will cover this in Saturday's class."></label>
+      <div class="row" style="justify-content:flex-end"><button class="btn sec" data-c>Cancel</button><button class="btn" id="lqsend">Send answer</button></div>`, (m, close) => {
+      m.querySelector('[data-c]').onclick = close;
+      $('#lqsend', m).onclick = () => busy($('#lqsend', m), async () => { await updateDoc(D('liveReqs/' + r.id), { st: 'no', decidedAt: now(), reply: $('#lqr', m).value.trim().slice(0, 200), byName: by() }); close(); toast('Answer sent ✓'); redo(); });
+    }); });
+  $$('[data-lqdel]', box).forEach(b => b.onclick = () => busy(b, async () => { await deleteDoc(D('liveReqs/' + b.dataset.lqdel)); redo(); }));
+}
+// the dashboards: "N students asked for a live class"
+async function liveReqDash(pg) {
+  if (isT() && !can('live')) return;
+  let n = 0; try { n = (isT() ? await listC('liveReqs', where('to', '==', myTid())) : await listC('liveReqs', where('st', '==', 'new'))).filter(r => r.st === 'new').length; } catch { return; }
+  if (!n || !pg.isConnected || $('#lrdash', pg)) return;
+  pg.insertAdjacentHTML('afterbegin', `<div class="card row lreqcard" id="lrdash" style="cursor:pointer"><div class="lrem">🙋</div><div class="grow"><b>${n} student${n === 1 ? ' has' : 's have'} asked for a live class</b><div class="small muted">Open Live classes to schedule it or answer.</div></div><span class="btn sm green">Open</span></div>`);
+  $('#lrdash', pg).onclick = () => aNav('live');
+}
+
+// ---------------------------------------------------------------- 3. Photos of homework (deleted some days after it is checked)
+// students/{sid}/hwpics/{homeworkId}_p0…p3: {hid, by, data (JPEG), at}. The copy keeps the IDs in `pics`; when the teacher checks it, the copy gets
+// `picsUntil` and homework/{id}.picx[sid] = {t, ids}. After that day the photos are deleted by whichever app opens first.
+const HW_PICS = 4, HW_PIC_LEN = 200000;
+const HW_PIC_DAYS = [0, 1, 2, 3, 5, 7, 10, 14, 30];
+const hwPicSet = () => { const x = (S.settings && S.settings.hwPics) || {}; const d = Number(x.days); return { on: x.on !== false, days: HW_PIC_DAYS.includes(d) ? d : 3 }; };
+const hwPicDaysText = d => d === 0 ? 'as soon as the homework is checked' : `${d} day${d === 1 ? '' : 's'} after the homework is checked`;
+const hwPicGone = h => h.picsGone === true || (h.checked === true && (h.pics || []).length > 0 && (h.picsUntil || 0) <= now());
+const hwPicPath = (sid, id) => `students/${sid}/hwpics/${id}`;
+async function hwPicLoad(sid, ids) { const out = []; for (const id of ids || []) { const d = await getD(hwPicPath(sid, id)).catch(() => null); if (d && d.data) out.push({ id, data: d.data }); } return out; }
+// the student's part of the homework page
+function hwPicsStudentHtml(h, lock) {
+  const st = hwPicSet(), n = (h.pics || []).length;
+  if (lock) return !n && !h.picsGone ? '' : `<div class="card"><h3 style="margin:0 0 6px">📷 Photos of your work</h3>${hwPicGone(h) ? '<div class="small muted" id="hwpgone">The photos were removed after checking, to save space.</div>' : `<div class="hwpics" id="hwpl">${spinner()}</div><div class="tiny muted">They will be removed on ${esc(fmtDay(h.picsUntil))}.</div>`}</div>`;
+  if (!st.on && !n) return '';
+  return `<div class="card"><h3 style="margin:0 0 4px">📷 Photos of your work (optional)</h3><p class="tiny muted" style="margin:0 0 8px">Up to ${HW_PICS} photos of your notebook. They are removed ${esc(hwPicDaysText(st.days))}.</p>
+    <div class="hwpics" id="hwpl">${n ? spinner() : ''}</div><div id="hwperr"></div>
+    ${n < HW_PICS && st.on ? `<label class="btn sec sm" style="cursor:pointer" id="hwpadd">📷 Add a photo<input type="file" id="hwpf" accept="image/*" class="hidden"></label> <span class="tiny muted" id="hwpn">${n} of ${HW_PICS}</span>` : `<span class="tiny muted" id="hwpn">${n} of ${HW_PICS}</span>`}</div>`;
+}
+async function bindHwPicsStudent(pg, h, lock, redraw) {
+  const box = $('#hwpl', pg); const err = t => { const e = $('#hwperr', pg); if (e) e.innerHTML = `<div class="err">${esc(t)}</div>`; };
+  const saveList = async ids => { await updateDoc(D(`students/${S.sid}/homework/${h.id}`), { pics: ids }); h.pics = ids; SC.hw = undefined; };
+  if ($('#hwpf', pg)) $('#hwpf', pg).onchange = async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const lab = $('#hwpadd', pg); lab.classList.add('busy'); $('#hwpn', pg).textContent = 'Saving the photo…';
+    try {
+      const data = await imageFromFile(f, { max: 1400, maxLen: HW_PIC_LEN });
+      const used = h.pics || []; const id = [0, 1, 2, 3].map(i => `${h.id}_p${i}`).find(x => !used.includes(x));
+      await setDoc(D(hwPicPath(S.sid, id)), { hid: h.id, by: h.by || '', data, at: now() });
+      await saveList([...used, id]); toast('Photo added ✓'); redraw();
+    } catch (er) { lab.classList.remove('busy'); $('#hwpn', pg).textContent = `${(h.pics || []).length} of ${HW_PICS}`; err(er && er.code === 'permission-denied' ? 'The photo could not be saved. Your teacher may have checked this homework already, or the app needs its new rules.' : (er.message || errMsg(er))); }
+  };
+  if (!box || !(h.pics || []).length || (lock && hwPicGone(h))) return;
+  const pics = await hwPicLoad(S.sid, h.pics);
+  if (!box.isConnected) return;
+  box.innerHTML = pics.length ? pics.map(p => `<div class="hwpic"><img src="${esc(p.data)}" alt="Photo of my work" data-hwz>${lock ? '' : `<button class="xbtn2" data-hwpx="${esc(p.id)}" aria-label="Remove this photo">✕</button>`}</div>`).join('') : '<div class="small muted">The photos are no longer here.</div>';
+  $$('[data-hwz]', box).forEach(i => i.onclick = () => viewImage(i.src));
+  $$('[data-hwpx]', box).forEach(b => b.onclick = () => busy(b, async () => {
+    try { await deleteDoc(D(hwPicPath(S.sid, b.dataset.hwpx))); await saveList((h.pics || []).filter(x => x !== b.dataset.hwpx)); redraw(); } catch (e) { err(errMsg(e)); }
+  }));
+}
+// the student's phone removes its own photos once their time is over (Home)
+async function hwPicsStudentSweep(list) {
+  for (const h of list || []) {
+    if (!(h.checked === true && (h.pics || []).length && !h.picsGone && (h.picsUntil || 0) <= now())) continue;
+    const key = `ssk_hwpx_${S.sid}`; const done = lsGet(key) || {}; if (done[h.id]) continue;
+    try { for (const id of h.pics) await deleteDoc(D(hwPicPath(S.sid, id))); done[h.id] = 1; lsSet(key, done); } catch (e) { console.warn('homework photos', e && e.code); }
+  }
+}
+// the teacher's / admin's side: photos inside a student's row of the homework page
+function hwPicsStaffHtml(c, sid) {
+  const n = (c.pics || []).length; if (!n && !c.picsGone) return '';
+  if (hwPicGone(c)) return '<div class="tiny muted" style="margin:6px 0">📷 The photos were removed after checking.</div>';
+  return `<div style="margin:6px 0"><button class="btn sec sm" data-hwpv="${esc(sid)}">📷 ${n} photo${n === 1 ? '' : 's'} of the work · open</button>${c.checked && c.picsUntil ? ` <span class="tiny muted">removed on ${esc(fmtDay(c.picsUntil))}</span>` : ''}<div class="hwpics hidden" data-hwpb="${esc(sid)}"></div></div>`;
+}
+function bindHwPicsStaff(pg, copies) {
+  $$('[data-hwpv]', pg).forEach(b => b.onclick = e => { e.stopPropagation(); busy(b, async () => {
+    const sid = b.dataset.hwpv, box = $(`[data-hwpb="${sid}"]`, pg);
+    const pics = await hwPicLoad(sid, copies[sid].pics);
+    box.classList.remove('hidden'); box.innerHTML = pics.length ? pics.map(p => `<div class="hwpic"><img src="${esc(p.data)}" alt="Photo of the student's work" data-hwz></div>`).join('') : '<div class="small muted">The photos could not be opened (they may have been removed).</div>';
+    $$('[data-hwz]', box).forEach(i => i.onclick = ev => { ev.stopPropagation(); viewImage(i.src); });
+  }); });
+}
+// when a copy is checked: what to add to the update, and the note on the homework itself (who has photos, and until when)
+function hwPicsOnCheck(h, sid, c) {
+  const ids = c.pics || []; if (!ids.length) return {};
+  const t = c.picsUntil || (now() + hwPicSet().days * 864e5);          // a second "Update" does not push the day back
+  h.picx = { ...(h.picx || {}), [sid]: { t, ids } };
+  return { picsUntil: t };
+}
+// delete the photos whose time is over (h.picx), tidy the copies; returns how many photos went
+async function hwPicsSweep(list, force) {
+  let n = 0;
+  for (const h of list || []) {
+    const px = { ...(h.picx || {}) }; const due = Object.entries(px).filter(([, x]) => x && (force || (x.t || 0) <= now())); if (!due.length) continue;
+    if (isT() && h.by !== myTid()) continue;
+    try {
+      for (const [sid, x] of due) {
+        await commitOps([...(x.ids || []).map(id => ['delete', hwPicPath(sid, id)])], 6);
+        await updateDoc(D(`students/${sid}/homework/${h.id}`), { pics: [], picsGone: true }).catch(e => console.warn('copy', e && e.code));
+        n += (x.ids || []).length; delete px[sid];
+      }
+      await updateDoc(D('homework/' + h.id), { picx: px }); h.picx = px;
+    } catch (e) { console.warn('homework photo sweep', e && e.code); }
+  }
+  return n;
+}
+// once a day, when the admin's or a teacher's app opens
+async function hwPicsDaily() {
+  if (isT() && !can('hw')) return;
+  const key = `ssk_hwsweep_${isT() ? myTid() : 'admin'}`; if ((lsGet(key) || 0) > now() - 12 * 36e5) return;
+  try { const list = isT() ? await listC('homework', where('by', '==', myTid())) : await listC('homework'); await hwPicsSweep(list); lsSet(key, now()); } catch (e) { console.warn('homework photos', e && e.code); }
+}
+function hwPicSettingsHtml() {
+  const st = hwPicSet();
+  return `<div class="card" id="hwpiccard"><h3>📷 Homework photos</h3><p class="small muted">A student can add up to ${HW_PICS} photos of their notebook to a homework. To save space the photos delete themselves after the homework is checked. Choose how long the teacher and the student can still see them.</p>
+    <div class="grid2"><label class="field" style="margin:0"><span>Students can add photos</span><select class="input" id="hpon"><option value="1" ${st.on ? 'selected' : ''}>Yes</option><option value="0" ${st.on ? '' : 'selected'}>No</option></select></label>
+    <label class="field" style="margin:0"><span>Delete the photos</span><select class="input" id="hpdays">${HW_PIC_DAYS.map(d => `<option value="${d}" ${st.days === d ? 'selected' : ''}>${d === 0 ? 'At once, when it is checked' : `${d} day${d === 1 ? '' : 's'} after it is checked`}</option>`).join('')}</select></label></div>
+    <div class="row wrap" style="margin-top:10px"><button class="btn" id="hpsave">Save</button><button class="btn sec" id="hpnow">🧹 Delete the photos of all checked homework now</button></div><div class="tiny muted" style="margin-top:6px">Photos of homework that is <b>not checked yet</b> are never deleted by this.</div></div>`;
+}
+function bindHwPicSettings() {
+  $('#hpsave').onclick = () => busy($('#hpsave'), async () => { const hwPics = { on: $('#hpon').value === '1', days: Number($('#hpdays').value) || 0 }; await setDoc(D('config/settings'), { ...S.settings, hwPics, updatedAt: now() }); S.settings.hwPics = hwPics; toast('Saved ✓'); });
+  $('#hpnow').onclick = async () => {
+    if (!(await confirmBox('Delete the photos now?', 'The photos of every homework that has been checked are deleted for the teacher and the student. Answers, remarks and marks stay.', 'Delete photos', true))) return;
+    await busy($('#hpnow'), async () => { const n = await hwPicsSweep(await listC('homework'), true); toast(n ? `${n} photo${n === 1 ? '' : 's'} deleted ✓` : 'There were no photos to delete'); });
+  };
+}
+
+// ---------------------------------------------------------------- 4. Looks for the students' app + an editable Home
+// config/settings.look = {theme: 'classic'|'plain'|'bright'|'glass', pal: colour key, order: [parts of Home], off: [parts switched off]}
+const LOOKS = [['classic', 'Classic', 'The look you have now'], ['plain', 'Plain', 'White, calm and simple'], ['bright', 'Colourful', 'Bright colours, playful'], ['glass', 'Glass', 'Frosted glass, like an iPhone']];
+const LOOK_PALS = [['indigo', 'Indigo', '#1e3a8a', '#4338ca'], ['ocean', 'Ocean', '#075985', '#0284c7'], ['emerald', 'Emerald', '#065f46', '#059669'], ['sunset', 'Sunset', '#be123c', '#ea580c'], ['grape', 'Grape', '#6d28d9', '#c026d3'], ['slate', 'Slate', '#1f2937', '#475569']];
+// the parts of the student's Home, in the order they come first; `1` = always shown (it can be moved, not switched off)
+const HOME_SECS = [['awards', '🏅', 'Awards (level, points, day streak)'], ['exam', '📆', 'Exam countdown'], ['banners', '🖼️', 'Home banners'], ['qotd', '❓', 'Question of the day'],
+  ['notices', '🔔', 'Notices: new message, payments, fees, install the app', 1], ['live', '🎥', 'Live classes', 1], ['rem', '⏰', 'Reminders', 1], ['hw', '📚', 'Homework', 1], ['cont', '▶️', 'Continue (tests in progress)'],
+  ['marks', '✅', 'Final marks are ready', 1], ['anns', '📣', 'Announcements', 1], ['courses', '⭐', 'Courses'], ['videos', '🎬', 'Videos'], ['study', '🎯', 'Study smart'], ['fun', '🌈', 'Fun zone (games, board)'], ['prog', '🚀', 'Your progress']];
+function lookSet(x = (S.settings && S.settings.look) || {}) {
+  const keys = HOME_SECS.map(h => h[0]);
+  const order = (Array.isArray(x.order) ? x.order : []).filter((k, i, a) => keys.includes(k) && a.indexOf(k) === i);
+  keys.forEach((k, i) => { if (!order.includes(k)) order.splice(Math.min(i, order.length), 0, k); });          // a part added in a later version finds its place
+  return { theme: LOOKS.some(l => l[0] === x.theme) ? x.theme : 'classic', pal: LOOK_PALS.some(p => p[0] === x.pal) ? x.pal : 'indigo', order,
+    off: (Array.isArray(x.off) ? x.off : []).filter(k => HOME_SECS.some(h => h[0] === k && !h[3])) };
+}
+const homeOrder = () => { const l = lookSet(); return l.order.filter(k => !l.off.includes(k)); };
+const lookVars = pal => { const p = LOOK_PALS.find(x => x[0] === pal) || LOOK_PALS[0]; return pal === 'indigo' ? '' : `--brand1:${p[2]};--brand2:${p[3]}`; };
+function applyLook() {
+  const l = lookSet(), b = document.body;
+  LOOKS.forEach(x => b.classList.toggle('th-' + x[0], x[0] === l.theme && l.theme !== 'classic'));
+  const p = LOOK_PALS.find(x => x[0] === l.pal) || LOOK_PALS[0];
+  if (l.pal === 'indigo') { b.style.removeProperty('--brand1'); b.style.removeProperty('--brand2'); } else { b.style.setProperty('--brand1', p[2]); b.style.setProperty('--brand2', p[3]); }
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = l.theme === 'plain' ? '#ffffff' : l.theme === 'glass' ? '#dfe7ff' : p[3];
+}
+function clearLook() {
+  const b = document.body; if (!b) return; LOOKS.forEach(x => b.classList.remove('th-' + x[0])); b.style.removeProperty('--brand1'); b.style.removeProperty('--brand2');
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = '#2c35a0';
+}
+// a sample of the student's Home, drawn with the real styles (used small in Settings and full size in the preview)
+function lookSampleHtml() {
+  return `<div class="topbar"><div class="grow"><h1>${APP_NAME}</h1></div><span class="tbav">${faceHtml('f', null)}</span></div>
+    <div class="page"><div class="hero v9"><div class="avatar lg">${faceHtml('f', null)}</div><div class="grow"><div class="greet">Good evening 🌙</div><h2 style="margin:0">Riya</h2><div style="font-size:.85rem;opacity:.85">Class 10 · Maths & Science</div></div><span class="moodbtn">${smileySvg('happy')}<span class="moodtag">Happy ▾</span></span></div>
+      <div class="awstrip"><span class="awlv">🧭</span><span class="grow" style="min-width:0"><b>Level 3 · Explorer</b><span class="awbar"><i style="width:62%"></i></span><span class="awmeta"><span>⭐ <b>212</b> points</span><span class="hot">🔥 4 days</span><span>🏅 6/22</span></span></span><span style="opacity:.8">›</span></div>
+      <div class="sectiontitle">📚 Homework <span class="cnt">1</span></div><div class="card row hwcard todo"><div style="font-size:1.5rem">📚</div><div class="grow"><b>Exercise 5.2, Q1 to Q8</b><div class="small muted">From Mrs Rao · due 18 Dec 2026</div></div><span class="chip r">To do</span></div>
+      <div class="sectiontitle">Announcements</div><div class="ann"><b>Unit test on Saturday</b><div class="small muted">Chapters 4 and 5 · bring your geometry box</div></div>
+      <div class="sectiontitle">🎯 Study smart</div><div class="stiles home"><div class="stile s1"><span class="em">📕</span><b>Mistake notebook</b><span>3 to fix</span></div><div class="stile s2"><span class="em">📈</span><b>Weak areas</b><span>Study these next</span></div></div>
+      <div class="sectiontitle">🚀 Your progress</div><div class="kpis fun"><div class="kpi c1"><span class="em">📝</span><b>7/12</b><span>tests attempted</span></div><div class="kpi c2"><span class="em">📅</span><b>92%</b><span>attendance this month</span></div>
+        <div class="kpi c3"><span class="em">⭐</span><b>3.8 ★</b><span>preparation</span></div><div class="kpi c4"><span class="em">📐</span><b>Revise</b><span>Formulas & notes</span></div></div>
+      <button class="btn block" style="margin-top:14px" tabindex="-1">Take a test</button></div>
+    <nav class="bottomnav n6">${[['Home', ICON.home, 1], ['Tests', ICON.tests], ['Revise', ICON.rev], ['Live', ICON.live], ['Guide', ICON.guide], ['Chat', ICON.chat]].map(([l, i, on]) => `<button class="${on ? 'on' : ''}" tabindex="-1">${i}<span>${l}</span></button>`).join('')}</nav>`;
+}
+const lookStage = (theme, pal, cls = '') => `<div class="lookstage ${theme === 'classic' ? '' : 'th-' + theme} ${cls}" style="${lookVars(pal)}" aria-hidden="true">${lookSampleHtml()}</div>`;
+function lookSettingsHtml() {
+  return `<div class="card" id="lookcard"><h3>🎨 Look of the students' app</h3><p class="small muted">Four looks to choose from. Tap one to see it, then save. Students get it the next time they open a page; your own pages and the teachers' pages stay as they are.</p>
+      <div class="looks" id="looks"></div>
+      <div class="field" style="margin-top:12px"><span>Main colour</span><div class="pals" id="pals"></div></div>
+      <div class="row wrap"><button class="btn" id="looksave">Save this look</button><button class="btn sec" id="lookbig">👁 See it full size</button><span class="small muted" id="looknow"></span></div></div>
+    <div class="card" id="homecard"><h3>🏠 Students' Home page</h3><p class="small muted">Put the parts of Home in the order you like with ↑ ↓, and switch off a part you do not want. Parts marked 🔒 are always shown (a part with nothing in it takes no space).</p>
+      <div id="hsl"></div><div class="row wrap" style="margin-top:10px"><button class="btn" id="hssave">Save Home page</button><button class="btn ghost" id="hsreset">Back to the first order</button></div></div>`;
+}
+function bindLookSettings() {
+  const cur = lookSet(); let theme = cur.theme, pal = cur.pal, order = [...cur.order], off = new Set(cur.off);
+  const saveLook = async (part, msg) => { const look = { ...lookSet(), ...part }; await setDoc(D('config/settings'), { ...S.settings, look, updatedAt: now() }); S.settings.look = look; toast(msg); };
+  const drawLooks = () => {
+    $('#looks').innerHTML = LOOKS.map(([k, n, d]) => `<div class="lookopt ${k === theme ? 'on' : ''}" data-look="${k}" role="button" tabindex="0" aria-label="${n} look"><div class="lookthumb">${lookStage(k, pal)}</div><b>${n}</b><span class="tiny muted">${d}</span>${k === lookSet().theme ? '<span class="chip g looknowchip">in use</span>' : ''}</div>`).join('');
+    $('#pals').innerHTML = LOOK_PALS.map(([k, n, a, b]) => `<button class="pal ${k === pal ? 'on' : ''}" data-pal="${k}" style="background:linear-gradient(135deg,${a},${b})" aria-label="${n}" title="${n}"></button>`).join('');
+    $('#looknow').textContent = theme === lookSet().theme && pal === lookSet().pal ? '' : 'Not saved yet';
+    $$('[data-look]').forEach(b => { b.onclick = () => { theme = b.dataset.look; drawLooks(); }; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.onclick(); } }; });
+    $$('[data-pal]').forEach(b => b.onclick = () => { pal = b.dataset.pal; drawLooks(); });
+  };
+  drawLooks();
+  $('#looksave').onclick = () => busy($('#looksave'), async () => { await saveLook({ theme, pal }, `Saved ✓ Students now see the ${LOOKS.find(l => l[0] === theme)[1]} look`); drawLooks(); });
+  $('#lookbig').onclick = () => modal(`<div class="row" style="margin-bottom:8px"><h3 class="grow" style="margin:0">${LOOKS.find(l => l[0] === theme)[1]} · sample of a student's Home</h3><button class="btn sec sm" data-c>Close</button></div><div class="lookphone">${lookStage(theme, pal, 'big')}</div>`, (m, close) => { m.querySelector('[data-c]').onclick = close; });
+  const drawSecs = () => {
+    $('#hsl').innerHTML = order.map((k, i) => { const h = HOME_SECS.find(x => x[0] === k); const on = !off.has(k);
+      return `<div class="hsrow ${on ? '' : 'off'}" data-hs="${k}"><span class="hse">${h[1]}</span><span class="grow">${esc(h[2])}</span>${h[3] ? '<span class="tiny muted" title="Always shown">🔒</span>' : `<label class="swi"><input type="checkbox" data-hson="${k}" ${on ? 'checked' : ''}><span></span></label>`}
+        <button class="btn ghost sm" data-hsup="${i}" ${i ? '' : 'disabled'} aria-label="Move up">↑</button><button class="btn ghost sm" data-hsdn="${i}" ${i < order.length - 1 ? '' : 'disabled'} aria-label="Move down">↓</button></div>`; }).join('');
+    $$('[data-hson]').forEach(cb => cb.onchange = () => { cb.checked ? off.delete(cb.dataset.hson) : off.add(cb.dataset.hson); drawSecs(); });
+    const swap = (i, j) => { [order[i], order[j]] = [order[j], order[i]]; drawSecs(); };
+    $$('[data-hsup]').forEach(b => b.onclick = () => swap(Number(b.dataset.hsup), Number(b.dataset.hsup) - 1));
+    $$('[data-hsdn]').forEach(b => b.onclick = () => swap(Number(b.dataset.hsdn), Number(b.dataset.hsdn) + 1));
+  };
+  drawSecs();
+  $('#hssave').onclick = () => busy($('#hssave'), async () => { await saveLook({ order, off: [...off] }, 'Home page saved ✓'); });
+  $('#hsreset').onclick = () => { order = HOME_SECS.map(h => h[0]); off = new Set(); drawSecs(); toast('This is the first order. Tap “Save Home page” to keep it.', 3500); };
+}
+
+// ---------------------------------------------------------------- 5. Two calm games (no timer): Colour Sort and Mandala Colouring
+// ---- Colour Sort: pour the top colour of one tube onto the same colour (or into an empty tube) until every tube holds one colour ----
+const SORT_COLS = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ec4899', '#14b8a6', '#78716c'];
+const SORT_LEVELS = [[3, 'Easy'], [5, 'Medium'], [7, 'Hard']];
+const sortDone = t => t.every(x => !x.length || (x.length === 4 && x.every(c => c === x[0])));
+const sortTop = x => { let n = 0; for (let i = x.length - 1; i >= 0 && x[i] === x[x.length - 1]; i--) n++; return n; };          // how many of the top colour sit together
+const sortCan = (t, a, b) => a !== b && t[a].length > 0 && t[b].length < 4 && (!t[b].length || t[b][t[b].length - 1] === t[a][t[a].length - 1]);
+function sortMove(t, a, b) { const n = Math.min(sortTop(t[a]), 4 - t[b].length); for (let i = 0; i < n; i++) t[b].push(t[a].pop()); return n; }
+// can it be solved? (a depth-first search over the positions, with a limit so a phone never waits)
+function sortSolvable(start, limit = 20000) {
+  const seen = new Set(), stack = [start.map(x => x.slice())]; let n = 0;
+  const key = t => t.map(x => x.join('')).sort().join('|');
+  while (stack.length && n++ < limit) {
+    const t = stack.pop(); if (sortDone(t)) return true;
+    const k = key(t); if (seen.has(k)) continue; seen.add(k);
+    for (let a = 0; a < t.length; a++) {
+      if (!t[a].length || (t[a].length === 4 && sortTop(t[a]) === 4)) continue;
+      let usedEmpty = false;
+      for (let b = 0; b < t.length; b++) {
+        if (!sortCan(t, a, b)) continue;
+        if (!t[b].length) { if (usedEmpty || sortTop(t[a]) === t[a].length) continue; usedEmpty = true; }          // one empty tube is like another; moving a whole tube to an empty one changes nothing
+        const u = t.map(x => x.slice()); sortMove(u, a, b); stack.push(u);
+      }
+    }
+  }
+  return false;
+}
+function sortMake(nc) {
+  for (let tries = 0; tries < 40; tries++) {
+    const units = gMix(Array.from({ length: nc * 4 }, (_, i) => i % nc));
+    const t = Array.from({ length: nc }, (_, i) => units.slice(i * 4, i * 4 + 4)).concat([[], []]);
+    if (t.some(x => x.length === 4 && x.every(c => c === x[0]))) continue;          // no tube finished before the first move
+    if (sortSolvable(t)) return t;
+  }
+  // (never reached in practice) a position made by walking backwards from the solved one
+  const t = Array.from({ length: nc }, (_, i) => [i, i, i, i]).concat([[], []]);
+  for (let i = 0; i < 60; i++) { const a = gRand(0, t.length - 1), b = gRand(0, t.length - 1); if (a !== b && t[a].length && t[b].length < 4) t[b].push(t[a].pop()); }
+  return t;
+}
+function gSort(level) {
+  const d0 = gState(); if (level == null) level = d0.sortLevel ?? 0; d0.sortLevel = level; gSave(d0);
+  const [nc, name] = SORT_LEVELS[level];
+  const pg = gShell('Colour Sort', `${name} · ${nc} colours · no timer`);
+  let tubes = sortMake(nc), first = tubes.map(x => x.slice()), hist = [], sel = -1, moves = 0, last = -1;
+  const draw = () => {
+    pg.innerHTML = `<div class="chips" style="margin-bottom:10px">${SORT_LEVELS.map(([, n], i) => `<button class="toggle ${i === level ? 'on' : ''}" data-sl="${i}">${n}</button>`).join('')}</div>
+      <div class="sortbar"><span>Moves <b id="smoves">${moves}</b></span><span class="grow"></span>${gBestOf('sort' + level) != null ? `<span class="small muted">Best ${gBestOf('sort' + level)}</span>` : ''}</div>
+      <div class="sortarea n${tubes.length}" id="sarea">${tubes.map((x, i) => `<button class="tube ${i === sel ? 'sel' : ''} ${x.length === 4 && sortTop(x) === 4 ? 'full' : ''}" data-tube="${i}" aria-label="Tube ${i + 1}">${x.map((c, j) => `<i class="${i === last && j >= x.length - (tubes._n || 0) ? 'in' : ''}" style="background:${SORT_COLS[c]}"></i>`).join('')}</button>`).join('')}</div>
+      <p class="small muted center" style="margin:10px 0">Tap a tube, then the tube to pour into. You can pour onto the same colour or into an empty tube.</p>
+      <div class="row"><button class="btn sec grow" id="sundo" ${hist.length ? '' : 'disabled'}>↩ Undo</button><button class="btn sec grow" id="sagain">Start again</button><button class="btn sec grow" id="snew">New puzzle</button></div>`;
+    $$('[data-sl]', pg).forEach(b => b.onclick = () => { stopView(); gSort(Number(b.dataset.sl)); });
+    $$('[data-tube]', pg).forEach(b => b.onclick = () => tap(Number(b.dataset.tube)));
+    $('#sundo', pg).onclick = () => { if (!hist.length) return; const h = hist.pop(); tubes = h.t; moves = h.m; sel = -1; last = -1; draw(); };
+    $('#sagain', pg).onclick = () => { tubes = first.map(x => x.slice()); hist = []; moves = 0; sel = -1; last = -1; draw(); };
+    $('#snew', pg).onclick = () => { stopView(); gSort(level); };
+  };
+  const tap = i => {
+    if (sel < 0) { if (tubes[i].length && !(tubes[i].length === 4 && sortTop(tubes[i]) === 4)) { sel = i; last = -1; draw(); } return; }
+    if (sel === i) { sel = -1; draw(); return; }
+    if (!sortCan(tubes, sel, i)) { if (tubes[i].length) { sel = i; last = -1; draw(); } else { const el = $(`[data-tube="${i}"]`, pg); el.classList.remove('no'); void el.offsetWidth; el.classList.add('no'); } gBuzz(30); return; }
+    hist.push({ t: tubes.map(x => x.slice()), m: moves }); if (hist.length > 200) hist.shift();
+    tubes._n = sortMove(tubes, sel, i); moves++; last = i; sel = -1; gBuzz(12); draw();
+    if (sortDone(tubes)) {
+      const d = gState(); d.sortWon = (d.sortWon || 0) + 1; gSave(d); const nb = gBest('sort' + level, moves, true);
+      setTimeout(() => gDone(pg, { win: true, emoji: '🧪', title: 'All sorted!', stars: moves <= nc * 6 ? 3 : moves <= nc * 9 ? 2 : 1, best: nb, stats: [['moves', String(moves)], ['colours', String(nc)], ['puzzles solved', String(d.sortWon)]], againLabel: 'Next puzzle', again: () => gSort(level) }), 450);
+    }
+  };
+  draw();
+}
+// ---- Mandala Colouring: a new round pattern each time; tap a shape to fill it with the chosen colour ----
+const MAND_COLS = ['#ef4444', '#f97316', '#f59e0b', '#fde047', '#84cc16', '#10b981', '#06b6d4', '#3b82f6', '#6366f1', '#a855f7', '#ec4899', '#fda4af', '#92400e', '#1f2937'];
+function mandCells(seed) {
+  let s = seed >>> 0; const rnd = () => { s = (s + 0x6D2B79F5) >>> 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const P = (r, a) => `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
+  const R = [13, 30, 47, 64, 81, 97], cells = [{ id: 'c', g: 'c', d: `M ${R[0]} 0 A ${R[0]} ${R[0]} 0 1 0 -${R[0]} 0 A ${R[0]} ${R[0]} 0 1 0 ${R[0]} 0 Z` }];
+  let n = [6, 8][Math.floor(rnd() * 2)];
+  for (let i = 0; i < 5; i++) {
+    if (i && rnd() < .6 && n < 16) n *= 2;
+    const r0 = R[i], r1 = R[i + 1], rm = (r0 + r1) / 2, st = Math.PI * 2 / n, off = rnd() < .5 ? 0 : st / 2, kind = Math.floor(rnd() * 3);
+    for (let k = 0; k < n; k++) {
+      const a0 = off + k * st, a1 = a0 + st, am = a0 + st / 2;
+      cells.push({ id: `${i}w${k}`, g: `${i}w${k % 2}`, d: `M ${P(r0, a0)} L ${P(r1, a0)} A ${r1} ${r1} 0 0 1 ${P(r1, a1)} L ${P(r0, a1)} A ${r0} ${r0} 0 0 0 ${P(r0, a0)} Z` });
+    }
+    for (let k = 0; k < n; k++) {
+      const a0 = off + k * st, a1 = a0 + st, am = a0 + st / 2, w = st * (kind === 2 ? .36 : .46);
+      const d = kind === 0 ? `M ${P(r0 + 1.5, am)} Q ${P(rm, am - w)} ${P(r1 - 1.5, am)} Q ${P(rm, am + w)} ${P(r0 + 1.5, am)} Z`                                   // a leaf
+        : kind === 1 ? `M ${P(r0 + 1.5, am)} C ${P(r0 + 2, am - w)} ${P(r1 - 2, am - w)} ${P(r1 - 1.5, am)} C ${P(r1 - 2, am + w)} ${P(r0 + 2, am + w)} ${P(r0 + 1.5, am)} Z`   // a round petal
+        : `M ${P(r0 + 2, am)} L ${P(rm, am - w)} L ${P(r1 - 2, am)} L ${P(rm, am + w)} Z`;                                                                               // a diamond
+      cells.push({ id: `${i}p${k}`, g: `${i}p`, d });
+    }
+  }
+  return cells;
+}
+function gMandala() {
+  const pg = gShell('Mandala Colouring', 'Tap a shape to colour it · no timer, no score');
+  const d0 = gState(); let M = d0.mandala && d0.mandala.seed ? { seed: d0.mandala.seed, fills: { ...(d0.mandala.fills || {}) } } : { seed: gRand(1, 999999), fills: {} };
+  let col = d0.mandCol ?? 8, ring = d0.mandRing !== false, cells = mandCells(M.seed), cheered = false;
+  const save = () => { const d = gState(); d.mandala = M; d.mandCol = col; d.mandRing = ring; gSave(d); };
+  const pctDone = () => Math.round(cells.filter(c => M.fills[c.id] != null).length / cells.length * 100);
+  const draw = () => {
+    pg.innerHTML = `<div class="mandwrap"><svg viewBox="-100 -100 200 200" class="mandala" id="mand" role="img" aria-label="Mandala to colour"><circle r="99" fill="#fff"/>${cells.map(c => `<path d="${c.d}" data-mc="${c.id}" fill="${M.fills[c.id] != null ? MAND_COLS[M.fills[c.id]] : '#fff'}"/>`).join('')}</svg></div>
+      <div class="mandpal" id="mpal">${MAND_COLS.map((c, i) => `<button class="${i === col ? 'on' : ''}" data-mcol="${i}" style="background:${c}" aria-label="Colour ${i + 1}"></button>`).join('')}<button class="erase ${col === -1 ? 'on' : ''}" data-mcol="-1" aria-label="Eraser">🧽</button></div>
+      <label class="row small" style="cursor:pointer;margin:8px 2px"><input type="checkbox" id="mring" ${ring ? 'checked' : ''}> ✨ Colour the whole ring with one tap</label>
+      <div class="row small muted" style="margin:0 2px 10px"><span class="grow" id="mpct">${pctDone()}% coloured</span></div>
+      <div class="row wrap"><button class="btn sec grow" id="mnew">🔄 New pattern</button><button class="btn sec grow" id="mclear">Clear</button><button class="btn grow" id="msave">💾 Save picture</button></div>
+      <p class="tiny muted center" style="margin-top:12px">Breathe slowly while you colour. Your picture stays on this phone until you start a new pattern.</p>`;
+    $('#mand', pg).onclick = e => {
+      const p = e.target.closest('[data-mc]'); if (!p) return;
+      const c = cells.find(x => x.id === p.dataset.mc); const group = ring ? cells.filter(x => x.g === c.g) : [c];
+      group.forEach(x => { if (col < 0) delete M.fills[x.id]; else M.fills[x.id] = col; const el = $(`[data-mc="${x.id}"]`, pg); el.setAttribute('fill', col < 0 ? '#fff' : MAND_COLS[col]); });
+      p.classList.remove('tap'); void p.getBoundingClientRect(); p.classList.add('tap'); gBuzz(8); save();
+      $('#mpct', pg).textContent = `${pctDone()}% coloured`;
+      if (pctDone() === 100 && !cheered) { cheered = true; gConfetti(30); toast('Beautiful! 🌸 Save your picture or start a new pattern.', 4000); }
+    };
+    $$('[data-mcol]', pg).forEach(b => b.onclick = () => { col = Number(b.dataset.mcol); $$('[data-mcol]', pg).forEach(x => x.classList.toggle('on', x === b)); save(); });
+    $('#mring', pg).onchange = e => { ring = e.target.checked; save(); };
+    $('#mnew', pg).onclick = async () => { if (Object.keys(M.fills).length && !(await confirmBox('Start a new pattern?', 'This picture is cleared. Save it first if you want to keep it.', 'New pattern'))) return; M = { seed: gRand(1, 999999), fills: {} }; cells = mandCells(M.seed); cheered = false; save(); draw(); };
+    $('#mclear', pg).onclick = () => { M.fills = {}; cheered = false; save(); draw(); };
+    $('#msave', pg).onclick = () => {
+      const svg = $('#mand', pg).cloneNode(true); svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); svg.setAttribute('width', 1080); svg.setAttribute('height', 1080);
+      $$('path', svg).forEach(p => { p.setAttribute('stroke', '#64748b'); p.setAttribute('stroke-width', '.7'); p.setAttribute('stroke-linejoin', 'round'); });
+      const img = new Image(); img.onload = () => { const cv = document.createElement('canvas'); cv.width = cv.height = 1080; const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1080, 1080); x.drawImage(img, 0, 0, 1080, 1080);
+        cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-mandala.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Picture saved ✓'); }, 'image/png'); };
+      img.onerror = () => toast('The picture could not be made on this phone. Take a screenshot instead.', 4000);
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    };
+  };
+  draw();
 }
 
 </script>

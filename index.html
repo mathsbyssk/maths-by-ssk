@@ -1296,6 +1296,15 @@ body.th-glass::before,.lookstage.th-glass{background:radial-gradient(70% 45% at 
 .mandpal button.on{transform:scale(1.18);box-shadow:0 0 0 3px var(--ink)}
 .mandpal .erase{background:#fff}
 
+/* ================= v17: coaching owners ================= */
+.tblogo{width:36px;height:36px;border-radius:10px;object-fit:cover;background:#fff;flex:none;border:2px solid rgba(255,255,255,.7)}
+img.logo{width:44px;height:44px;border-radius:12px;object-fit:cover}
+.herologo{width:54px;height:54px;border-radius:14px;object-fit:cover;background:#fff;border:2px solid rgba(255,255,255,.7);flex:none}
+.brandlogo{width:72px;height:72px;border-radius:18px;overflow:hidden;background:var(--accent);display:grid;place-items:center;font-size:2rem;font-weight:700;color:#1d2140;flex:none}
+.brandlogo img{width:100%;height:100%;object-fit:cover}
+.brandprev{margin:4px 0 14px}
+.gpick{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+
 </style>
 </head>
 <body>
@@ -1347,7 +1356,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '16';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '17';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -1778,10 +1787,13 @@ async function idCardCanvas(p) {
   const g = x.createLinearGradient(0, 0, W, 160); g.addColorStop(0, teacher ? '#0f5132' : '#1e3a8a'); g.addColorStop(1, teacher ? '#1cb07a' : '#4338ca');
   x.fillStyle = g; x.fillRect(0, 0, W, 150);
   x.fillStyle = 'rgba(255,255,255,.08)'; x.beginPath(); x.arc(W - 60, 10, 150, 0, 7); x.fill(); x.beginPath(); x.arc(W - 220, 150, 70, 0, 7); x.fill();
-  x.fillStyle = '#fbbf24'; rrect(x, 40, 34, 82, 82, 22); x.fill();
-  x.fillStyle = '#1d2140'; x.font = '700 52px Poppins, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('∑', 81, 78);
-  x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '700 40px Poppins, system-ui, sans-serif'; x.fillText(APP_NAME, 144, 64);
-  x.font = '600 21px Inter, system-ui, sans-serif'; x.fillStyle = 'rgba(255,255,255,.9)'; x.fillText(teacher ? 'TEACHER ID CARD' : 'STUDENT ID CARD', 146, 106);
+  // v17: a card of a coaching shows the coaching's name and logo (the app's name stays in small letters)
+  const br = p.org ? await loadOrg(p.org) : null; const logo = br && br.logo ? await canvasImg(br.logo) : null;
+  x.fillStyle = logo ? '#fff' : '#fbbf24'; rrect(x, 40, 34, 82, 82, 22); x.fill();
+  if (logo) { x.save(); rrect(x, 44, 38, 74, 74, 18); x.clip(); x.drawImage(logo, 44, 38, 74, 74); x.restore(); }
+  else { x.fillStyle = '#1d2140'; x.font = '700 52px Poppins, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('∑', 81, 78); }
+  x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; fitText(x, br && br.name ? br.name : APP_NAME, W - 144 - 40, 40, '700', 'Poppins'); x.fillText(br && br.name ? br.name : APP_NAME, 144, 64);
+  x.font = '600 21px Inter, system-ui, sans-serif'; x.fillStyle = 'rgba(255,255,255,.9)'; x.fillText((teacher ? 'TEACHER ID CARD' : 'STUDENT ID CARD') + (br && br.name ? ' · ' + APP_NAME : ''), 146, 106);
   // photo or avatar
   const px = 52, py = 190, ps = 230;
   x.fillStyle = '#eef2fd'; rrect(x, px - 8, py - 8, ps + 16, ps + 16, 30); x.fill();
@@ -1846,7 +1858,7 @@ function showIdCard(p, opts = {}) {
     };
   });
 }
-const studentCard = (s, password) => ({ role: 'student', name: s.name, id: s.id, password, grade: gradeOf(s), gender: s.gender, photo: s.photo, mobile: s.mobile,
+const studentCard = (s, password) => ({ role: 'student', org: s.org || '', name: s.name, id: s.id, password, grade: gradeOf(s), gender: s.gender, photo: s.photo, mobile: s.mobile,
   extra: [['Subjects', subjectsOf(s).map(k => SUBJ_NAME[k]).join(' + ')], ['School', s.school]] });
 
 // ---------- courses (v7): students/{sid}.courses = {courseId: access until (ms)} ----------
@@ -2042,7 +2054,7 @@ const prepAny = c => !!c && (prepStars(c) > 0 || prepCount(c) > 0);
 function prepChipsHtml(c) { return `<span class="pchips">${prepItems().map(i => `<i class="${c && c.done && c.done[i.id] ? 'on' : ''}" title="${esc(i.label)}${c && c.done && c.done[i.id] ? ' ✓' : ''}">${esc(i.e || '✅')}</i>`).join('')}</span>`; }
 // ---------- v10: teacher cards — tcards/{tid}: what students may see of a teacher (name, photo, classes, whether they chat) ----------
 const tcardData = t => ({ name: t.name || '', gender: t.gender || 'f', subjects: t.subjects || [], classes: (t.classes || []).map(Number), scope: t.scope || 'class',
-  chat: !!(t.perms && t.perms.chat), mark: !!(t.perms && t.perms.mark), live: !!(t.perms && t.perms.live), active: t.active !== false, until: t.until || 0 });
+  chat: !!(t.perms && t.perms.chat), mark: !!(t.perms && t.perms.mark), live: !!(t.perms && t.perms.live), org: t.coach === true ? (t.id || t.tid || '') : (t.org || ''), active: t.active !== false, until: t.until || 0 });
 const tcardLive = c => !!c && c.active === true && (!c.until || c.until > now());
 // does this teacher teach this student? (the same test the security rules use)
 const tcardSees = (c, s) => !!c && !!s && ((c.scope !== 'mine' && (c.classes || []).map(Number).includes(gradeOf(s))) || (s.tchr || []).includes(c.id));
@@ -2103,12 +2115,19 @@ function cacheModeOk(staff) {
   $('#app').innerHTML = `<div class="loginwrap">${spinner()}</div>`;
   location.reload(); return false;
 }
+// ---- v17: coaching owners. A coaching = orgs/{the owner's teacher ID} {name, logo}; its teachers carry `org`, its students `org` ----
+const isCoach = () => isT() && S.teacher.coach === true;
+const myOrg = () => isT() ? (S.teacher.coach === true ? S.teacher.tid : (S.teacher.org || '')) : (S.role === 'student' && S.profile ? (S.profile.org || '') : '');
+const ORG = {};          // coachings read in this session {id: {name, logo} | null}
+async function loadOrg(id, force) { if (!id) return null; if (ORG[id] === undefined || force) { try { ORG[id] = await getD('orgs/' + id); } catch (e) { console.warn('org', e && e.code); ORG[id] = null; } } return ORG[id]; }
+const brandName = () => (S.org && S.org.name) || APP_NAME;          // the coaching's name inside the app for its teachers and students
+const brandLogoHtml = (cls = 'tblogo') => S.org && S.org.logo ? `<img class="${cls}" src="${esc(S.org.logo)}" alt="">` : '';
 const PAUSED_MSG = 'Your login is paused for now. Please ask your teacher.';
 // users/{uid} for a student: what the rules read (class, and active: false while the login is paused)
 const studentLogin = (s, grade) => ({ role: 'student', sid: s.id, grade: grade ?? gradeOf(s), ...(s.paused === true ? { active: false } : {}) });
 async function routeUser(u) {
   stopAllListeners();
-  S.user = u; S.role = null; S.sid = null; S.profile = null; S.thread = null; S.photo = null; S.teacher = null;
+  S.user = u; S.role = null; S.sid = null; S.profile = null; S.thread = null; S.photo = null; S.teacher = null; S.org = null;
   if (!u) { bootedOnce = true; return showLogin(); }
   $('#app').innerHTML = spinner();
   try {
@@ -2131,6 +2150,7 @@ async function routeUser(u) {
       const [prof, ph, st] = await Promise.all([getD('students/' + ud.sid), getD('photos/' + ud.sid).catch(() => null), getD('config/settings').catch(() => null), loadGrades()]);
       S.profile = prof;
       if (!S.profile) throw new Error('profile');
+      S.org = S.profile.org ? await loadOrg(S.profile.org, true) : null;          // v17: the student's coaching (name + logo)
       S.photo = (ph || {}).data || null;
       S.settings = st || {};
       return studentStart();
@@ -2143,6 +2163,7 @@ async function routeUser(u) {
       S.teacher = { ...((await getD('teachers/' + ud.tid).catch(() => null)) || {}), ...ud, uid: u.uid };   // v8: teachers/ is keyed by the teacher ID (subjects, avatar, mobile)
       S.photo = ((await getD('tcards/' + ud.tid).catch(() => null)) || {}).photo || null;                   // v10: the teacher's photo lives on their card
       S.settings = (await getD('config/settings').catch(() => null)) || {};
+      S.org = myOrg() ? await loadOrg(myOrg(), true) : null;          // v17: the coaching this login belongs to
       await loadGrades();
       return teacherStart();
     }
@@ -4375,7 +4396,7 @@ function sShell(tab, title, body, opts = {}) {
   S.view = tab; applyLook();          // v15: the look the admin chose for the students' app
   const tabs = [['home', 'Home', ICON.home], ['tests', 'Tests', ICON.tests], ['rev', 'Revise', ICON.rev], ['live', 'Live', ICON.live], ['guide', 'Guide', ICON.guide], ['chat', 'Chat', ICON.chat]];
   $('#app').innerHTML = `<div class="topbar">${opts.back ? `<button class="iconbtn" id="tbback">${ICON.back}</button>` : ''}
-    <div class="grow"><h1>${esc(title)}</h1>${opts.sub ? `<div class="sub">${esc(opts.sub)}</div>` : ''}</div>
+    ${opts.back ? '' : brandLogoHtml()}<div class="grow"><h1>${esc(title === APP_NAME ? brandName() : title)}</h1>${opts.sub ? `<div class="sub">${esc(opts.sub)}</div>` : title === APP_NAME && S.org && S.org.name ? `<div class="sub">on ${APP_NAME}</div>` : ''}</div>
     ${tab === 'me' ? '' : `<button class="tbav" id="tbme" aria-label="My profile">${faceHtml(S.profile && S.profile.gender, S.photo)}</button>`}</div>
     <div class="page" id="pg">${body}</div>
     <nav class="bottomnav n6">${tabs.map(([k, l, i]) => `<button data-nav="${k}" class="${k === tab ? 'on' : ''} ${k === 'chat' && tab !== 'chat' && chatUnread() ? 'dot' : ''} ${k === 'live' && tab !== 'live' && liveNow() ? 'livedot2' : ''}">${i}<span>${l}</span></button>`).join('')}</nav>`;
@@ -5742,27 +5763,27 @@ const ANAV = [['#', 'Daily'], ['dash', 'Dashboard', ICON.home], ['messages', 'Me
 function navItems() {
   if (!isT()) return ANAV;
   const P = S.teacher.perms || {};
-  return [['dash', 'Dashboard', ICON.home], ['students', 'My students', ICON.users], ...(P.att ? [['attendance', 'Attendance', ICON.users]] : []),
+  return [['dash', 'Dashboard', ICON.home], ['students', 'My students', ICON.users], ...(isCoach() && P.teachers ? [['teachers', 'My teachers', ICON.user]] : []), ...(isCoach() && P.brand ? [['brand', 'My coaching', ICON.star]] : []), ...(P.att ? [['attendance', 'Attendance', ICON.users]] : []),
     ...(P.chat ? [['messages', 'Messages', ICON.chat]] : []), ...(P.mark ? [['marking', 'Marking', ICON.pen]] : []), ...(P.res ? [['results', 'Results', ICON.chart]] : []),
     ...(P.live ? [['live', 'Live classes', ICON.clock]] : []),
     ...(P.hw ? [['homework', 'Homework', ICON.book]] : []), ...(P.fees ? [['fees', 'Fees', ICON.bell]] : []),            // v14
     ['anns', 'Announcements', ICON.bell], ['courses', 'Courses', ICON.star],                 // v9: every teacher sees these (read only unless allowed)
     ...(P.vid || P.rev || P.notes ? [['study', 'Study material', ICON.rev]] : []),
     ...(P.test || P.assign ? [['tests', P.test ? 'My tests' : 'Tests', ICON.tests]] : []), ...(P.test ? [['questions', 'Question bank', ICON.q]] : []),
-    ['breathe', 'Breathe', ICON.target], ['settings', 'My login', ICON.gear]];
+    ...(gamesSet().teachers ? [['games', 'Games', ICON.game]] : []), ['breathe', 'Breathe', ICON.target], ['settings', 'My login', ICON.gear]];
 }
 const navBadge = k => k === 'messages' ? (isT() ? tUnread().length : unreadChats().length) : k === 'payments' ? (AC.pendPay || []).length : 0;
 function aShell(sec, title, body, opts = {}) {
   stopView(); clearLook();
   S.view = 'admin-' + sec;
   $('#app').innerHTML = `<div class="topbar ${isT() ? 'tbar' : ''}">${opts.back ? `<button class="iconbtn" id="tbback">${ICON.back}</button>` : `<button class="iconbtn" id="menu">${ICON.menu}</button>`}
-    <div class="grow"><h1>${esc(title)}</h1><div class="sub">${isT() ? 'Teacher · ' + esc(S.teacher.name || '') : 'Admin · ' + APP_NAME}</div></div>${opts.action || ''}</div>
+    <div class="grow"><h1>${esc(title)}</h1><div class="sub">${isT() ? (isCoach() ? 'Coaching owner · ' : 'Teacher · ') + esc(S.teacher.name || '') + (S.org && S.org.name ? ' · ' + esc(S.org.name) : '') : 'Admin · ' + APP_NAME}</div></div>${opts.action || ''}</div>
     <div class="page ${opts.wide ? 'wide' : ''}" id="pg">${body}</div>`;
   markAdminDot();
   if (opts.back) $('#tbback').onclick = opts.back;
   else $('#menu').onclick = () => {
     const d = document.createElement('div'); d.className = 'drawer';
-    d.innerHTML = `<div class="panel"><div class="brandmark" style="margin:4px 8px 14px"><div class="logo">∑</div><div><b>${APP_NAME}</b><div class="tiny muted">Signed in as ${esc(isT() ? (S.teacher.loginId || '') + ' (teacher)' : S.adminDoc.loginId || '')}</div></div></div>
+    d.innerHTML = `<div class="panel"><div class="brandmark" style="margin:4px 8px 14px">${isT() && S.org && S.org.logo ? brandLogoHtml('logo') : '<div class="logo">∑</div>'}<div><b>${esc(isT() ? brandName() : APP_NAME)}</b><div class="tiny muted">Signed in as ${esc(isT() ? (S.teacher.loginId || '') + ' (teacher)' : S.adminDoc.loginId || '')}</div></div></div>
       ${navItems().map(([k, l, i]) => k === '#' ? (l ? `<div class="dgrp">${esc(l)}</div>` : '<div class="dgrp"></div>') : `<button data-a="${k}" class="${k === sec ? 'on' : ''}">${i}${l}${k === 'messages' || k === 'payments' ? `<span class="badge ${navBadge(k) ? '' : 'hidden'}">${navBadge(k)}</span>` : ''}</button>`).join('')}<button data-a="out">${ICON.out}Sign out</button></div>`;
     document.body.appendChild(d);
     d.onclick = e => { const b = e.target.closest('[data-a]'); if (e.target === d || b) d.remove(); if (b) b.dataset.a === 'out' ? doSignOut() : aNav(b.dataset.a); };
@@ -5774,7 +5795,7 @@ function aNav(sec, arg) {
   if (isT() && !navItems().some(x => x[0] === sec)) sec = 'dash';
   const f = { dash: isT() ? tDash : aDash, messages: isT() ? tMessages : aMessages, revision: aRevision, students: aStudentsView, results: aResults, marking: aMarking, tests: aTestsView, questions: aQuestionsView, classes: aClasses,
     resources: aResources, anns: aAnnsView, guide: aGuideEditor, settings: isT() ? tSettings : aSettings, reminders: aRemindersView, practice: aPracticeView, videos: aVideos, live: aLive,
-    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: isT() ? tCourses : aCourses, premium: aPremium, banners: aBanners, study: tStudy, breathe: aBreathe, boards: aBoards, qotd: aQotd, worksheets: aWorksheets, homework: aHomework, fees: aFees }[sec];
+    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: isT() ? tCourses : aCourses, premium: aPremium, banners: aBanners, study: tStudy, breathe: aBreathe, boards: aBoards, qotd: aQotd, worksheets: aWorksheets, homework: aHomework, fees: aFees, brand: () => brandForm(myTid()), games: () => sGames() }[sec];
   return f(arg);
 }
 async function guard(pg, fn) { try { await fn(); } catch (e) { console.error(e); pg.innerHTML = `<div class="card"><h3>Something went wrong</h3><p class="muted">${esc(errMsg(e))}</p><button class="btn" onclick="location.reload()">Reload</button></div>`; } }
@@ -5846,12 +5867,13 @@ async function aStudentsView() {
   if ($('#add')) $('#add').onclick = () => aStudentForm(null);
   guard(pg, async () => {
     const [studs] = await Promise.all([aStudents(), aPhotos()]);
+    if (!isT()) await Promise.all([...new Set(studs.map(s => s.org).filter(Boolean))].map(o => loadOrg(o)));          // v17: coaching names for the chips
     let g = AC.sg || 'all', f = '';
     if (g !== 'all' && !myGrades().includes(g)) g = 'all';
     const draw = () => {
       const list = studs.filter(s => (g === 'all' || studentGrade(s) === g) && (!f || [s.id, s.name, s.school, s.mobile].join(' ').toLowerCase().includes(f)));
       $('#sl').innerHTML = list.length ? list.map(s => `<div class="li" data-s="${esc(s.id)}"><div class="avatar">${face(s)}</div>
-        <div class="grow"><div class="t">${esc(s.name || s.id)}${!isT() && s.profileEdit === true ? ' <span class="chip" style="font-size:.7rem">✏️ can edit profile</span>' : ''}${!isT() && s.chatDelete === true ? ' <span class="chip a" style="font-size:.7rem">🗑 can delete chat</span>' : ''}${s.paused === true ? ' <span class="chip n" style="font-size:.7rem">⏸ login paused</span>' : ''}${!isT() && Object.keys(s.courses || {}).some(c => ownsCourse(s, c)) ? ' <span class="chip g" style="font-size:.7rem">⭐ course</span>' : ''}</div><div class="small muted">Class ${studentGrade(s)}${subjLabel(s) !== 'Maths' ? ' · ' + subjLabel(s) : ''} · ID: ${esc(s.id)}${s.school ? ' · ' + esc(s.school) : ''}</div></div><span class="muted">›</span></div>`).join('')
+        <div class="grow"><div class="t">${esc(s.name || s.id)}${!isT() && s.profileEdit === true ? ' <span class="chip" style="font-size:.7rem">✏️ can edit profile</span>' : ''}${!isT() && s.chatDelete === true ? ' <span class="chip a" style="font-size:.7rem">🗑 can delete chat</span>' : ''}${s.paused === true ? ' <span class="chip n" style="font-size:.7rem">⏸ login paused</span>' : ''}${!isT() && s.org ? ` <span class="chip a" style="font-size:.7rem">🏫 ${esc((ORG[s.org] || {}).name || s.org)}</span>` : ''}${!isT() && Object.keys(s.courses || {}).some(c => ownsCourse(s, c)) ? ' <span class="chip g" style="font-size:.7rem">⭐ course</span>' : ''}</div><div class="small muted">Class ${studentGrade(s)}${subjLabel(s) !== 'Maths' ? ' · ' + subjLabel(s) : ''} · ID: ${esc(s.id)}${s.school ? ' · ' + esc(s.school) : ''}</div></div><span class="muted">›</span></div>`).join('')
         : `<div class="empty">${studs.length ? 'No students match.' : isT() ? (can('add') ? 'No students yet. Tap “+ Add”.' : 'No students are given to you yet. Ask the admin.') : 'No students yet. Tap “+ Add”.'}</div>`;
       $$('[data-s]', pg).forEach(el => el.onclick = () => aStudentDetail(el.dataset.s));
     };
@@ -5885,6 +5907,7 @@ function aStudentForm(s) {
       <div class="grid2"><label class="field"><span>Class</span><select class="input" id="fgr" ${T && !isNew ? 'disabled' : ''}>${T && !isNew ? `<option value="${gradeOf(s)}">Class ${gradeOf(s)}</option>` : gradeOptions(gradeOf(s))}</select></label>
       <label class="field"><span>Date of birth</span><input class="input" id="fdob" type="date" value="${esc(s.dob || '')}"></label></div>
       <div class="field"><span>Subjects</span><div class="row">${SUBJECTS.map(([k, l, e]) => `<label class="row" style="cursor:pointer;margin-right:14px"><input type="checkbox" data-fsj="${k}" ${subjectsOf(s).includes(k) ? 'checked' : ''} ${T && !isNew ? 'disabled' : ''}> ${e} ${l}</label>`).join('')}</div></div>
+      ${!T || can('look') ? studentLookHtml(s) : ''}${T ? '' : '<div class="field hidden" id="forgw"></div>'}
       <div class="field ${T ? 'hidden' : ''}"><span>Photo (optional, made smaller than 20 KB)</span><div class="phedit"><div class="avatar lg" id="phv"></div>
         <div><label class="btn sec sm" style="cursor:pointer">📷 Choose photo<input type="file" id="phf" accept="image/*" class="hidden"></label>
         <button class="btn ghost sm" id="phx">Remove photo</button><div class="tiny muted" id="phs" style="margin-top:4px"></div></div></div></div>
@@ -5897,7 +5920,7 @@ function aStudentForm(s) {
       <label class="field"><span>Address</span><textarea class="input" id="fadd" style="min-height:70px">${esc(s.address || '')}</textarea></label>
       ${T ? '' : `<label class="row" style="cursor:pointer;margin:4px 0 12px"><input type="checkbox" id="fpe" ${s.profileEdit === true ? 'checked' : ''}> <span class="small">Let this student edit their own profile (date of birth, photo, mobile, email, school, address). Untick to take the access back.</span></label>
       <label class="row" style="cursor:pointer;margin:4px 0 12px"><input type="checkbox" id="fcd" ${s.chatDelete === true ? 'checked' : ''}> <span class="small">Let this student delete their own chat messages.</span></label>
-      <div class="field" id="ftw"></div>`}
+      <div class="field" id="ftw"></div>`}${T && isCoach() && can('teachers') ? '<div class="field" id="ftw"></div>' : ''}
       <div id="ferr"></div><button class="btn block" id="fsave">${isNew ? 'Create student' : 'Save changes'}</button></div>`,
     { back: () => isNew ? aStudentsView() : aStudentDetail(s.id) });
   let photo = isNew || T ? null : ((AC.photos || {})[s.id] || null), photoChanged = false;
@@ -5908,7 +5931,8 @@ function aStudentForm(s) {
   $('#phx').onclick = () => { photo = null; photoChanged = true; showPhoto(); };
   // the admin can give a student to teachers who see only "their own" students (students/{sid}.tchr)
   const tsel = new Set(s.tchr || []);
-  if (!T) aTeachersList().then(ts => { const box = $('#ftw'); if (!box || !ts.length) return;
+  if (!T) studentOrgField(s);
+  if (!T || (isCoach() && can('teachers'))) aTeachersList().then(ts => { const box = $('#ftw'); if (!box || !ts.length) return;
     box.innerHTML = `<span>Teachers for this student</span><div class="tiny muted" style="margin:-2px 0 6px">Teachers set to “only their own students” see this student when ticked. Teachers who see whole classes see every student of their classes anyway.</div>
       ${ts.map(t => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-ft="${esc(t.id)}" ${tsel.has(t.id) ? 'checked' : ''}> ${esc(t.name)} <span class="tiny muted">${t.scope === 'mine' ? 'own students only' : 'whole classes'} · Class ${esc((t.classes || []).join(', '))}</span></label>`).join('')}`;
     $$('[data-ft]', box).forEach(cb => cb.onchange = () => cb.checked ? tsel.add(cb.dataset.ft) : tsel.delete(cb.dataset.ft)); }).catch(() => { });
@@ -5919,11 +5943,19 @@ function aStudentForm(s) {
     const base = { name: $('#fname').value.trim(), dob: $('#fdob').value || '', gender: $('input[name=g]:checked').value,
       mobile: $('#fmob').value.trim(), email: $('#fem').value.trim(), school: $('#fsch').value.trim(), address: $('#fadd').value.trim(), detailsAt: now(), updatedAt: now() };
     const data = T ? { ...base, grade: Number($('#fgr').value), subjects: $$('[data-fsj]').filter(c => c.checked).map(c => c.dataset.fsj) }
-      : { ...base, grade: Number($('#fgr').value), profileEdit: $('#fpe').checked, chatDelete: $('#fcd').checked, subjects: $$('[data-fsj]').filter(c => c.checked).map(c => c.dataset.fsj), tchr: [...tsel] };
+      : { ...base, grade: Number($('#fgr').value), profileEdit: $('#fpe').checked, chatDelete: $('#fcd').checked, subjects: $$('[data-fsj]').filter(c => c.checked).map(c => c.dataset.fsj), tchr: [...tsel], look: studentLookRead() };
+    if (!T && $('#forg')) { const og = $('#forg').value; data.org = og; data.tchr = [...new Set([...data.tchr.filter(x => x !== (s.org || '') || x === og), ...(og ? [og] : [])])]; }          // v17: the coaching, whose owner always gets the student
     if (!data.name) return err('Enter the student’s name.');
     if (!data.subjects.length) return err('Tick at least one subject.');
     if (!isNew) {
-      if (T) { await updateDoc(D('students/' + s.id), base); AC.students = undefined; toast('Saved'); return aStudentDetail(s.id); }
+      if (T) {
+        if (tMayEdit(s)) await updateDoc(D('students/' + s.id), base);
+        // v17: the look (tick box "look") and the owner's teachers for this student are saved by themselves (the rules treat them apart)
+        const more = {}; if (can('look') && JSON.stringify(studentLookRead()) !== JSON.stringify(s.look || null)) more.look = studentLookRead();
+        if (isCoach() && can('teachers') && $('#ftw') && $$('[data-ft]').length) { const mineT = $$('[data-ft]').map(c => c.dataset.ft); const nt = [...new Set([...(s.tchr || []).filter(x => !mineT.includes(x)), ...mineT.filter(x => tsel.has(x)), myTid()])];
+          if (JSON.stringify([...nt].sort()) !== JSON.stringify([...(s.tchr || [])].sort())) more.tchr = nt; }
+        if (Object.keys(more).length) await updateDoc(D('students/' + s.id), { ...more, updatedAt: now() });
+        AC.students = undefined; toast('Saved'); return aStudentDetail(s.id); }
       const ops = [['update', 'students/' + s.id, data]];
       if (s.uid) ops.push(['set', 'users/' + s.uid, studentLogin(s, data.grade)]);   // keeps the class the security rules see in step
       if (data.grade !== studentGrade(s)) { ops.push(...(await classExtraOps(s, data.grade))); AC.atts = undefined; }          // v15: chat, fees, attendance … follow the student
@@ -5943,7 +5975,7 @@ function aStudentForm(s) {
       if (T) return err('This ID is already taken. Choose another.');
       email = `${sid}.${now().toString(36)}@${LOGIN_DOMAIN}`; uid = await createLogin(email, pw);
     }
-    const rec = T ? clean({ ...data, uid, createdAt: now(), tchr: [myTid()], addedBy: myTid() }) : clean({ ...data, uid, createdAt: now() });
+    const rec = T ? clean({ ...data, uid, createdAt: now(), tchr: [...new Set([myTid(), ...(myOrg() ? [myOrg()] : [])])], addedBy: myTid(), ...(myOrg() ? { org: myOrg() } : {}) }) : clean({ ...data, uid, createdAt: now() });
     await commitOps([['set', 'students/' + sid, rec], ['set', 'users/' + uid, { role: 'student', sid, grade: data.grade }], ['set', 'logins/' + sid, { email }],
       ...(photo ? [photoOp(sid)] : [])]);
     AC.students = undefined; if (photo) rememberPhoto(sid);
@@ -5978,9 +6010,9 @@ async function aStudentDetail(sid) {
       <div class="row" style="margin-top:8px;padding:10px 12px;border-radius:12px;background:${s.chatDelete === true ? '#fdf8e4' : '#f4f5fa'}"><div class="grow small">${s.chatDelete === true ? '🗑 <b>The student can delete their own chat messages.</b>' : '🔒 Only you can delete chat messages.'}</div>
         <button class="btn sec sm" id="cdl">${s.chatDelete === true ? 'Remove access' : 'Let the student delete'}</button></div>`}
       ${T && can('add') && !tMayEdit(s) ? '<p class="tiny muted" style="margin:10px 0 0">🔒 This student was added by the admin, so only the admin can change these details.</p>' : ''}
-      <div class="row wrap" style="margin-top:14px">${!T || can('chat') ? `<button class="btn sm" id="msg">${ICON.chat} Message</button>` : ''}${!T || tMayEdit(s) ? '<button class="btn sec sm" id="ed">Edit</button>' : ''}<button class="btn sec sm" id="idc">🪪 ID card</button>${T ? '' : '<button class="btn sec sm" id="chg">🔁 Change class</button><button class="btn sec sm" id="sbd">✨ Board</button><button class="btn sec sm" id="saw">🏅 Awards</button>'}
+      <div class="row wrap" style="margin-top:14px">${!T || can('chat') ? `<button class="btn sm" id="msg">${ICON.chat} Message</button>` : ''}${!T || tMayEdit(s) || can('look') || (isCoach() && can('teachers')) ? '<button class="btn sec sm" id="ed">Edit</button>' : ''}<button class="btn sec sm" id="idc">🪪 ID card</button>${T && can('manage') ? `<button class="btn sec sm" id="chg">🔁 Change class</button><button class="btn ${s.paused === true ? 'green' : 'sec'} sm" id="spz">${s.paused === true ? '▶ Resume login' : '⏸ Pause login'}</button>` : ''}${T ? '' : '<button class="btn sec sm" id="chg">🔁 Change class</button><button class="btn sec sm" id="sbd">✨ Board</button><button class="btn sec sm" id="saw">🏅 Awards</button>'}
         ${T ? '' : '<button class="btn sec sm" id="rmd">⏰ Remind to update profile</button><button class="btn sec sm" id="rp">Reset password</button>' + `<button class="btn ${s.paused === true ? 'green' : 'sec'} sm" id="spz">${s.paused === true ? '▶ Resume login' : '⏸ Pause login'}</button>` + '<button class="btn danger sm" id="del">Delete</button>'}</div>
-        ${!T && s.paused === true ? `<div class="info small" id="spzn" style="margin:10px 0 0;background:var(--syellow);color:#7a5b00">⏸ <b>This login is paused${s.pausedAt ? ' since ' + esc(fmtDay(s.pausedAt)) : ''}.</b> The student cannot sign in or open anything until you tap “Resume login”. Nothing is deleted.</div>` : ''}</div>
+        ${s.paused === true && (!T || can('manage')) ? `<div class="info small" id="spzn" style="margin:10px 0 0;background:var(--syellow);color:#7a5b00">⏸ <b>This login is paused${s.pausedAt ? ' since ' + esc(fmtDay(s.pausedAt)) : ''}.</b> The student cannot sign in or open anything until you tap “Resume login”. Nothing is deleted.</div>` : ''}</div>
       ${T ? '' : `<div class="sectiontitle">⭐ Courses</div><div class="card" style="padding:4px 14px">${owned.length ? owned.map(c => { const co = courses.find(x => x.id === c); const u = courseUntil(s, c);
           return `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(co ? co.title : c)}</div><div class="small ${u > now() ? 'muted' : ''}" style="${u > now() ? '' : 'color:var(--red)'}">${u > now() ? 'Unlocked · ' + untilLabel(u) : 'Ended on ' + fmtDob(new Date(u).toISOString().slice(0, 10))}</div></div><button class="btn ghost sm" data-uncourse="${esc(c)}">Remove</button></div>`; }).join('') : '<div class="empty small">No courses yet.</div>'}
         <div style="padding:10px 0"><button class="btn sec sm" id="give">+ Give a course</button>${purch.length ? ` <span class="tiny muted">· ${purch.length} payment${purch.length === 1 ? '' : 's'}: ${purch.map(p => `${esc(p.ctitle || p.cid)} ${rupees(p.amount)} (${p.status})`).join(', ')}</span>` : ''}</div></div>
@@ -8145,6 +8177,12 @@ const TPERM_GROUPS = [['What can they do?', ['chat', 'att', 'add', 'editAll', 'm
   ['Study material of their classes', ['vid', 'rev', 'notes'], 'They open the same videos, summaries, key points (formulas), mind maps and notes your students see, for the classes and subjects ticked above. Only you add or change them.'],
   ['Tests', ['assign', 'test'], '“Assign”: they pick one of your visible tests for their class and send it to chosen students, who get a “Take the test” reminder on Home (with a finish-by date). “Create”: they make tests for their own students from your question bank (their classes and subjects only), and can add their own questions to the bank; they will see the answers and solutions of those questions, and can change only their own tests and questions.'],
   ['Homework and fees', ['hw', 'fees'], '“Homework”: they give homework to students they teach: a picture they upload, questions picked from your question bank for their classes (they will see those questions with the answers), or both; they see who has done it and check it. “Fees”: they note each student’s fee (for a month, or for every class; the classes can be counted from attendance when “Take attendance” is ticked), mark it paid, and send a fee reminder that pops up on the student’s Home. You see all of it in your own Homework and Fees pages.']];
+// v17: a coaching owner = a teacher login with coach: true, "own students only", and these extra tick boxes from the admin
+const CPERMS = [['teachers', '👩‍🏫 Add and manage teachers of their coaching'], ['brand', '🏷 Set the coaching’s name and logo'], ['manage', '🔁 Change the class and pause the login of their students'], ['look', '🎨 Choose a look for a student']];
+const ALLPERMS = () => [...TPERMS, ...CPERMS];
+// users/{uid} for a teacher or a coaching owner: what the rules read
+const teacherLogin = t => ({ role: 'teacher', tid: t.id, name: t.name, classes: t.classes || [], scope: t.scope || 'class', perms: t.perms || {}, active: t.active !== false, until: t.until || 0,
+  ...(t.coach === true ? { coach: true } : {}), ...(t.org ? { org: t.org } : {}) });
 const myTid = () => S.teacher && S.teacher.tid;
 const tClassList = () => ((S.teacher && S.teacher.classes) || []).map(Number).filter(g => GRADES.includes(g)).sort((a, b) => a - b);
 function teacherBlocked(t) {
@@ -8172,7 +8210,7 @@ async function syncTCards() {
     if (!c || Object.keys(want).some(k => !same(want[k], c[k]))) await saveTCard(t.id, t, c && c.photo); }
   for (const id of Object.keys(cards)) if (!list.some(t => t.id === id)) { await deleteDoc(D('tcards/' + id)).catch(() => { }); delete cards[id]; }
 }
-const aTeachersList = f => aLoad('teachers', async () => (await listC('teachers')).sort((a, b) => String(a.name).localeCompare(b.name)), f);
+const aTeachersList = f => aLoad('teachers', async () => (isCoach() ? await listC('teachers', where('org', '==', myTid())) : await listC('teachers')).sort((a, b) => String(a.name).localeCompare(b.name)), f);
 // the students a teacher can see, worked out the same way as the security rules
 const teacherSees = (t, s) => (t.scope !== 'mine' && (t.classes || []).map(Number).includes(studentGrade(s))) || (s.tchr || []).includes(t.id);
 
@@ -8184,20 +8222,25 @@ async function aTeachers() {
     let list;
     try { list = await aTeachersList(true); }
     catch (e) { pg.innerHTML = e && e.code === 'permission-denied' ? '<div class="err">Teachers need the new Firestore rules. Paste and publish firestore-rules.txt, then reload this page.</div>' : `<div class="card">${esc(errMsg(e))}</div>`; return; }
-    const studs = await aStudents(); await aTCards();
-    pg.innerHTML = `<div class="info small">A teacher gets their own login. You choose their classes, which students they see, what they may do, and until when the login works. You can read every chat they have with students.</div>
+    const studs = await aStudents(); await aTCards(); await Promise.all(list.filter(t => t.coach).map(t => loadOrg(t.id)));
+    pg.innerHTML = `<div class="info small">${isCoach() ? 'Teachers of your coaching get their own login. You choose their classes, what they may do and until when the login works. A teacher sees the students you give them (Student → Edit → Teachers) and the ones they add.' : 'A teacher gets their own login. You choose their classes, which students they see, what they may do, and until when the login works. You can read every chat they have with students. Tick <b>🏫 Coaching owner</b> on the form to make a second admin for another coaching, with its own teachers, students, name and logo.'}</div>
       ${list.length ? `<div class="card" style="padding:4px 14px">${list.map(t => { const [c, l] = tStatus(t); const n = studs.filter(s => teacherSees(t, s)).length;
-        return `<div class="li" data-t="${esc(t.id)}"><div class="avatar">${tFace(t)}</div><div class="grow" style="min-width:0"><div class="t">${esc(t.name)} <span class="chip ${c}" style="font-size:.7rem">${esc(l)}</span></div>
+        return `<div class="li" data-t="${esc(t.id)}"><div class="avatar">${tFace(t)}</div><div class="grow" style="min-width:0"><div class="t">${esc(t.name)} <span class="chip ${c}" style="font-size:.7rem">${esc(l)}</span>${t.coach ? ` <span class="chip a" style="font-size:.7rem">🏫 ${esc((ORG[t.id] || {}).name || 'Coaching owner')}</span>` : t.org && !isCoach() ? ` <span class="chip n" style="font-size:.7rem">of ${esc((list.find(x => x.id === t.org) || {}).name || t.org)}</span>` : ''}</div>
           <div class="small muted">ID: ${esc(t.id)} · Class ${esc((t.classes || []).join(', ') || '–')} · ${n} student${n === 1 ? '' : 's'} · ${t.scope === 'mine' ? 'own students only' : 'whole classes'}</div>
-          <div class="tiny muted">${TPERMS.filter(([k]) => (t.perms || {})[k]).map(([, l]) => l.split(' ')[0]).join(' ')}${t.lastSeen ? ' · last opened ' + fmtDate(t.lastSeen) : ' · not signed in yet'}</div></div><span class="muted">›</span></div>`; }).join('')}</div>`
+          <div class="tiny muted">${ALLPERMS().filter(([k]) => (t.perms || {})[k]).map(([, l]) => l.split(' ')[0]).join(' ')}${t.lastSeen ? ' · last opened ' + fmtDate(t.lastSeen) : ' · not signed in yet'}</div></div><span class="muted">›</span></div>`; }).join('')}</div>`
         : '<div class="card empty">No teachers yet. Tap “+ Add” to make a teacher login.</div>'}`;
     $$('[data-t]', pg).forEach(el => el.onclick = () => aTeacherDetail(el.dataset.t));
   });
 }
 function teacherForm(t) {
   const isNew = !t;
-  t = t || { name: '', gender: 'f', classes: [AC.g || 10], subjects: ['maths'], scope: 'class', perms: { chat: true, att: true, mark: true, res: true, vid: true, rev: true, notes: true }, active: true, until: 0 };
+  const CO = isCoach();          // a coaching owner adding a teacher of his coaching: only his classes, only the tick boxes he has himself
+  t = t || { name: '', gender: 'f', classes: [CO ? myGrades()[0] : (AC.g || 10)], subjects: ['maths'], scope: CO ? 'mine' : 'class', perms: Object.fromEntries(['chat', 'att', 'mark', 'res', 'vid', 'rev', 'notes'].filter(k => !CO || can(k)).map(k => [k, true])), active: true, until: 0 };
   const pg = aShell('teachers', isNew ? 'Add teacher' : 'Edit teacher', `<div class="card">
+    ${CO ? '' : `<label class="row radcard" style="cursor:pointer;margin-bottom:12px"><input type="checkbox" id="tcoach" ${t.coach ? 'checked' : ''} ${isNew ? '' : 'disabled'}><div><b>🏫 Coaching owner (a second admin for another coaching)</b><div class="tiny muted">He adds his own teachers and students, sees only those, and shows his coaching’s name and logo to them and on their ID cards. ${isNew ? '' : 'This is chosen when the login is made and cannot be changed later.'}</div></div></label>
+    <div id="tcbox" class="${t.coach ? '' : 'hidden'}"><label class="field"><span>Name of the coaching</span><input class="input" id="torg" maxlength="60" placeholder="e.g. Bright Future Classes"></label>
+      <div class="field"><span>Coaching owner: extra tick boxes</span>${CPERMS.map(([k, l]) => `<label class="row" style="cursor:pointer;padding:4px 0"><input type="checkbox" data-tp="${k}" ${isNew || (t.perms || {})[k] ? 'checked' : ''}> ${l}</label>`).join('')}
+        <div class="tiny muted">He can do for his own students what you tick below (chat, attendance, tests, homework, fees…), and his teachers can get only tick boxes he has himself. Your students, your teachers, courses, payments, the question bank imports and Settings stay with you. You see everything of his.</div></div></div>`}
     ${isNew ? `<div class="grid2"><label class="field"><span>Teacher ID (used to sign in)</span><input class="input" id="tid" autocapitalize="none" placeholder="e.g. rao.maths"></label>
       <label class="field"><span>Password (min 6)</span><input class="input" id="tpw" placeholder="give this to the teacher"></label></div>` : `<p class="muted small">Teacher ID: <b>${esc(t.id)}</b> (cannot be changed)</p>`}
     <div class="grid2"><label class="field"><span>Full name</span><input class="input" id="tn" value="${esc(t.name)}" placeholder="e.g. Mrs Rao"></label>
@@ -8208,17 +8251,19 @@ function teacherForm(t) {
     <div class="field"><span>Avatar (shown when there is no photo)</span><div class="row"><label class="row" style="cursor:pointer"><input type="radio" name="tg" value="f" ${t.gender !== 'm' ? 'checked' : ''}><div class="avatar">${avatarSvg('f')}</div> Female</label>
       <label class="row" style="cursor:pointer;margin-left:14px"><input type="radio" name="tg" value="m" ${t.gender === 'm' ? 'checked' : ''}><div class="avatar">${avatarSvg('m')}</div> Male</label></div></div>
     <div class="field"><span>Subjects they teach</span><div class="row">${SUBJECTS.map(([k, l, e]) => `<label class="row" style="cursor:pointer;margin-right:14px"><input type="checkbox" data-tsj="${k}" ${(t.subjects || []).includes(k) ? 'checked' : ''}> ${e} ${l}</label>`).join('')}</div></div>
-    <div class="field"><span>Classes</span><div class="chips">${GRADES.map(g => `<label class="toggle ${(t.classes || []).map(Number).includes(g) ? 'on' : ''}" style="cursor:pointer"><input type="checkbox" class="hidden" data-tcl="${g}" ${(t.classes || []).map(Number).includes(g) ? 'checked' : ''}>Class ${g}</label>`).join('')}</div></div>
-    <div class="field"><span>Which students can they see?</span>
+    <div class="field"><span>Classes</span><div class="chips">${(CO ? myGrades() : GRADES).map(g => `<label class="toggle ${(t.classes || []).map(Number).includes(g) ? 'on' : ''}" style="cursor:pointer"><input type="checkbox" class="hidden" data-tcl="${g}" ${(t.classes || []).map(Number).includes(g) ? 'checked' : ''}>Class ${g}</label>`).join('')}</div></div>
+    <div class="field ${CO || t.coach ? 'hidden' : ''}" id="tscbox"><span>Which students can they see?</span>
       <label class="row radcard" style="cursor:pointer"><input type="radio" name="tsc" value="class" ${t.scope !== 'mine' ? 'checked' : ''}><div><b>All students of these classes</b><div class="tiny muted">Old and new students of the classes ticked above.</div></div></label>
       <label class="row radcard" style="cursor:pointer"><input type="radio" name="tsc" value="mine" ${t.scope === 'mine' ? 'checked' : ''}><div><b>Only their own students</b><div class="tiny muted">Students they add themselves, and students you give them (Student → Edit → Teachers).</div></div></label></div>
-    ${TPERM_GROUPS.map(([h, keys, hint]) => `<div class="field"><span>${esc(h)}</span>${keys.map(k => `<label class="row" style="cursor:pointer;padding:4px 0"><input type="checkbox" data-tp="${k}" ${(t.perms || {})[k] ? 'checked' : ''}> ${TPERMS.find(x => x[0] === k)[1]}</label>`).join('')}
+    ${TPERM_GROUPS.map(([h, keys0, hint]) => [h, keys0.filter(k => !CO || can(k)), CO ? '' : hint]).filter(g => g[1].length).map(([h, keys, hint]) => `<div class="field"><span>${esc(h)}</span>${keys.map(k => `<label class="row" style="cursor:pointer;padding:4px 0"><input type="checkbox" data-tp="${k}" ${(t.perms || {})[k] ? 'checked' : ''}> ${TPERMS.find(x => x[0] === k)[1]}</label>`).join('')}
       ${hint ? `<div class="tiny muted">${esc(hint)}</div>` : ''}</div>`).join('')}
-    <div class="tiny muted" style="margin:-6px 0 12px">Courses, payments, practice mocks and settings always stay with you.</div>
+    ${CO ? (isNew ? '<label class="row" style="cursor:pointer;margin:0 0 12px"><input type="checkbox" id="tgive" checked> <span class="small">Give this teacher all my students of these classes now (you can change it per student in Edit).</span></label>' : '') : '<div class="tiny muted" style="margin:-6px 0 12px">Courses, payments, practice mocks and settings always stay with you.</div>'}
     <div class="grid2"><label class="field"><span>Login</span><select class="input" id="tact"><option value="1" ${t.active !== false ? 'selected' : ''}>✅ Active</option><option value="0" ${t.active === false ? 'selected' : ''}>⏸ Paused (can't sign in)</option></select></label>
     <label class="field"><span>Login works until (empty = no end date)</span><input class="input" type="date" id="tun" value="${t.until ? ymd(new Date(t.until)) : ''}" min="${ymd(new Date())}"></label></div>
     <div id="terr"></div><button class="btn block" id="tsave">${isNew ? 'Create teacher login' : 'Save changes'}</button></div>`, { back: () => isNew ? aTeachers() : aTeacherDetail(t.id) });
   $$('[data-tcl]', pg).forEach(cb => cb.onchange = () => cb.parentElement.classList.toggle('on', cb.checked));
+  if ($('#tcoach')) { $('#tcoach').onchange = e => { $('#tcbox').classList.toggle('hidden', !e.target.checked); $('#tscbox').classList.toggle('hidden', e.target.checked); };
+    if (t.coach) loadOrg(t.id, true).then(o => { if (o && $('#torg') && !$('#torg').value) $('#torg').value = o.name || ''; }); }
   // v10: the teacher's photo (kept on their card, tcards/{tid}.photo)
   let photo = isNew ? null : tPhoto(t), photoChanged = false;
   const showPhoto = () => { $('#tphv').innerHTML = faceHtml($('input[name=tg]:checked').value, photo); $('#tphx').classList.toggle('hidden', !photo); $('#tphs').textContent = photo ? `${Math.round(photoBytes(photo) / 1024)} KB` : 'No photo: the avatar is shown.'; };
@@ -8232,25 +8277,30 @@ function teacherForm(t) {
     const un = $('#tun').value ? new Date($('#tun').value + 'T23:59:59').getTime() : 0;
     const d = { name: $('#tn').value.trim(), mobile: $('#tmob').value.trim(), gender: $('input[name=tg]:checked').value,
       subjects: $$('[data-tsj]', pg).filter(c => c.checked).map(c => c.dataset.tsj), classes: $$('[data-tcl]', pg).filter(c => c.checked).map(c => Number(c.dataset.tcl)),
-      scope: $('input[name=tsc]:checked').value, perms: Object.fromEntries(TPERMS.map(([k]) => [k, !!$(`[data-tp="${k}"]`, pg).checked])), active: $('#tact').value === '1', until: un, updatedAt: now() };
+      scope: $('input[name=tsc]:checked').value, perms: Object.fromEntries(TPERMS.map(([k]) => [k, !!($(`[data-tp="${k}"]`, pg) || {}).checked])), active: $('#tact').value === '1', until: un, updatedAt: now() };
+    const coach = !CO && !!$('#tcoach').checked;          // v17
+    if (coach) { d.coach = true; d.scope = 'mine'; CPERMS.forEach(([k]) => { d.perms[k] = !!$(`[data-tp="${k}"]`, pg).checked; }); if ($('#torg').value.trim().length < 2) return err('Type the name of the coaching.'); }
+    if (CO) { d.scope = 'mine'; d.org = myTid(); } else if (t.org) d.org = t.org;
     if (!d.name) return err('Enter the teacher’s name.');
     if (!d.classes.length) return err('Tick at least one class.');
     if (!d.subjects.length) return err('Tick at least one subject.');
-    const rulesDoc = (tid, uid) => ({ role: 'teacher', tid, name: d.name, classes: d.classes, scope: d.scope, perms: d.perms, active: d.active, until: d.until });
+    const rulesDoc = (tid, uid) => teacherLogin({ ...d, id: tid });
+    const saveOrg = async tid => { if (!coach) return; try { await setDoc(D('orgs/' + tid), { name: $('#torg').value.trim().slice(0, 60), updatedAt: now() }, { merge: true }); delete ORG[tid]; } catch (e) { console.warn('org', e && e.code); } };
     if (!isNew) {
       const ops = [['update', 'teachers/' + t.id, d]];
       if (t.uid) ops.push(['set', 'users/' + t.uid, rulesDoc(t.id, t.uid)]);
-      if (d.active !== (t.active !== false) || d.until !== (t.until || 0) || d.name !== t.name) {
+      if (!CO && (d.active !== (t.active !== false) || d.until !== (t.until || 0) || d.name !== t.name)) {
         const th = await listC('tchats', where('tid', '==', t.id)).catch(() => []);
         th.forEach(x => ops.push(['update', 'tchats/' + x.id, { closed: !d.active, until: d.until, tname: d.name }]));
       }
       // v8: the teacher's tests go to the students they see, so they follow a change of "Which students can they see?"
-      if (d.scope !== (t.scope || 'class') || d.name !== t.name) {
+      if (!CO && (d.scope !== (t.scope || 'class') || d.name !== t.name)) {
         const tt = await listC('tests', where('by', '==', t.id)).catch(() => []);
         tt.forEach(x => ops.push(['update', 'tests/' + x.id, { forTchr: d.scope === 'mine' ? t.id : '', byName: d.name }]));
         if (tt.length) AC.tests = undefined;
       }
-      await commitOps(ops); const okc = await saveTCard(t.id, { ...t, ...d }, photo);
+      try { await commitOps(ops); } catch (e) { if (e && e.code === 'permission-denied') return err(CO ? 'This could not be saved. A teacher of your coaching can get only tick boxes you have yourself.' : 'This needs the new Firestore rules. Paste and publish firestore-rules.txt first.'); throw e; }
+      await saveOrg(t.id); const okc = await saveTCard(t.id, { ...t, ...d }, photo);
       AC.teachers = undefined; toast('Saved ✓' + cardNote(okc), okc ? 2200 : 6000); return aTeacherDetail(t.id);
     }
     const tid = normId($('#tid').value), pw = $('#tpw').value;
@@ -8263,14 +8313,19 @@ function teacherForm(t) {
     catch (e) { if (e.code !== 'auth/email-already-in-use') throw e; email = `${tid}.${now().toString(36)}@${LOGIN_DOMAIN}`; uid = await createLogin(email, pw); }
     try {
       await commitOps([['set', 'teachers/' + tid, { ...d, loginId: tid, uid, createdAt: now() }], ['set', 'users/' + uid, rulesDoc(tid, uid)], ['set', 'logins/' + tid, { email }]]);
-    } catch (e) { if (e && e.code === 'permission-denied') return err('Teachers need the new Firestore rules. Paste and publish firestore-rules.txt first, then try again.'); throw e; }
-    const okc = await saveTCard(tid, d, photo); if (!okc && photo) toast('Teacher created' + cardNote(false), 6000);
+    } catch (e) { if (e && e.code === 'permission-denied') return err(CO ? 'This could not be saved. Ask the admin to tick “Add and manage teachers” for you and to publish the new Firestore rules.' : 'Teachers need the new Firestore rules. Paste and publish firestore-rules.txt first, then try again.'); throw e; }
+    await saveOrg(tid);
+    if (CO && $('#tgive') && $('#tgive').checked) {          // the new teacher gets the owner's students of those classes
+      try { const mine = (await aStudents()).filter(s => d.classes.includes(studentGrade(s)) && !(s.tchr || []).includes(tid));
+        await commitOps(mine.map(s => ['update', 'students/' + s.id, { tchr: [...(s.tchr || []), tid], updatedAt: now() }]), 6); AC.students = undefined; } catch (e) { console.warn('give students', e && e.code); }
+    }
+    const okc = await saveTCard(tid, { ...d, id: tid }, photo); if (!okc && photo) toast('Teacher created' + cardNote(false), 6000);
     AC.teachers = undefined;
     aTeacherDetail(tid);
     showIdCard(teacherCard({ ...d, id: tid, photo }, pw), { title: 'Teacher login created ✓', lead: `Share the ID card with <b>${esc(d.name)}</b>.` });
   });
 }
-const teacherCard = (t, password) => ({ role: 'teacher', name: t.name, id: t.id, password, gender: t.gender, mobile: t.mobile, photo: t.photo || null,
+const teacherCard = (t, password) => ({ role: 'teacher', org: t.coach === true ? t.id : (t.org || ''), name: t.name, id: t.id, password, gender: t.gender, mobile: t.mobile, photo: t.photo || null,
   extra: [['Classes', (t.classes || []).map(g => 'Class ' + g).join(', ')], ['Subjects', (t.subjects || []).map(k => SUBJ_NAME[k]).join(' + ')]],
   footer: t.until ? `Valid till ${fmtDob(ymd(new Date(t.until)))}` : undefined });
 async function aTeacherDetail(tid) {
@@ -8285,12 +8340,14 @@ async function aTeacherDetail(tid) {
     pg.innerHTML = `<div class="card"><div class="row"><div class="avatar lg" id="tface">${tFace(t)}</div><div class="grow"><h2 style="margin:0">${esc(t.name)}</h2><div class="muted">Teacher ID: ${esc(t.id)}${t.mobile ? ' · ' + esc(t.mobile) : ''}</div>
         <div class="chips" style="margin-top:6px"><span class="chip ${c}">${esc(l)}</span><span class="chip n">Class ${esc((t.classes || []).join(', '))}</span><span class="chip n">${(t.subjects || []).map(k => SUBJ_NAME[k]).join(' + ')}</span></div></div></div>
       <p class="small" style="margin:12px 0 4px"><b>Students they see:</b> ${t.scope === 'mine' ? 'only their own students (ones they add, or you give them)' : 'all students of their classes, old and new'}.</p>
-      <div class="small"><b>Allowed:</b> ${TPERMS.filter(([k]) => (t.perms || {})[k]).map(([, l]) => esc(l)).join(' · ') || 'only looking at their students'}</div>
+      ${t.coach ? `<p class="small" style="margin:8px 0 4px">🏫 <b>Coaching owner</b> of <b id="tcoachn">${esc((ORG[t.id] || {}).name || '…')}</b>. He sees only his own students and teachers.</p>` : ''}
+      <div class="small"><b>Allowed:</b> ${ALLPERMS().filter(([k]) => (t.perms || {})[k]).map(([, l]) => esc(l)).join(' · ') || 'only looking at their students'}</div>
       <p class="tiny muted" style="margin:8px 0 0">${t.lastSeen ? 'Last opened the app ' + fmtDate(t.lastSeen) : 'Has not signed in yet.'} · Added ${fmtDate(t.createdAt)}</p>
-      <div class="row wrap" style="margin-top:12px"><button class="btn sm" id="ted">Edit permissions</button><button class="btn sec sm" id="tpause">${t.active !== false ? '⏸ Pause login' : '▶ Turn login on'}</button>
-        <button class="btn sec sm" id="tidc">🪪 ID card</button><button class="btn sec sm" id="trp">Reset password</button><button class="btn danger sm" id="tdel">Delete teacher</button></div></div>
-      <div class="sectiontitle">💬 Their chats with students (${chats.length})</div>
-      <div class="card" style="padding:4px 14px">${chats.length ? chats.sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0)).map(x => { const s = studs.find(y => y.id === x.sid) || {};
+      <div class="row wrap" style="margin-top:12px"><button class="btn sm" id="ted">Edit permissions</button>${isCoach() ? '' : `<button class="btn sec sm" id="tpause">${t.active !== false ? '⏸ Pause login' : '▶ Turn login on'}</button>`}
+        <button class="btn sec sm" id="tidc">🪪 ID card</button>${isCoach() ? '' : `${t.coach ? '<button class="btn sec sm" id="tbrand">🏷 Coaching name & logo</button>' : ''}<button class="btn sec sm" id="trp">Reset password</button><button class="btn danger sm" id="tdel">Delete teacher</button>`}</div>
+        ${isCoach() ? '<p class="tiny muted" style="margin:8px 0 0">To pause this login, open “Edit permissions” and set Login to Paused. For a new password or to delete the login, ask the admin.</p>' : ''}</div>
+      <div class="sectiontitle ${isCoach() ? 'hidden' : ''}">💬 Their chats with students (${chats.length})</div>
+      <div class="card ${isCoach() ? 'hidden' : ''}" style="padding:4px 14px">${chats.length ? chats.sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0)).map(x => { const s = studs.find(y => y.id === x.sid) || {};
         return `<div class="li" data-tc="${esc(x.id)}"><div class="avatar">${face(s.id ? s : { gender: 'm' })}</div><div class="grow" style="min-width:0"><div class="t">${esc(s.name || x.sname || x.sid)} <span class="tiny muted">Class ${esc(x.grade || '')}</span></div>
           <div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.lastText ? (x.lastFrom === 't' ? esc(t.name.split(' ')[0]) + ': ' : 'Student: ') + esc(x.lastText) : '<i>No messages</i>'}</div></div><div class="tiny muted">${fmtDayLabel(x.lastAt || 0)}</div></div>`; }).join('')
         : '<div class="empty">No chats yet.</div>'}</div>
@@ -8299,15 +8356,17 @@ async function aTeacherDetail(tid) {
       ${anns.length ? `<div class="sectiontitle">📣 Their announcements (${anns.length})</div><div class="card" style="padding:4px 14px">${anns.map(a => `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(a.title)}</div><div class="tiny muted">${esc(audLabel(a))} · ${fmtDate(a.createdAt)}</div></div></div>`).join('')}</div>` : ''}`;
     $('#ted').onclick = () => teacherForm(t);
     $('#tidc').onclick = () => showIdCard(teacherCard({ ...t, photo: tPhoto(t) }));
-    $('#tpause').onclick = () => busy($('#tpause'), async () => {
+    if (t.coach) loadOrg(t.id).then(o => { const el = $('#tcoachn'); if (el && o) el.textContent = o.name || ''; });
+    if ($('#tbrand')) $('#tbrand').onclick = () => brandForm(t.id, () => aTeacherDetail(tid));
+    if ($('#tpause')) $('#tpause').onclick = () => busy($('#tpause'), async () => {
       const v = t.active === false;
       const th = await listC('tchats', where('tid', '==', tid)).catch(() => []);
       await commitOps([['update', 'teachers/' + tid, { active: v, updatedAt: now() }], ...(t.uid ? [['update', 'users/' + t.uid, { active: v }]] : []), ...th.map(x => ['update', 'tchats/' + x.id, { closed: !v }])]);
       await saveTCard(tid, { ...t, active: v }, tPhoto(t));
       AC.teachers = undefined; toast(v ? 'Login turned on' : 'Login paused: they can no longer sign in'); aTeacherDetail(tid);
     });
-    $('#trp').onclick = () => resetTeacherPassword(t);
-    $('#tdel').onclick = () => deleteTeacher(t, studs);
+    if ($('#trp')) $('#trp').onclick = () => resetTeacherPassword(t);
+    if ($('#tdel')) $('#tdel').onclick = () => deleteTeacher(t, studs);
     $$('[data-tc]', pg).forEach(el => el.onclick = () => aTeacherThread(chats.find(x => x.id === el.dataset.tc), t, () => aTeacherDetail(tid)));
     $$('[data-s]', pg).forEach(el => el.onclick = () => aStudentDetail(el.dataset.s));
   });
@@ -8324,7 +8383,7 @@ function resetTeacherPassword(t) {
       const uid = await createLogin(email, pw);
       const ops = [];
       if (t.uid) ops.push(['delete', 'users/' + t.uid]);
-      ops.push(['set', 'users/' + uid, { role: 'teacher', tid: t.id, name: t.name, classes: t.classes || [], scope: t.scope || 'class', perms: t.perms || {}, active: t.active !== false, until: t.until || 0 }],
+      ops.push(['set', 'users/' + uid, teacherLogin(t)],
         ['update', 'teachers/' + t.id, { uid, updatedAt: now() }], ['set', 'logins/' + t.id, { email }]);
       await commitOps(ops); AC.teachers = undefined; close();
       showIdCard(teacherCard({ ...t, photo: tPhoto(t) }, pw), { title: 'Password reset ✓', lead: 'The teacher signs in with the same ID and this new password.' });
@@ -8399,7 +8458,7 @@ async function tDash() {
     const pend = officialAttempts(atts).filter(a => pendingCount(a) > 0).length;
     const left = T.until ? Math.ceil((T.until - now()) / 864e5) : null;
     pg.innerHTML = `<div class="hero tea"><div class="avatar lg">${faceHtml(T.gender, S.photo)}</div><div class="grow"><div style="font-size:.85rem;opacity:.85">Welcome</div><h2 style="color:#fff;margin:0">${esc(T.name || '')}</h2>
-        <div style="font-size:.85rem;opacity:.85">Teacher · Class ${esc(tClassList().join(', '))}</div></div></div>
+        <div style="font-size:.85rem;opacity:.85">${isCoach() ? 'Coaching owner' : 'Teacher'}${S.org && S.org.name ? ' · ' + esc(S.org.name) : ''} · Class ${esc(tClassList().join(', '))}</div></div>${brandLogoHtml('herologo')}</div>
       ${left != null && left <= 14 ? `<div class="info small">⏳ Your login works until <b>${esc(fmtDob(ymd(new Date(T.until))))}</b>${left <= 1 ? ' (ends soon)' : ` (${left} days left)`}. Ask the admin to extend it.</div>` : ''}
       <div class="kpis">
         <button class="kpi" data-go="students"><b>${studs.length}</b><span>My students</span></button>
@@ -8407,12 +8466,14 @@ async function tDash() {
         ${can('att') ? '<button class="kpi" data-go="attendance"><b>📅</b><span>Take attendance</span></button>' : ''}
         ${can('mark') ? `<button class="kpi" data-go="marking"><b>${pend}</b><span>Attempts to mark</span></button>` : ''}
         ${can('res') ? '<button class="kpi" data-go="results"><b>📊</b><span>Results</span></button>' : ''}
+        ${isCoach() && can('teachers') ? '<button class="kpi" data-go="teachers"><b>👩‍🏫</b><span>My teachers</span></button>' : ''}${isCoach() && can('brand') ? '<button class="kpi" data-go="brand"><b>🏷</b><span>My coaching: name & logo</span></button>' : ''}
         ${can('live') ? '<button class="kpi" data-go="live"><b>🎥</b><span>Live classes</span></button>' : ''}
         ${can('hw') ? '<button class="kpi" data-go="homework"><b>📚</b><span>Homework</span></button>' : ''}${can('fees') ? '<button class="kpi" data-go="fees"><b>💰</b><span>Fees</span></button>' : ''}
         <button class="kpi" data-go="anns"><b>📣</b><span>Announcements</span></button>
         <button class="kpi" data-go="courses"><b>⭐</b><span>Courses</span></button>
         ${tStudyPerms().length ? '<button class="kpi" data-go="study"><b>📚</b><span>Study material</span></button>' : ''}
         ${can('test') || can('assign') ? `<button class="kpi" data-go="tests"><b>📝</b><span>${can('test') ? 'My tests' : 'Tests'}</span></button>` : ''}${can('test') ? '<button class="kpi" data-go="questions"><b>❓</b><span>Question bank</span></button>' : ''}
+        ${gamesSet().teachers ? '<button class="kpi" data-go="games"><b>🎮</b><span>Games · a short brain break</span></button>' : ''}
         <button class="kpi" data-go="breathe"><b>🧘</b><span>Breathe · a minute of calm</span></button>
         <button class="kpi" data-go="settings"><b>🔑</b><span>My login</span></button></div>
       <p class="tiny muted center" style="margin-top:16px">The admin decides what you can do in this app${T.scope === 'mine' ? ' and which students you see' : ''}.</p>`;
@@ -9183,15 +9244,20 @@ const GAMES = [['memory', '🙂', 'Memory Match', 'Find the matching smiley face
   ['bubbles', '🫧', 'Bubble Buster', 'Tables and sums: tap the right bubble', 'g3'], ['sudoku', '🔢', 'Sudoku', '4 × 4, 6 × 6 or 9 × 9', 'g4'],
   ['elements', '⚗️', 'Element Symbols', 'Na? K? Fe? A quick-fire quiz', 'g5'], ['swipe', '👉', 'True or False', 'Swipe right for true, left for false', 'g6'],
   ['sort', '🧪', 'Colour Sort', 'Calm puzzle: pour until every tube has one colour', 'g7'], ['mandala', '🌸', 'Mandala Colouring', 'Relax: tap to colour, no timer, no score', 'g8']];
-const gamesSet = () => { const x = (S.settings && S.settings.games) || {}; return { on: x.on !== false, limit: Math.max(0, Math.min(240, Number(x.limit) || 0)) }; };
-const gKey = () => `ssk_games_${S.sid || 'x'}`;
+// v17: `list` = the games students (and teachers) see, in the admin's choice; `teachers` = teachers get a Games page too
+const gamesSet = () => { const x = (S.settings && S.settings.games) || {}; const all = GAMES.map(g => g[0]);
+  return { on: x.on !== false, limit: Math.max(0, Math.min(240, Number(x.limit) || 0)), list: Array.isArray(x.list) ? all.filter(k => x.list.includes(k)) : all, teachers: x.teachers === true }; };
+const gStaff = () => S.role !== 'student';
+// a games page: the student's Home tab, or (v17) the teacher's own shell
+const gPage = (title, sub, back) => gStaff() ? aShell('games', title, '', { back }) : sShell('home', title, '', { back, sub });
+const gKey = () => `ssk_games_${S.sid || (S.teacher ? 't_' + S.teacher.tid : 'x')}`;
 const gDay = (t = now()) => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 function gState() { const d = lsGet(gKey()) || {}; if (d.day !== gDay()) { d.day = gDay(); d.secs = 0; } d.best = d.best || {}; return d; }
 const gSave = d => lsSet(gKey(), d);
 // keeps the best score of a game on this phone; true when it is a new best
 function gBest(k, v, lower) { const d = gState(); const o = d.best[k]; const better = o == null || (lower ? v < o : v > o); if (better) { d.best[k] = v; gSave(d); } return better && o != null; }
 const gBestOf = k => gState().best[k];
-const gLeft = () => { const { limit } = gamesSet(); return limit ? Math.max(0, limit * 60 - (gState().secs || 0)) : Infinity; };
+const gLeft = () => { const { limit } = gamesSet(); return limit && !gStaff() ? Math.max(0, limit * 60 - (gState().secs || 0)) : Infinity; };
 const gBuzz = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch { } };
 const gRand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const gPick = arr => arr[Math.floor(Math.random() * arr.length)];
@@ -9203,7 +9269,7 @@ function gConfetti(n = 40) {
 }
 // every game page: the Home tab with a back arrow to the list of games; counts today's play time
 function gShell(title, sub, back) {
-  const pg = sShell('home', title, '', { back: back || (() => sGames()), sub });
+  const pg = gPage(title, sub, back || (() => sGames()));
   let n = 0;
   const iv = setInterval(() => {
     if (document.hidden) return; n++;
@@ -9215,7 +9281,7 @@ function gShell(title, sub, back) {
 function gLimitCard(pg) {
   pg.innerHTML = `<div class="card center gover"><div class="gbig">⏰</div><h3>That's your play time for today</h3><p class="muted">You have played ${gamesSet().limit} minutes today. The games open again tomorrow. Time for a chapter?</p>
     <button class="btn block" id="glrev">Open Revise</button><div class="sp"></div><button class="btn ghost block" id="glhome">Home</button></div>`;
-  $('#glrev', pg).onclick = () => sNav('rev'); $('#glhome', pg).onclick = () => sHome();
+  $('#glrev', pg).onclick = () => gStaff() ? aNav('dash') : sNav('rev'); $('#glhome', pg).onclick = () => gStaff() ? aNav('dash') : sHome();
 }
 // the card at the end of a game
 function gDone(pg, o) {
@@ -9227,16 +9293,17 @@ function gDone(pg, o) {
 }
 function sGames(back) {
   if (back) SC.gamesBack = back;
-  const pg = sShell('home', 'Games', '', { back: SC.gamesBack || (() => sHome()), sub: 'Short brain breaks' });
+  const pg = gStaff() ? aShell('games', 'Games', '') : sShell('home', 'Games', '', { back: SC.gamesBack || (() => sHome()), sub: 'Short brain breaks' });
   const st = gamesSet(), d = gState();
-  if (!st.on) { pg.innerHTML = `<div class="card empty"><div style="font-size:2.4rem">🎮</div><b>Games are switched off at the moment</b><div class="small muted" style="margin-top:4px">${esc(teacherWord())} will switch them on again.</div></div>`; return; }
+  if (gStaff() && !st.teachers) { pg.innerHTML = '<div class="card empty"><div style="font-size:2.4rem">🎮</div><b>Games are not switched on for teachers</b></div>'; return; }
+  if (!st.on || !st.list.length) { pg.innerHTML = `<div class="card empty"><div style="font-size:2.4rem">🎮</div><b>Games are switched off at the moment</b><div class="small muted" style="margin-top:4px">${esc(teacherWord())} will switch them on again.</div></div>`; return; }
   if (gLeft() <= 0) return gLimitCard(pg);
   const dd = d.daily && d.daily.date === gDay() ? d.daily : null;
   const best = { memory: gBestOf('mem1') != null ? `Best ${gBestOf('mem1')} moves` : '', daily: d.streak ? `🔥 ${d.streak} day${d.streak === 1 ? '' : 's'} in a row` : '', bubbles: Math.max(gBestOf('bubT') || 0, gBestOf('bubM') || 0) ? `Best ${Math.max(gBestOf('bubT') || 0, gBestOf('bubM') || 0)}` : '',
     sudoku: d.sdk ? 'Game in progress' : gBestOf('sdk9_0') != null ? `Best ${fmtDur(gBestOf('sdk9_0'))}` : '', elements: gBestOf('elem') != null ? `Best ${gBestOf('elem')}` : '', swipe: gBestOf('swipe') != null ? `Best ${gBestOf('swipe')}` : '',
     sort: d.sortWon ? `${d.sortWon} solved` : '', mandala: d.mandala && Object.keys(d.mandala.fills || {}).length ? 'Picture in progress' : '' };
   pg.innerHTML = `<div class="ghero"><div class="grow"><b>Play a little, learn a lot</b><div class="small">${st.limit ? `Play time left today: <b id="gleft">${Math.ceil(gLeft() / 60)} min</b> of ${st.limit}` : 'Take a short brain break, then get back to your chapter.'}</div></div><div class="gpad">🎮</div></div>
-    <div class="ggrid">${GAMES.map(([k, e, n, s, c], i) => `<button class="gtile ${c}" data-game="${k}" style="animation-delay:${i * .06}s"><span class="ge">${e}</span><b>${n}</b><span class="gs">${s}</span>${k === 'daily' ? `<span class="gchip">${dd ? '✅ Done today' : '🆕 Today’s puzzle'}</span>` : ''}${best[k] ? `<span class="gchip">${esc(best[k])}</span>` : ''}</button>`).join('')}</div>
+    <div class="ggrid">${GAMES.filter(g => st.list.includes(g[0])).map(([k, e, n, s, c], i) => `<button class="gtile ${c}" data-game="${k}" style="animation-delay:${i * .06}s"><span class="ge">${e}</span><b>${n}</b><span class="gs">${s}</span>${k === 'daily' ? `<span class="gchip">${dd ? '✅ Done today' : '🆕 Today’s puzzle'}</span>` : ''}${best[k] ? `<span class="gchip">${esc(best[k])}</span>` : ''}</button>`).join('')}</div>
     <p class="tiny muted center" style="margin-top:14px">Your best scores are kept on this phone only.</p>`;
   $$('[data-game]', pg).forEach(b => b.onclick = () => ({ memory: gMemory, daily: gDaily, bubbles: gBubbles, sudoku: gSudoku, elements: gElements, swipe: gSwipe, sort: gSort, mandala: gMandala })[b.dataset.game]());
 }
@@ -9681,7 +9748,7 @@ function boardCardForm(card, cards, done) {
 }
 // Home: the two "fun" cards (shown only when the admin has them on)
 function funZoneHtml() {
-  const g = gamesSet().on, b = boardAccess();
+  const g = gamesSet().on && gamesSet().list.length > 0, b = boardAccess();
   if (!g && b === 'off') return '';
   return `<div class="sectiontitle">🌈 Fun zone</div><div class="funzone ${g && b !== 'off' ? '' : 'one'}">${g ? `<button class="funcard f1" id="fgames"><span class="fe">🎮</span><b>Games</b><span>Memory, puzzles, bubbles, sudoku…</span></button>` : ''}
     ${b !== 'off' ? `<button class="funcard f2" id="fboard"><span class="fe">✨</span><b>Manifestation board</b><span>${b === 'locked' ? '🔒 Part of a course' : 'My goals and dreams'}</span></button>` : ''}</div>`;
@@ -9694,6 +9761,8 @@ function funSettingsHtml() {
   return `<div class="card" id="gamecard"><h3>🎮 Games for students</h3><p class="small muted">Eight short games on the student's Home page (Memory Match, Daily Puzzle, Bubble Buster, Sudoku, Element Symbols, True or False, and two calm ones: Colour Sort and Mandala Colouring). Scores stay on the student's phone.</p>
       <div class="grid2"><label class="field" style="margin:0"><span>Games</span><select class="input" id="gon"><option value="1" ${g.on ? 'selected' : ''}>On</option><option value="0" ${g.on ? '' : 'selected'}>Off</option></select></label>
       <label class="field" style="margin:0"><span>Play time each day</span><select class="input" id="glim">${[0, 10, 15, 20, 30, 45, 60].map(m => `<option value="${m}" ${g.limit === m ? 'selected' : ''}>${m ? m + ' minutes' : 'No limit'}</option>`).join('')}</select></label></div>
+      <div class="field" style="margin:12px 0 0"><span>Which games do students see?</span><div class="gpick">${GAMES.map(([k, e, n]) => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-gk="${k}" ${g.list.includes(k) ? 'checked' : ''}> ${e} ${n}</label>`).join('')}</div></div>
+      <label class="row" style="cursor:pointer;margin:6px 0 0"><input type="checkbox" id="gteach" ${g.teachers ? 'checked' : ''}> <span class="small">🎮 Teachers can play these games too (a Games page in their menu; no time limit for them)</span></label>
       <button class="btn" id="gsave" style="margin-top:10px">Save games settings</button></div>
     <div class="card" id="boardcard"><h3>✨ Manifestation board</h3><p class="small muted">A student's own board of goals, dreams and “I am…” cards, with a daily motivation line. A student can add a small picture to a card (the app makes it under 20 KB). You can read every student's board in <b>Manifestation boards</b> (menu).</p>
       <label class="field"><span>Who gets it</span><select class="input" id="bmode"><option value="off" ${b.mode === 'off' ? 'selected' : ''}>Nobody (switched off)</option><option value="free" ${b.mode === 'free' ? 'selected' : ''}>All students (free)</option><option value="paid" ${b.mode === 'paid' ? 'selected' : ''}>⭐ Only students who bought a course</option></select></label>
@@ -9702,7 +9771,7 @@ function funSettingsHtml() {
       <div id="berr"></div><button class="btn" id="bsave2">Save board settings</button></div>`;
 }
 async function bindFunSettings() {
-  $('#gsave').onclick = () => busy($('#gsave'), async () => { const games = { on: $('#gon').value === '1', limit: Number($('#glim').value) || 0 }; await setDoc(D('config/settings'), { ...S.settings, games, updatedAt: now() }); S.settings.games = games; toast('Games settings saved ✓'); });
+  $('#gsave').onclick = () => busy($('#gsave'), async () => { const games = { on: $('#gon').value === '1', limit: Number($('#glim').value) || 0, list: $$('[data-gk]').filter(c => c.checked).map(c => c.dataset.gk), teachers: $('#gteach').checked }; await setDoc(D('config/settings'), { ...S.settings, games, updatedAt: now() }); S.settings.games = games; toast('Games settings saved ✓'); });
   const courses = await aCoursesList().catch(() => []); let cids = boardSet().cids;
   const drawC = () => { $('#bcourses').innerHTML = $('#bmode').value === 'paid' ? `<div class="field"><span>Courses that unlock the board (up to 5)</span>${courses.length ? courses.map(c => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-bdc="${esc(c.id)}" ${cids.includes(c.id) ? 'checked' : ''}> ${esc(c.title)}</label>`).join('') : '<div class="small muted">Make a course first (Courses → + New).</div>'}</div>` : '';
     $$('[data-bdc]').forEach(cb => cb.onchange = () => { cids = $$('[data-bdc]').filter(x => x.checked).map(x => x.dataset.bdc).slice(0, 5); }); };
@@ -11117,7 +11186,7 @@ async function classExtraOps(s, g) {
 async function moveStudentClass(s, g) {
   const ops = [['update', 'students/' + s.id, { grade: g, updatedAt: now() }]];
   if (s.uid) ops.push(['set', 'users/' + s.uid, studentLogin(s, g)]);
-  await commitOps([...ops, ...(await classExtraOps(s, g))]);
+  await commitOps([...ops, ...(isT() ? [] : await classExtraOps(s, g))]);          // v17: a coaching owner moves the student and the login; the copies of the class are the admin's
   s.grade = g;
 }
 const CLASS_MOVE_NOTE = `<div class="info small" style="margin:10px 0"><b>From now on</b> the student gets the tests, Revise chapters, live classes, announcements and homework of the new class, and teachers of that class see the student.<br>
@@ -11125,7 +11194,7 @@ const CLASS_MOVE_NOTE = `<div class="info small" style="margin:10px 0"><b>From n
 function classChangeForm(s, done) {
   const g0 = studentGrade(s);
   modal(`<h3>🔁 Change class</h3><p class="small muted" style="margin-top:0"><b>${esc(s.name || s.id)}</b> is in <b>Class ${g0}</b> now.</p>
-    <label class="field"><span>New class</span><select class="input" id="ccg">${GRADES.filter(g => g !== g0).map(g => `<option value="${g}" ${g === g0 + 1 ? 'selected' : ''}>Class ${g}</option>`).join('')}</select></label>
+    <label class="field"><span>New class</span><select class="input" id="ccg">${myGrades().filter(g => g !== g0).map(g => `<option value="${g}" ${g === g0 + 1 ? 'selected' : ''}>Class ${g}</option>`).join('')}</select></label>
     ${CLASS_MOVE_NOTE}<div id="ccerr"></div>
     <div class="row" style="justify-content:flex-end"><button class="btn sec" data-c>Cancel</button><button class="btn" id="ccsave">Change class</button></div>`, (m, close) => {
     m.querySelector('[data-c]').onclick = close;
@@ -11386,7 +11455,9 @@ function lookSet(x = (S.settings && S.settings.look) || {}) {
 const homeOrder = () => { const l = lookSet(); return l.order.filter(k => !l.off.includes(k)); };
 const lookVars = pal => { const p = LOOK_PALS.find(x => x[0] === pal) || LOOK_PALS[0]; return pal === 'indigo' ? '' : `--brand1:${p[2]};--brand2:${p[3]}`; };
 function applyLook() {
-  const l = lookSet(), b = document.body;
+  // v17: a look chosen for this one student (Edit student) comes before the look in Settings
+  const own = S.role === 'student' && S.profile && S.profile.look && S.profile.look.theme ? S.profile.look : null;
+  const l = lookSet(own ? { ...((S.settings && S.settings.look) || {}), theme: own.theme, pal: own.pal || 'indigo' } : undefined), b = document.body;
   LOOKS.forEach(x => b.classList.toggle('th-' + x[0], x[0] === l.theme && l.theme !== 'classic'));
   const p = LOOK_PALS.find(x => x[0] === l.pal) || LOOK_PALS[0];
   if (l.pal === 'indigo') { b.style.removeProperty('--brand1'); b.style.removeProperty('--brand2'); } else { b.style.setProperty('--brand1', p[2]); b.style.setProperty('--brand2', p[3]); }
@@ -11611,6 +11682,54 @@ async function deleteQuestions(list, done) {
     if (S.settings.practiceOn) { say('Practice questions…'); await syncPool([...new Set(list.map(q => gradeOf(q)))]); }
     close(); toast(`${all.length} questions deleted ✓${gone.length ? ` · ${gone.length} test${gone.length === 1 ? '' : 's'} deleted` : ''}`, 4000); done();
   } catch (e) { close(); console.error(e); AC.q = undefined; AC.tests = undefined; toast('Deleting stopped: ' + errMsg(e), 6000); done(); }
+}
+
+// ================= v17 (her requests): coaching owners (a second admin with tick boxes, his own teachers, students, name and logo) ·
+// a look for one student · which games show, and games for teachers =================
+// The owner is a teacher login with coach: true (see teachers.js: CPERMS, teacherLogin; core.js: isCoach, myOrg, loadOrg, brandName).
+
+// ---- the coaching's name and logo: orgs/{owner's teacher ID} = {name, logo (a small square JPEG, like a profile photo), updatedAt} ----
+async function brandForm(orgId, back) {
+  const own = isT() && orgId === myTid();
+  const pg = aShell(own ? 'brand' : 'teachers', own ? 'My coaching' : 'Coaching name & logo', spinner(), back ? { back } : {});
+  const o = (await loadOrg(orgId, true)) || { name: '', logo: '' }; let logo = o.logo || '';
+  pg.innerHTML = `<div class="card"><p class="small muted" style="margin-top:0">The name and the logo show at the top of the app for ${own ? 'you, your teachers and your students' : 'this coaching’s owner, teachers and students'}, and on their ID cards. The sign-in page and the app itself stay ${esc(APP_NAME)}.</p>
+      <label class="field"><span>Name of the coaching</span><input class="input" id="bn" maxlength="60" value="${esc(o.name || '')}" placeholder="e.g. Bright Future Classes"></label>
+      <div class="field"><span>Logo (optional; a square picture works best, it is made smaller than 20 KB)</span><div class="phedit"><div class="brandlogo" id="blv"></div>
+        <div><label class="btn sec sm" style="cursor:pointer">🖼 Choose logo<input type="file" id="blf" accept="image/*" class="hidden"></label> <button class="btn ghost sm" id="blx">Remove logo</button></div></div></div>
+      <div class="brandprev" id="bprev"></div>
+      <div id="berr2"></div><button class="btn block" id="bsave3">Save name and logo</button></div>`;
+  const show = () => { $('#blv').innerHTML = logo ? `<img src="${esc(logo)}" alt="Logo">` : '<span>∑</span>'; $('#blx').classList.toggle('hidden', !logo);
+    $('#bprev').innerHTML = `<div class="tiny muted" style="margin-bottom:4px">How the top of the app looks:</div><div class="topbar" style="position:static;border-radius:14px">${logo ? `<img class="tblogo" src="${esc(logo)}" alt="">` : ''}<div class="grow"><h1>${esc($('#bn').value.trim() || 'Your coaching')}</h1><div class="sub">on ${APP_NAME}</div></div></div>`; };
+  show(); $('#bn').oninput = show;
+  $('#blf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { logo = await photoFromFile(f); show(); } catch (er) { $('#berr2').innerHTML = `<div class="err">${esc(er.message)}</div>`; } };
+  $('#blx').onclick = () => { logo = ''; show(); };
+  $('#bsave3').onclick = () => busy($('#bsave3'), async () => {
+    const name = $('#bn').value.trim().slice(0, 60);
+    if (name.length < 2) { $('#berr2').innerHTML = '<div class="err">Type the name of the coaching.</div>'; return; }
+    const d = { name, logo, updatedAt: now() };
+    try { await setDoc(D('orgs/' + orgId), d); }
+    catch (e) { $('#berr2').innerHTML = `<div class="err">${e && e.code === 'permission-denied' ? (own ? 'This could not be saved. Ask the admin to tick “Set the coaching’s name and logo” for you and to publish the new Firestore rules.' : 'This needs the new Firestore rules. Paste and publish firestore-rules.txt first.') : esc(errMsg(e))}</div>`; return; }
+    ORG[orgId] = d; if (myOrg() === orgId) S.org = d;
+    toast('Saved ✓ It shows the next time a page opens'); back ? back() : brandForm(orgId);
+  });
+}
+
+// ---- Edit student: a look for this one student (the admin, or a coaching owner with the "look" tick box) ----
+function studentLookHtml(s) {
+  const lk = (s && s.look) || {};
+  return `<div class="field" id="flookw"><span>🎨 Look of the app for this student</span><div class="grid2"><select class="input" id="flook"><option value="">The same as everyone (Settings)</option>${LOOKS.map(([k, n]) => `<option value="${k}" ${lk.theme === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
+    <select class="input" id="flpal">${LOOK_PALS.map(([k, n]) => `<option value="${k}" ${(lk.pal || 'indigo') === k ? 'selected' : ''}>${n} colour</option>`).join('')}</select></div></div>`;
+}
+const studentLookRead = () => $('#flook') && $('#flook').value ? { theme: $('#flook').value, pal: $('#flpal').value || 'indigo' } : null;
+// ---- Edit student (admin): which coaching the student belongs to ----
+async function studentOrgField(s) {
+  let coaches; try { coaches = (await aTeachersList()).filter(t => t.coach === true); } catch { return; }
+  const box = $('#forgw'); if (!box || !coaches.length) return;
+  await Promise.all(coaches.map(t => loadOrg(t.id)));
+  box.classList.remove('hidden');
+  box.innerHTML = `<span>🏫 Coaching</span><select class="input" id="forg"><option value="">None (my own student)</option>${coaches.map(t => `<option value="${esc(t.id)}" ${(s.org || '') === t.id ? 'selected' : ''}>${esc((ORG[t.id] || {}).name || t.name)} · ${esc(t.name)}</option>`).join('')}</select>
+    <div class="tiny muted" style="margin-top:4px">A student of a coaching is seen by its owner (and the teachers he chooses), and sees that coaching’s name and logo.</div>`;
 }
 
 </script>

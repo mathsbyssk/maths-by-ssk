@@ -1305,6 +1305,121 @@ img.logo{width:44px;height:44px;border-radius:12px;object-fit:cover}
 .brandprev{margin:4px 0 14px}
 .gpick{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 
+/* ================= v18 ================= */
+/* photos in chat */
+.cpic{display:block;max-width:100%;width:230px;max-height:300px;object-fit:cover;border-radius:12px;margin:0 0 6px;cursor:zoom-in;background:#eef0f7}
+.cpic.qimgph{width:230px;height:150px;margin:0 0 6px}
+.cpicgone{font-size:.8rem;opacity:.8;font-style:italic;margin-bottom:4px}
+.cpicbtn{cursor:pointer;font-size:1.15rem;min-height:44px;display:inline-flex;align-items:center}
+.cpicprev{display:block;max-width:100%;max-height:46vh;margin:0 auto;border-radius:14px}
+/* discussion groups */
+.ginfo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--slav,#f1effd);border-radius:14px;padding:8px 12px;margin-bottom:10px;font-size:.84rem}
+.ginfo button{border:0;background:#fff;border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--brand2)}
+.bubble.gb .gwho{font-size:.74rem;font-weight:700;margin-bottom:2px}
+.gwho.c0{color:#be123c}.gwho.c1{color:#0369a1}.gwho.c2{color:#047857}.gwho.c3{color:#b45309}.gwho.c4{color:#7e22ce}.gwho.c5{color:#0f766e}
+.bubble.gb.staff.them{background:#fff8e1;border-color:#f3e3a1}
+.bubble .gdel{border:0;background:none;cursor:pointer;font-size:.8rem;padding:0 0 0 6px;opacity:.75}
+.gpicklist{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.gpicklist .off{opacity:.5}
+/* Bubble Buster: levels and my own tables */
+.bmine{background:var(--sblue);border-radius:14px;padding:10px 12px;margin-top:10px}
+.blevels .toggle{flex:1;text-align:center}
+/* Exam Guide: the new look */
+.gprog18{display:flex;align-items:center;gap:10px;margin:0 2px 8px;font-size:.78rem;color:var(--muted);font-weight:600}
+.gprog18 .gptrack{flex:1;height:8px;border-radius:99px;background:#e6e8f3;overflow:hidden}
+.gprog18 .gptrack i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#16a34a);transition:width .5s}
+.gtabs.v18{gap:8px;padding-bottom:10px}
+.gtabs.v18 button{display:flex;align-items:center;gap:6px;padding:6px 14px 6px 6px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+.gtabs.v18 button .gti{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#eef0fb;font-size:.9rem}
+.gtabs.v18 button.on{box-shadow:0 6px 14px rgba(67,56,202,.28);transform:translateY(-1px)}
+.gtabs.v18 button.on .gti{background:rgba(255,255,255,.25)}
+.gtabs.v18 button.done .gti{background:#22c55e;color:#fff;font-weight:700}
+.gbanner.v18{display:flex;align-items:center;gap:10px;padding:16px 14px 16px 16px;overflow:hidden;min-height:132px;animation:gbin .45s both}
+.gbanner.v18 .gbtxt{flex:1;min-width:0}
+.gbanner.v18 h2{margin:8px 0 6px;font-size:1.4rem;line-height:1.2}
+.gbanner.v18 .pill{display:inline-block;max-width:100%;font-size:.66rem}
+.gbanner.v18 .gbstep{font-size:.8rem;opacity:.92}
+.gbanner.v18 .gbart{flex:none;width:38%;max-width:170px;animation:gfloat 4s ease-in-out infinite}
+.gbanner.v18 .gbart svg{display:block;width:100%;height:auto}
+.gbanner.v18 .gbart img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:3px solid rgba(255,255,255,.7);margin:0;height:auto;cursor:zoom-in}
+.gbanner.v18 .pg{display:none}
+@keyframes gbin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.gpart18 .gblk{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i,0)*40ms)}
+.gpart18 .gblk.in{opacity:1;transform:none}
+.gpart18 .gblk .hbar .b1,.gpart18 .gblk .hbar .b2,.gpart18 .gblk .cols .cb,.gpart18 .gblk .sbar .sg{transform-origin:left center;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) .15s}
+.gpart18 .gblk .cols .cb{transform-origin:center bottom;transform:scaleY(0)}
+.gpart18 .gblk.in .hbar .b1,.gpart18 .gblk.in .hbar .b2,.gpart18 .gblk.in .sbar .sg{transform:scaleX(1)}
+.gpart18 .gblk.in .cols .cb{transform:scaleY(1)}
+.gpart18 .gstats .s,.gpart18 .secc,.gpart18 .phase,.gpart18 .gcards .gcard,.gpart18 .gnote,.gpart18 .hbar{cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s}
+.gpart18 .gstats .s:active,.gpart18 .secc:active,.gpart18 .gcards .gcard:active{transform:scale(.97)}
+.gpart18 .gtap{transform:translateY(-3px) scale(1.02);box-shadow:0 10px 22px rgba(40,50,120,.18);position:relative;z-index:1}
+.gpart18 .hbar.gtap{background:var(--sblue);border-radius:10px;box-shadow:none;transform:none;outline:6px solid var(--sblue)}
+.gpart18 .gstats .s.gtap b{animation:gpop .4s}
+@keyframes gpop{50%{transform:scale(1.18)}}
+.gfig{margin:12px 0 0;text-align:center}
+.gfig img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:16px;box-shadow:var(--shadow);cursor:zoom-in}
+.gfig img.qimgph{width:100%;height:160px}
+.gfig figcaption{font-size:.84rem;color:var(--muted);margin-top:6px}
+.gfootnav{display:flex;gap:8px;margin-top:18px}
+.gthumb{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;margin:0} .gthumb.none{background:var(--slav,#f1effd);display:grid;place-items:center;font-size:1.4rem}
+.gpicrow{background:var(--sblue);border-radius:12px;padding:10px 12px;margin:6px 0 10px}.gpicrow .field{margin:8px 0 0}
+/* Today's motivation: four styles */
+.motiv .mstars{position:absolute;left:14px;right:70px;bottom:6px;letter-spacing:1.6em;font-size:.6rem;opacity:.5;white-space:nowrap;overflow:hidden;pointer-events:none}
+.motiv.ms-night{color:#eef2ff;background:radial-gradient(circle at 85% 0,#4338ca 0,transparent 55%),linear-gradient(160deg,#0f172a,#1e1b4b 60%,#312e81)}
+.motiv.ms-night .msun{animation:gfloat 5s ease-in-out infinite;opacity:.9;right:8px;top:4px;font-size:3rem}
+.motiv.ms-night .mnote{background:rgba(255,255,255,.12)}
+.motiv.ms-night .mnext{background:rgba(255,255,255,.16);color:#eef2ff}
+.motiv.ms-paper{color:#3f2d13;background:repeating-linear-gradient(#fffbea,#fffbea 27px,#e8ddb5 28px);border-radius:6px 6px 18px 6px;border-left:5px solid #f87171;transform:rotate(-.6deg);box-shadow:3px 8px 18px rgba(60,40,10,.2)}
+.motiv.ms-paper .msun{animation:none;opacity:1;font-size:1.8rem;right:auto;left:50%;top:-6px;translate:-50% 0}
+.motiv.ms-paper .mq{font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-weight:600;font-size:1.1rem;line-height:28px;margin:8px 8px 8px 0}
+.motiv.ms-paper .mnote{background:#fef08a;border-radius:4px}
+.motiv.ms-paper .mnext{background:#fde68a}
+.motiv.ms-bold{color:#fff;background:linear-gradient(135deg,#f43f5e,#a21caf 55%,#4338ca);padding:22px 18px 18px}
+.motiv.ms-bold .msun{animation:gpulse18 1.6s ease-in-out infinite;opacity:.95;font-size:3.2rem;right:6px;top:2px}
+.motiv.ms-bold .mq{font-size:1.5rem;line-height:1.2;font-weight:800;text-transform:uppercase;letter-spacing:.01em;margin-right:46px}
+.motiv.ms-bold .mnote{background:rgba(255,255,255,.2)}
+.motiv.ms-bold .mnext{background:#fff;color:#a21caf}
+@keyframes gpulse18{50%{transform:scale(1.15) rotate(-8deg)}}
+.mspick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msopt{border:2px solid var(--line);background:#fff;border-radius:16px;padding:8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit}
+.msopt.on{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(67,56,202,.15)}
+.msopt .motiv.mini{margin:0 0 6px;padding:10px;border-radius:12px;transform:none;box-shadow:none;pointer-events:none}
+.msopt .motiv.mini .mq{font-size:.72rem;line-height:1.3;margin:4px 0 0;text-transform:none}
+.msopt .motiv.mini.ms-paper .mq{line-height:1.3}.msopt .motiv.mini .mlab{font-size:.55rem}
+/* manifestation board: the new inside */
+.vhero18{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#eef2ff,#fdf2f8);border-radius:22px;padding:14px;margin-bottom:12px}
+.vhero18 .vhead{display:block;margin:0}
+.vring{--p:0;flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;align-content:center;background:radial-gradient(closest-side,#fff 78%,transparent 80% 100%),conic-gradient(#a855f7 calc(var(--p)*100%),#e4e3f5 0)}
+.vring b{font-family:var(--head);font-size:1.4rem;line-height:1;color:#6d28d9}.vring span{font-size:.62rem;color:var(--muted)}
+.vfilter{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.vfilter button{flex:none;border:1.5px solid #dfe2f0;background:#fff;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.vfilter button.on{background:#6d28d9;border-color:#6d28d9;color:#fff}
+.vboard.v18{columns:2;column-gap:12px;padding:2px}
+.vboard.v18 .vcardb{transform:none;border-radius:18px;padding:12px 12px 14px;box-shadow:0 6px 16px rgba(40,30,80,.12);animation:vin18 .4s both;border:1px solid rgba(255,255,255,.7)}
+.vboard.v18 .vcardb:hover,.vboard.v18 .vcardb:active{transform:translateY(-3px)}
+.vboard.v18 .vcardb .vpin{display:none}
+.vboard.v18 .vcardb img{border-radius:12px;border:0;margin-bottom:10px}
+.vboard.v18 .vcardb .vk{display:inline-block;background:rgba(255,255,255,.7);border-radius:999px;padding:3px 9px;opacity:1;margin-bottom:8px;font-size:.64rem}
+.vboard.v18 .vcardb .vx{font-size:1rem}
+.vboard.v18 .v0{background:linear-gradient(160deg,#fef9c3,#fde68a)}.vboard.v18 .v1{background:linear-gradient(160deg,#fce7f3,#fbcfe8)}.vboard.v18 .v2{background:linear-gradient(160deg,#dcfce7,#bbf7d0)}
+.vboard.v18 .v3{background:linear-gradient(160deg,#dbeafe,#bfdbfe)}.vboard.v18 .v4{background:linear-gradient(160deg,#ffedd5,#fed7aa)}.vboard.v18 .v5{background:linear-gradient(160deg,#ede9fe,#ddd6fe)}
+@keyframes vin18{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.videas{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 2px 0}
+.vslide{border-radius:22px;padding:22px 18px;text-align:center;min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:12px;color:#2b2410;animation:vin18 .35s both}
+.vslide .vsk{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.vslide img{width:150px;height:150px;object-fit:cover;border-radius:18px;margin:0 auto;border:4px solid rgba(255,255,255,.8)}
+.vslide .vsx{font-family:var(--head);font-weight:700;font-size:1.3rem;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+.vsdots{display:flex;gap:5px;justify-content:center;margin:12px 0}.vsdots i{width:7px;height:7px;border-radius:50%;background:#d7d9e6}.vsdots i.on{background:#6d28d9;width:18px;border-radius:99px}
+@media (min-width:700px){.vboard.v18{columns:3}.mspick{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.gpart18 .gblk{opacity:1;transform:none;transition:none}.gpart18 .gblk .hbar .b1,.gpart18 .gblk .hbar .b2,.gpart18 .gblk .cols .cb,.gpart18 .gblk .sbar .sg{transform:none;transition:none}.gbanner.v18 .gbart,.motiv.ms-night .msun,.motiv.ms-bold .msun{animation:none}}
+/* v18: the picture of a coaching / school on Home */
+.orgpic{position:relative;border-radius:20px;overflow:hidden;margin:12px 0 14px;background:#e9ebf5;aspect-ratio:16/7;box-shadow:var(--shadow)}
+.orgpic>img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;cursor:zoom-in}
+.orgpic.in>img{opacity:1}
+.orgpic span{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;color:#fff;font-family:var(--head);font-weight:700;font-size:1.02rem;background:linear-gradient(transparent,rgba(10,14,40,.72));display:flex;align-items:center;gap:8px;pointer-events:none}
+.orgpic .oplogo{width:28px;height:28px;border-radius:8px;object-fit:cover;opacity:1;background:#fff;flex:none}
+.orgpicnone{border:1.5px dashed #cfd3e6;border-radius:16px;padding:22px;text-align:center;color:var(--muted);font-size:.86rem}
+
 </style>
 </head>
 <body>
@@ -1356,7 +1471,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '17';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '18';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -1781,10 +1896,10 @@ function fitText(x, t, maxW, size, weight = '600', fam = 'Inter') { let s = size
 async function idCardCanvas(p) {
   try { if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); } catch { }
   const W = 1012, H = 638, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-  const teacher = p.role === 'teacher';
+  const teacher = p.role === 'teacher', owner = teacher && p.coach === true;      // v18: a coaching owner's card says ADMIN and has its own colours
   rrect(x, 0, 0, W, H, 34); x.save(); x.clip();
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
-  const g = x.createLinearGradient(0, 0, W, 160); g.addColorStop(0, teacher ? '#0f5132' : '#1e3a8a'); g.addColorStop(1, teacher ? '#1cb07a' : '#4338ca');
+  const g = x.createLinearGradient(0, 0, W, 160); g.addColorStop(0, owner ? '#4a044e' : teacher ? '#0f5132' : '#1e3a8a'); g.addColorStop(1, owner ? '#c026d3' : teacher ? '#1cb07a' : '#4338ca');
   x.fillStyle = g; x.fillRect(0, 0, W, 150);
   x.fillStyle = 'rgba(255,255,255,.08)'; x.beginPath(); x.arc(W - 60, 10, 150, 0, 7); x.fill(); x.beginPath(); x.arc(W - 220, 150, 70, 0, 7); x.fill();
   // v17: a card of a coaching shows the coaching's name and logo (the app's name stays in small letters)
@@ -1793,15 +1908,15 @@ async function idCardCanvas(p) {
   if (logo) { x.save(); rrect(x, 44, 38, 74, 74, 18); x.clip(); x.drawImage(logo, 44, 38, 74, 74); x.restore(); }
   else { x.fillStyle = '#1d2140'; x.font = '700 52px Poppins, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('∑', 81, 78); }
   x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; fitText(x, br && br.name ? br.name : APP_NAME, W - 144 - 40, 40, '700', 'Poppins'); x.fillText(br && br.name ? br.name : APP_NAME, 144, 64);
-  x.font = '600 21px Inter, system-ui, sans-serif'; x.fillStyle = 'rgba(255,255,255,.9)'; x.fillText((teacher ? 'TEACHER ID CARD' : 'STUDENT ID CARD') + (br && br.name ? ' · ' + APP_NAME : ''), 146, 106);
+  x.font = '600 21px Inter, system-ui, sans-serif'; x.fillStyle = 'rgba(255,255,255,.9)'; x.fillText((owner ? 'ADMIN ID CARD' : teacher ? 'TEACHER ID CARD' : 'STUDENT ID CARD') + (br && br.name ? ' · ' + APP_NAME : ''), 146, 106);
   // photo or avatar
   const px = 52, py = 190, ps = 230;
-  x.fillStyle = '#eef2fd'; rrect(x, px - 8, py - 8, ps + 16, ps + 16, 30); x.fill();
+  x.fillStyle = owner ? '#fae8ff' : '#eef2fd'; rrect(x, px - 8, py - 8, ps + 16, ps + 16, 30); x.fill();
   const face = await canvasImg(p.photo || ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(avatarSvg(p.gender).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" '))));
   x.save(); rrect(x, px, py, ps, ps, 24); x.clip(); if (face) x.drawImage(face, px, py, ps, ps); x.restore();
-  const tag = teacher ? 'Teacher' : `Class ${p.grade}`;
+  const tag = owner ? 'Admin' : teacher ? 'Teacher' : `Class ${p.grade}`;
   x.font = '700 24px Inter, system-ui, sans-serif'; const tw = x.measureText(tag).width + 40;
-  x.fillStyle = teacher ? '#1cb07a' : '#4338ca'; rrect(x, px + (ps - tw) / 2, py + ps + 18, tw, 44, 22); x.fill();
+  x.fillStyle = owner ? '#a21caf' : teacher ? '#1cb07a' : '#4338ca'; rrect(x, px + (ps - tw) / 2, py + ps + 18, tw, 44, 22); x.fill();
   x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(tag, px + (ps - tw) / 2 + 20, py + ps + 41);
   // details
   const X = 330, maxW = W - X - 200;
@@ -1816,7 +1931,7 @@ async function idCardCanvas(p) {
   const qr = await qrCanvas(appLink(), 170);
   if (qr) { x.drawImage(qr, W - 196, 232, 160, 160); x.fillStyle = '#6b7183'; x.font = '600 17px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.fillText('Scan to open the app', W - 116, 418); x.textAlign = 'left'; }
   // footer (v8: no web address on the card; the QR code above opens the app)
-  x.fillStyle = '#f4f5fb'; x.fillRect(0, H - 70, W, 70);
+  x.fillStyle = owner ? '#fdf4ff' : '#f4f5fb'; x.fillRect(0, H - 70, W, 70); if (owner) { x.fillStyle = '#c026d3'; x.fillRect(0, H - 70, W, 5); }
   x.fillStyle = '#6b7183'; x.font = '500 18px Inter, system-ui, sans-serif'; x.textAlign = 'right'; x.fillText(p.footer || `Issued ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`, W - 40, H - 28);
   x.restore();
   return c;
@@ -1825,12 +1940,12 @@ const waNum = m => { const d = String(m || '').replace(/\D/g, ''); return d.leng
 // withLink false (v8): the words that go with the card picture carry no web address either; the QR code on the card opens the app.
 // "Send as text" / "Copy details" keep the link, because a text message has no QR code to scan.
 function idCardText(p, withLink = true) {
-  return `*${APP_NAME}* · ${p.role === 'teacher' ? 'Teacher' : 'Student'} login\nName: ${p.name}\n${p.role === 'teacher' ? '' : `Class: ${p.grade}\n`}Login ID: ${p.id}\n${p.password ? `Password: ${p.password}\n` : ''}${withLink ? `Open: ${appLink()}` : 'Scan the QR code on the card to open the app.'}`;
+  return `*${APP_NAME}* · ${p.coach === true ? 'Admin' : p.role === 'teacher' ? 'Teacher' : 'Student'} login\nName: ${p.name}\n${p.role === 'teacher' ? '' : `Class: ${p.grade}\n`}Login ID: ${p.id}\n${p.password ? `Password: ${p.password}\n` : ''}${withLink ? `Open: ${appLink()}` : 'Scan the QR code on the card to open the app.'}`;
 }
 // the ID card pop-up: share the picture (WhatsApp etc.), download it, or send the details as text.
 // opts.title: e.g. "Student created ✓"; the card is drawn while the pop-up is already open
 function showIdCard(p, opts = {}) {
-  const who = p.role === 'teacher' ? 'Teacher' : 'Student';
+  const who = p.coach === true ? 'Admin' : p.role === 'teacher' ? 'Teacher' : 'Student';
   const fname = `ID card - ${String(p.name || p.id).replace(/[^A-Za-z0-9 ._-]/g, '').trim() || p.id}.png`;
   modal(`<h3>${esc(opts.title || `🪪 ${who} ID card`)}</h3>${opts.lead ? `<p class="small" style="margin-top:0">${opts.lead}</p>` : ''}
     <div id="idbox" class="idbox">${spinner()}</div>
@@ -1977,7 +2092,7 @@ function bubblesHtml(msgs, mine, reqCard, qrefCard, pick) {
     const at = ` data-mid="${esc(m.id)}"`;
     if (m.kind === 'solreq') return sep + `<div class="bubble req ${me ? 'me' : 'them'}${pk}"${at}>${reqCard(m)}<div class="tm">${fmtTime(m.at)}</div></div>`;
     if (m.kind === 'qref') return sep + `<div class="bubble req qref ${me ? 'me' : 'them'}${pk}"${at}>${qrefCard ? qrefCard(m) : esc(m.text)}<div class="tm">${fmtTime(m.at)}</div></div>`;
-    return sep + `<div class="bubble ${me ? 'me' : 'them'}${pk}"${at}>${esc(m.text)}<div class="tm">${fmtTime(m.at)}</div></div>`;
+    return sep + `<div class="bubble ${me ? 'me' : 'them'}${pk}"${at}>${m.pic ? chatPicHtml(m) : ''}${esc(m.text)}<div class="tm">${fmtTime(m.at)}</div></div>`;
   }).join('');
 }
 // ---------- deleting chat messages (v6) ----------
@@ -1985,7 +2100,7 @@ function bubblesHtml(msgs, mine, reqCard, qrefCard, pick) {
 async function deleteDocs(paths, size) {
   for (let i = 0; i < paths.length; i += size) { const b = writeBatch(db); paths.slice(i, i + size).forEach(p => b.delete(D(p))); await b.commit(); }
 }
-const msgPreview = m => !m ? '' : (m.kind === 'qref' ? `❓ Q${m.qn || ''} · ${m.title || ''}: ${m.text || ''}` : String(m.text || '')).slice(0, 140);
+const msgPreview = m => !m ? '' : (m.kind === 'qref' ? `❓ Q${m.qn || ''} · ${m.title || ''}: ${m.text || ''}` : (m.pic ? '📷 Photo' + (m.text ? ' · ' : '') : '') + String(m.text || '')).slice(0, 140);
 // what the chat list should show once some messages are gone
 async function threadSummary(sid) {
   const left = await listC(`chats/${sid}/messages`, orderBy('at', 'desc'), limit(40));
@@ -2121,6 +2236,22 @@ const myOrg = () => isT() ? (S.teacher.coach === true ? S.teacher.tid : (S.teach
 const ORG = {};          // coachings read in this session {id: {name, logo} | null}
 async function loadOrg(id, force) { if (!id) return null; if (ORG[id] === undefined || force) { try { ORG[id] = await getD('orgs/' + id); } catch (e) { console.warn('org', e && e.code); ORG[id] = null; } } return ORG[id]; }
 const brandName = () => (S.org && S.org.name) || APP_NAME;          // the coaching's name inside the app for its teachers and students
+// v18: the owner is of a coaching or of a school (orgs/{id}.kind); the words in the app follow it
+const orgKind = (o = S.org) => o && o.kind === 'school' ? 'school' : 'coaching';
+const orgKindCap = o => orgKind(o) === 'school' ? 'School' : 'Coaching';
+// v18: an optional picture of the coaching / school on Home (orgpics/{owner's ID}; orgs/{id}.picAt says there is one and when it
+// changed, so a phone reads the picture once and then keeps it until it changes)
+async function orgPicData(id, at) {
+  const k = 'ssk_orgpic_' + id, c = lsGet(k); if (c && c.at === at && c.data) return c.data;
+  const d = await getD('orgpics/' + id); if (!d || !d.data) return null;
+  try { lsSet(k, { at, data: d.data }); } catch { } return d.data;
+}
+function orgPicMount(root) {
+  const o = S.org, id = myOrg(); if (!o || !o.picAt || !id || $('#orgpic', root)) return;
+  const h = $('.hero.v9, .hero.tea', root); if (!h) return;
+  h.insertAdjacentHTML('afterend', `<div class="orgpic" id="orgpic"><img alt="${esc(o.name || '')}"><span>${brandLogoHtml('oplogo')}${esc(o.name || '')}</span></div>`);
+  orgPicData(id, o.picAt).then(src => { const el = $('#orgpic', root); if (!el) return; if (!src) { el.remove(); return; } const im = el.firstElementChild; im.src = src; el.classList.add('in'); im.onclick = () => viewImage(src); }).catch(e => { console.warn('org picture', e && e.code); const el = $('#orgpic', root); if (el) el.remove(); });
+}
 const brandLogoHtml = (cls = 'tblogo') => S.org && S.org.logo ? `<img class="${cls}" src="${esc(S.org.logo)}" alt="">` : '';
 const PAUSED_MSG = 'Your login is paused for now. Please ask your teacher.';
 // users/{uid} for a student: what the rules read (class, and active: false while the login is paused)
@@ -2183,7 +2314,7 @@ async function showLogin(errText = '') {
   $('#app').innerHTML = `<div class="loginwrap">${spinner()}</div>`;
   let adminExists = true;
   try { adminExists = !!(await getD('config/admin')); } catch (e) { console.warn(e); }
-  const brand = `<div class="brandmark"><div class="logo">∑</div><div><h2 style="margin:0">${APP_NAME}</h2><div class="muted small">Maths & Science practice · Classes 6–12</div><div class="tiny muted" id="appver">Version ${APP_VERSION}</div></div></div>`;
+  const brand = `<div class="brandmark"><div class="logo">∑</div><div><h2 style="margin:0">${APP_NAME}</h2><div class="muted small">Maths & Science practice · Classes 6–12</div><div id="appver" hidden data-v="${APP_VERSION}"></div></div></div>`;
   if (!adminExists) {
     $('#app').innerHTML = `<div class="loginwrap"><div class="logincard">${brand}
       <div class="info"><b>First-time setup.</b> Create the admin login. Only do this once.</div>
@@ -3210,6 +3341,8 @@ function renderGuideBlock(b) {
         <div class="colx">${items.map(i => `<div>${esc(i.label)}</div>`).join('')}</div>
         ${b.footnote ? `<div class="foot">${gText(b.footnote)}</div>` : ''}</div>`;
     }
+    case 'image':          // v18: a picture with a line under it
+      return b.img ? `<figure class="gfig"><img class="qimgph" data-img="${esc(b.img)}" alt="${esc(b.caption || '')}">${b.caption ? `<figcaption>${gText(b.caption)}</figcaption>` : ''}</figure>` : '';
     default:
       return '';
   }
@@ -4231,6 +4364,7 @@ function studentStart() {
   // live: my chat thread (for the unread dot)
   try { listen('global', D('chats/' + S.sid), snap => { S.thread = snap.exists() ? snap.data() : null; markChatDot(); }); } catch (e) { console.warn(e); }
   // v7: chats with teachers (a teacher starts one; the student can reply)
+  S.groups = []; S.groupsOn = false; groupsStart();          // v18: my discussion groups (only when the admin has groups on)
   S.tthreads = [];
   try { listen('global', query(C('tchats'), where('sid', '==', S.sid)), snap => { S.tthreads = snapDocs(snap); markChatDot(); if (S.view === 'chat' && S.redrawThreads) S.redrawThreads(); }, () => { S.tthreads = []; }); } catch (e) { console.warn(e); }
   sTCards().then(() => { if (S.view === 'chat' && S.redrawThreads) S.redrawThreads(); }).catch(() => { });      // v10: my teachers' cards (names, photos)
@@ -4385,7 +4519,7 @@ function reminderHtml(r) {
         : `<p class="tiny muted" style="margin:8px 0 0">Send your correct details to ${esc(teacherWord())} in Chat.</p><button class="btn sec block" style="margin-top:8px" data-go-chat="1">${ICON.chat} Message ${esc(teacherWord())}</button>`}</div>`;
 }
 const sConf = f => sLoad('conf', async () => { try { return ((await getD('confidence/' + S.sid)) || {}).ratings || {}; } catch { return {}; } }, f);
-function chatUnread() { const t = S.thread; return (!!t && (t.aAt || 0) > (t.sRead || 0)) || (S.tthreads || []).some(x => (x.tAt || 0) > (x.sRead || 0)); }
+function chatUnread() { const t = S.thread; return (!!t && (t.aAt || 0) > (t.sRead || 0)) || (S.tthreads || []).some(x => (x.tAt || 0) > (x.sRead || 0)) || groupsUnread(); }
 function markChatDot() {
   const b = $('.bottomnav [data-nav="chat"]'); if (b) b.classList.toggle('dot', chatUnread() && S.view !== 'chat');
   const hc = $('#homechat'); if (hc) hc.classList.toggle('hidden', !chatUnread());
@@ -4529,7 +4663,7 @@ async function sHome() {
     $$('[data-hv]', pg).forEach(b => b.onclick = () => sChapter(Number(b.dataset.hv), 'v', () => sHome()));
     bindLive(pg, ups); if ($('#alll')) $('#alll').onclick = () => sNav('live');
     bindBanners(pg, banners); bindHomeCourses(pg);
-    bindDismiss(pg); bindFunZone(pg); bindStudyTiles(pg, () => sHome());
+    bindDismiss(pg); bindFunZone(pg); bindStudyTiles(pg, () => sHome()); orgPicMount(pg);          // v18: the coaching's / school's picture
     if ($('#qotd')) drawQotd($('#qotd')).catch(e => console.warn('qotd', e));
     if ($('#instgo')) { $('#instgo').onclick = () => installApp(); $('#instx').onclick = e => { e.stopPropagation(); lsSet('ssk_noinst', 1); $('[data-instcard]').remove(); }; }
     $$('[data-allv]', pg).forEach(b => b.onclick = () => sAllVideos(b.dataset.allv));
@@ -5285,10 +5419,10 @@ function startPick(ctx) {
 const chatWithKey = () => `ssk_chatwith_${S.sid}`;
 function chatTabsHtml() {
   const th = (S.tthreads || []).slice().sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0));
-  if (!th.length) return '';
+  if (!th.length && !(S.groups || []).length) return '';
   const cur = lsGet(chatWithKey()) || '';
   const sirNew = S.thread && (S.thread.aAt || 0) > (S.thread.sRead || 0);
-  return `<div class="tchips" id="tchips"><button class="${cur ? '' : 'on'} ${sirNew ? 'dot' : ''}" data-cw="">🧑‍🏫 ${esc(teacherWord())}</button>${th.map(t => `<button class="${cur === t.id ? 'on' : ''} ${(t.tAt || 0) > (t.sRead || 0) ? 'dot' : ''}" data-cw="${esc(t.id)}">${tabFace(t)} ${esc(t.tname || 'Teacher')}</button>`).join('')}</div>`;
+  return `<div class="tchips" id="tchips"><button class="${cur ? '' : 'on'} ${sirNew ? 'dot' : ''}" data-cw="">🧑‍🏫 ${esc(teacherWord())}</button>${th.map(t => `<button class="${cur === t.id ? 'on' : ''} ${(t.tAt || 0) > (t.sRead || 0) ? 'dot' : ''}" data-cw="${esc(t.id)}">${tabFace(t)} ${esc(t.tname || 'Teacher')}</button>`).join('')}${groupChipsHtml(cur)}</div>`;
 }
 // v10: the teacher's photo on their chat tab (from their card), else the emoji
 function tabFace(t) { const c = (SC.tcards || []).find(x => x.id === t.tid); return c && c.photo ? `<span class="avatar tabph">${faceHtml(c.gender, c.photo)}</span>` : '👩‍🏫'; }
@@ -5296,16 +5430,18 @@ function bindChatTabs() { $$('[data-cw]').forEach(b => b.onclick = () => { lsSet
 function chatPaidLocked() { return S.settings && S.settings.chatPaid === true && !(Number(S.profile.chatUntil || 0) > now()); }
 async function sChat() {
   const cw = lsGet(chatWithKey()) || '';
+  groupsStart();
+  const gg = cw.startsWith('g:') && (S.groups || []).find(x => 'g:' + x.id === cw); if (gg) return sGroupChat(gg);          // v18: a discussion group
   const tt = cw && (S.tthreads || []).find(t => t.id === cw);
   if (tt) return sTeacherChat(tt);
   if (cw) lsDel(chatWithKey());
   const pg = sShell('chat', 'Chat with your teacher', `${chatTabsHtml()}<div class="chat" id="msgs">${spinner()}</div>`, { sub: 'Doubts, questions, solution requests' });
-  bindChatTabs(); S.redrawThreads = () => { const b = $('#tchips'); if (b) { b.outerHTML = chatTabsHtml(); bindChatTabs(); } else if ((S.tthreads || []).length) sChat(); };
+  bindChatTabs(); S.redrawThreads = () => { const b = $('#tchips'); if (b) { b.outerHTML = chatTabsHtml(); bindChatTabs(); } else if ((S.tthreads || []).length || (S.groups || []).length) sChat(); };
   markChatDot();
   const locked = chatPaidLocked();
   const bar = document.createElement('div'); bar.className = 'chatbar';
   bar.innerHTML = locked ? `<div class="in"><button class="btn sec sm" id="creq" title="Ask to open the solutions of a test">🔓</button><span class="grow small">💬 Chat with ${esc(teacherWord())} comes with a course.</span><button class="btn sm" id="cbuy">⭐ See courses</button></div>`
-    : `<div class="in"><button class="btn sec sm" id="creq" title="Ask to open the solutions of a test">🔓</button>
+    : `<div class="in"><button class="btn sec sm" id="creq" title="Ask to open the solutions of a test">🔓</button>${chatPicBtnHtml()}
     <textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Type your message…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
   $('#app').appendChild(bar);
   const place = () => { const nav = $('.bottomnav'); bar.style.bottom = (nav ? nav.offsetHeight : 0) + 'px'; pg.style.paddingBottom = (bar.offsetHeight + (nav ? nav.offsetHeight : 0) + 16) + 'px'; };
@@ -5356,6 +5492,7 @@ async function sChat() {
     ta.value = ''; ta.oninput();
   });
   if ($('#csend')) $('#csend').onclick = send;
+  bindChatPic(bar, sendPicToAdmin);          // v18: a photo of the doubt (when the admin has it on)
   ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches) { e.preventDefault(); send(); } };
   $('#creq').onclick = async () => {
     const [tests, atts] = await Promise.all([sTests(), sAttempts()]);
@@ -5378,7 +5515,7 @@ async function sTeacherChat(th) {
   markChatDot();
   const bar = document.createElement('div'); bar.className = 'chatbar';
   bar.innerHTML = closed ? `<div class="in"><span class="grow small center muted">You can't send messages to ${esc(th.tname || 'this teacher')} any more. Write to ${esc(teacherWord())} instead.</span></div>`
-    : `<div class="in"><textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Message ${esc(th.tname || 'your teacher')}…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
+    : `<div class="in">${chatPicBtnHtml()}<textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Message ${esc(th.tname || 'your teacher')}…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
   $('#app').appendChild(bar);
   const place = () => { const nav = $('.bottomnav'); bar.style.bottom = (nav ? nav.offsetHeight : 0) + 'px'; pg.style.paddingBottom = (bar.offsetHeight + (nav ? nav.offsetHeight : 0) + 16) + 'px'; };
   place();
@@ -5402,6 +5539,7 @@ async function sTeacherChat(th) {
     await b.commit(); ta.value = ''; ta.oninput();
   });
   $('#csend').onclick = send;
+  bindChatPic(bar, (id, data, text) => sendPicToTeacher(th, id, data, text));          // v18
   ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches) { e.preventDefault(); send(); } };
 }
 
@@ -5540,9 +5678,17 @@ async function sGuide(idx = 0) {
   const g = await sLoad('guide_' + sj, () => getGuide(myGrade(), sj));
   if (S.view !== 'guide') return;
   if (!g || !g.parts || !g.parts.length) { pg.innerHTML = `${subjBarHtml()}<div class="card empty">Your teacher hasn't added an exam guide for Class ${myGrade()}${subjWord()} yet.</div>`; bindSubjBar(pg, () => sGuide()); return; }
+  // v18 (her request): a more lively guide: steps with ticks, a picture for every part, blocks that slide in, swipe, "I have read this"
+  const rk = guideReadKey(myGrade(), sj); let read = (lsGet(rk) || []).filter(j => j < g.parts.length);
   const draw = k => {
-    pg.innerHTML = `${subjBarHtml()}<div class="gtabs">${g.parts.map((p, j) => `<button class="${j === k ? 'on' : ''}" data-g="${j}">${esc(p.tab || p.title)}</button>`).join('')}</div>${renderGuidePart(g, k)}`;
+    stopView();
+    pg.innerHTML = `${subjBarHtml()}${guideStepsHtml18(g, k, read)}<div class="gpart18" id="gpart">${guidePartHtml18(g, k, read.includes(k))}</div>`;
     $$('[data-g]', pg).forEach(b => b.onclick = () => { draw(Number(b.dataset.g)); window.scrollTo(0, 0); });
+    const on = $('.gtabs .on', pg); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+    const go = d => { const j = k + d; if (j < 0 || j >= g.parts.length) return; draw(j); window.scrollTo(0, 0); };
+    $('#gprev', pg).onclick = () => go(-1); $('#gnext', pg).onclick = () => go(1);
+    $('#gread', pg).onclick = () => { const was = read.includes(k); read = was ? read.filter(j => j !== k) : [...read, k]; lsSet(rk, read); if (!was && read.length === g.parts.length) { toast('🎉 You have read the whole guide!'); try { gConfetti(); } catch { } } if (!was && k < g.parts.length - 1) { draw(k + 1); window.scrollTo(0, 0); } else draw(k); };
+    bindGuide18(pg, go);
     bindSubjBar(pg, () => sGuide());
   };
   draw(Math.min(idx, g.parts.length - 1));
@@ -5716,6 +5862,7 @@ async function adminStart() {
     if (old.length) await commitOps(old.map(c => ['update', 'liveClasses/' + c.id, { grade: Number(c.audience.slice(1)) }])); } catch (e) { console.warn('live class grades', e && e.code); }
   })()]);
   hwPicsDaily();          // v15: homework photos whose days are over
+  chatPicsDaily();        // v18: chat photos whose days are over (not waited for: sign-in stays fast)
   if ((S.settings.schema || 0) < 2) {
     try { await migrateV2(); }
     catch (e) {
@@ -5754,7 +5901,7 @@ async function migrateV2() {
 }
 
 const ANAV = [['#', 'Daily'], ['dash', 'Dashboard', ICON.home], ['messages', 'Messages', ICON.chat], ['payments', 'Payments', ICON.bell], ['attendance', 'Attendance', ICON.users], ['reminders', 'Reminders', ICON.clock], ['qotd', 'Question of the day', ICON.q],
-  ['#', 'Students & teachers'], ['students', 'Students', ICON.users], ['teachers', 'Teachers', ICON.user], ['results', 'Results & export', ICON.chart], ['marking', 'Marking', ICON.pen], ['homework', 'Homework', ICON.book], ['fees', 'Fees', ICON.bell], ['boards', 'Manifestation boards', ICON.star],
+  ['#', 'Students & teachers'], ['students', 'Students', ICON.users], ['teachers', 'Teachers', ICON.user], ['results', 'Results & export', ICON.chart], ['marking', 'Marking', ICON.pen], ['homework', 'Homework', ICON.book], ['fees', 'Fees', ICON.bell], ['groups', 'Discussion groups', ICON.users], ['boards', 'Manifestation boards', ICON.star],
   ['#', 'Tests & content'], ['tests', 'Tests', ICON.tests], ['practice', 'Practice mocks', ICON.target], ['questions', 'Question bank', ICON.q], ['revision', 'Revision notes', ICON.rev], ['videos', 'Chapter videos', ICON.play], ['worksheets', 'Worksheets', ICON.pen], ['live', 'Live classes', ICON.clock],
   ['classes', 'Classes & chapters', ICON.book], ['resources', 'Resources', ICON.link], ['anns', 'Announcements', ICON.bell], ['guide', 'Exam Guide', ICON.guide],
   ['#', 'Selling'], ['courses', 'Courses', ICON.star], ['premium', 'Premium papers & notes', ICON.book], ['banners', 'Home banners', ICON.grid],
@@ -5763,7 +5910,7 @@ const ANAV = [['#', 'Daily'], ['dash', 'Dashboard', ICON.home], ['messages', 'Me
 function navItems() {
   if (!isT()) return ANAV;
   const P = S.teacher.perms || {};
-  return [['dash', 'Dashboard', ICON.home], ['students', 'My students', ICON.users], ...(isCoach() && P.teachers ? [['teachers', 'My teachers', ICON.user]] : []), ...(isCoach() && P.brand ? [['brand', 'My coaching', ICON.star]] : []), ...(P.att ? [['attendance', 'Attendance', ICON.users]] : []),
+  return [['dash', 'Dashboard', ICON.home], ['students', 'My students', ICON.users], ...(isCoach() && P.teachers ? [['teachers', 'My teachers', ICON.user]] : []), ...(isCoach() && P.brand ? [['brand', orgKind() === 'school' ? 'My school' : 'My coaching', ICON.star]] : []), ...(isCoach() && P.groups ? [['groups', 'Discussion groups', ICON.users]] : []), ...(P.att ? [['attendance', 'Attendance', ICON.users]] : []),
     ...(P.chat ? [['messages', 'Messages', ICON.chat]] : []), ...(P.mark ? [['marking', 'Marking', ICON.pen]] : []), ...(P.res ? [['results', 'Results', ICON.chart]] : []),
     ...(P.live ? [['live', 'Live classes', ICON.clock]] : []),
     ...(P.hw ? [['homework', 'Homework', ICON.book]] : []), ...(P.fees ? [['fees', 'Fees', ICON.bell]] : []),            // v14
@@ -5777,7 +5924,7 @@ function aShell(sec, title, body, opts = {}) {
   stopView(); clearLook();
   S.view = 'admin-' + sec;
   $('#app').innerHTML = `<div class="topbar ${isT() ? 'tbar' : ''}">${opts.back ? `<button class="iconbtn" id="tbback">${ICON.back}</button>` : `<button class="iconbtn" id="menu">${ICON.menu}</button>`}
-    <div class="grow"><h1>${esc(title)}</h1><div class="sub">${isT() ? (isCoach() ? 'Coaching owner · ' : 'Teacher · ') + esc(S.teacher.name || '') + (S.org && S.org.name ? ' · ' + esc(S.org.name) : '') : 'Admin · ' + APP_NAME}</div></div>${opts.action || ''}</div>
+    <div class="grow"><h1>${esc(title)}</h1><div class="sub">${isT() ? (isCoach() ? orgKindCap() + ' owner · ' : 'Teacher · ') + esc(S.teacher.name || '') + (S.org && S.org.name ? ' · ' + esc(S.org.name) : '') : 'Admin · ' + APP_NAME}</div></div>${opts.action || ''}</div>
     <div class="page ${opts.wide ? 'wide' : ''}" id="pg">${body}</div>`;
   markAdminDot();
   if (opts.back) $('#tbback').onclick = opts.back;
@@ -5795,7 +5942,7 @@ function aNav(sec, arg) {
   if (isT() && !navItems().some(x => x[0] === sec)) sec = 'dash';
   const f = { dash: isT() ? tDash : aDash, messages: isT() ? tMessages : aMessages, revision: aRevision, students: aStudentsView, results: aResults, marking: aMarking, tests: aTestsView, questions: aQuestionsView, classes: aClasses,
     resources: aResources, anns: aAnnsView, guide: aGuideEditor, settings: isT() ? tSettings : aSettings, reminders: aRemindersView, practice: aPracticeView, videos: aVideos, live: aLive,
-    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: isT() ? tCourses : aCourses, premium: aPremium, banners: aBanners, study: tStudy, breathe: aBreathe, boards: aBoards, qotd: aQotd, worksheets: aWorksheets, homework: aHomework, fees: aFees, brand: () => brandForm(myTid()), games: () => sGames() }[sec];
+    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: isT() ? tCourses : aCourses, premium: aPremium, banners: aBanners, study: tStudy, breathe: aBreathe, boards: aBoards, qotd: aQotd, worksheets: aWorksheets, homework: aHomework, fees: aFees, brand: () => brandForm(myTid()), games: () => sGames(), groups: aGroups }[sec];
   return f(arg);
 }
 async function guard(pg, fn) { try { await fn(); } catch (e) { console.error(e); pg.innerHTML = `<div class="card"><h3>Something went wrong</h3><p class="muted">${esc(errMsg(e))}</p><button class="btn" onclick="location.reload()">Reload</button></div>`; } }
@@ -7140,7 +7287,7 @@ const GLABEL = { badge: 'Badge text', footer: 'Footer', parts: 'Parts', tab: 'Ta
   legendUsual: 'Legend: usual', legendUpto: 'Legend: up to', name: 'Name', qs: 'Question numbers', formula: 'Formula', desc: 'Description', time: 'Time per question', caption: 'Caption',
   start: 'Start time', end: 'End time', icon: 'Emoji', bullets: 'Bullet points', tone: 'Colour', color: 'Colour', head: 'Heading', columns: 'Columns (1–3)' };
 const COLORS = ['blue', 'orange', 'green', 'amber', 'pink', 'gray', 'purple'], TONES = ['white', 'gray', 'green', 'blue', 'orange', 'lavender', 'yellow'];
-const BLOCKNAME = { stats: 'Number cards', notes: 'Notes', bars: 'Bar chart', rangebars: 'Range bar chart', callout: 'Highlighted box', text: 'Small text', sections: 'Section cards', stackbar: 'Split bar', clock: 'Exam-day clock', cards: 'Bullet cards', phases: 'Week cards', columns: 'Column chart' };
+const BLOCKNAME = { stats: 'Number cards', notes: 'Notes', bars: 'Bar chart', rangebars: 'Range bar chart', callout: 'Highlighted box', text: 'Small text', sections: 'Section cards', stackbar: 'Split bar', clock: 'Exam-day clock', cards: 'Bullet cards', phases: 'Week cards', columns: 'Column chart', image: 'Picture' };
 const BLOCK_TEMPLATES = {
   callout: { type: 'callout', tone: 'blue', text: '' }, cards: { type: 'cards', columns: 2, items: [{ icon: '📌', title: '', tone: 'white', bullets: [''] }] },
   stats: { type: 'stats', items: [{ big: '', small: '' }] }, notes: { type: 'notes', items: [{ tone: 'gray', title: '', text: '' }] },
@@ -7150,7 +7297,8 @@ const BLOCK_TEMPLATES = {
   stackbar: { type: 'stackbar', title: '', items: [{ label: '', value: 0, caption: '', color: 'blue' }] },
   clock: { type: 'clock', title: '', items: [{ label: '', start: '10:30', end: '11:00', color: 'blue' }] },
   phases: { type: 'phases', items: [{ head: '', sub: '', text: '', color: 'blue' }] },
-  columns: { type: 'columns', title: '', max: 3, items: [{ label: '', value: 0 }], footnote: '' }, text: { type: 'text', text: '' } };
+  columns: { type: 'columns', title: '', max: 3, items: [{ label: '', value: 0 }], footnote: '' }, text: { type: 'text', text: '' },
+  image: { type: 'image', img: '', caption: '' } };          // v18: a picture anywhere in a section
 const blankGuide = (g, sj = 'maths') => ({ badge: `CLASS ${g} ${SUBJ_NAME[sj].toUpperCase()}`, footer: `Class ${g} ${SUBJ_NAME[sj]} guide`, parts: [{ tab: '1. Guide', title: 'Exam guide', blocks: [{ type: 'callout', tone: 'blue', text: '**Tip:** write your first tip here.' }] }] });
 function getPath(o, p) { return p.reduce((a, k) => a[k], o); }
 function setPath(o, p, v) { const last = p[p.length - 1]; getPath(o, p.slice(0, -1))[last] = v; }
@@ -7166,6 +7314,9 @@ function jf(v, path, key) {
     return `${v.type ? `<div class="chip" style="margin:4px 0 8px">${esc(BLOCKNAME[v.type] || v.type)}</div>` : ''}${Object.entries(v).filter(([k]) => k !== 'type').map(([k, x]) => jf(x, [...path, k], k)).join('')}`;
   }
   const label = GLABEL[key] || key;
+  // v18: a picture (kept in images/{id}; the guide only holds its id)
+  if (key === 'img') return `<div class="field"><span>Picture</span><div class="row" style="align-items:center">${v ? `<img class="gthumb qimgph" data-img="${esc(v)}" alt="">` : '<div class="gthumb none">🖼️</div>'}<label class="btn sec sm" style="cursor:pointer">${v ? 'Change picture' : 'Choose a picture'}<input type="file" accept="image/*" data-gimg='${P}' hidden></label>${v ? `<button class="btn ghost sm" data-gimgx='${P}'>Remove</button>` : ''}</div></div>`;
+  if (key === 'caption') return `<label class="field"><span>Words under the picture (optional)</span><input class="input" data-p='${P}' value="${esc(v)}"></label>`;
   if (key === 'color' || key === 'tone') return `<label class="field"><span>${esc(label)}</span><select class="input" data-p='${P}'>${(key === 'color' ? COLORS : TONES).map(c => `<option ${c === v ? 'selected' : ''}>${c}</option>`).join('')}</select></label>`;
   if (typeof v === 'number') return `<label class="field"><span>${esc(label)}</span><input class="input" type="number" step="any" data-p='${P}' data-num="1" value="${v}"></label>`;
   return `<label class="field">${label ? `<span>${esc(label)}</span>` : ''}${String(v).length > 60 ? `<textarea class="input" data-p='${P}' style="min-height:80px">${esc(v)}</textarea>` : `<input class="input" data-p='${P}' value="${esc(v)}">`}</label>`;
@@ -7194,14 +7345,21 @@ async function aGuideEditor() {
         <div class="gtabs">${G.parts.map((p, j) => `<button class="${j === part ? 'on' : ''}" data-g="${j}">${esc(p.tab || p.title)}</button>`).join('')}<button data-addpart="1">+ Section</button></div>
         <div class="row wrap" style="margin-bottom:10px"><button class="toggle ${mode === 'edit' ? 'on' : ''}" data-md="edit">Edit</button><button class="toggle ${mode === 'view' ? 'on' : ''}" data-md="view">Preview</button>
         <span class="grow"></span>${g === 10 ? '<button class="btn ghost sm" id="greset">Reset to original</button>' : '<button class="btn ghost sm" id="gdel">Delete this guide</button>'}<button class="btn sm" id="gsave">Save</button></div>
-        ${mode === 'view' ? renderGuidePart(G, part) : `<div class="card jf">${jf(G.badge, ['badge'], 'badge')}${jf(G.footer, ['footer'], 'footer')}</div>
+        ${mode === 'view' ? `<div class="gpart18">${guidePartHtml18(G, part, false)}</div>` : `<div class="card jf">${jf(G.badge, ['badge'], 'badge')}${jf(G.footer, ['footer'], 'footer')}</div>
         <div class="card jf"><div class="row"><div class="grow">${jf(P.tab, ['parts', part, 'tab'], 'tab')}</div>${G.parts.length > 1 ? '<button class="btn danger sm" id="rmpart">Remove section</button>' : ''}</div>${jf(P.title, ['parts', part, 'title'], 'title')}
+        <div class="gpicrow"><span class="small"><b>🖼 Picture of this section</b> (shown at the top; without one the app shows its own drawing)</span>${jf(P.img || '', ['parts', part, 'img'], 'img')}</div>
         ${P.blocks.map((b, bi) => `<fieldset><legend>Block ${bi + 1}</legend>${jf(b, ['parts', part, 'blocks', bi], '')}
           <div class="row" style="justify-content:flex-end"><button class="btn ghost sm" data-bup="${bi}">Move up</button><button class="btn ghost sm" data-bdel="${bi}">Remove block</button></div></fieldset>`).join('')}
         <div class="row wrap" style="margin-top:10px"><select class="input" id="btype" style="max-width:240px">${Object.keys(BLOCK_TEMPLATES).map(k => `<option value="${k}">${esc(BLOCKNAME[k])}</option>`).join('')}</select><button class="btn sec sm" id="badd">+ Add block</button></div></div>`}`;
       bindGradeChips(pg, async v => { g = AC.g = v; await load(); draw(); });
       bindSubjChips(pg, async () => { await load(); draw(); });
       $$('[data-g]', pg).forEach(b => b.onclick = () => { part = Number(b.dataset.g); draw(); });
+      // v18: pictures in the guide: the picture of a section, and "Picture" blocks
+      fillImages(pg); if (mode === 'view') bindGuide18(pg, () => { });
+      $$('[data-gimg]', pg).forEach(f => f.onchange = async () => { const file = f.files[0]; if (!file) return;
+        try { const data = await imageFromFile(file, { max: 1400, maxLen: 300000 }); const id = newId('gd'); await setDoc(D('images/' + id), { data }); IMG[id] = data; setPath(G, JSON.parse(f.dataset.gimg), id); draw(); toast('Picture added. Tap Save to keep it.'); }
+        catch (e) { toast(errMsg(e), 4000); } });
+      $$('[data-gimgx]', pg).forEach(b => b.onclick = () => { setPath(G, JSON.parse(b.dataset.gimgx), ''); draw(); });
       $$('[data-addpart]', pg).forEach(b => b.onclick = () => { G.parts.push({ tab: `${G.parts.length + 1}. New`, title: 'New section', blocks: [JSON.parse(JSON.stringify(BLOCK_TEMPLATES.callout))] }); part = G.parts.length - 1; mode = 'edit'; draw(); });
       $$('[data-md]', pg).forEach(b => b.onclick = () => { mode = b.dataset.md; draw(); });
       $$('[data-p]', pg).forEach(i => i.addEventListener(i.tagName === 'SELECT' ? 'change' : 'input', () => setPath(G, JSON.parse(i.dataset.p), i.dataset.num ? Number(i.value) : i.value)));
@@ -7234,7 +7392,7 @@ async function aSettings() {
       <button class="btn" id="exsave" style="margin-top:8px">Save countdown dates</button></div>
     <div class="card" id="prepcard"><h3>✅ Check your preparation</h3><p class="small muted">Students see these tick boxes at the top of every chapter in Revise, with a star rating. Change the words, add your own (e.g. “Class notes revised”, “Chapter test given”) or remove one. You and the student's teachers see what each student ticked (Student page, and Results → Preparation).</p>
       <div id="prl"></div><div class="row wrap" style="margin-top:8px"><button class="btn sec sm" id="pradd">+ Add another</button><button class="btn ghost sm" id="prreset">Back to the first four</button><span class="grow"></span><button class="btn" id="prsave">Save list</button></div><div id="prerr"></div></div>
-    ${lookSettingsHtml()}${hwPicSettingsHtml()}${funSettingsHtml()}${studySettingsHtml()}
+    ${lookSettingsHtml()}${hwPicSettingsHtml()}${v18SettingsHtml()}${funSettingsHtml()}${studySettingsHtml()}
     <div class="card"><h3>Exports (open in Excel)</h3><p class="small muted">Backups are not available on the free Firebase plan, so download these regularly.</p>
       <div class="row wrap"><button class="btn" id="ex1">⬇ All results (CSV)</button><button class="btn sec" id="ex5">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} preparation (CSV)</button><button class="btn sec" id="ex2">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} chapter-wise (CSV)</button><button class="btn sec" id="ex4">⬇ Student list (CSV)</button><button class="btn sec" id="ex3">⬇ Full backup (JSON)</button></div></div>
     <div class="card"><h3>Your admin login</h3><p class="small">Admin ID: <b>${esc(S.adminDoc.loginId || '')}</b></p><button class="btn sec" id="cpw">Change password</button></div>
@@ -7251,7 +7409,7 @@ async function aSettings() {
       if (/^\d{4}-\d{2}-\d{2}$/.test(d)) exams[String(g)] = { date: d, title: t || `Class ${g} board exam`, at: old && old.date === d && old.at ? old.at : now() }; });
     await setDoc(D('config/settings'), { ...S.settings, exams, updatedAt: now() }); S.settings.exams = exams; toast('Countdown dates saved ✓');
   });
-  bindFunSettings().catch(e => console.warn('fun settings', e)); bindStudySettings(); bindLookSettings(); bindHwPicSettings();
+  bindFunSettings().catch(e => console.warn('fun settings', e)); bindStudySettings(); bindLookSettings(); bindHwPicSettings(); bindV18Settings().catch(e => console.warn('v18 settings', e));
   // v10: the "Check your preparation" list
   let prep = prepItems().map(x => ({ ...x }));
   const drawPrep = () => { $('#prl').innerHTML = prep.map((it, i) => `<div class="row prow" style="margin-bottom:6px"><input class="input" data-pre="${i}" maxlength="4" value="${esc(it.e || '')}" style="width:58px;text-align:center" aria-label="Emoji"><input class="input grow" data-prl="${i}" maxlength="40" value="${esc(it.label)}" placeholder="e.g. Class notes revised"><button class="btn ghost sm" data-prx="${i}" aria-label="Remove">✕</button></div>`).join('') || '<div class="empty small">The list is empty: add at least one.</div>';
@@ -8178,7 +8336,7 @@ const TPERM_GROUPS = [['What can they do?', ['chat', 'att', 'add', 'editAll', 'm
   ['Tests', ['assign', 'test'], '“Assign”: they pick one of your visible tests for their class and send it to chosen students, who get a “Take the test” reminder on Home (with a finish-by date). “Create”: they make tests for their own students from your question bank (their classes and subjects only), and can add their own questions to the bank; they will see the answers and solutions of those questions, and can change only their own tests and questions.'],
   ['Homework and fees', ['hw', 'fees'], '“Homework”: they give homework to students they teach: a picture they upload, questions picked from your question bank for their classes (they will see those questions with the answers), or both; they see who has done it and check it. “Fees”: they note each student’s fee (for a month, or for every class; the classes can be counted from attendance when “Take attendance” is ticked), mark it paid, and send a fee reminder that pops up on the student’s Home. You see all of it in your own Homework and Fees pages.']];
 // v17: a coaching owner = a teacher login with coach: true, "own students only", and these extra tick boxes from the admin
-const CPERMS = [['teachers', '👩‍🏫 Add and manage teachers of their coaching'], ['brand', '🏷 Set the coaching’s name and logo'], ['manage', '🔁 Change the class and pause the login of their students'], ['look', '🎨 Choose a look for a student']];
+const CPERMS = [['teachers', '👩‍🏫 Add and manage teachers of their coaching'], ['brand', '🏷 Set the coaching’s name and logo'], ['manage', '🔁 Change the class and pause the login of their students'], ['look', '🎨 Choose a look for a student'], ['groups', '👥 Make discussion groups for their students (you can read every group)']];          // v18: groups
 const ALLPERMS = () => [...TPERMS, ...CPERMS];
 // users/{uid} for a teacher or a coaching owner: what the rules read
 const teacherLogin = t => ({ role: 'teacher', tid: t.id, name: t.name, classes: t.classes || [], scope: t.scope || 'class', perms: t.perms || {}, active: t.active !== false, until: t.until || 0,
@@ -8237,9 +8395,10 @@ function teacherForm(t) {
   const CO = isCoach();          // a coaching owner adding a teacher of his coaching: only his classes, only the tick boxes he has himself
   t = t || { name: '', gender: 'f', classes: [CO ? myGrades()[0] : (AC.g || 10)], subjects: ['maths'], scope: CO ? 'mine' : 'class', perms: Object.fromEntries(['chat', 'att', 'mark', 'res', 'vid', 'rev', 'notes'].filter(k => !CO || can(k)).map(k => [k, true])), active: true, until: 0 };
   const pg = aShell('teachers', isNew ? 'Add teacher' : 'Edit teacher', `<div class="card">
-    ${CO ? '' : `<label class="row radcard" style="cursor:pointer;margin-bottom:12px"><input type="checkbox" id="tcoach" ${t.coach ? 'checked' : ''} ${isNew ? '' : 'disabled'}><div><b>🏫 Coaching owner (a second admin for another coaching)</b><div class="tiny muted">He adds his own teachers and students, sees only those, and shows his coaching’s name and logo to them and on their ID cards. ${isNew ? '' : 'This is chosen when the login is made and cannot be changed later.'}</div></div></label>
-    <div id="tcbox" class="${t.coach ? '' : 'hidden'}"><label class="field"><span>Name of the coaching</span><input class="input" id="torg" maxlength="60" placeholder="e.g. Bright Future Classes"></label>
-      <div class="field"><span>Coaching owner: extra tick boxes</span>${CPERMS.map(([k, l]) => `<label class="row" style="cursor:pointer;padding:4px 0"><input type="checkbox" data-tp="${k}" ${isNew || (t.perms || {})[k] ? 'checked' : ''}> ${l}</label>`).join('')}
+    ${CO ? '' : `<label class="row radcard" style="cursor:pointer;margin-bottom:12px"><input type="checkbox" id="tcoach" ${t.coach ? 'checked' : ''} ${isNew ? '' : 'disabled'}><div><b>🏫 Coaching owner or school owner (a second admin for another coaching or a school)</b><div class="tiny muted">He adds his own teachers and students, sees only those, and shows the name, logo and (if he wants) a picture of his coaching or school to them; the name and logo are on their ID cards too. ${isNew ? '' : 'This is chosen when the login is made and cannot be changed later.'}</div></div></label>
+    <div id="tcbox" class="${t.coach ? '' : 'hidden'}"><label class="field"><span>This owner has a</span><select class="input" id="tkind"><option value="coaching">🏫 Coaching (Coaching owner)</option><option value="school">🎒 School (School owner)</option></select></label>
+      <label class="field"><span id="torgl">Name of the coaching</span><input class="input" id="torg" maxlength="60" placeholder="e.g. Bright Future Classes"></label>
+      <div class="field"><span>Coaching owner: extra tick boxes</span>${CPERMS.map(([k, l]) => `<label class="row" style="cursor:pointer;padding:4px 0"><input type="checkbox" data-tp="${k}" ${(isNew && k !== 'groups') || (t.perms || {})[k] ? 'checked' : ''}> ${l}</label>`).join('')}
         <div class="tiny muted">He can do for his own students what you tick below (chat, attendance, tests, homework, fees…), and his teachers can get only tick boxes he has himself. Your students, your teachers, courses, payments, the question bank imports and Settings stay with you. You see everything of his.</div></div></div>`}
     ${isNew ? `<div class="grid2"><label class="field"><span>Teacher ID (used to sign in)</span><input class="input" id="tid" autocapitalize="none" placeholder="e.g. rao.maths"></label>
       <label class="field"><span>Password (min 6)</span><input class="input" id="tpw" placeholder="give this to the teacher"></label></div>` : `<p class="muted small">Teacher ID: <b>${esc(t.id)}</b> (cannot be changed)</p>`}
@@ -8262,8 +8421,9 @@ function teacherForm(t) {
     <label class="field"><span>Login works until (empty = no end date)</span><input class="input" type="date" id="tun" value="${t.until ? ymd(new Date(t.until)) : ''}" min="${ymd(new Date())}"></label></div>
     <div id="terr"></div><button class="btn block" id="tsave">${isNew ? 'Create teacher login' : 'Save changes'}</button></div>`, { back: () => isNew ? aTeachers() : aTeacherDetail(t.id) });
   $$('[data-tcl]', pg).forEach(cb => cb.onchange = () => cb.parentElement.classList.toggle('on', cb.checked));
+  if ($('#tkind')) $('#tkind').onchange = () => { const sc = $('#tkind').value === 'school'; $('#torgl').textContent = sc ? 'Name of the school' : 'Name of the coaching'; $('#torg').placeholder = sc ? 'e.g. Sunrise Public School' : 'e.g. Bright Future Classes'; };
   if ($('#tcoach')) { $('#tcoach').onchange = e => { $('#tcbox').classList.toggle('hidden', !e.target.checked); $('#tscbox').classList.toggle('hidden', e.target.checked); };
-    if (t.coach) loadOrg(t.id, true).then(o => { if (o && $('#torg') && !$('#torg').value) $('#torg').value = o.name || ''; }); }
+    if (t.coach) loadOrg(t.id, true).then(o => { if (o && $('#torg') && !$('#torg').value) $('#torg').value = o.name || ''; if (o && $('#tkind')) { $('#tkind').value = orgKind(o); $('#tkind').onchange(); } }); }
   // v10: the teacher's photo (kept on their card, tcards/{tid}.photo)
   let photo = isNew ? null : tPhoto(t), photoChanged = false;
   const showPhoto = () => { $('#tphv').innerHTML = faceHtml($('input[name=tg]:checked').value, photo); $('#tphx').classList.toggle('hidden', !photo); $('#tphs').textContent = photo ? `${Math.round(photoBytes(photo) / 1024)} KB` : 'No photo: the avatar is shown.'; };
@@ -8279,13 +8439,13 @@ function teacherForm(t) {
       subjects: $$('[data-tsj]', pg).filter(c => c.checked).map(c => c.dataset.tsj), classes: $$('[data-tcl]', pg).filter(c => c.checked).map(c => Number(c.dataset.tcl)),
       scope: $('input[name=tsc]:checked').value, perms: Object.fromEntries(TPERMS.map(([k]) => [k, !!($(`[data-tp="${k}"]`, pg) || {}).checked])), active: $('#tact').value === '1', until: un, updatedAt: now() };
     const coach = !CO && !!$('#tcoach').checked;          // v17
-    if (coach) { d.coach = true; d.scope = 'mine'; CPERMS.forEach(([k]) => { d.perms[k] = !!$(`[data-tp="${k}"]`, pg).checked; }); if ($('#torg').value.trim().length < 2) return err('Type the name of the coaching.'); }
+    if (coach) { d.coach = true; d.scope = 'mine'; CPERMS.forEach(([k]) => { d.perms[k] = !!$(`[data-tp="${k}"]`, pg).checked; }); if ($('#torg').value.trim().length < 2) return err(`Type the name of the ${$('#tkind').value === 'school' ? 'school' : 'coaching'}.`); }
     if (CO) { d.scope = 'mine'; d.org = myTid(); } else if (t.org) d.org = t.org;
     if (!d.name) return err('Enter the teacher’s name.');
     if (!d.classes.length) return err('Tick at least one class.');
     if (!d.subjects.length) return err('Tick at least one subject.');
     const rulesDoc = (tid, uid) => teacherLogin({ ...d, id: tid });
-    const saveOrg = async tid => { if (!coach) return; try { await setDoc(D('orgs/' + tid), { name: $('#torg').value.trim().slice(0, 60), updatedAt: now() }, { merge: true }); delete ORG[tid]; } catch (e) { console.warn('org', e && e.code); } };
+    const saveOrg = async tid => { if (!coach) return; try { await setDoc(D('orgs/' + tid), { name: $('#torg').value.trim().slice(0, 60), kind: $('#tkind').value === 'school' ? 'school' : 'coaching', updatedAt: now() }, { merge: true }); delete ORG[tid]; } catch (e) { console.warn('org', e && e.code); } };
     if (!isNew) {
       const ops = [['update', 'teachers/' + t.id, d]];
       if (t.uid) ops.push(['set', 'users/' + t.uid, rulesDoc(t.id, t.uid)]);
@@ -8325,7 +8485,7 @@ function teacherForm(t) {
     showIdCard(teacherCard({ ...d, id: tid, photo }, pw), { title: 'Teacher login created ✓', lead: `Share the ID card with <b>${esc(d.name)}</b>.` });
   });
 }
-const teacherCard = (t, password) => ({ role: 'teacher', org: t.coach === true ? t.id : (t.org || ''), name: t.name, id: t.id, password, gender: t.gender, mobile: t.mobile, photo: t.photo || null,
+const teacherCard = (t, password) => ({ role: 'teacher', coach: t.coach === true, org: t.coach === true ? t.id : (t.org || ''), name: t.name, id: t.id, password, gender: t.gender, mobile: t.mobile, photo: t.photo || null,
   extra: [['Classes', (t.classes || []).map(g => 'Class ' + g).join(', ')], ['Subjects', (t.subjects || []).map(k => SUBJ_NAME[k]).join(' + ')]],
   footer: t.until ? `Valid till ${fmtDob(ymd(new Date(t.until)))}` : undefined });
 async function aTeacherDetail(tid) {
@@ -8340,7 +8500,7 @@ async function aTeacherDetail(tid) {
     pg.innerHTML = `<div class="card"><div class="row"><div class="avatar lg" id="tface">${tFace(t)}</div><div class="grow"><h2 style="margin:0">${esc(t.name)}</h2><div class="muted">Teacher ID: ${esc(t.id)}${t.mobile ? ' · ' + esc(t.mobile) : ''}</div>
         <div class="chips" style="margin-top:6px"><span class="chip ${c}">${esc(l)}</span><span class="chip n">Class ${esc((t.classes || []).join(', '))}</span><span class="chip n">${(t.subjects || []).map(k => SUBJ_NAME[k]).join(' + ')}</span></div></div></div>
       <p class="small" style="margin:12px 0 4px"><b>Students they see:</b> ${t.scope === 'mine' ? 'only their own students (ones they add, or you give them)' : 'all students of their classes, old and new'}.</p>
-      ${t.coach ? `<p class="small" style="margin:8px 0 4px">🏫 <b>Coaching owner</b> of <b id="tcoachn">${esc((ORG[t.id] || {}).name || '…')}</b>. He sees only his own students and teachers.</p>` : ''}
+      ${t.coach ? `<p class="small" style="margin:8px 0 4px">🏫 <b id="tkindn">${orgKindCap(ORG[t.id])} owner</b> of <b id="tcoachn">${esc((ORG[t.id] || {}).name || '…')}</b>. He sees only his own students and teachers.</p>` : ''}
       <div class="small"><b>Allowed:</b> ${ALLPERMS().filter(([k]) => (t.perms || {})[k]).map(([, l]) => esc(l)).join(' · ') || 'only looking at their students'}</div>
       <p class="tiny muted" style="margin:8px 0 0">${t.lastSeen ? 'Last opened the app ' + fmtDate(t.lastSeen) : 'Has not signed in yet.'} · Added ${fmtDate(t.createdAt)}</p>
       <div class="row wrap" style="margin-top:12px"><button class="btn sm" id="ted">Edit permissions</button>${isCoach() ? '' : `<button class="btn sec sm" id="tpause">${t.active !== false ? '⏸ Pause login' : '▶ Turn login on'}</button>`}
@@ -8356,7 +8516,7 @@ async function aTeacherDetail(tid) {
       ${anns.length ? `<div class="sectiontitle">📣 Their announcements (${anns.length})</div><div class="card" style="padding:4px 14px">${anns.map(a => `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(a.title)}</div><div class="tiny muted">${esc(audLabel(a))} · ${fmtDate(a.createdAt)}</div></div></div>`).join('')}</div>` : ''}`;
     $('#ted').onclick = () => teacherForm(t);
     $('#tidc').onclick = () => showIdCard(teacherCard({ ...t, photo: tPhoto(t) }));
-    if (t.coach) loadOrg(t.id).then(o => { const el = $('#tcoachn'); if (el && o) el.textContent = o.name || ''; });
+    if (t.coach) loadOrg(t.id).then(o => { const el = $('#tcoachn'); if (el && o) el.textContent = o.name || ''; if (o && $('#tkindn')) $('#tkindn').textContent = orgKindCap(o) + ' owner'; });
     if ($('#tbrand')) $('#tbrand').onclick = () => brandForm(t.id, () => aTeacherDetail(tid));
     if ($('#tpause')) $('#tpause').onclick = () => busy($('#tpause'), async () => {
       const v = t.active === false;
@@ -8458,7 +8618,7 @@ async function tDash() {
     const pend = officialAttempts(atts).filter(a => pendingCount(a) > 0).length;
     const left = T.until ? Math.ceil((T.until - now()) / 864e5) : null;
     pg.innerHTML = `<div class="hero tea"><div class="avatar lg">${faceHtml(T.gender, S.photo)}</div><div class="grow"><div style="font-size:.85rem;opacity:.85">Welcome</div><h2 style="color:#fff;margin:0">${esc(T.name || '')}</h2>
-        <div style="font-size:.85rem;opacity:.85">${isCoach() ? 'Coaching owner' : 'Teacher'}${S.org && S.org.name ? ' · ' + esc(S.org.name) : ''} · Class ${esc(tClassList().join(', '))}</div></div>${brandLogoHtml('herologo')}</div>
+        <div style="font-size:.85rem;opacity:.85">${isCoach() ? orgKindCap() + ' owner' : 'Teacher'}${S.org && S.org.name ? ' · ' + esc(S.org.name) : ''} · Class ${esc(tClassList().join(', '))}</div></div>${brandLogoHtml('herologo')}</div>
       ${left != null && left <= 14 ? `<div class="info small">⏳ Your login works until <b>${esc(fmtDob(ymd(new Date(T.until))))}</b>${left <= 1 ? ' (ends soon)' : ` (${left} days left)`}. Ask the admin to extend it.</div>` : ''}
       <div class="kpis">
         <button class="kpi" data-go="students"><b>${studs.length}</b><span>My students</span></button>
@@ -8466,7 +8626,7 @@ async function tDash() {
         ${can('att') ? '<button class="kpi" data-go="attendance"><b>📅</b><span>Take attendance</span></button>' : ''}
         ${can('mark') ? `<button class="kpi" data-go="marking"><b>${pend}</b><span>Attempts to mark</span></button>` : ''}
         ${can('res') ? '<button class="kpi" data-go="results"><b>📊</b><span>Results</span></button>' : ''}
-        ${isCoach() && can('teachers') ? '<button class="kpi" data-go="teachers"><b>👩‍🏫</b><span>My teachers</span></button>' : ''}${isCoach() && can('brand') ? '<button class="kpi" data-go="brand"><b>🏷</b><span>My coaching: name & logo</span></button>' : ''}
+        ${isCoach() && can('teachers') ? '<button class="kpi" data-go="teachers"><b>👩‍🏫</b><span>My teachers</span></button>' : ''}${isCoach() && can('brand') ? '<button class="kpi" data-go="brand"><b>🏷</b><span>My ${orgKind()}: name, logo & picture</span></button>' : ''}
         ${can('live') ? '<button class="kpi" data-go="live"><b>🎥</b><span>Live classes</span></button>' : ''}
         ${can('hw') ? '<button class="kpi" data-go="homework"><b>📚</b><span>Homework</span></button>' : ''}${can('fees') ? '<button class="kpi" data-go="fees"><b>💰</b><span>Fees</span></button>' : ''}
         <button class="kpi" data-go="anns"><b>📣</b><span>Announcements</span></button>
@@ -8477,7 +8637,7 @@ async function tDash() {
         <button class="kpi" data-go="breathe"><b>🧘</b><span>Breathe · a minute of calm</span></button>
         <button class="kpi" data-go="settings"><b>🔑</b><span>My login</span></button></div>
       <p class="tiny muted center" style="margin-top:16px">The admin decides what you can do in this app${T.scope === 'mine' ? ' and which students you see' : ''}.</p>`;
-    $$('[data-go]', pg).forEach(b => b.onclick = () => aNav(b.dataset.go));
+    $$('[data-go]', pg).forEach(b => b.onclick = () => aNav(b.dataset.go)); orgPicMount(pg);          // v18: the coaching's / school's picture
     liveReqDash(pg);
   });
 }
@@ -9391,17 +9551,26 @@ function gDaily(extra) {
 }
 
 // ---------- 3. Bubble Buster: tables and quick sums ----------
+// v18: Easy = slow bubbles, small numbers, more time and lives; Medium = the game as it was; Tough = fast bubbles, tables up to × 15, big sums
+const BUB_LEVELS = { E: { n: 'Easy', e: '🟢', time: 75, lives: 4, rise: 10, min: 6, gap: 820, note: 'slow bubbles and small numbers.' }, M: { n: 'Medium', e: '🟡', time: 60, lives: 3, rise: 7.5, min: 3.6, gap: 620, note: 'a wrong bubble costs a life.' }, H: { n: 'Tough', e: '🔴', time: 60, lives: 3, rise: 5.4, min: 2.8, gap: 470, note: 'fast bubbles, tables up to × 15 and bigger sums.' } };
 function gBubbles() {
   const d = gState(); let mode = d.bubMode || 'T', table = d.bubTable || 0;
+  // v18 (her request): three levels, and "my own tables": two or three tables practised together
+  let level = BUB_LEVELS[d.bubLevel] ? d.bubLevel : 'M', mine = (Array.isArray(d.bubMine) ? d.bubMine : []).filter(n => n >= 2 && n <= 25).slice(0, 3);
+  const L = () => BUB_LEVELS[level], bestKey = () => 'bub' + mode + (level === 'M' ? '' : level);
   const pg = gShell('Bubble Buster', 'Tap the bubble with the right answer');
   const draw = () => {
     pg.innerHTML = `<div class="card"><h3>What do you want to practise?</h3><div class="chips">${[['T', '✖️ Tables'], ['A', '➕ Add & subtract'], ['M', '🎲 Everything mixed']].map(([k, l]) => `<button class="toggle ${mode === k ? 'on' : ''}" data-bm="${k}">${l}</button>`).join('')}</div>
-      ${mode === 'T' ? `<p class="small muted" style="margin:12px 0 6px">Which table?</p><div class="chips">${[0, 1, ...Array.from({ length: 24 }, (_, i) => i + 2)].map(k => `<button class="toggle ${table === k ? 'on' : ''}" data-bt="${k}">${k > 1 ? k : k ? 'Mixed 13–25' : 'Mixed 2–12'}</button>`).join('')}</div>` : ''}
-      <p class="tiny muted" style="margin:12px 0 0">60 seconds · 3 lives · a wrong bubble costs a life. ${gBestOf('bub' + mode) ? `Your best: <b>${gBestOf('bub' + mode)}</b>` : ''}</p></div>
+      <p class="small muted" style="margin:12px 0 6px">How hard?</p><div class="chips blevels">${Object.entries(BUB_LEVELS).map(([k, v]) => `<button class="toggle ${level === k ? 'on' : ''}" data-bl="${k}">${v.e} ${v.n}</button>`).join('')}</div>
+      ${mode === 'T' ? `<p class="small muted" style="margin:12px 0 6px">Which table?</p><div class="chips">${[-1, 0, 1, ...Array.from({ length: 24 }, (_, i) => i + 2)].map(k => `<button class="toggle ${table === k ? 'on' : ''}" data-bt="${k}">${k > 1 ? k : k === 1 ? 'Mixed 13–25' : k === 0 ? 'Mixed 2–12' : '🎯 My own tables'}</button>`).join('')}</div>
+        ${table === -1 ? `<div class="bmine"><p class="small" style="margin:0 0 6px"><b>Tick 2 or 3 tables</b> to practise together${mine.length ? `: <b id="bminesel">${mine.join(', ')}</b>` : ''}</p><div class="chips">${Array.from({ length: 24 }, (_, i) => i + 2).map(k => `<button class="toggle ${mine.includes(k) ? 'on' : ''}" data-bc="${k}">${k}</button>`).join('')}</div></div>` : ''}` : ''}
+      <p class="tiny muted" style="margin:12px 0 0">${L().n}: ${L().time} seconds · ${L().lives} lives · ${L().note} ${gBestOf(bestKey()) ? `Your best: <b>${gBestOf(bestKey())}</b>` : ''}</p><div id="berr18"></div></div>
       <button class="btn block" id="bgo">Start</button>`;
+    $$('[data-bl]', pg).forEach(b => b.onclick = () => { level = b.dataset.bl; draw(); });
+    $$('[data-bc]', pg).forEach(b => b.onclick = () => { const k = Number(b.dataset.bc); if (mine.includes(k)) mine = mine.filter(x => x !== k); else if (mine.length >= 3) { toast('Three tables at most. Tap one to take it out.'); return; } else mine = [...mine, k].sort((x, y) => x - y); draw(); });
     $$('[data-bm]', pg).forEach(b => b.onclick = () => { mode = b.dataset.bm; draw(); });
     $$('[data-bt]', pg).forEach(b => b.onclick = () => { table = Number(b.dataset.bt); draw(); });
-    $('#bgo', pg).onclick = () => { const s = gState(); s.bubMode = mode; s.bubTable = table; gSave(s); play(); };
+    $('#bgo', pg).onclick = () => { if (mode === 'T' && table === -1 && mine.length < 2) { $('#berr18', pg).innerHTML = '<div class="err">Tick two or three tables first.</div>'; return; } const s = gState(); s.bubMode = mode; s.bubTable = table; s.bubLevel = level; s.bubMine = mine; gSave(s); play(); };
   };
   // v15: a ring, a spray of droplets and "+12" where the right bubble was
   const bubBurst = (arena, b, gain) => {
@@ -9412,29 +9581,29 @@ function gBubbles() {
   };
   const makeQ = () => {
     const kind = mode === 'T' ? 'x' : mode === 'A' ? gPick(['+', '-']) : gPick(['+', '-', 'x', 'x', '÷']);
-    if (kind === 'x') { const a = mode === 'T' && table > 1 ? table : mode === 'T' && table === 1 ? gRand(13, 25) : gRand(2, 12), b = gRand(1, mode === 'T' ? 10 : 12); return { text: `${a} × ${b}`, ans: a * b, near: [a * (b + 1), a * (b - 1) || a * (b + 2), a * b + gPick([1, 2, -1, -2, 10, -10]), (a + 1) * b, a * b + a + 1] }; }
-    if (kind === '÷') { const a = gRand(2, 12), b = gRand(2, 10); return { text: `${a * b} ÷ ${a}`, ans: b, near: [b + 1, b - 1, b + 2, a, b + 10] }; }
-    if (kind === '+') { const a = gRand(11, 89), b = gRand(6, 79); return { text: `${a} + ${b}`, ans: a + b, near: [a + b + 10, a + b - 10, a + b + 1, a + b - 1, a + b + 2] }; }
-    const a = gRand(30, 99), b = gRand(6, a - 5); return { text: `${a} − ${b}`, ans: a - b, near: [a - b + 10, a - b - 10, a - b + 1, a - b - 1, a - b + 2] };
+    if (kind === 'x') { const a = mode === 'T' && table === -1 ? gPick(mine) : mode === 'T' && table > 1 ? table : mode === 'T' && table === 1 ? gRand(13, 25) : gRand(2, level === 'E' ? 10 : 12), b = gRand(level === 'H' ? 2 : 1, level === 'H' ? (mode === 'T' ? 15 : 14) : mode === 'T' ? 10 : level === 'E' ? 10 : 12); return { text: `${a} × ${b}`, ans: a * b, near: [a * (b + 1), a * (b - 1) || a * (b + 2), a * b + gPick([1, 2, -1, -2, 10, -10]), (a + 1) * b, a * b + a + 1] }; }
+    if (kind === '÷') { const a = gRand(2, level === 'E' ? 9 : level === 'H' ? 15 : 12), b = gRand(2, level === 'H' ? 14 : 10); return { text: `${a * b} ÷ ${a}`, ans: b, near: [b + 1, b - 1, b + 2, a, b + 10] }; }
+    if (kind === '+') { const a = level === 'E' ? gRand(5, 40) : level === 'H' ? gRand(110, 690) : gRand(11, 89), b = level === 'E' ? gRand(2, 20) : level === 'H' ? gRand(45, 290) : gRand(6, 79); return { text: `${a} + ${b}`, ans: a + b, near: [a + b + 10, a + b - 10, a + b + 1, a + b - 1, a + b + 2] }; }
+    const a = level === 'E' ? gRand(12, 50) : level === 'H' ? gRand(210, 900) : gRand(30, 99), b = level === 'E' ? gRand(2, Math.min(20, a - 2)) : level === 'H' ? gRand(45, a - 60) : gRand(6, a - 5); return { text: `${a} − ${b}`, ans: a - b, near: [a - b + 10, a - b - 10, a - b + 1, a - b - 1, a - b + 2] };
   };
   const play = () => {
-    let score = 0, lives = 3, time = 60, combo = 0, q = null, over = false, right = 0;
-    pg.innerHTML = `<div class="bhud"><div class="bq" id="bq"></div><div class="bside"><span id="bscore">0</span><span id="blives">❤️❤️❤️</span></div></div>
+    const T0 = L().time, LV = L().lives; let score = 0, lives = LV, time = T0, combo = 0, q = null, over = false, right = 0;
+    pg.innerHTML = `<div class="bhud"><div class="bq" id="bq"></div><div class="bside"><span id="bscore">0</span><span id="blives">${'❤️'.repeat(L().lives)}</span></div></div>
       <div class="btimebar"><i id="btbar"></i></div><div class="barena v15" id="barena"><div class="bdeco" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<i style="left:${(i * 37 + 9) % 96}%;width:${10 + (i * 7) % 16}px;height:${10 + (i * 7) % 16}px;animation-duration:${9 + (i * 5) % 8}s;animation-delay:-${(i * 3) % 9}s"></i>`).join('')}</div><div class="bcombo" id="bcombo"></div></div>`;
     const arena = $('#barena', pg);
-    const hud = () => { $('#bscore', pg).textContent = score; $('#blives', pg).textContent = '❤️'.repeat(lives) + '🤍'.repeat(3 - lives); $('#btbar', pg).style.width = (time / 60 * 100) + '%'; $('#btbar', pg).parentElement.classList.toggle('hurry', time <= 10); };
+    const hud = () => { $('#bscore', pg).textContent = score; $('#blives', pg).textContent = '❤️'.repeat(lives) + '🤍'.repeat(LV - lives); $('#btbar', pg).style.width = (time / T0 * 100) + '%'; $('#btbar', pg).parentElement.classList.toggle('hurry', time <= 10); };
     const newQ = () => { q = makeQ(); const el = $('#bq', pg); el.innerHTML = `${esc(q.text)} = <b>?</b>`; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
     const end = () => {
       if (over) return; over = true; stopAll();
-      const nb = gBest('bub' + mode, score, false);
-      gDone(pg, { win: score >= 100, emoji: score >= 150 ? '🏆' : score >= 60 ? '🎈' : '🫧', title: lives ? "Time's up!" : 'No lives left', best: nb, stats: [['score', String(score)], ['right answers', String(right)], ['best', String(gBestOf('bub' + mode) || score)]], again: play });
+      const nb = gBest(bestKey(), score, false);
+      gDone(pg, { win: score >= 100, emoji: score >= 150 ? '🏆' : score >= 60 ? '🎈' : '🫧', title: lives ? "Time's up!" : 'No lives left', best: nb, stats: [['score', String(score)], ['right answers', String(right)], ['best', String(gBestOf(bestKey()) || score)]], again: play });
     };
     const spawn = () => {
       if (over) return;
       const hasRight = $$('.bub', arena).some(b => Number(b.dataset.v) === q.ans && !b.classList.contains('pop'));
       const v = !hasRight && Math.random() < .55 ? q.ans : (Math.random() < .12 ? q.ans : gPick(q.near.filter(x => x > 0 && x !== q.ans)) ?? q.ans + 3);
       const b = document.createElement('button'); b.className = 'bub b' + gRand(1, 6); b.dataset.v = v; b.textContent = v;
-      const size = gRand(60, 82), dur = Math.max(3.6, 7.5 - score / 60) + Math.random() * 1.5;
+      const size = gRand(60, 82), dur = Math.max(L().min, L().rise - score / 60) + Math.random() * 1.5;
       // v15: each bubble pops in, sways and wobbles on its own rhythm while it rises
       b.style.cssText = `left:${gRand(2, 78)}%;width:${size}px;height:${size}px;--sway:${gRand(-16, 16)}px;animation-duration:${dur.toFixed(2)}s,${(2 + Math.random() * 1.6).toFixed(2)}s,.4s;font-size:${size > 70 ? 1.3 : 1.08}rem`;
       b.addEventListener('animationend', e => { if (/^bub(rise|pop|sink)/.test(e.animationName)) b.remove(); });
@@ -9449,7 +9618,7 @@ function gBubbles() {
       });
       arena.appendChild(b);
     };
-    const i1 = setInterval(spawn, 620), i2 = setInterval(() => { time--; hud(); if (time <= 0) end(); }, 1000);
+    const i1 = setInterval(spawn, L().gap), i2 = setInterval(() => { time--; hud(); if (time <= 0) end(); }, 1000);
     const stopAll = () => { clearInterval(i1); clearInterval(i2); };
     LSN.view.push(stopAll);
     hud(); newQ(); spawn(); setTimeout(spawn, 250);
@@ -9666,13 +9835,14 @@ const QUOTES = ['Small steps every day add up to big results.', 'You don’t hav
   'Learning is never wasted.', 'Focus on the step in front of you, not the whole staircase.', 'Your future self will thank you for today.', 'Practice makes progress.',
   'Stay patient and trust your journey.', 'The secret of getting ahead is getting started.', 'You didn’t come this far to only come this far.', 'Slow progress is better than no progress.',
   'A calm mind solves problems faster.', 'Work hard in silence; let your marks make the noise.', 'When you feel like stopping, remember why you started.'];
-const boardSet = () => { const b = (S.settings && S.settings.board) || {}; return { mode: ['free', 'paid'].includes(b.mode) ? b.mode : 'off', cids: (b.cids || []).slice(0, 5), note: String(b.note || '') }; };
+const boardSet = () => { const b = (S.settings && S.settings.board) || {}; return { mode: ['free', 'paid'].includes(b.mode) ? b.mode : 'off', cids: (b.cids || []).slice(0, 5), note: String(b.note || ''), style: motivStyle() }; };
 // 'off' (not shown), 'open', or 'locked' (part of a course the student has not bought)
 function boardAccess() { const b = boardSet(); if (b.mode === 'off') return 'off'; if (b.mode === 'free') return 'open'; return ownsAnyCourse(S.profile, b.cids) ? 'open' : 'locked'; }
 const quoteOfDay = (shift = 0) => QUOTES[(hashStr('q' + gDay()) + shift) % QUOTES.length];
 function motivationCardHtml(shift = 0) {
   const b = boardSet();
-  return `<div class="motiv" id="motiv"><div class="msun">☀️</div><div class="mlab">Today’s motivation</div><div class="mq" id="mq">“${esc(quoteOfDay(shift))}”</div>
+  const st = b.style, deco = { sun: '☀️', night: '🌙', paper: '📌', bold: '⚡' }[st];          // v18: four styles, chosen by the admin
+  return `<div class="motiv ms-${st}" id="motiv"><div class="msun">${deco}</div>${st === 'night' ? '<div class="mstars" aria-hidden="true">✦ ✧ ✦ ✧ ✦</div>' : ''}<div class="mlab">Today’s motivation</div><div class="mq" id="mq">“${esc(quoteOfDay(shift))}”</div>
     ${b.note ? `<div class="mnote">💌 ${esc(teacherWord())} says: ${esc(b.note)}</div>` : ''}<button class="mnext" id="mnext" aria-label="Another line">🔀 Another</button></div>`;
 }
 function boardCardHtml(c, i) {
@@ -9695,11 +9865,21 @@ async function sBoard(back) {
   let cards;
   try { cards = (await listC(`boards/${S.sid}/cards`)).sort((a, b) => (a.at || 0) - (b.at || 0)); }
   catch (e) { pg.innerHTML = `<div class="card">${e && e.code === 'permission-denied' ? 'The manifestation board is not ready yet. Please ask your teacher (the app’s new rules have to be published).' : esc(errMsg(e))}</div>`; return; }
+  // v18 (her request): a new inside: a ring that fills as the board grows, "Read my board" (one card at a time), kinds to filter by,
+  // cleaner cards, and one-tap ideas for the next card
+  let flt = '';
   const draw = () => {
+    const kinds = BOARD_KINDS.filter(k => cards.some(c => c.k === k[0])); if (flt && !kinds.some(k => k[0] === flt)) flt = '';
+    const shown = flt ? cards.filter(c => c.k === flt) : cards, left = BOARD_MAX - cards.length;
     pg.innerHTML = `${motivationCardHtml()}
-      <div class="vhead"><div class="grow"><b>✨ My board</b><div class="small muted">${cards.length ? `${cards.length} of ${BOARD_MAX} cards · read them every morning` : 'Write what you want as if it is already on its way.'}</div></div>${cards.length < BOARD_MAX ? '<button class="btn sm" id="vadd">+ Add a card</button>' : ''}</div>
-      ${cards.length ? `<div class="vboard">${cards.map(boardCardHtml).join('')}</div>` : `<div class="card center vempty"><div class="vstars">✨🌟💫</div><b>Your board is empty</b><p class="small muted">Start with one card: a goal for this year, or a line about the person you are becoming.</p>
+      <div class="vhero18"><div class="vring" style="--p:${cards.length / BOARD_MAX}"><b>${cards.length}</b><span>of ${BOARD_MAX}</span></div>
+        <div class="grow vhead"><b>✨ My board</b><div class="small">${cards.length ? `${cards.length} of ${BOARD_MAX} cards · read them every morning` : 'Write what you want as if it is already on its way.'}</div>
+        <div class="row wrap" style="margin-top:8px">${cards.length ? '<button class="btn sm" id="vreadgo">▶ Read my board</button>' : ''}${left > 0 ? '<button class="btn sm sec" id="vadd">+ Add a card</button>' : ''}</div></div></div>
+      ${kinds.length > 1 ? `<div class="vfilter"><button class="${flt ? '' : 'on'}" data-vf="">All ${cards.length}</button>${kinds.map(k => `<button class="${flt === k[0] ? 'on' : ''}" data-vf="${k[0]}">${k[1]} ${esc(k[2])} ${cards.filter(c => c.k === k[0]).length}</button>`).join('')}</div>` : ''}
+      ${cards.length ? `<div class="vboard v18">${shown.map(boardCardHtml).join('')}</div>${left > 0 ? `<div class="videas"><span class="small muted">Add another:</span>${BOARD_KINDS.filter(k => !cards.some(c => c.k === k[0])).concat(BOARD_KINDS).slice(0, 3).map(k => `<button class="toggle" data-vnew="${k[0]}">${k[1]} ${k[2]}</button>`).join('')}</div>` : ''}` : `<div class="card center vempty"><div class="vstars">✨🌟💫</div><b>Your board is empty</b><p class="small muted">Start with one card: a goal for this year, or a line about the person you are becoming.</p>
         <div class="chips" style="justify-content:center">${BOARD_KINDS.slice(0, 4).map(k => `<button class="toggle" data-vnew="${k[0]}">${k[1]} ${k[2]}</button>`).join('')}</div></div>`}`;
+    $$('[data-vf]', pg).forEach(x => x.onclick = () => { flt = x.dataset.vf; draw(); });
+    if ($('#vreadgo', pg)) $('#vreadgo', pg).onclick = () => boardReader(shown);
     bindMotiv(pg);
     const save = async () => { await setDoc(D('boards/' + S.sid), { sid: S.sid, name: S.profile.name || S.sid, grade: myGrade(), count: cards.length, updatedAt: now() }).catch(e => console.warn('board', e && e.code)); draw(); };
     if ($('#vadd', pg)) $('#vadd', pg).onclick = () => boardCardForm(null, cards, save);
@@ -9768,6 +9948,7 @@ function funSettingsHtml() {
       <label class="field"><span>Who gets it</span><select class="input" id="bmode"><option value="off" ${b.mode === 'off' ? 'selected' : ''}>Nobody (switched off)</option><option value="free" ${b.mode === 'free' ? 'selected' : ''}>All students (free)</option><option value="paid" ${b.mode === 'paid' ? 'selected' : ''}>⭐ Only students who bought a course</option></select></label>
       <div id="bcourses"></div>
       <label class="field"><span>A line from you on every student's motivation card (optional)</span><input class="input" id="bnote" maxlength="120" value="${esc(b.note)}" placeholder="e.g. I believe in every one of you."></label>
+      ${motivStyleSettingsHtml()}
       <div id="berr"></div><button class="btn" id="bsave2">Save board settings</button></div>`;
 }
 async function bindFunSettings() {
@@ -9775,12 +9956,12 @@ async function bindFunSettings() {
   const courses = await aCoursesList().catch(() => []); let cids = boardSet().cids;
   const drawC = () => { $('#bcourses').innerHTML = $('#bmode').value === 'paid' ? `<div class="field"><span>Courses that unlock the board (up to 5)</span>${courses.length ? courses.map(c => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-bdc="${esc(c.id)}" ${cids.includes(c.id) ? 'checked' : ''}> ${esc(c.title)}</label>`).join('') : '<div class="small muted">Make a course first (Courses → + New).</div>'}</div>` : '';
     $$('[data-bdc]').forEach(cb => cb.onchange = () => { cids = $$('[data-bdc]').filter(x => x.checked).map(x => x.dataset.bdc).slice(0, 5); }); };
-  $('#bmode').onchange = drawC; drawC();
+  $('#bmode').onchange = drawC; drawC(); bindMotivStyleSettings();
   $('#bsave2').onclick = () => {
     const mode = $('#bmode').value;
     if (mode === 'paid' && !cids.length) { $('#berr').innerHTML = '<div class="err">Tick the course(s) that unlock the board, or choose “All students”.</div>'; return; }
     $('#berr').innerHTML = '';
-    busy($('#bsave2'), async () => { const board = { mode, cids: mode === 'paid' ? cids : [], note: $('#bnote').value.trim().slice(0, 120) }; await setDoc(D('config/settings'), { ...S.settings, board, updatedAt: now() }); S.settings.board = board; toast('Board settings saved ✓'); });
+    busy($('#bsave2'), async () => { const board = { mode, cids: mode === 'paid' ? cids : [], note: $('#bnote').value.trim().slice(0, 120), style: motivStylePicked() }; await setDoc(D('config/settings'), { ...S.settings, board, updatedAt: now() }); S.settings.board = board; toast('Board settings saved ✓'); });
   };
 }
 // ---------- admin: read the students' boards ----------
@@ -11691,25 +11872,40 @@ async function deleteQuestions(list, done) {
 // ---- the coaching's name and logo: orgs/{owner's teacher ID} = {name, logo (a small square JPEG, like a profile photo), updatedAt} ----
 async function brandForm(orgId, back) {
   const own = isT() && orgId === myTid();
-  const pg = aShell(own ? 'brand' : 'teachers', own ? 'My coaching' : 'Coaching name & logo', spinner(), back ? { back } : {});
   const o = (await loadOrg(orgId, true)) || { name: '', logo: '' }; let logo = o.logo || '';
-  pg.innerHTML = `<div class="card"><p class="small muted" style="margin-top:0">The name and the logo show at the top of the app for ${own ? 'you, your teachers and your students' : 'this coaching’s owner, teachers and students'}, and on their ID cards. The sign-in page and the app itself stay ${esc(APP_NAME)}.</p>
-      <label class="field"><span>Name of the coaching</span><input class="input" id="bn" maxlength="60" value="${esc(o.name || '')}" placeholder="e.g. Bright Future Classes"></label>
+  const W = orgKind(o), Wc = orgKindCap(o);          // v18: 'coaching' or 'school'
+  const pg = aShell(own ? 'brand' : 'teachers', own ? `My ${W}` : `${Wc} name, logo & picture`, spinner(), back ? { back } : {});
+  // v18: an optional picture of the coaching / school for the Home page (orgpics/{id}); picAt = when it was last changed (0 = none)
+  let pic = null, picAt = Number(o.picAt) || 0, picTouched = false;
+  if (picAt) { try { pic = await orgPicData(orgId, picAt); } catch (e) { console.warn('org picture', e && e.code); } }
+  pg.innerHTML = `<div class="card"><p class="small muted" style="margin-top:0">The name and the logo show at the top of the app for ${own ? 'you, your teachers and your students' : `this ${W}’s owner, teachers and students`}, and on their ID cards. The sign-in page and the app itself stay ${esc(APP_NAME)}.</p>
+      <label class="field"><span>Name of the ${W}</span><input class="input" id="bn" maxlength="60" value="${esc(o.name || '')}" placeholder="${W === 'school' ? 'e.g. Sunrise Public School' : 'e.g. Bright Future Classes'}"></label>
       <div class="field"><span>Logo (optional; a square picture works best, it is made smaller than 20 KB)</span><div class="phedit"><div class="brandlogo" id="blv"></div>
         <div><label class="btn sec sm" style="cursor:pointer">🖼 Choose logo<input type="file" id="blf" accept="image/*" class="hidden"></label> <button class="btn ghost sm" id="blx">Remove logo</button></div></div></div>
       <div class="brandprev" id="bprev"></div>
-      <div id="berr2"></div><button class="btn block" id="bsave3">Save name and logo</button></div>`;
+      <div class="field" style="margin-top:14px"><span>📸 Picture of the ${W} on the Home page (optional)</span><p class="tiny muted" style="margin:0 0 8px">A photo of the building, a classroom or a banner. It shows under the greeting on Home for the owner, the teachers and the students of this ${W}. A wide picture works best.</p>
+        <div id="bpv"></div><div class="row wrap" style="margin-top:8px"><label class="btn sec sm" style="cursor:pointer">📸 Choose picture<input type="file" id="bpf" accept="image/*" class="hidden"></label><button class="btn ghost sm" id="bpx">Remove picture</button></div></div>
+      <div id="berr2"></div><button class="btn block" id="bsave3">Save</button></div>`;
   const show = () => { $('#blv').innerHTML = logo ? `<img src="${esc(logo)}" alt="Logo">` : '<span>∑</span>'; $('#blx').classList.toggle('hidden', !logo);
-    $('#bprev').innerHTML = `<div class="tiny muted" style="margin-bottom:4px">How the top of the app looks:</div><div class="topbar" style="position:static;border-radius:14px">${logo ? `<img class="tblogo" src="${esc(logo)}" alt="">` : ''}<div class="grow"><h1>${esc($('#bn').value.trim() || 'Your coaching')}</h1><div class="sub">on ${APP_NAME}</div></div></div>`; };
+    $('#bprev').innerHTML = `<div class="tiny muted" style="margin-bottom:4px">How the top of the app looks:</div><div class="topbar" style="position:static;border-radius:14px">${logo ? `<img class="tblogo" src="${esc(logo)}" alt="">` : ''}<div class="grow"><h1>${esc($('#bn').value.trim() || `Your ${W}`)}</h1><div class="sub">on ${APP_NAME}</div></div></div>`;
+    $('#bpv').innerHTML = pic ? `<div class="orgpic in" style="margin:0"><img src="${esc(pic)}" alt=""><span>${esc($('#bn').value.trim())}</span></div>` : '<div class="orgpicnone">No picture yet</div>'; $('#bpx').classList.toggle('hidden', !pic); };
   show(); $('#bn').oninput = show;
   $('#blf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { logo = await photoFromFile(f); show(); } catch (er) { $('#berr2').innerHTML = `<div class="err">${esc(er.message)}</div>`; } };
   $('#blx').onclick = () => { logo = ''; show(); };
+  $('#bpf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { pic = await imageFromFile(f, { max: 1200, maxLen: 200000 }); picTouched = true; show(); } catch (er) { $('#berr2').innerHTML = `<div class="err">${esc(er.message)}</div>`; } };
+  $('#bpx').onclick = () => { pic = null; picTouched = true; show(); };
   $('#bsave3').onclick = () => busy($('#bsave3'), async () => {
     const name = $('#bn').value.trim().slice(0, 60);
-    if (name.length < 2) { $('#berr2').innerHTML = '<div class="err">Type the name of the coaching.</div>'; return; }
-    const d = { name, logo, updatedAt: now() };
-    try { await setDoc(D('orgs/' + orgId), d); }
-    catch (e) { $('#berr2').innerHTML = `<div class="err">${e && e.code === 'permission-denied' ? (own ? 'This could not be saved. Ask the admin to tick “Set the coaching’s name and logo” for you and to publish the new Firestore rules.' : 'This needs the new Firestore rules. Paste and publish firestore-rules.txt first.') : esc(errMsg(e))}</div>`; return; }
+    if (name.length < 2) { $('#berr2').innerHTML = `<div class="err">Type the name of the ${W}.</div>`; return; }
+    if (picTouched) picAt = pic ? now() : 0;
+    const d = { name, logo, kind: W, picAt, updatedAt: now() };
+    try {
+      if (picTouched && pic) await setDoc(D('orgpics/' + orgId), { data: pic, updatedAt: now() });
+      await setDoc(D('orgs/' + orgId), d);
+      if (picTouched && !pic) await deleteDoc(D('orgpics/' + orgId)).catch(() => { });
+    }
+    catch (e) { $('#berr2').innerHTML = `<div class="err">${e && e.code === 'permission-denied' ? (own ? `This could not be saved. Ask the admin to tick “Set the name and logo” for you and to publish the new Firestore rules.` : 'This needs the new Firestore rules. Paste and publish firestore-rules.txt first.') : esc(errMsg(e))}</div>`; return; }
+    if (picTouched) { if (pic) lsSet('ssk_orgpic_' + orgId, { at: picAt, data: pic }); else lsDel('ssk_orgpic_' + orgId); }
     ORG[orgId] = d; if (myOrg() === orgId) S.org = d;
     toast('Saved ✓ It shows the next time a page opens'); back ? back() : brandForm(orgId);
   });
@@ -11730,6 +11926,353 @@ async function studentOrgField(s) {
   box.classList.remove('hidden');
   box.innerHTML = `<span>🏫 Coaching</span><select class="input" id="forg"><option value="">None (my own student)</option>${coaches.map(t => `<option value="${esc(t.id)}" ${(s.org || '') === t.id ? 'selected' : ''}>${esc((ORG[t.id] || {}).name || t.name)} · ${esc(t.name)}</option>`).join('')}</select>
     <div class="tiny muted" style="margin-top:4px">A student of a coaching is seen by its owner (and the teachers he chooses), and sees that coaching’s name and logo.</div>`;
+}
+
+// ============ VERSION 18 (her requests) ============
+// 1. Photos of a doubt in chat (with the admin, with a teacher, in a discussion group): a switch in Settings, deleted after some days
+// 2. Peer discussion groups made by the admin (or a coaching owner with the tick box); the admin reads every group
+// 3. The Exam Guide's new look for students (steps, pictures, animated charts, "I have read this")
+// 4. Styles for "Today's motivation" and the new inside of the manifestation board ("Read my board")
+// (The owner's ADMIN ID card is in core.js, Bubble Buster's levels in games.js.)
+
+// ---------------------------------------------------------------- 1. Photos in chat
+// chatpics/{id} = {sid (who sent it), to ('admin' | a teacher ID | 'group'), gid (group ID or ''), data (JPEG data URL ≤ 200 000 chars), at}
+// The message only carries `pic: id`, so a chat stays light and a photo can be deleted by itself.
+// config/settings.chatPics = {on, days}. A photo older than `days` is deleted by the app of whoever opens that chat next
+// (the student, the teacher or the admin), and once in 12 hours by the admin's app for chats nobody opens.
+const CHAT_PIC_DAYS = [1, 2, 3, 5, 7, 10, 14, 30], CHAT_PIC_LEN = 200000;
+const chatPicSet = () => { const c = (S.settings && S.settings.chatPics) || {}; return { on: c.on === true, days: CHAT_PIC_DAYS.includes(Number(c.days)) ? Number(c.days) : 7 }; };
+const chatPicOld = at => (Number(at) || 0) < now() - chatPicSet().days * 864e5;
+const CPDROP = new Set();
+function chatPicDrop(id) {
+  if (!id || CPDROP.has(id)) return; CPDROP.add(id); delete IMG[id]; lsDel('img_' + id);
+  deleteDoc(D('chatpics/' + id)).catch(() => { });          // refused for somebody else's photo in a group: the admin's app removes it
+}
+const chatPicGone = () => `<div class="cpicgone">📷 The photo was removed (photos are kept for ${chatPicSet().days} day${chatPicSet().days === 1 ? '' : 's'})</div>`;
+function chatPicHtml(m) {
+  if (chatPicOld(m.at)) { chatPicDrop(m.pic); return chatPicGone(); }
+  setTimeout(fillChatPics, 0);
+  return `<img class="cpic qimgph" data-cpic="${esc(m.pic)}" alt="Photo of the doubt">`;
+}
+function fillChatPics() {
+  $$('img[data-cpic]:not([data-go])').forEach(async el => {
+    el.dataset.go = '1';
+    let src = null; try { src = await getImage(el.dataset.cpic, 'chatpics'); } catch (e) { console.warn('chat photo', e && e.code); }
+    if (!el.isConnected) return;
+    if (!src) { el.outerHTML = chatPicGone(); return; }
+    el.src = src; el.classList.remove('qimgph'); el.onclick = e => { if (el.closest('.pickable, .nopick')) return; e.stopPropagation(); viewImage(src); };
+  });
+}
+const chatPicBtnHtml = () => chatPicSet().on ? '<label class="btn sec sm cpicbtn" title="Send a photo of your doubt" aria-label="Send a photo">📷<input type="file" accept="image/*" id="cpicf" hidden></label>' : '';
+// the 📷 button of a chat bar: choose a photo, see it, add a line, send. send(id, data, text) writes the photo and the message.
+function bindChatPic(root, send) {
+  const f = $('#cpicf', root); if (!f) return;
+  f.onchange = async () => {
+    const file = f.files[0]; f.value = ''; if (!file) return;
+    let data; try { data = await imageFromFile(file, { max: 1400, maxLen: CHAT_PIC_LEN }); } catch (e) { toast(errMsg(e), 4000); return; }
+    modal(`<h3>📷 Send this photo?</h3><img src="${data}" alt="" class="cpicprev"><label class="field" style="margin-top:10px"><span>A line about your doubt (optional)</span><textarea class="input" id="cpictx" rows="2" maxlength="500" placeholder="e.g. I am stuck at step 3"></textarea></label>
+      <p class="tiny muted" style="margin:0 0 10px">The photo is removed by itself after ${chatPicSet().days} day${chatPicSet().days === 1 ? '' : 's'}.</p><div id="cpicerr"></div>
+      <div class="row"><button class="btn sec grow" data-c>Cancel</button><button class="btn grow" id="cpicgo">Send photo</button></div>`, (m, close) => {
+      m.querySelector('[data-c]').onclick = close;
+      $('#cpicgo', m).onclick = () => busy($('#cpicgo', m), async () => {
+        const id = newId('cp');
+        try { await send(id, data, $('#cpictx', m).value.trim().slice(0, 500)); }
+        catch (e) { if (e && e.code === 'permission-denied') { $('#cpicerr', m).innerHTML = '<div class="err">The photo could not be sent. Photos in chat may be switched off, or the app’s new rules are not published yet. Please tell your teacher.</div>'; return; } throw e; }
+        IMG[id] = data; close();
+      });
+    });
+  };
+}
+const chatPicDoc = (data, to, gid, at) => ({ sid: S.sid, to, gid: gid || '', data, at });
+async function sendPicToAdmin(id, data, text) {
+  const at = now(), b = writeBatch(db);
+  b.set(D('chatpics/' + id), chatPicDoc(data, 'admin', '', at));
+  b.set(D(`chats/${S.sid}/messages/${msgId()}`), { from: 's', text, at, kind: 'text', pic: id });
+  b.set(D('chats/' + S.sid), { sid: S.sid, name: S.profile.name || S.sid, grade: myGrade(), lastAt: at, lastText: ('📷 Photo' + (text ? ' · ' + text : '')).slice(0, 140), lastFrom: 's', sAt: at, sRead: at }, { merge: true });
+  await b.commit();
+}
+async function sendPicToTeacher(th, id, data, text) {
+  const at = now(), b = writeBatch(db);
+  b.set(D('chatpics/' + id), chatPicDoc(data, th.tid, '', at));
+  b.set(D(`tchats/${th.id}/messages/${msgId()}`), { from: 's', text, at, kind: 'text', pic: id });
+  b.update(D('tchats/' + th.id), { lastAt: at, lastText: ('📷 Photo' + (text ? ' · ' + text : '')).slice(0, 140), lastFrom: 's', sAt: at, sRead: at });
+  await b.commit();
+}
+// the admin's app, once in 12 hours: photos whose days are over, in chats nobody has opened since
+async function chatPicsSweep(all) {
+  const list = await listC('chatpics', where('at', '<', all ? now() + 6e4 : now() - chatPicSet().days * 864e5));
+  await deleteDocs(list.map(p => 'chatpics/' + p.id), 15); list.forEach(p => { delete IMG[p.id]; lsDel('img_' + p.id); });
+  return list.length;
+}
+async function chatPicsDaily() {
+  if (isT()) return;
+  const key = 'ssk_cpsweep_admin'; if ((lsGet(key) || 0) > now() - 12 * 36e5) return;
+  try { await chatPicsSweep(false); lsSet(key, now()); } catch (e) { console.warn('chat photos', e && e.code); }
+}
+
+// ---------------------------------------------------------------- 2. Peer discussion groups
+// groups/{gid} = {name, grade, members [sid], names {sid: name}, by ('admin' | the owner's teacher ID), byName, org, closed,
+//                 lastAt, lastText, lastName, createdAt, updatedAt}
+// groups/{gid}/messages/{id} = {from 's' | 'a', sid, name, text, at, pic?}
+// config/settings.groups = {mode: 'off' | 'free' | 'paid', cids}: who may use groups (premium = students who bought a ticked course).
+// Only the admin (or a coaching owner with the tick box "groups", for his own students) makes a group and chooses its members.
+// The admin reads every group, also an owner's.
+const GROUP_MAX = 30;
+const groupSet = () => { const g = (S.settings && S.settings.groups) || {}; return { mode: ['free', 'paid'].includes(g.mode) ? g.mode : 'off', cids: (g.cids || []).slice(0, 5) }; };
+const groupReadKey = () => `ssk_gread_${S.sid}`;
+const groupUnread = g => (g.lastAt || 0) > ((lsGet(groupReadKey()) || {})[g.id] || 0) && g.lastSid !== S.sid;
+const groupsUnread = () => (S.groups || []).some(groupUnread);
+function groupsStart() {
+  if (S.groupsOn || groupSet().mode === 'off') return;
+  S.groupsOn = true; S.groups = S.groups || [];
+  try {
+    listen('global', query(C('groups'), where('members', 'array-contains', S.sid)), snap => { S.groups = snapDocs(snap).sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0)); markChatDot(); if (S.view === 'chat' && S.redrawThreads) S.redrawThreads(); },
+      () => { S.groups = []; });          // refused: groups are for course buyers, or the new rules are not published
+  } catch (e) { console.warn(e); }
+}
+const groupChipsHtml = cur => (S.groups || []).map(g => `<button class="${cur === 'g:' + g.id ? 'on' : ''} ${groupUnread(g) ? 'dot' : ''}" data-cw="g:${esc(g.id)}">👥 ${esc(g.name || 'Group')}</button>`).join('');
+const groupBubblesHtml = (msgs, staff) => {
+  let lastDay = '';
+  return msgs.map(m => {
+    const day = fmtDayLabel(m.at); const sep = day !== lastDay ? `<div class="daysep">${esc(day)}</div>` : ''; lastDay = day;
+    const me = staff ? m.from === 'a' : (m.from === 's' && m.sid === S.sid);
+    return sep + `<div class="bubble gb ${me ? 'me' : 'them'} ${m.from === 'a' ? 'staff' : ''}" data-mid="${esc(m.id)}">${me ? '' : `<div class="gwho c${hashStr(String(m.sid || m.name)) % 6}">${m.from === 'a' ? '🧑‍🏫 ' : ''}${esc(m.name || '')}</div>`}${m.pic ? chatPicHtml(m) : ''}${esc(m.text)}<div class="tm">${fmtTime(m.at)}${staff ? ` <button class="gdel" data-gdel="${esc(m.id)}" aria-label="Delete this message">🗑</button>` : ''}</div></div>`;
+  }).join('');
+};
+async function sGroupChat(g) {
+  const closed = g.closed === true;
+  const pg = sShell('chat', g.name || 'Group', `${chatTabsHtml()}<div class="ginfo" id="ginfo"><span>👥 ${(g.members || []).length} friends</span><button id="gwho">See who is here</button><span class="grow"></span><span class="tiny">${esc(teacherWord())} can read this group</span></div><div class="chat" id="msgs">${spinner()}</div>`, { sub: closed ? 'This group is closed' : 'Discussion group' });
+  bindChatTabs(); S.redrawThreads = () => { const b = $('#tchips'); if (b) { b.outerHTML = chatTabsHtml(); bindChatTabs(); } };
+  const seen = () => { const r = lsGet(groupReadKey()) || {}; r[g.id] = now(); lsSet(groupReadKey(), r); markChatDot(); };
+  seen();
+  $('#gwho').onclick = () => modal(`<h3>👥 ${esc(g.name || 'Group')}</h3><div class="card flat" style="padding:4px 12px">${(g.members || []).map(id => `<div class="li" style="cursor:default"><div class="grow">${esc((g.names || {})[id] || id)}${id === S.sid ? ' <span class="chip">you</span>' : ''}</div></div>`).join('')}</div>
+    <p class="tiny muted">Made by ${esc(g.byName || teacherWord())}. Be kind and keep it about studies: ${esc(teacherWord())} can read every message here.</p><button class="btn ghost block" data-c>Close</button>`, (m, close) => m.querySelector('[data-c]').onclick = close);
+  const bar = document.createElement('div'); bar.className = 'chatbar';
+  bar.innerHTML = closed ? '<div class="in"><span class="grow small center muted">This group is closed. You can still read it.</span></div>'
+    : `<div class="in">${chatPicBtnHtml()}<textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Message the group…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
+  $('#app').appendChild(bar);
+  const place = () => { const nav = $('.bottomnav'); bar.style.bottom = (nav ? nav.offsetHeight : 0) + 'px'; pg.style.paddingBottom = (bar.offsetHeight + (nav ? nav.offsetHeight : 0) + 16) + 'px'; };
+  place();
+  const box = $('#msgs');
+  listen('view', query(C(`groups/${g.id}/messages`), orderBy('at', 'desc'), limit(150)), snap => {
+    const msgs = snapDocs(snap).reverse();
+    box.innerHTML = msgs.length ? groupBubblesHtml(msgs, false) : '<div class="card empty" style="margin-top:20px">No messages yet. Say hello to your group! 👋<br><span class="small">Share a doubt, a trick, or how you solved a question.</span></div>';
+    window.scrollTo(0, document.body.scrollHeight); seen();
+  }, () => { box.innerHTML = '<div class="card">This group could not be opened. It may be part of a course, or it was removed.</div>'; });
+  if (closed) return;
+  const ta = $('#ctext');
+  ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; place(); };
+  const post = async (text, pic, data) => {
+    const at = now(), b = writeBatch(db), name = S.profile.name || S.sid;
+    if (pic) b.set(D('chatpics/' + pic), chatPicDoc(data, 'group', g.id, at));
+    b.set(D(`groups/${g.id}/messages/${msgId()}`), clean({ from: 's', sid: S.sid, name, text, at, pic: pic || undefined }));
+    b.update(D('groups/' + g.id), { lastAt: at, lastText: ((pic ? '📷 Photo' + (text ? ' · ' : '') : '') + text).slice(0, 140), lastName: name, lastSid: S.sid });
+    await b.commit();
+  };
+  const send = () => busy($('#csend'), async () => {
+    const text = ta.value.trim().slice(0, 1000); if (!text) return;
+    try { await post(text); } catch (e) { if (e && e.code === 'permission-denied') { toast('This message could not be sent. The group may be closed, or your course may have ended.', 4500); return; } throw e; }
+    ta.value = ''; ta.oninput();
+  });
+  $('#csend').onclick = send;
+  ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches) { e.preventDefault(); send(); } };
+  bindChatPic(bar, (id, data, text) => post(text, id, data));
+}
+
+// ----- the admin's (and a coaching owner's) Discussion groups page
+const gBy = () => isT() ? myTid() : 'admin';
+const aGroupList = f => aLoad('groups', async () => (isT() ? await listC('groups', where('by', '==', myTid())) : await listC('groups')).sort((a, b) => (b.lastAt || b.createdAt || 0) - (a.lastAt || a.createdAt || 0)), f);
+const groupModeLine = () => { const s = groupSet(); return s.mode === 'off' ? '👥 Discussion groups are <b>switched off</b> for students' + (isT() ? '.' : ' (Settings → Discussion groups).') : s.mode === 'free' ? '👥 Groups are <b>on for all students</b> you put in a group.' : '👥 Groups are <b>premium</b>: only students who bought the course can be in a group.'; };
+async function aGroups() {
+  const pg = aShell('groups', 'Discussion groups', spinner(), { action: '<button class="tbbtn" id="gnew">+ New</button>' });
+  guard(pg, async () => {
+    let list;
+    try { list = await aGroupList(true); }
+    catch (e) { if (e && e.code === 'permission-denied') { pg.innerHTML = '<div class="err">This page needs the new Firestore rules. Publish the new firestore-rules.txt (Firebase → Firestore Database → Rules), then reload.</div>'; return; } throw e; }
+    pg.innerHTML = `<div class="info small">${groupModeLine()} You choose the friends in each group; they chat with each other, and you can read every message, write in the group, or delete a message.</div>
+      ${list.length ? `<div class="card" style="padding:4px 14px">${list.map(g => `<div class="li" data-grp="${esc(g.id)}"><div class="ricon sm">👥</div><div class="grow"><div class="t">${esc(g.name)} ${g.closed ? '<span class="chip">closed</span>' : ''}${!isT() && g.by && g.by !== 'admin' ? ` <span class="chip">🏫 ${esc(g.byName || g.by)}</span>` : ''}</div>
+        <div class="small muted">Class ${esc(g.grade)} · ${(g.members || []).length} student${(g.members || []).length === 1 ? '' : 's'}${g.lastAt ? ` · ${esc(g.lastName || '')}: ${esc(String(g.lastText || '').slice(0, 50))}` : ' · no messages yet'}</div></div><span class="muted">›</span></div>`).join('')}</div>`
+      : '<div class="card empty">No discussion group yet. Tap <b>+ New</b> to make one and choose the students in it.</div>'}`;
+    $$('[data-grp]', pg).forEach(el => el.onclick = () => aGroupView(list.find(x => x.id === el.dataset.grp)));
+  });
+  $('#gnew').onclick = () => groupForm(null);
+}
+async function groupForm(g) {
+  const isNew = !g; const pg = aShell('groups', isNew ? 'New discussion group' : 'Change the group', spinner(), { back: () => (isNew ? aGroups() : aGroupView(g)) });
+  guard(pg, async () => {
+    const studs = (await aStudents()).filter(s => !s.paused); const set = groupSet();
+    let grade = isNew ? (myGrades().includes(AC.g) ? AC.g : myGrades()[0]) : g.grade; let pick = new Set(isNew ? [] : g.members || []);
+    const okFor = s => set.mode !== 'paid' || ownsAnyCourse(s, set.cids);
+    const draw = () => {
+      const cls = studs.filter(s => gradeOf(s) === grade && (isT() || !g || g.by === 'admin' || (s.tchr || []).includes(g.by)));
+      pg.innerHTML = `<div class="info small">${groupModeLine()}</div><div class="card">
+        <label class="field"><span>Name of the group</span><input class="input" id="gname" maxlength="40" value="${esc(isNew ? '' : g.name)}" placeholder="e.g. Class 10 Maths doubts · Group A"></label>
+        <label class="field"><span>Class</span><select class="input" id="ggr" ${isNew ? '' : 'disabled'}>${myGrades().map(x => `<option value="${x}" ${x === grade ? 'selected' : ''}>Class ${x}</option>`).join('')}</select></label>
+        <div class="field"><span>Students in this group (<b id="gcount">${pick.size}</b> chosen, up to ${GROUP_MAX})</span>
+          ${cls.length ? `<div class="gpicklist" id="gsl">${cls.map(s => { const ok = okFor(s) || pick.has(s.id); return `<label class="row ${ok ? '' : 'off'}" style="cursor:pointer;padding:5px 0"><input type="checkbox" data-gs="${esc(s.id)}" ${pick.has(s.id) ? 'checked' : ''} ${ok ? '' : 'disabled'}> <span class="grow">${esc(s.name || s.id)}</span>${okFor(s) ? '' : '<span class="tiny muted">no premium course</span>'}</label>`; }).join('')}</div>` : `<div class="small muted">No students in Class ${grade}.</div>`}</div>
+        <div id="gerr"></div><div class="row">${isNew ? '' : '<button class="btn danger sm" id="gdelall">Delete group</button>'}<span class="grow"></span><button class="btn" id="gsave">${isNew ? 'Make the group' : 'Save'}</button></div></div>`;
+      $('#ggr').onchange = e => { grade = Number(e.target.value); pick = new Set(); draw(); };
+      $$('[data-gs]', pg).forEach(cb => cb.onchange = () => { cb.checked ? pick.add(cb.dataset.gs) : pick.delete(cb.dataset.gs); $('#gcount').textContent = pick.size; });
+      if ($('#gdelall')) $('#gdelall').onclick = () => groupDelete(g);
+      $('#gsave').onclick = () => {
+        const name = $('#gname').value.trim(), err = t => { $('#gerr').innerHTML = `<div class="err">${t}</div>`; };
+        if (name.length < 2) return err('Give the group a name.');
+        if (pick.size < 2) return err('Tick at least two students.');
+        if (pick.size > GROUP_MAX) return err(`A group holds up to ${GROUP_MAX} students.`);
+        busy($('#gsave'), async () => {
+          const members = [...pick], names = {}; members.forEach(id => { const s = studs.find(x => x.id === id); names[id] = (s && s.name) || (g && g.names && g.names[id]) || id; });
+          const id = isNew ? newId('gr') : g.id;
+          const rec = isNew ? { name, grade, members, names, by: gBy(), byName: isT() ? (S.teacher.name || '') : teacherWord(), org: isT() ? myTid() : '', closed: false, lastAt: 0, lastText: '', lastName: '', lastSid: '', createdAt: now(), updatedAt: now() } : { name, members, names, updatedAt: now() };
+          try { if (isNew) await setDoc(D('groups/' + id), rec); else await updateDoc(D('groups/' + id), rec); }
+          catch (e) { if (e && e.code === 'permission-denied') return err('This could not be saved. Publish the new firestore-rules.txt first (Firebase → Firestore Database → Rules).'); throw e; }
+          AC.groups = undefined; toast(isNew ? 'Group made ✓' : 'Saved ✓'); aGroupView({ ...(g || {}), id, ...rec });
+        });
+      };
+    };
+    draw();
+  });
+}
+async function groupDelete(g) {
+  if (!(await confirmBox(`Delete “${g.name}”?`, 'The group and all its messages are deleted for everyone. This cannot be undone.', 'Delete group', true))) return;
+  await busy(null, async () => {
+    const msgs = await listC(`groups/${g.id}/messages`);
+    await deleteDocs(msgs.filter(m => m.pic).map(m => 'chatpics/' + m.pic), 10).catch(() => { });
+    await deleteDocs(msgs.map(m => `groups/${g.id}/messages/${m.id}`), 15);
+    await deleteDoc(D('groups/' + g.id)); AC.groups = undefined; toast('Group deleted'); aGroups();
+  });
+}
+async function aGroupView(g) {
+  const pg = aShell('groups', g.name || 'Group', `<div class="ginfo"><span>👥 Class ${esc(g.grade)} · ${(g.members || []).length} students</span><span class="grow"></span><button id="gedit">✏️ Members</button><button id="gclose">${g.closed ? '▶ Open again' : '⏸ Close'}</button></div>
+    <div class="tiny muted" style="margin:0 2px 8px">${(g.members || []).map(id => esc((g.names || {})[id] || id)).join(' · ')}</div><div class="chat" id="msgs">${spinner()}</div>`, { back: () => aGroups() });
+  $('#gedit').onclick = () => groupForm(g);
+  $('#gclose').onclick = () => busy($('#gclose'), async () => { await updateDoc(D('groups/' + g.id), { closed: !g.closed, updatedAt: now() }); AC.groups = undefined; toast(g.closed ? 'The group is open again' : 'Group closed: students can read it but not write'); aGroupView({ ...g, closed: !g.closed }); });
+  const bar = document.createElement('div'); bar.className = 'chatbar admin';
+  bar.innerHTML = `<div class="in"><textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Write to the group…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
+  $('#app').appendChild(bar); LSN.view.push(() => bar.remove());
+  pg.style.paddingBottom = (bar.offsetHeight + 20) + 'px';
+  const box = $('#msgs');
+  listen('view', query(C(`groups/${g.id}/messages`), orderBy('at', 'desc'), limit(200)), snap => {
+    const msgs = snapDocs(snap).reverse();
+    box.innerHTML = msgs.length ? groupBubblesHtml(msgs, true) : '<div class="card empty" style="margin-top:20px">No messages in this group yet.</div>';
+    $$('[data-gdel]', box).forEach(b => b.onclick = async () => {
+      const m = msgs.find(x => x.id === b.dataset.gdel);
+      if (!(await confirmBox('Delete this message?', 'It is removed for everyone in the group.', 'Delete', true))) return;
+      await busy(null, async () => { if (m.pic) await deleteDoc(D('chatpics/' + m.pic)).catch(() => { }); await deleteDoc(D(`groups/${g.id}/messages/${m.id}`)); toast('Message deleted'); });
+    });
+    window.scrollTo(0, document.body.scrollHeight);
+  }, () => { box.innerHTML = '<div class="card">This group could not be opened.</div>'; });
+  const ta = $('#ctext');
+  ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; };
+  const send = () => busy($('#csend'), async () => {
+    const text = ta.value.trim().slice(0, 1000); if (!text) return;
+    const at = now(), b = writeBatch(db), name = isT() ? (S.teacher.name || 'Teacher') : teacherWord();
+    b.set(D(`groups/${g.id}/messages/${msgId()}`), { from: 'a', sid: '', name, text, at });
+    b.update(D('groups/' + g.id), { lastAt: at, lastText: text.slice(0, 140), lastName: name, lastSid: '' });
+    await b.commit(); ta.value = ''; ta.oninput();
+  });
+  $('#csend').onclick = send;
+  ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && window.matchMedia('(pointer:fine)').matches) { e.preventDefault(); send(); } };
+}
+
+// ----- Settings: photos in chat + discussion groups (admin)
+function v18SettingsHtml() {
+  const c = chatPicSet(), g = groupSet();
+  return `<div class="card" id="chatpiccard"><h3>📷 Photos of doubts in chat</h3><p class="small muted">With this on, a student can send a photo of a doubt (a page of the notebook, a question) in the chat with you, with a teacher and in a discussion group. To save space every photo deletes itself after the days you choose; the words of the chat stay.</p>
+      <div class="grid2"><label class="field" style="margin:0"><span>Students can send photos</span><select class="input" id="cpon"><option value="1" ${c.on ? 'selected' : ''}>Yes</option><option value="0" ${c.on ? '' : 'selected'}>No</option></select></label>
+      <label class="field" style="margin:0"><span>Delete a photo after</span><select class="input" id="cpdays">${CHAT_PIC_DAYS.map(d => `<option value="${d}" ${c.days === d ? 'selected' : ''}>${d} day${d === 1 ? '' : 's'}</option>`).join('')}</select></label></div>
+      <div class="row wrap" style="margin-top:10px"><button class="btn" id="cpsave">Save</button><button class="btn sec" id="cpnow">🧹 Delete all chat photos now</button></div></div>
+    <div class="card" id="groupcard"><h3>👥 Discussion groups</h3><p class="small muted">A group of friends who discuss doubts with each other. <b>You make each group and choose its students</b> (menu → Discussion groups), and you can read every message. Choose who may use groups:</p>
+      <label class="field"><span>Who gets discussion groups</span><select class="input" id="grmode"><option value="off" ${g.mode === 'off' ? 'selected' : ''}>Nobody (switched off)</option><option value="free" ${g.mode === 'free' ? 'selected' : ''}>All students (free)</option><option value="paid" ${g.mode === 'paid' ? 'selected' : ''}>⭐ Only students who bought a course (premium)</option></select></label>
+      <div id="grcourses"></div><div id="grerr"></div><button class="btn" id="grsave">Save groups settings</button>
+      <p class="tiny muted" style="margin:8px 0 0">A coaching owner can make groups for his own students only if you tick “Make discussion groups” for him (Teachers → the owner → Edit).</p></div>`;
+}
+async function bindV18Settings() {
+  $('#cpsave').onclick = () => busy($('#cpsave'), async () => { const chatPics = { on: $('#cpon').value === '1', days: Number($('#cpdays').value) || 7 }; await setDoc(D('config/settings'), { ...S.settings, chatPics, updatedAt: now() }); S.settings.chatPics = chatPics; toast('Saved ✓'); });
+  $('#cpnow').onclick = async () => {
+    if (!(await confirmBox('Delete all chat photos now?', 'Every photo students sent in a chat or a group is deleted. The messages stay.', 'Delete photos', true))) return;
+    await busy($('#cpnow'), async () => { try { const n = await chatPicsSweep(true); toast(n ? `${n} photo${n === 1 ? '' : 's'} deleted ✓` : 'There were no photos to delete'); } catch (e) { if (e && e.code === 'permission-denied') return toast('Publish the new firestore-rules.txt first.', 4000); throw e; } });
+  };
+  const courses = await aCoursesList().catch(() => []); let cids = groupSet().cids;
+  const drawC = () => { $('#grcourses').innerHTML = $('#grmode').value === 'paid' ? `<div class="field"><span>Courses that include discussion groups (up to 5)</span>${courses.length ? courses.map(c => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-grc="${esc(c.id)}" ${cids.includes(c.id) ? 'checked' : ''}> ${esc(c.title)}</label>`).join('') : '<div class="small muted">Make a course first (Courses → + New).</div>'}</div>` : '';
+    $$('[data-grc]').forEach(cb => cb.onchange = () => { cids = $$('[data-grc]').filter(x => x.checked).map(x => x.dataset.grc).slice(0, 5); }); };
+  $('#grmode').onchange = drawC; drawC();
+  $('#grsave').onclick = () => {
+    const mode = $('#grmode').value;
+    if (mode === 'paid' && !cids.length) { $('#grerr').innerHTML = '<div class="err">Tick the course(s) that include groups, or choose “All students”.</div>'; return; }
+    $('#grerr').innerHTML = '';
+    busy($('#grsave'), async () => { const groups = { mode, cids: mode === 'paid' ? cids : [] }; await setDoc(D('config/settings'), { ...S.settings, groups, updatedAt: now() }); S.settings.groups = groups; toast('Groups settings saved ✓'); });
+  };
+}
+
+// ---------------------------------------------------------------- 3. The Exam Guide's new look (students)
+// The content is untouched (rule 7: her infographics as data). New: a path of steps on top, a picture for every section
+// (her own picture — Exam Guide editor → "Picture of this section" — or a drawing that comes with the app), blocks that slide in,
+// bars that grow, cards you can tap, swipe left / right, "I have read this part" with a progress bar (kept on the phone).
+const GUIDE_ART = [
+  // 1 marks: a target with bars
+  '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="18" y="62" width="18" height="40" rx="5" fill="#fde68a"/><rect x="44" y="44" width="18" height="58" rx="5" fill="#fbbf24"/><rect x="70" y="26" width="18" height="76" rx="5" fill="#fff"/><circle cx="146" cy="60" r="42" fill="#fff" opacity=".18"/><circle cx="146" cy="60" r="30" fill="#fff" opacity=".35"/><circle cx="146" cy="60" r="18" fill="#fff"/><circle cx="146" cy="60" r="7" fill="#f43f5e"/><path d="M146 60 L188 20" stroke="#fde68a" stroke-width="5" stroke-linecap="round"/><path d="M188 20 l-14 2 l12 -12 z" fill="#fde68a"/></svg>',
+  // 2 the paper
+  '<svg viewBox="0 0 200 120" aria-hidden="true"><rect x="52" y="10" width="84" height="104" rx="10" fill="#fff" transform="rotate(-6 94 62)" opacity=".5"/><rect x="60" y="8" width="84" height="104" rx="10" fill="#fff"/><rect x="72" y="24" width="40" height="7" rx="3.5" fill="#6366f1"/><rect x="72" y="42" width="60" height="5" rx="2.5" fill="#c7d2fe"/><rect x="72" y="54" width="52" height="5" rx="2.5" fill="#c7d2fe"/><rect x="72" y="66" width="60" height="5" rx="2.5" fill="#c7d2fe"/><rect x="72" y="78" width="36" height="5" rx="2.5" fill="#c7d2fe"/><circle cx="150" cy="88" r="20" fill="#22c55e"/><path d="M141 88 l7 7 l12 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  // 3 the clock
+  '<svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="62" r="48" fill="#fff" opacity=".22"/><circle cx="100" cy="62" r="38" fill="#fff"/><path d="M100 62 V36" stroke="#4338ca" stroke-width="5" stroke-linecap="round"/><path d="M100 62 L120 72" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="62" r="5" fill="#4338ca"/><g fill="#c7d2fe"><circle cx="100" cy="30" r="2.5"/><circle cx="132" cy="62" r="2.5"/><circle cx="100" cy="94" r="2.5"/><circle cx="68" cy="62" r="2.5"/></g><rect x="88" y="8" width="24" height="10" rx="4" fill="#fde68a"/></svg>',
+  // 4 tips: a bulb and stars
+  '<svg viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="52" r="34" fill="#fde68a"/><rect x="86" y="82" width="28" height="10" rx="4" fill="#fff"/><rect x="90" y="95" width="20" height="8" rx="4" fill="#fff" opacity=".8"/><path d="M90 60 q10 -18 20 0" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M100 4 v10"/><path d="M150 26 l-8 7"/><path d="M50 26 l8 7"/><path d="M162 60 h-10"/><path d="M38 60 h10"/></g><path d="M166 92 l3 7 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z" fill="#fff"/><path d="M30 86 l2 5 5 1 -4 3 1 5 -4 -3 -4 3 1 -5 -4 -3 5 -1z" fill="#fff" opacity=".8"/></svg>'];
+const GUIDE_ICONS = ['🎯', '📝', '⏱️', '💡', '📌', '⭐'];
+const GUIDE_HUES = [['#25388f', '#4338ca'], ['#0f766e', '#0891b2'], ['#b45309', '#ea580c'], ['#7e22ce', '#c026d3'], ['#1d4ed8', '#0ea5e9'], ['#be123c', '#e11d48']];
+const guideReadKey = (g, sj) => `ssk_gread18_${S.sid || 'x'}_${g}_${sj}`;
+function guidePartHtml18(g, idx, read) {
+  const p = g.parts[idx], n = g.parts.length, hue = GUIDE_HUES[idx % GUIDE_HUES.length];
+  return `<div class="gbanner v18" style="background:linear-gradient(120deg,${hue[0]},${hue[1]})"><div class="gbtxt"><span class="pill">${esc(g.badge)}</span><h2>${esc(p.title)}</h2><div class="gbstep">${GUIDE_ICONS[idx % GUIDE_ICONS.length]} Part ${idx + 1} of ${n}${read ? ' · <b>✓ read</b>' : ''}</div></div>
+      <div class="gbart">${p.img ? `<img class="qimgph" data-img="${esc(p.img)}" alt="">` : GUIDE_ART[idx % GUIDE_ART.length]}</div><span class="pg">${idx + 1}/${n}</span></div>
+    ${(p.blocks || []).map((b, i) => `<div class="gblk" style="--i:${Math.min(i, 8)}">${renderGuideBlock(b)}</div>`).join('')}
+    <div class="gfootnav"><button class="btn sec" id="gprev" ${idx ? '' : 'disabled'}>‹ Back</button><button class="btn ${read ? 'sec' : ''} grow" id="gread">${read ? '✓ I have read this part' : 'I have read this part ✓'}</button><button class="btn sec" id="gnext" ${idx < n - 1 ? '' : 'disabled'}>Next ›</button></div>
+    <p class="center tiny muted" style="margin-top:14px">${esc(g.footer)} · Part ${idx + 1} of ${n} · swipe left or right to move</p>`;
+}
+function guideStepsHtml18(g, k, read) {
+  const n = g.parts.length, done = g.parts.filter((_, j) => read.includes(j)).length;
+  return `<div class="gprog18"><div class="gptrack"><i style="width:${n ? done / n * 100 : 0}%"></i></div><span>${done === n && n ? '🎉 You have read the whole guide' : `${done} of ${n} parts read`}</span></div>
+    <div class="gtabs v18">${g.parts.map((p, j) => `<button class="${j === k ? 'on' : ''} ${read.includes(j) ? 'done' : ''}" data-g="${j}"><span class="gti">${read.includes(j) ? '✓' : GUIDE_ICONS[j % GUIDE_ICONS.length]}</span>${esc(p.tab || p.title)}</button>`).join('')}</div>`;
+}
+// after a part is drawn: pictures, bars that grow when they come into view, cards that answer a tap, swipe
+function bindGuide18(pg, go) {
+  fillImages(pg);
+  $$('.gfig img, .gbart img', pg).forEach(im => im.onclick = () => { if (im.src) viewImage(im.src); });
+  const blocks = $$('.gblk', pg);
+  const show = el => { el.classList.add('in'); };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' }); blocks.forEach(b => io.observe(b)); LSN.view.push(() => io.disconnect()); }
+  else blocks.forEach(show);
+  $$('.gstats .s, .secc, .phase, .gcards .gcard, .gnote', pg).forEach(el => el.onclick = () => { $$('.gtap', pg).forEach(x => { if (x !== el) x.classList.remove('gtap'); }); el.classList.toggle('gtap'); });
+  $$('.hbar', pg).forEach(el => el.onclick = () => { $$('.hbar.gtap', pg).forEach(x => { if (x !== el) x.classList.remove('gtap'); }); el.classList.toggle('gtap'); });
+  let x0 = null, y0 = 0;
+  pg.ontouchstart = e => { const t = e.touches[0]; x0 = e.target.closest('.gtabs, .subjbar') ? null : t.clientX; y0 = t.clientY; };
+  pg.ontouchend = e => { if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) go(dx < 0 ? 1 : -1); };
+}
+
+// ---------------------------------------------------------------- 4. Motivation styles + the board's new inside
+// config/settings.board.style: how "Today's motivation" looks for every student (the admin picks it in Settings → Manifestation board)
+const MOTIV_STYLES = [['sun', '☀️ Sunrise', 'Warm yellow and pink, a turning sun'], ['night', '🌙 Night sky', 'Dark blue with stars'], ['paper', '📝 Note paper', 'A handwritten note pinned to the wall'], ['bold', '⚡ Bold poster', 'Big white words on bright colour']];
+const motivStyle = () => { const s = (S.settings && S.settings.board && S.settings.board.style) || 'sun'; return MOTIV_STYLES.some(x => x[0] === s) ? s : 'sun'; };
+function motivStyleSettingsHtml() {
+  const cur = motivStyle();
+  return `<div class="field"><span>Style of “Today’s motivation”</span><div class="mspick" id="mspick">${MOTIV_STYLES.map(([k, n, d]) => `<button type="button" class="msopt ${cur === k ? 'on' : ''}" data-ms="${k}"><div class="motiv ms-${k} mini"><div class="mlab">Today’s motivation</div><div class="mq">“Small steps every day add up to big results.”</div></div><b>${n}</b><span class="tiny muted">${d}</span></button>`).join('')}</div></div>`;
+}
+function bindMotivStyleSettings() { $$('[data-ms]').forEach(b => b.onclick = () => { $$('[data-ms]').forEach(x => x.classList.toggle('on', x === b)); }); }
+const motivStylePicked = () => { const b = $('#mspick .msopt.on'); return b ? b.dataset.ms : motivStyle(); };
+// "Read my board": one card at a time, full size, like turning pages
+function boardReader(cards, start = 0) {
+  if (!cards.length) return; let i = start;
+  modal('<div id="vread"></div>', (m, close) => {
+    m.classList.add('vreadm');
+    const draw = () => {
+      const c = cards[i], k = boardKind(c.k);
+      $('#vread', m).innerHTML = `<div class="vslide v${Number(c.c) % 6}"><div class="vsk">${k[1]} ${esc(k[2])}</div>${c.img ? `<img src="${esc(c.img)}" alt="">` : ''}<div class="vsx">${esc(c.x)}</div></div>
+        <div class="vsdots">${cards.map((_, j) => `<i class="${j === i ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="row"><button class="btn sec" id="vsprev" ${i ? '' : 'disabled'}>‹</button><span class="grow center small muted">${i + 1} of ${cards.length} · read it slowly, and believe it</span><button class="btn sec" id="vsnext">${i < cards.length - 1 ? '›' : 'Done ✓'}</button></div>`;
+      $('#vsprev', m).onclick = () => { i--; draw(); };
+      $('#vsnext', m).onclick = () => { if (i < cards.length - 1) { i++; draw(); } else close(); };
+    };
+    draw();
+  });
 }
 
 </script>

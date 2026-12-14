@@ -1420,6 +1420,98 @@ img.logo{width:44px;height:44px;border-radius:12px;object-fit:cover}
 .orgpic .oplogo{width:28px;height:28px;border-radius:8px;object-fit:cover;opacity:1;background:#fff;flex:none}
 .orgpicnone{border:1.5px dashed #cfd3e6;border-radius:16px;padding:22px;text-align:center;color:var(--muted);font-size:.86rem}
 
+/* ================= v19 ================= */
+/* --- admin Home: backup reminder + today's usage --- */
+.bkcard{margin-bottom:12px;border-color:#cfe9da;background:#f3fbf6}
+.bkcard.old{border-color:#f5b5b5;background:#fff5f5}
+.bkcard.old #bkwhen,.bkcard .bkwarn{color:#b91c1c}
+.usecard{margin-bottom:12px}
+.umeter{margin-top:12px}
+.umeter .unum{color:var(--ink2);white-space:nowrap}
+.ubar{height:10px;border-radius:6px;background:#eceef6;overflow:hidden;margin-top:5px}
+.ubar i{display:block;height:100%;border-radius:6px;transition:width .5s}
+.umeter.g .ubar i{background:#16a34a} .umeter.o .ubar i{background:#f59e0b} .umeter.r .ubar i{background:#dc2626}
+.umeter.o .unum{color:#b45309;font-weight:600} .umeter.r .unum{color:#b91c1c;font-weight:700}
+.udet{margin-top:10px} .udet summary{cursor:pointer;color:var(--brand2);font-weight:600}
+.utbl{width:100%;border-collapse:collapse;font-size:.84rem} .utbl th{position:static}
+/* --- pause the whole coaching --- */
+.coachpause{margin-top:12px;padding:12px;border-radius:14px;background:#f6f7fb;border:1px dashed #cdd2e4}
+.coachpause.on{background:#fff5f5;border:1px solid #f5b5b5}
+/* --- class weak areas --- */
+.cwcard{padding:6px 14px}
+.cwrow{padding:10px 0;border-bottom:1px solid var(--line)} .cwrow:last-of-type{border-bottom:0}
+.cwrank{flex:none;width:26px;height:26px;border-radius:50%;background:#eef0f8;color:var(--ink2);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.cwpct{font-family:var(--head);font-size:1.05rem;flex:none} .cwpct.g{color:#15803d} .cwpct.o{color:#b45309} .cwpct.r{color:#b91c1c}
+.cwbar{height:7px;border-radius:4px;background:#eceef6;overflow:hidden;margin:7px 0 0 38px} .cwbar i{display:block;height:100%;border-radius:4px}
+.cwbar.g i{background:#16a34a} .cwbar.o i{background:#f59e0b} .cwbar.r i{background:#dc2626}
+.c1l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* --- fee slip --- */
+.fslipbox{min-height:160px;display:flex;align-items:center;justify-content:center;background:#eef1f8;border-radius:16px;overflow:hidden}
+.fslipbox img{display:block;width:100%;max-height:58vh;object-fit:contain}
+/* --- Home: awards + countdown in one row (like the Fun zone) --- */
+.duo19{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;align-items:stretch}
+.duo19>*{margin:0!important;min-width:0}
+.duo19 .awstrip{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:4px;padding:14px 12px 12px;position:relative;min-height:156px;overflow:hidden}
+.duo19 .awstrip::after{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+.duo19 .awstrip .awlv{position:absolute;right:10px;top:8px;font-size:2.5rem;z-index:1;animation:gfloat 3s ease-in-out infinite}
+.duo19 .awstrip>span.grow{width:100%;flex:none}
+.duo19 .awstrip b{display:block;font-size:.95rem;line-height:1.25}
+.duo19 .awstrip>span:last-child{display:none}
+.duo19 .awmeta{gap:3px 9px;font-size:.72rem} .duo19 .awmeta span{white-space:nowrap}
+.duo19 .cdown.ring{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:12px 8px 10px;min-height:156px}
+.duo19 .cring{width:92px;height:92px;flex:0 0 92px}
+.duo19 .cdown.ring .cnum b{font-size:1.4rem} .duo19 .cdown.ring .cnum span{font-size:.6rem}
+.duo19 .cdown.ring .grow{padding:0;flex:none;width:100%}
+.duo19 .cdown.ring .ct{padding:0;font-size:.82rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.duo19 .cdown .grow .small{font-size:.72rem;opacity:.95}
+.duo19 .cdown .grow .tiny,.duo19 .cdown .cmeta{display:none}
+.duo19 .cdown .cset{top:6px;right:6px;font-size:0;padding:4px 7px;line-height:1} .duo19 .cdown .cset::before{content:'✏️';font-size:.78rem}
+.duo19 .exsetcard{flex-direction:column;justify-content:center;text-align:center!important;gap:4px;min-height:156px;padding:12px 10px}
+.duo19 .exsetcard .small{font-size:.74rem}
+@media (max-width:340px){.duo19 .cring{width:78px;height:78px;flex-basis:78px}.duo19 .awstrip .awlv{font-size:2rem}}
+@media (prefers-reduced-motion:reduce){.duo19 .awstrip .awlv{animation:none}}
+
+/* --- look: Glass, deeper (v19, her request: the 3D effect should show more, like the glass of a new iPhone) ---
+   Every glass surface now has: a bright rim on top, a soft dark rim below, a gloss that runs from the top-left,
+   a long soft shadow under it (so it floats above the wallpaper) and it sinks a little when pressed. */
+.th-glass{--g-rim:inset 0 1.5px 0 rgba(255,255,255,.98),inset 1.5px 0 0 rgba(255,255,255,.55),inset 0 -1.5px 0 rgba(30,41,99,.09),inset -1px 0 0 rgba(30,41,99,.04);--g-lift:0 1px 2px rgba(30,41,99,.08),0 10px 18px -8px rgba(30,41,99,.22),0 26px 44px -18px rgba(30,41,99,.32);--g-gloss:linear-gradient(145deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.5) 38%,rgba(255,255,255,.34) 62%,rgba(255,255,255,.6) 100%)}
+body.th-glass::before,.lookstage.th-glass{background:radial-gradient(60% 40% at 6% 0%,#818cf8 0,transparent 68%),radial-gradient(55% 40% at 100% 16%,#f472b6 0,transparent 68%),radial-gradient(70% 46% at 0% 66%,#38bdf8 0,transparent 68%),radial-gradient(60% 40% at 100% 96%,#a78bfa 0,transparent 68%),radial-gradient(45% 30% at 55% 45%,#fde68a 0,transparent 70%),#e6ebff}
+/* plain cards get the gloss through --card (a card with its own colours keeps them: v16) */
+.th-glass{--card:linear-gradient(145deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.56) 40%,rgba(255,255,255,.42) 64%,rgba(255,255,255,.66) 100%)}
+.th-glass .card{border:1px solid rgba(255,255,255,.95);box-shadow:var(--g-rim),var(--g-lift);border-radius:24px}
+.th-glass .ann:not(.pin),.th-glass .lcard,.th-glass .qotd,.th-glass .awstrip,.th-glass .cdown,.th-glass .kpis.fun .kpi,.th-glass .stile,.th-glass .funcard{background:var(--g-gloss)!important;border:1px solid rgba(255,255,255,.95);box-shadow:var(--g-rim),var(--g-lift);border-radius:24px}
+.th-glass .lcard.v10.live{background:linear-gradient(135deg,rgba(225,29,72,.9),rgba(249,115,22,.84))!important;color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.12),0 18px 34px -14px rgba(225,29,72,.6)}
+/* tiles: each keeps a hint of its own colour, like tinted glass, and a coloured glow under it */
+.th-glass .kpis.fun .kpi,.th-glass .stile,.th-glass .funcard,.th-glass .awstrip,.th-glass .cdown{--t:99,102,241;background:linear-gradient(150deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.58) 42%,rgba(var(--t),.26) 100%)!important;box-shadow:var(--g-rim),inset 0 -14px 22px -14px rgba(var(--t),.42),0 1px 2px rgba(30,41,99,.08),0 16px 26px -12px rgba(var(--t),.55);transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s}
+.th-glass .kpis.fun .kpi.c1,.th-glass .stile.s2{--t:59,130,246} .th-glass .kpis.fun .kpi.c2,.th-glass .stile.s4{--t:16,185,129} .th-glass .kpis.fun .kpi.c3,.th-glass .stile.s3,.th-glass .funcard.f2{--t:245,158,11}
+.th-glass .kpis.fun .kpi.c4{--t:139,92,246} .th-glass .kpis.fun .kpi.c5{--t:14,165,233} .th-glass .kpis.fun .kpi.c6{--t:236,72,153} .th-glass .kpis.fun .kpi.c7{--t:20,184,166} .th-glass .kpis.fun .kpi.c8{--t:99,102,241} .th-glass .kpis.fun .kpi.c9{--t:234,179,8}
+.th-glass .stile.s1{--t:244,63,94} .th-glass .funcard.f1,.th-glass .awstrip{--t:168,85,247}
+.th-glass .cdown.far{--t:20,184,166} .th-glass .cdown.mid{--t:59,130,246} .th-glass .cdown.near{--t:249,115,22} .th-glass .cdown.now{--t:244,63,94}
+.th-glass .kpis.fun .kpi:active,.th-glass .stile:active,.th-glass .funcard:active,.th-glass .awstrip:active,.th-glass .li:active{transform:scale(.965) translateY(1px);box-shadow:var(--g-rim),0 4px 10px -6px rgba(var(--t,30,41,99),.5)}
+.th-glass .kpis.fun .kpi .em,.th-glass .stile .em,.th-glass .funcard .fe,.th-glass .awstrip .awlv{filter:drop-shadow(0 6px 6px rgba(30,41,99,.22))}
+.th-glass .duo19 .awstrip::after{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%)}
+/* the greeting card: thick coloured glass with a light running across the top */
+.th-glass .hero{position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.55);border-radius:30px;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.14),0 2px 4px rgba(30,41,99,.12),0 26px 44px -16px color-mix(in srgb,var(--brand2) 70%,transparent)}
+.th-glass .hero::before{content:"";position:absolute;inset:0 0 52% 0;border-radius:30px 30px 60% 60%/30px 30px 28px 28px;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0));pointer-events:none}
+.th-glass .hero>*{position:relative}
+/* bars: thicker glass, floating higher */
+.th-glass .topbar{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.42));-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);box-shadow:inset 0 -1px 0 rgba(255,255,255,.8),0 1px 0 rgba(30,41,99,.06),0 12px 26px -10px rgba(30,41,99,.22)}
+.th-glass .topbar .iconbtn{background:linear-gradient(160deg,#fff,rgba(255,255,255,.55));box-shadow:var(--g-rim),0 6px 12px -6px rgba(30,41,99,.35)}
+.th-glass .bottomnav{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5));border:1px solid rgba(255,255,255,.95);-webkit-backdrop-filter:blur(28px) saturate(200%);backdrop-filter:blur(28px) saturate(200%);box-shadow:var(--g-rim),0 2px 4px rgba(30,41,99,.1),0 18px 34px -10px rgba(30,41,99,.4);border-radius:30px}
+.th-glass .bottomnav button.on::before{inset:-1px 3px;border-radius:22px;background:linear-gradient(160deg,#fff,rgba(255,255,255,.7));box-shadow:inset 0 1.5px 0 #fff,inset 0 -1.5px 0 rgba(30,41,99,.1),0 8px 14px -6px color-mix(in srgb,var(--brand2) 60%,transparent)}
+.th-glass .bottomnav button.on svg{transform:translateY(-1px) scale(1.08);filter:drop-shadow(0 3px 3px color-mix(in srgb,var(--brand2) 45%,transparent))}
+/* buttons, chips, fields */
+.th-glass .btn{border-radius:18px;background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 52%,rgba(0,0,0,.08));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.14),0 12px 20px -8px color-mix(in srgb,var(--brand2) 70%,transparent);transition:transform .15s,box-shadow .15s}
+.th-glass .btn:active{transform:translateY(1.5px) scale(.98);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.14),0 4px 8px -4px color-mix(in srgb,var(--brand2) 70%,transparent)}
+.th-glass .btn.sec,.th-glass .btn.ghost{background-image:none;box-shadow:none}
+.th-glass .btn.sec{background:linear-gradient(160deg,#fff,rgba(255,255,255,.6));box-shadow:var(--g-rim),0 8px 14px -8px rgba(30,41,99,.35)}
+.th-glass .chip{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 4px -2px rgba(30,41,99,.2)}
+.th-glass .input,.th-glass select.input,.th-glass textarea.input{box-shadow:inset 0 2px 4px rgba(30,41,99,.1),0 1px 0 rgba(255,255,255,.9)}
+.th-glass .modal{box-shadow:var(--g-rim),0 30px 60px -18px rgba(30,41,99,.5);border:1px solid rgba(255,255,255,.9)}
+.th-glass .sectiontitle{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+@supports not (color:color-mix(in srgb,red 50%,blue)){.th-glass .hero{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -3px 0 rgba(0,0,0,.14),0 26px 44px -16px rgba(67,56,202,.6)}.th-glass .btn{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.14),0 12px 20px -8px rgba(67,56,202,.6)}}
+@media (prefers-reduced-motion:reduce){.th-glass .kpis.fun .kpi,.th-glass .stile,.th-glass .funcard,.th-glass .awstrip,.th-glass .btn{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1457,8 +1549,8 @@ import {
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {
   getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, getDocFromCache, getDocsFromCache,
-  doc, getDoc, getDocs, setDoc as fsSetDoc, updateDoc as fsUpdateDoc, deleteDoc as fsDeleteDoc, collection, query, where, writeBatch as fsWriteBatch,
-  onSnapshot, orderBy, limit
+  doc, getDoc as fsGetDoc, getDocs as fsGetDocs, setDoc as fsSetDoc0, updateDoc as fsUpdateDoc0, deleteDoc as fsDeleteDoc0, collection, query, where, writeBatch as fsWriteBatch0,
+  onSnapshot as fsOnSnapshot, orderBy, limit, increment, getCountFromServer, collectionGroup
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 // ================= CONFIG =================
@@ -1471,7 +1563,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '18';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '19';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -1493,6 +1585,36 @@ const PERSIST = (() => { try { return !localStorage.getItem(STAFF_KEY); } catch 
 let db;
 try { db = PERSIST ? initializeFirestore(fbApp, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) }) : getFirestore(fbApp); }
 catch (e) { console.warn('offline cache', e); db = getFirestore(fbApp); }
+// ---------- v19: the usage meter on the admin's Home. Every read and write this app makes while the ADMIN is signed in is counted
+// here (students' and teachers' phones count nothing). A "day" is Firebase's own day: the free limits start again at midnight
+// Pacific time (about 1:30 pm in India). Kept on the phone in localStorage 'ssk_usage' = {day: {r, w, d, sr, sw, sd}} (s… = already
+// added to config/usage, the copy all the admin's devices share); see usageFlush / usageCard in v19.js. ----------
+const USE = { mem: null, t: null };
+const useDay = (ms = Date.now()) => { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms)); } catch { return new Date(ms - 8 * 36e5).toISOString().slice(0, 10); } };
+function useBook() { if (!USE.mem) { try { USE.mem = JSON.parse(localStorage.getItem('ssk_usage') || '{}') || {}; } catch { USE.mem = {}; } } return USE.mem; }
+function useSave() { try { const b = useBook(); Object.keys(b).sort().slice(0, -14).forEach(k => delete b[k]); localStorage.setItem('ssk_usage', JSON.stringify(b)); } catch { } }
+function useAdd(k, n) {
+  if (!n || S.role !== 'admin') return;
+  const b = useBook(), d = useDay(); const e = b[d] || (b[d] = { r: 0, w: 0, d: 0, sr: 0, sw: 0, sd: 0 });
+  e[k] = (e[k] || 0) + n; clearTimeout(USE.t); USE.t = setTimeout(useSave, 700);
+}
+// one request = the documents it returns (at least 1) + 1 for the rules' own look at config/admin
+const getDoc = async ref => { const s = await fsGetDoc(ref); useAdd('r', 2); return s; };
+const getDocs = async q => { const s = await fsGetDocs(q); useAdd('r', Math.max(1, s.docs.length) + 1); return s; };
+const onSnapshot = (ref, next, error) => { let first = true; return fsOnSnapshot(ref, snap => {
+  try { if (!(snap.metadata && snap.metadata.hasPendingWrites)) { const n = snap.docs ? (typeof snap.docChanges === 'function' ? snap.docChanges().length : (first ? snap.docs.length : 1)) : 1; useAdd('r', Math.max(first ? 1 : 0, n) + (first ? 1 : 0)); } } catch { }
+  first = false; next(snap); }, error); };
+const fsSetDoc = (ref, data, opts) => { useAdd('w', 1); useAdd('r', 1); return opts ? fsSetDoc0(ref, data, opts) : fsSetDoc0(ref, data); };
+const fsUpdateDoc = (ref, data) => { useAdd('w', 1); useAdd('r', 1); return fsUpdateDoc0(ref, data); };
+const fsDeleteDoc = ref => { useAdd('d', 1); useAdd('r', 1); return fsDeleteDoc0(ref); };
+function fsWriteBatch(d) {
+  const b = fsWriteBatch0(d); let w = 0, x = 0;
+  const o = { set(r, v, p) { w++; p ? b.set(r, v, p) : b.set(r, v); return o; }, update(r, v) { w++; b.update(r, v); return o; }, delete(r) { x++; b.delete(r); return o; }, commit() { useAdd('w', w); useAdd('d', x); useAdd('r', 1); w = x = 0; return b.commit(); } };
+  return o;
+}
+// how many documents a collection (or every sub-collection of that name) holds: Firebase counts them itself and bills
+// 1 read for every 1,000 counted, so this is far cheaper than reading them
+async function countDocs(name, group) { const s = await getCountFromServer(group ? collectionGroup(db, name) : C(name)); const n = Number(s.data().count) || 0; useAdd('r', Math.max(1, Math.ceil(n / 1000)) + 1); return n; }
 let secAuth = null;   // second Firebase app: lets the admin create student logins without being signed out
 
 const S = { user: null, role: null, sid: null, profile: null, settings: {}, adminDoc: null, busy: false, view: null, grades: {}, sci: {}, teacher: null };
@@ -2254,8 +2376,11 @@ function orgPicMount(root) {
 }
 const brandLogoHtml = (cls = 'tblogo') => S.org && S.org.logo ? `<img class="${cls}" src="${esc(S.org.logo)}" alt="">` : '';
 const PAUSED_MSG = 'Your login is paused for now. Please ask your teacher.';
+// v19: the admin paused a whole coaching / school (Teachers → the owner → Pause the whole coaching). users/{uid}.orgPaused
+// = 'coaching' | 'school' on everyone it paused (the owner: + orgOwner), so the sign-in page can say why in simple words.
+const orgPausedMsg = u => { const k = u && u.orgPaused === 'school' ? 'school' : 'coaching'; return u && u.coach === true ? `Your ${k}’s access is paused. Please contact the admin of ${APP_NAME}.` : `Your ${k}’s access is paused. Please contact your ${k} owner.`; };
 // users/{uid} for a student: what the rules read (class, and active: false while the login is paused)
-const studentLogin = (s, grade) => ({ role: 'student', sid: s.id, grade: grade ?? gradeOf(s), ...(s.paused === true ? { active: false } : {}) });
+const studentLogin = (s, grade) => ({ role: 'student', sid: s.id, grade: grade ?? gradeOf(s), ...(s.paused === true ? { active: false } : {}), ...(s.paused === true && s.orgPaused ? { orgPaused: s.orgPaused } : {}) });
 async function routeUser(u) {
   stopAllListeners();
   S.user = u; S.role = null; S.sid = null; S.profile = null; S.thread = null; S.photo = null; S.teacher = null; S.org = null;
@@ -2275,7 +2400,7 @@ async function routeUser(u) {
     const ud = ud0;
     if (ud && ud.role === 'student') {
       // v16: the admin paused this student's login (Student page → Pause login)
-      if (ud.active === false) { S.loginMsg = PAUSED_MSG; await signOut(auth); return showLogin(S.loginMsg); }
+      if (ud.active === false) { S.loginMsg = ud.orgPaused ? orgPausedMsg(ud) : PAUSED_MSG; await signOut(auth); return showLogin(S.loginMsg); }
       if (!cacheModeOk(false)) return;
       S.role = 'student'; S.sid = ud.sid;
       const [prof, ph, st] = await Promise.all([getD('students/' + ud.sid), getD('photos/' + ud.sid).catch(() => null), getD('config/settings').catch(() => null), loadGrades()]);
@@ -2372,6 +2497,7 @@ async function doSignOut() {
   if (S.view === 'runner' && !(await confirmBox('Leave the test?', 'Your answers stay saved on this phone. You can resume later.', 'Sign out'))) return;
   try { await flushStamps(); } catch (e) { console.warn(e); }
   try { if (typeof studyFlush === 'function') await studyFlush(); } catch (e) { console.warn(e); }
+  try { if (S.role === 'admin') await usageFlush(true); } catch (e) { console.warn(e); }
   await signOut(auth);
 }
 
@@ -4595,7 +4721,7 @@ async function sHome() {
     // v15: Home is built part by part, so the admin can change the order or switch a part off (Settings → Students' Home page)
     const sec = {
       awards: awardsStripHtml(),
-      exam: `${ex ? countdownHtml(ex, `<button class="cset" id="exset">${ex.mine ? '✏️ My date' : '✏️ Change'}</button>`) : `<button class="card row" id="exset" style="width:100%;text-align:left;cursor:pointer;border-color:#c7d2fe;background:var(--sblue)"><div style="font-size:1.5rem">📆</div><div class="grow"><b>Exam countdown</b><div class="small muted">Set your exam date and see how many days are left, right here.</div></div><span class="btn sm">Set</span></button>`}`,
+      exam: `${ex ? countdownHtml(ex, `<button class="cset" id="exset">${ex.mine ? '✏️ My date' : '✏️ Change'}</button>`) : `<button class="card row exsetcard" id="exset" style="width:100%;text-align:left;cursor:pointer;border-color:#c7d2fe;background:var(--sblue)"><div style="font-size:1.5rem">📆</div><div class="grow"><b>Exam countdown</b><div class="small muted">Set your exam date and see how many days are left, right here.</div></div><span class="btn sm">Set</span></button>`}`,
       banners: bannersHtml(banners),
       qotd: '<div id="qotd"></div>',
       notices: `${isStandalone() || lsGet('ssk_noinst') ? '' : `<div class="card row instcard" data-instcard><button class="xbtn" id="instx" aria-label="Not now" title="Not now">✕</button><div style="font-size:1.6rem">📲</div><div class="grow"><b>Install the app</b><div class="small muted">Opens full screen from your home screen, and works even without internet.</div></div><button class="btn sm" id="instgo">Install</button></div>`}
@@ -4636,7 +4762,7 @@ async function sHome() {
         <div class="greet" id="greet">${esc(greet)} ${gem}</div><h2 style="margin:0">${esc(firstName(p.name) || S.sid)}</h2>
         <div style="font-size:.85rem;opacity:.85">Class ${myGrade()}${mySubjects().join() !== 'maths' ? ' · ' + mySubjects().map(k => SUBJ_NAME[k]).join(' & ') : ''}${p.school ? ' · ' + esc(p.school) : ''}</div></div><button class="moodbtn" id="moodbtn" aria-label="How do you feel? Tap to change">${smileySvg(mood[0])}<span class="moodtag" id="moodtag">${moodDoc && moodDoc.m ? esc(mood[2]) : 'My mood'} ▾</span></button></div>
       <div id="moodline">${moodLineHtml(moodDoc)}</div>
-      ${homeOrder().map(k => sec[k] || '').join('\n      ')}`;
+      ${homeParts(sec).join('\n      ')}`;
     fillImages(pg);
     { const lb = $('.bottomnav [data-nav="live"]'); if (lb) lb.classList.toggle('livedot2', liveNow()); }
     $('#homechat').onclick = () => sNav('chat');
@@ -5901,7 +6027,7 @@ async function migrateV2() {
 }
 
 const ANAV = [['#', 'Daily'], ['dash', 'Dashboard', ICON.home], ['messages', 'Messages', ICON.chat], ['payments', 'Payments', ICON.bell], ['attendance', 'Attendance', ICON.users], ['reminders', 'Reminders', ICON.clock], ['qotd', 'Question of the day', ICON.q],
-  ['#', 'Students & teachers'], ['students', 'Students', ICON.users], ['teachers', 'Teachers', ICON.user], ['results', 'Results & export', ICON.chart], ['marking', 'Marking', ICON.pen], ['homework', 'Homework', ICON.book], ['fees', 'Fees', ICON.bell], ['groups', 'Discussion groups', ICON.users], ['boards', 'Manifestation boards', ICON.star],
+  ['#', 'Students & teachers'], ['students', 'Students', ICON.users], ['teachers', 'Teachers', ICON.user], ['results', 'Results & export', ICON.chart], ['classweak', 'Class weak areas', ICON.chart], ['marking', 'Marking', ICON.pen], ['homework', 'Homework', ICON.book], ['fees', 'Fees', ICON.bell], ['groups', 'Discussion groups', ICON.users], ['boards', 'Manifestation boards', ICON.star],
   ['#', 'Tests & content'], ['tests', 'Tests', ICON.tests], ['practice', 'Practice mocks', ICON.target], ['questions', 'Question bank', ICON.q], ['revision', 'Revision notes', ICON.rev], ['videos', 'Chapter videos', ICON.play], ['worksheets', 'Worksheets', ICON.pen], ['live', 'Live classes', ICON.clock],
   ['classes', 'Classes & chapters', ICON.book], ['resources', 'Resources', ICON.link], ['anns', 'Announcements', ICON.bell], ['guide', 'Exam Guide', ICON.guide],
   ['#', 'Selling'], ['courses', 'Courses', ICON.star], ['premium', 'Premium papers & notes', ICON.book], ['banners', 'Home banners', ICON.grid],
@@ -5911,7 +6037,7 @@ function navItems() {
   if (!isT()) return ANAV;
   const P = S.teacher.perms || {};
   return [['dash', 'Dashboard', ICON.home], ['students', 'My students', ICON.users], ...(isCoach() && P.teachers ? [['teachers', 'My teachers', ICON.user]] : []), ...(isCoach() && P.brand ? [['brand', orgKind() === 'school' ? 'My school' : 'My coaching', ICON.star]] : []), ...(isCoach() && P.groups ? [['groups', 'Discussion groups', ICON.users]] : []), ...(P.att ? [['attendance', 'Attendance', ICON.users]] : []),
-    ...(P.chat ? [['messages', 'Messages', ICON.chat]] : []), ...(P.mark ? [['marking', 'Marking', ICON.pen]] : []), ...(P.res ? [['results', 'Results', ICON.chart]] : []),
+    ...(P.chat ? [['messages', 'Messages', ICON.chat]] : []), ...(P.mark ? [['marking', 'Marking', ICON.pen]] : []), ...(P.res ? [['results', 'Results', ICON.chart], ['classweak', 'Class weak areas', ICON.chart]] : []),
     ...(P.live ? [['live', 'Live classes', ICON.clock]] : []),
     ...(P.hw ? [['homework', 'Homework', ICON.book]] : []), ...(P.fees ? [['fees', 'Fees', ICON.bell]] : []),            // v14
     ['anns', 'Announcements', ICON.bell], ['courses', 'Courses', ICON.star],                 // v9: every teacher sees these (read only unless allowed)
@@ -5921,7 +6047,7 @@ function navItems() {
 }
 const navBadge = k => k === 'messages' ? (isT() ? tUnread().length : unreadChats().length) : k === 'payments' ? (AC.pendPay || []).length : 0;
 function aShell(sec, title, body, opts = {}) {
-  stopView(); clearLook();
+  stopView(); clearLook(); staffPulse();          // v19: a paused teacher / owner whose app is open is signed out
   S.view = 'admin-' + sec;
   $('#app').innerHTML = `<div class="topbar ${isT() ? 'tbar' : ''}">${opts.back ? `<button class="iconbtn" id="tbback">${ICON.back}</button>` : `<button class="iconbtn" id="menu">${ICON.menu}</button>`}
     <div class="grow"><h1>${esc(title)}</h1><div class="sub">${isT() ? (isCoach() ? orgKindCap() + ' owner · ' : 'Teacher · ') + esc(S.teacher.name || '') + (S.org && S.org.name ? ' · ' + esc(S.org.name) : '') : 'Admin · ' + APP_NAME}</div></div>${opts.action || ''}</div>
@@ -5942,10 +6068,11 @@ function aNav(sec, arg) {
   if (isT() && !navItems().some(x => x[0] === sec)) sec = 'dash';
   const f = { dash: isT() ? tDash : aDash, messages: isT() ? tMessages : aMessages, revision: aRevision, students: aStudentsView, results: aResults, marking: aMarking, tests: aTestsView, questions: aQuestionsView, classes: aClasses,
     resources: aResources, anns: aAnnsView, guide: aGuideEditor, settings: isT() ? tSettings : aSettings, reminders: aRemindersView, practice: aPracticeView, videos: aVideos, live: aLive,
-    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: isT() ? tCourses : aCourses, premium: aPremium, banners: aBanners, study: tStudy, breathe: aBreathe, boards: aBoards, qotd: aQotd, worksheets: aWorksheets, homework: aHomework, fees: aFees, brand: () => brandForm(myTid()), games: () => sGames(), groups: aGroups }[sec];
+    attendance: aAttendance, teachers: aTeachers, payments: aPayments, courses: isT() ? tCourses : aCourses, premium: aPremium, banners: aBanners, study: tStudy, breathe: aBreathe, boards: aBoards, qotd: aQotd, worksheets: aWorksheets, homework: aHomework, fees: aFees, brand: () => brandForm(myTid()), games: () => sGames(), groups: aGroups, classweak: aClassWeak }[sec];
   return f(arg);
 }
-async function guard(pg, fn) { try { await fn(); } catch (e) { console.error(e); pg.innerHTML = `<div class="card"><h3>Something went wrong</h3><p class="muted">${esc(errMsg(e))}</p><button class="btn" onclick="location.reload()">Reload</button></div>`; } }
+async function guard(pg, fn) { try { await fn(); } catch (e) { if (!S.user) return;          // signed out while the page was loading (v19: a paused login)
+  console.error(e); if (e && e.code === 'permission-denied' && await staffPausedCheck()) return; pg.innerHTML = `<div class="card"><h3>Something went wrong</h3><p class="muted">${esc(errMsg(e))}</p><button class="btn" onclick="location.reload()">Reload</button></div>`; } }
 
 // ---------- official attempt helpers ----------
 function officialAttempts(atts) { return atts.filter(a => a.n === 1); }
@@ -5970,6 +6097,8 @@ async function aDash() {
         <div class="li" data-go="${go}"><span class="chip ${done ? 'g' : 'n'}">${done ? '✓' : '•'}</span><div class="grow"><div class="t">${t}</div><div class="small muted">${d}</div></div><span class="muted">›</span></div>`).join('')}</div>` : ''}
       ${AC.chatsOk === false ? `<div class="err">Messages and confidence need the new Firestore rules. Paste and publish firestore-rules.txt, then reload.</div>` : ''}
       ${(AC.pendPay || []).length ? `<div class="card row paynote" data-go="payments" style="cursor:pointer"><div style="font-size:1.6rem">💰</div><div class="grow"><b>${AC.pendPay.length} payment${AC.pendPay.length === 1 ? '' : 's'} to check</b><div class="small muted">Check your UPI app, then tap Approve to unlock the course.</div></div><span class="btn sm green">Check</span></div>` : ''}
+      ${backupCardHtml()}
+      <div class="card usecard" id="usecard"></div>
       <div class="sectiontitle">Overview</div>
       <div class="kpis">
         <button class="kpi" data-go="messages"><b id="kmsg">${unreadChats().length}</b><span>Unread messages</span></button>
@@ -5982,6 +6111,7 @@ async function aDash() {
         <button class="kpi" data-go="students"><b>${studs.length}</b><span>Students${byClass.length ? ' · ' + byClass.map(([g, n]) => `C${g}: ${n}`).join(', ') : ''}</span></button>
         <button class="kpi" data-go="marking"><b>${pend}</b><span>Attempts to mark</span></button>
         <button class="kpi" data-go="results"><b>${atts.length}</b><span>Attempts submitted</span></button>
+        <button class="kpi" data-go="classweak"><b>📉</b><span>Class weak areas</span></button>
         <button class="kpi" data-go="tests"><b>${tests.length}</b><span>Tests</span></button>
         <button class="kpi" data-go="questions"><b>${nq == null ? '❓' : nq}</b><span>${nq == null ? 'Question bank' : 'Questions'}</span></button>
         <button class="kpi" data-go="live"><b>🎥</b><span>Live classes · Zoom / Meet</span></button>
@@ -6004,6 +6134,7 @@ async function aDash() {
     $$('[data-go]', pg).forEach(b => b.onclick = () => aNav(b.dataset.go));
     $$('[data-att]', pg).forEach(b => b.onclick = () => aAttempt(b.dataset.att, () => aDash()));
     liveReqDash(pg);
+    bindBackupCard(pg); usageMount(pg);          // v19: backup reminder + today's usage (the usage card fills in after Home is drawn)
   });
 }
 
@@ -6020,7 +6151,7 @@ async function aStudentsView() {
     const draw = () => {
       const list = studs.filter(s => (g === 'all' || studentGrade(s) === g) && (!f || [s.id, s.name, s.school, s.mobile].join(' ').toLowerCase().includes(f)));
       $('#sl').innerHTML = list.length ? list.map(s => `<div class="li" data-s="${esc(s.id)}"><div class="avatar">${face(s)}</div>
-        <div class="grow"><div class="t">${esc(s.name || s.id)}${!isT() && s.profileEdit === true ? ' <span class="chip" style="font-size:.7rem">✏️ can edit profile</span>' : ''}${!isT() && s.chatDelete === true ? ' <span class="chip a" style="font-size:.7rem">🗑 can delete chat</span>' : ''}${s.paused === true ? ' <span class="chip n" style="font-size:.7rem">⏸ login paused</span>' : ''}${!isT() && s.org ? ` <span class="chip a" style="font-size:.7rem">🏫 ${esc((ORG[s.org] || {}).name || s.org)}</span>` : ''}${!isT() && Object.keys(s.courses || {}).some(c => ownsCourse(s, c)) ? ' <span class="chip g" style="font-size:.7rem">⭐ course</span>' : ''}</div><div class="small muted">Class ${studentGrade(s)}${subjLabel(s) !== 'Maths' ? ' · ' + subjLabel(s) : ''} · ID: ${esc(s.id)}${s.school ? ' · ' + esc(s.school) : ''}</div></div><span class="muted">›</span></div>`).join('')
+        <div class="grow"><div class="t">${esc(s.name || s.id)}${!isT() && s.profileEdit === true ? ' <span class="chip" style="font-size:.7rem">✏️ can edit profile</span>' : ''}${!isT() && s.chatDelete === true ? ' <span class="chip a" style="font-size:.7rem">🗑 can delete chat</span>' : ''}${s.paused === true ? ` <span class="chip n" style="font-size:.7rem">⏸ ${s.orgPaused ? 'paused with the ' + (s.orgPaused === 'school' ? 'school' : 'coaching') : 'login paused'}</span>` : ''}${!isT() && s.org ? ` <span class="chip a" style="font-size:.7rem">🏫 ${esc((ORG[s.org] || {}).name || s.org)}</span>` : ''}${!isT() && Object.keys(s.courses || {}).some(c => ownsCourse(s, c)) ? ' <span class="chip g" style="font-size:.7rem">⭐ course</span>' : ''}</div><div class="small muted">Class ${studentGrade(s)}${subjLabel(s) !== 'Maths' ? ' · ' + subjLabel(s) : ''} · ID: ${esc(s.id)}${s.school ? ' · ' + esc(s.school) : ''}</div></div><span class="muted">›</span></div>`).join('')
         : `<div class="empty">${studs.length ? 'No students match.' : isT() ? (can('add') ? 'No students yet. Tap “+ Add”.' : 'No students are given to you yet. Ask the admin.') : 'No students yet. Tap “+ Add”.'}</div>`;
       $$('[data-s]', pg).forEach(el => el.onclick = () => aStudentDetail(el.dataset.s));
     };
@@ -6378,12 +6509,14 @@ async function aResults() {
               return `<td class="num" style="background:${p >= 75 ? '#e3f6ec' : p >= 50 ? '#fdf3d8' : '#fde6e6'}">${p}%</td>`; }).join('')}<td class="num"><b>${M ? pct(G, M) + '%' : '–'}</b></td></tr>`; }).join('')}</table>`;
       }
       pg.innerHTML = `${gradeChips(g)}${subjChips(sj)}<div class="row wrap"><button class="toggle ${mode === 'tests' ? 'on' : ''}" data-m="tests">Scores by test</button><button class="toggle ${mode === 'ch' ? 'on' : ''}" data-m="ch">Chapter-wise %</button>${confTab ? `<button class="toggle ${mode === 'conf' ? 'on' : ''}" data-m="conf">Preparation ✅★</button>` : ''}
+        <button class="toggle" id="cwgo">📉 Class weak areas</button>
         <span class="grow"></span><button class="btn sm" id="x1">⬇ All results (CSV)</button><button class="btn sec sm" id="x2">⬇ Class ${g} chapter-wise (CSV)</button>${confTab ? `<button class="btn sec sm" id="x3">⬇ Class ${g} preparation (CSV)</button>` : ''}</div>
         <p class="tiny muted">${mode === 'conf' ? `Class ${g}: what each student ticked in “Check your preparation” (${esc(prepItems().map(i => i.label).join(', '))}) and how they rate themselves, 1–5 stars. Compare with Chapter-wise % to spot over- or under-confidence.` : `Class ${g}, official (first) attempts only. * = written questions not yet marked. Tap a score to open the attempt.`} CSV files open in Excel and Google Sheets.</p>
         <div class="tblwrap">${cs.length ? table : `<div class="empty">No ${SUBJ_NAME[sj]} students in Class ${g} yet.${sj === 'science' ? ' Give students Science in Students → 📚 Subjects.' : ''}</div>`}</div>`;
       bindGradeChips(pg, v => { g = AC.g = v; draw(); });
       bindSubjChips(pg, () => draw());
       $$('[data-m]', pg).forEach(b => b.onclick = () => { mode = AC.rmode = b.dataset.m; draw(); });
+      $('#cwgo').onclick = () => { AC.g = g; aClassWeak(); };
       if ($('#x3')) $('#x3').onclick = () => exportConfidence(studs, confAll, g, sj);
       $$('[data-att]', pg).forEach(c => c.onclick = () => aAttempt(c.dataset.att, () => aResults()));
       $('#x1').onclick = () => exportResults(atts, keys, studs);
@@ -7427,19 +7560,7 @@ async function aSettings() {
   $('#ex2').onclick = () => busy($('#ex2'), async () => { const [atts, keys, studs] = await Promise.all([aAtts(true), aKeys(), aStudents()]); exportChapterwise(officialAttempts(atts), keys, studs, AC.g || 10, aSubj()); });
   $('#ex4').onclick = () => busy($('#ex4'), async () => exportStudents(await aStudents(true)));
   $('#ex5').onclick = () => busy($('#ex5'), async () => exportConfidence(await aStudents(), await aConf(true), AC.g || 10, aSubj()));
-  $('#ex3').onclick = () => busy($('#ex3'), async () => {
-    const names = ['questions', 'tests', 'testKeys', 'testSolutions', 'testItems', 'students', 'attempts', 'resources', 'announcements', 'images', 'content', 'config', 'revision', 'confidence', 'chats', 'reminders', 'practice', 'photos', 'liveClasses',
-      'teachers', 'tcards', 'tchats', 'attendance', 'courses', 'purchases', 'banners', 'premium', 'pub', 'pubimg', 'boards', 'homework', 'fees'];
-    const out = { app: APP_NAME, exportedAt: new Date().toISOString() };
-    for (const n of names) out[n] = await listC(n).catch(() => []);
-    out.chatMessages = {};
-    for (const t of out.chats) out.chatMessages[t.id] = await listC(`chats/${t.id}/messages`).catch(() => []);
-    out.boardCards = {};
-    for (const t of out.boards) out.boardCards[t.id] = await listC(`boards/${t.id}/cards`).catch(() => []);
-    out.teacherChatMessages = {};
-    for (const t of out.tchats) out.teacherChatMessages[t.id] = await listC(`tchats/${t.id}/messages`).catch(() => []);
-    download(`maths-by-ssk-backup-${stamp()}.json`, JSON.stringify(out), 'application/json'); toast('Backup downloaded');
-  });
+  $('#ex3').onclick = () => downloadBackup($('#ex3'));          // v19: the same download as the button on Home; it saves the date
   $('#cpw').onclick = changeOwnPassword;
   $('#so').onclick = doSignOut;
 }
@@ -7541,8 +7662,16 @@ async function aThread(sid, back) {
   const pg = aShell('messages', s.name || sid, `<div class="chat" id="msgs">${spinner()}</div>`, { back: goBack, action: '<button class="tbbtn" id="tdel" aria-label="Delete messages">🗑 Delete</button>' });
   $('.topbar .sub').textContent = `Class ${studentGrade(s)} · ID: ${sid}`;
   const bar = document.createElement('div'); bar.className = 'chatbar admin';
-  bar.innerHTML = `<div class="in"><textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Reply to ${esc((s.name || sid).split(' ')[0])}…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
+  bar.innerHTML = `<div class="in">${staffPicBtnHtml()}<textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Reply to ${esc((s.name || sid).split(' ')[0])}…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
   $('#app').appendChild(bar);
+  // v19: the admin answers with a photo (a solved step, a page of notes); it deletes itself like a student's photo
+  bindChatPic(bar, async (id, data, text) => {
+    const at = now(), b = writeBatch(db);
+    b.set(D('chatpics/' + id), staffPicDoc(data, sid, 'admin', '', at));
+    b.set(D(`chats/${sid}/messages/${msgId()}`), { from: 'a', text, at, kind: 'text', pic: id });
+    b.set(D('chats/' + sid), { sid, name: s.name || sid, grade: studentGrade(s), lastAt: at, lastText: ('📷 Photo' + (text ? ' · ' + text : '')).slice(0, 140), lastFrom: 'a', aAt: at, aRead: at }, { merge: true });
+    await b.commit();
+  }, true);
   const place = () => { pg.style.paddingBottom = (bar.offsetHeight + 16) + 'px'; };
   const ta = $('#ctext'), box = $('#msgs');
   ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; place(); };
@@ -8340,15 +8469,16 @@ const CPERMS = [['teachers', '👩‍🏫 Add and manage teachers of their coach
 const ALLPERMS = () => [...TPERMS, ...CPERMS];
 // users/{uid} for a teacher or a coaching owner: what the rules read
 const teacherLogin = t => ({ role: 'teacher', tid: t.id, name: t.name, classes: t.classes || [], scope: t.scope || 'class', perms: t.perms || {}, active: t.active !== false, until: t.until || 0,
-  ...(t.coach === true ? { coach: true } : {}), ...(t.org ? { org: t.org } : {}) });
+  ...(t.coach === true ? { coach: true } : {}), ...(t.org ? { org: t.org } : {}), ...(t.orgPaused ? { orgPaused: t.orgPaused } : {}) });          // v19: orgPaused
 const myTid = () => S.teacher && S.teacher.tid;
 const tClassList = () => ((S.teacher && S.teacher.classes) || []).map(Number).filter(g => GRADES.includes(g)).sort((a, b) => a - b);
 function teacherBlocked(t) {
+  if (t && t.active !== true && t.orgPaused) return orgPausedMsg(t);          // v19: the whole coaching / school is paused
   if (!t || t.active !== true) return 'Your teacher login is switched off. Please contact the admin.';
   if (t.until && t.until < now()) return `Your teacher login ended on ${fmtDob(ymd(new Date(t.until)))}. Please contact the admin.`;
   return '';
 }
-const tStatus = t => t.active !== true ? ['n', '⏸ Paused'] : t.until && t.until < now() ? ['r', `Ended ${fmtDob(ymd(new Date(t.until)))}`]
+const tStatus = t => t.active !== true ? ['n', t.orgPaused ? `⏸ Paused with the ${t.orgPaused === 'school' ? 'school' : 'coaching'}` : '⏸ Paused'] : t.until && t.until < now() ? ['r', `Ended ${fmtDob(ymd(new Date(t.until)))}`]
   : t.until ? ['a', `Until ${fmtDob(ymd(new Date(t.until)))}`] : ['g', 'Active'];
 // v10: teacher cards (tcards/{tid}); the admin keeps them in step with teachers/{tid}. {id: card}
 const aTCards = f => aLoad('tcards', async () => { try { return Object.fromEntries((await listC('tcards')).map(c => [c.id, c])); } catch (e) { console.warn('tcards', e && e.code); return {}; } }, f);
@@ -8383,7 +8513,7 @@ async function aTeachers() {
     const studs = await aStudents(); await aTCards(); await Promise.all(list.filter(t => t.coach).map(t => loadOrg(t.id)));
     pg.innerHTML = `<div class="info small">${isCoach() ? 'Teachers of your coaching get their own login. You choose their classes, what they may do and until when the login works. A teacher sees the students you give them (Student → Edit → Teachers) and the ones they add.' : 'A teacher gets their own login. You choose their classes, which students they see, what they may do, and until when the login works. You can read every chat they have with students. Tick <b>🏫 Coaching owner</b> on the form to make a second admin for another coaching, with its own teachers, students, name and logo.'}</div>
       ${list.length ? `<div class="card" style="padding:4px 14px">${list.map(t => { const [c, l] = tStatus(t); const n = studs.filter(s => teacherSees(t, s)).length;
-        return `<div class="li" data-t="${esc(t.id)}"><div class="avatar">${tFace(t)}</div><div class="grow" style="min-width:0"><div class="t">${esc(t.name)} <span class="chip ${c}" style="font-size:.7rem">${esc(l)}</span>${t.coach ? ` <span class="chip a" style="font-size:.7rem">🏫 ${esc((ORG[t.id] || {}).name || 'Coaching owner')}</span>` : t.org && !isCoach() ? ` <span class="chip n" style="font-size:.7rem">of ${esc((list.find(x => x.id === t.org) || {}).name || t.org)}</span>` : ''}</div>
+        return `<div class="li" data-t="${esc(t.id)}"><div class="avatar">${tFace(t)}</div><div class="grow" style="min-width:0"><div class="t">${esc(t.name)} <span class="chip ${c}" style="font-size:.7rem">${esc(l)}</span>${t.coach && t.orgHold ? ` <span class="chip r" style="font-size:.7rem" data-hold>⏸ Whole ${orgKind(ORG[t.id])} paused</span>` : ''}${t.coach ? ` <span class="chip a" style="font-size:.7rem">🏫 ${esc((ORG[t.id] || {}).name || 'Coaching owner')}</span>` : t.org && !isCoach() ? ` <span class="chip n" style="font-size:.7rem">of ${esc((list.find(x => x.id === t.org) || {}).name || t.org)}</span>` : ''}</div>
           <div class="small muted">ID: ${esc(t.id)} · Class ${esc((t.classes || []).join(', ') || '–')} · ${n} student${n === 1 ? '' : 's'} · ${t.scope === 'mine' ? 'own students only' : 'whole classes'}</div>
           <div class="tiny muted">${ALLPERMS().filter(([k]) => (t.perms || {})[k]).map(([, l]) => l.split(' ')[0]).join(' ')}${t.lastSeen ? ' · last opened ' + fmtDate(t.lastSeen) : ' · not signed in yet'}</div></div><span class="muted">›</span></div>`; }).join('')}</div>`
         : '<div class="card empty">No teachers yet. Tap “+ Add” to make a teacher login.</div>'}`;
@@ -8444,7 +8574,7 @@ function teacherForm(t) {
     if (!d.name) return err('Enter the teacher’s name.');
     if (!d.classes.length) return err('Tick at least one class.');
     if (!d.subjects.length) return err('Tick at least one subject.');
-    const rulesDoc = (tid, uid) => teacherLogin({ ...d, id: tid });
+    const rulesDoc = (tid, uid) => teacherLogin({ ...d, id: tid, orgPaused: !isNew && t.orgPaused });
     const saveOrg = async tid => { if (!coach) return; try { await setDoc(D('orgs/' + tid), { name: $('#torg').value.trim().slice(0, 60), kind: $('#tkind').value === 'school' ? 'school' : 'coaching', updatedAt: now() }, { merge: true }); delete ORG[tid]; } catch (e) { console.warn('org', e && e.code); } };
     if (!isNew) {
       const ops = [['update', 'teachers/' + t.id, d]];
@@ -8505,7 +8635,7 @@ async function aTeacherDetail(tid) {
       <p class="tiny muted" style="margin:8px 0 0">${t.lastSeen ? 'Last opened the app ' + fmtDate(t.lastSeen) : 'Has not signed in yet.'} · Added ${fmtDate(t.createdAt)}</p>
       <div class="row wrap" style="margin-top:12px"><button class="btn sm" id="ted">Edit permissions</button>${isCoach() ? '' : `<button class="btn sec sm" id="tpause">${t.active !== false ? '⏸ Pause login' : '▶ Turn login on'}</button>`}
         <button class="btn sec sm" id="tidc">🪪 ID card</button>${isCoach() ? '' : `${t.coach ? '<button class="btn sec sm" id="tbrand">🏷 Coaching name & logo</button>' : ''}<button class="btn sec sm" id="trp">Reset password</button><button class="btn danger sm" id="tdel">Delete teacher</button>`}</div>
-        ${isCoach() ? '<p class="tiny muted" style="margin:8px 0 0">To pause this login, open “Edit permissions” and set Login to Paused. For a new password or to delete the login, ask the admin.</p>' : ''}</div>
+        ${isCoach() ? '<p class="tiny muted" style="margin:8px 0 0">To pause this login, open “Edit permissions” and set Login to Paused. For a new password or to delete the login, ask the admin.</p>' : ''}${coachPauseHtml(t)}</div>
       <div class="sectiontitle ${isCoach() ? 'hidden' : ''}">💬 Their chats with students (${chats.length})</div>
       <div class="card ${isCoach() ? 'hidden' : ''}" style="padding:4px 14px">${chats.length ? chats.sort((a, b) => (b.lastAt || 0) - (a.lastAt || 0)).map(x => { const s = studs.find(y => y.id === x.sid) || {};
         return `<div class="li" data-tc="${esc(x.id)}"><div class="avatar">${face(s.id ? s : { gender: 'm' })}</div><div class="grow" style="min-width:0"><div class="t">${esc(s.name || x.sname || x.sid)} <span class="tiny muted">Class ${esc(x.grade || '')}</span></div>
@@ -8517,6 +8647,7 @@ async function aTeacherDetail(tid) {
     $('#ted').onclick = () => teacherForm(t);
     $('#tidc').onclick = () => showIdCard(teacherCard({ ...t, photo: tPhoto(t) }));
     if (t.coach) loadOrg(t.id).then(o => { const el = $('#tcoachn'); if (el && o) el.textContent = o.name || ''; if (o && $('#tkindn')) $('#tkindn').textContent = orgKindCap(o) + ' owner'; });
+    bindCoachPause(t, () => aTeacherDetail(tid));          // v19: pause / resume the whole coaching or school
     if ($('#tbrand')) $('#tbrand').onclick = () => brandForm(t.id, () => aTeacherDetail(tid));
     if ($('#tpause')) $('#tpause').onclick = () => busy($('#tpause'), async () => {
       const v = t.active === false;
@@ -8625,7 +8756,7 @@ async function tDash() {
         ${can('chat') ? `<button class="kpi" data-go="messages"><b id="kmsg">${tUnread().length}</b><span>Unread messages</span></button>` : ''}
         ${can('att') ? '<button class="kpi" data-go="attendance"><b>📅</b><span>Take attendance</span></button>' : ''}
         ${can('mark') ? `<button class="kpi" data-go="marking"><b>${pend}</b><span>Attempts to mark</span></button>` : ''}
-        ${can('res') ? '<button class="kpi" data-go="results"><b>📊</b><span>Results</span></button>' : ''}
+        ${can('res') ? '<button class="kpi" data-go="results"><b>📊</b><span>Results</span></button><button class="kpi" data-go="classweak"><b>📉</b><span>Class weak areas</span></button>' : ''}
         ${isCoach() && can('teachers') ? '<button class="kpi" data-go="teachers"><b>👩‍🏫</b><span>My teachers</span></button>' : ''}${isCoach() && can('brand') ? '<button class="kpi" data-go="brand"><b>🏷</b><span>My ${orgKind()}: name, logo & picture</span></button>' : ''}
         ${can('live') ? '<button class="kpi" data-go="live"><b>🎥</b><span>Live classes</span></button>' : ''}
         ${can('hw') ? '<button class="kpi" data-go="homework"><b>📚</b><span>Homework</span></button>' : ''}${can('fees') ? '<button class="kpi" data-go="fees"><b>💰</b><span>Fees</span></button>' : ''}
@@ -8689,8 +8820,17 @@ async function tThread(sid, back) {
   const pg = aShell('messages', s.name || sid, `<div class="chat" id="msgs">${spinner()}</div>`, { back: back || (() => tMessages()) });
   $('.topbar .sub').textContent = `Class ${studentGrade(s)} · ID: ${sid}`;
   const bar = document.createElement('div'); bar.className = 'chatbar admin';
-  bar.innerHTML = `<div class="in"><textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Message ${esc((s.name || sid).split(' ')[0])}…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
+  bar.innerHTML = `<div class="in">${staffPicBtnHtml()}<textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Message ${esc((s.name || sid).split(' ')[0])}…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
   $('#app').appendChild(bar);
+  // v19: the teacher answers with a photo (it deletes itself like a student's photo)
+  bindChatPic(bar, async (pid, data, text) => {
+    const at = now(), b = writeBatch(db);
+    b.set(D('chatpics/' + pid), staffPicDoc(data, sid, myTid(), '', at));
+    b.set(D(`tchats/${id}/messages/${msgId()}`), { from: 't', text, at, pic: pid });
+    b.set(D('tchats/' + id), { tid: myTid(), tname: S.teacher.name || myTid(), sid, sname: s.name || sid, grade: studentGrade(s), lastAt: at, lastText: ('📷 Photo' + (text ? ' · ' + text : '')).slice(0, 140), lastFrom: 't', tAt: at, tRead: at }, { merge: true });
+    await b.commit();
+    if (!(AC.tchats || []).some(x => x.id === id)) { if (!AC.tchats) AC.tchats = []; AC.tchats.push({ id, sid, tid: myTid(), lastAt: at }); tThread(sid, back); }
+  }, true);
   const place = () => { pg.style.paddingBottom = (bar.offsetHeight + 16) + 'px'; };
   const ta = $('#ctext'), box = $('#msgs'); let marked = 0;
   ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; place(); };
@@ -10750,14 +10890,25 @@ const sWs = f => sLoad('ws', async () => (await listCC('prem', 'prem_all', 'prem
 const wsKeyRef = w => ({ id: w.id + '_k', src: w.ksrc, v: w.kv, title: `${w.title} · Answer key` });
 const wsSize = n => !n ? '' : n < 104858 ? ` ${Math.max(1, Math.round(n / 1024))} KB` : ` ${(n / 1048576).toFixed(1)} MB`;
 const wsKind = (src, size) => src === 'link' ? 'link' : src === 'img' ? 'picture' : `PDF${wsSize(size)}`;
+// v19 (her request): the answer key is for everyone, or only for students who bought one of the ticked courses
+// (premium/{id}.keyCids; premium/{id}_k then has free: false and cids = those courses, so the rules keep it closed for the others)
+const wsKeyCids = w => (w.keyCids || []).slice(0, 5);
+const wsKeyMine = w => !wsKeyCids(w).length || ownsAnyCourse(S.profile, wsKeyCids(w));
 function wsSegHtml(list, staff) {
-  return list.map(w => `<div class="card wscard"><div class="row"><div class="ricon sm note">📝</div><div class="grow" style="min-width:0"><b>${esc(w.title)}</b><div class="tiny muted">${wsKind(w.src, w.size)}${w.key ? (w.keyOpen || staff ? ' · answer key ready' : ' · answer key comes later') : ''}</div></div></div>
-    <div class="row" style="margin-top:10px"><button class="btn grow" data-wso="${esc(w.id)}">📝 Open worksheet</button>${w.key ? (w.keyOpen || staff ? `<button class="btn sec grow" data-wsk="${esc(w.id)}">🔑 Answer key</button>` : `<button class="btn sec grow" disabled>🔒 Answer key</button>`) : ''}</div>
-    ${w.key && !w.keyOpen && !staff ? `<div class="tiny muted" style="margin-top:6px">Try the worksheet first. ${esc(teacherWord())} will open the answer key.</div>` : ''}</div>`).join('') || '<div class="card empty">No worksheet added yet.</div>';
+  return list.map(w => { const prem = wsKeyCids(w).length > 0, lock = !staff && w.key && w.keyOpen && prem && !wsKeyMine(w);
+    return `<div class="card wscard"><div class="row"><div class="ricon sm note">📝</div><div class="grow" style="min-width:0"><b>${esc(w.title)}</b><div class="tiny muted">${wsKind(w.src, w.size)}${w.key ? (lock ? ' · ⭐ answer key with a course' : w.keyOpen || staff ? ' · answer key ready' + (prem && staff ? ' (⭐ course buyers)' : '') : ' · answer key comes later') : ''}</div></div></div>
+    <div class="row" style="margin-top:10px"><button class="btn grow" data-wso="${esc(w.id)}">📝 Open worksheet</button>${w.key ? (lock ? `<button class="btn sec grow" data-wsl="${esc(w.id)}">⭐ Answer key</button>` : w.keyOpen || staff ? `<button class="btn sec grow" data-wsk="${esc(w.id)}">🔑 Answer key</button>` : `<button class="btn sec grow" disabled>🔒 Answer key</button>`) : ''}</div>
+    ${lock ? `<div class="tiny muted" style="margin-top:6px" data-wslnote>⭐ The answer key of this worksheet comes with a course. Tap it to see the course.</div>` : w.key && !w.keyOpen && !staff ? `<div class="tiny muted" style="margin-top:6px">Try the worksheet first. ${esc(teacherWord())} will open the answer key.</div>` : ''}</div>`; }).join('') || '<div class="card empty">No worksheet added yet.</div>';
 }
 function bindWsSeg(box, list) {
   $$('[data-wso]', box).forEach(b => b.onclick = () => wsOpen(list.find(w => w.id === b.dataset.wso), b));
   $$('[data-wsk]', box).forEach(b => b.onclick = () => wsOpen(wsKeyRef(list.find(w => w.id === b.dataset.wsk)), b));
+  $$('[data-wsl]', box).forEach(b => b.onclick = () => busy(b, async () => {
+    const w = list.find(x => x.id === b.dataset.wsl); const cs = (await sCourseList().catch(() => [])).filter(c => wsKeyCids(w).includes(c.id) && c.active !== false);
+    modal(`<div class="center" style="font-size:2.2rem">⭐</div><h3 class="center" style="margin:4px 0 8px">Answer key with a course</h3><p class="small muted center" style="margin-top:0">The answer key of “${esc(w.title)}” opens for students who have ${cs.length > 1 ? 'one of these courses' : 'this course'}:</p>
+      ${cs.length ? cs.map(c => `<button class="btn sec block" data-wsc="${esc(c.id)}" style="margin-bottom:6px">${esc(c.title)} · ${rupees(c.price)}</button>`).join('') : `<p class="small center">Ask ${esc(teacherWord())} about the course.</p>`}<button class="btn ghost block" data-c>Close</button>`, (m, close) => {
+      m.querySelector('[data-c]').onclick = close; $$('[data-wsc]', m).forEach(x => x.onclick = () => { close(); sCourse(x.dataset.wsc, () => sNav('rev')); }); });
+  }));
 }
 async function wsOpen(p, btn) {
   const old = btn ? btn.innerHTML : '';
@@ -10783,15 +10934,15 @@ async function aWorksheets() {
       pg.innerHTML = `${gradeChips(g)}${subjChips(sj)}<div class="info small">📝 A worksheet for a chapter, with its answer key. Upload a PDF (up to 5 MB), a picture, or paste a Google Drive link. Students see it in <b>Revise → the chapter → 📝 Worksheet</b>. Keep the answer key hidden until you want them to check their work, then tap <b>Open key</b>.</div>
         ${nums.length ? `<div class="card" style="padding:4px 14px">${nums.map(n => { const ws = list.filter(w => Number(w.chapter) === n);
           return `<div class="vrow"><div class="row"><div class="grow"><div class="t">${chNo(n)}. ${esc(chName(g, n))}${partOf(g, n) ? ` <span class="ptag ${partOf(g, n)}">${PART_NAME[partOf(g, n)]}</span>` : ''}</div>${ws.length ? '' : '<div class="tiny muted">No worksheet yet</div>'}</div><button class="btn ${ws.length ? 'ghost' : 'sec'} sm" data-addw="${n}">${ws.length ? '+ Another' : '+ Add worksheet'}</button></div>
-            ${ws.map(w => `<div class="vitem wsitem" data-editw="${esc(w.id)}"><div class="vth" style="font-size:1.3rem">📝</div><div class="grow" style="min-width:0"><div class="small"><b>${esc(w.title)}</b></div><div class="tiny muted">${wsKind(w.src, w.size)} · ${w.key ? (w.keyOpen ? '🔑 key open' : '🔒 key hidden') : 'no answer key'}</div></div>
+            ${ws.map(w => `<div class="vitem wsitem" data-editw="${esc(w.id)}"><div class="vth" style="font-size:1.3rem">📝</div><div class="grow" style="min-width:0"><div class="small"><b>${esc(w.title)}</b></div><div class="tiny muted">${wsKind(w.src, w.size)} · ${w.key ? (w.keyOpen ? (wsKeyCids(w).length ? '⭐ key open for course buyers' : '🔑 key open') : '🔒 key hidden' + (wsKeyCids(w).length ? ' (⭐ for course buyers when opened)' : '')) : 'no answer key'}</div></div>
               ${w.key ? `<button class="btn ${w.keyOpen ? 'ghost' : 'sec'} sm" data-wkey="${esc(w.id)}">${w.keyOpen ? 'Hide key' : 'Open key'}</button>` : ''}<span class="btn ghost sm">Edit</span></div>`).join('')}</div>`; }).join('')}</div>`
           : `<div class="card empty">No ${SUBJ_NAME[sj]} chapters for Class ${g} yet. Add the chapter names first in <b>Classes & chapters</b>.</div>`}`;
       bindGradeChips(pg, v => { g = AC.g = v; draw(); }); bindSubjChips(pg, () => draw());
       $$('[data-addw]', pg).forEach(b => b.onclick = () => wsForm(null, g, Number(b.dataset.addw)));
       $$('[data-editw]', pg).forEach(b => b.onclick = e => { if (e.target.closest('[data-wkey]')) return; wsForm(all.find(w => w.id === b.dataset.editw), g); });
       $$('[data-wkey]', pg).forEach(b => b.onclick = () => busy(b, async () => { const w = all.find(x => x.id === b.dataset.wkey); const open = !w.keyOpen;
-        await commitOps([['update', 'premium/' + w.id + '_k', { free: open, updatedAt: now() }], ['update', 'premium/' + w.id, { keyOpen: open, updatedAt: now() }]]);
-        w.keyOpen = open; toast(open ? 'Answer key is open for students ✓' : 'Answer key is hidden'); draw(); }));
+        await commitOps([['update', 'premium/' + w.id + '_k', { free: open && !wsKeyCids(w).length, cids: open ? wsKeyCids(w) : [], updatedAt: now() }], ['update', 'premium/' + w.id, { keyOpen: open, updatedAt: now() }]]);
+        w.keyOpen = open; toast(open ? (wsKeyCids(w).length ? 'Answer key is open for students who bought the course ✓' : 'Answer key is open for students ✓') : 'Answer key is hidden'); draw(); }));
     };
     draw();
   });
@@ -10829,10 +10980,19 @@ function wsForm(w, g0, ch0) {
     <label class="field"><span>Title students see</span><input class="input" id="wt" maxlength="80" value="${esc(w.title)}" placeholder="e.g. Worksheet 1 · Mission 100"></label>
     <div class="field"><span>📝 The worksheet${isNew ? '' : ` (now: ${wsKind(w.src, w.size)}; choose a file only to replace it)`}</span>${srcRow('w', w.src)}</div>
     <div class="field"><span>🔑 Its answer key${!isNew && w.key ? ` (now: ${wsKind(w.ksrc, w.ksize)}; choose a file only to replace it)` : ''}</span>${srcRow('k', w.key ? w.ksrc : '', 'No answer key')}</div>
-    <label class="row" style="cursor:pointer;margin:4px 0 14px"><input type="checkbox" id="wopen" ${w.keyOpen ? 'checked' : ''}> <span class="small">Students can open the answer key now (leave unticked to keep it hidden; you can open it later with one tap)</span></label>
+    <label class="row" style="cursor:pointer;margin:4px 0 10px"><input type="checkbox" id="wopen" ${w.keyOpen ? 'checked' : ''}> <span class="small">Students can open the answer key now (leave unticked to keep it hidden; you can open it later with one tap)</span></label>
+    <div class="field" id="wkwho"><span>Who can open the answer key?</span><div class="fmodes"><label class="row" style="cursor:pointer"><input type="radio" name="wkfor" value="all" ${wsKeyCids(w).length ? '' : 'checked'}> Every student of the class</label><label class="row" style="cursor:pointer"><input type="radio" name="wkfor" value="paid" ${wsKeyCids(w).length ? 'checked' : ''}> ⭐ Only students who bought a course</label></div>
+      <div id="wkcs" class="hidden" style="margin-top:6px">${spinner()}</div><div class="tiny muted">The worksheet itself stays free for everyone. This is only about its answer key.</div></div>
     <div id="werr"></div><div id="wprog" class="small muted"></div><button class="btn block" id="wsave">${isNew ? 'Upload and save' : 'Save'}</button>
     ${isNew ? '' : `<div class="sp"></div><div class="row"><button class="btn sec grow" id="wview">👀 Open worksheet</button>${w.key ? '<button class="btn sec grow" id="wkview">🔑 Open key</button>' : ''}<button class="btn danger grow" id="wdel">Delete</button></div>`}</div>`, { back: () => aWorksheets() });
   const showSrc = pre => { const v = ($(`input[name=${pre}src]:checked`) || {}).value || ''; ['pdf', 'img', 'link'].forEach(k => $(`[data-${pre}="${k}"]`).classList.toggle('hidden', v !== k)); };
+  // v19: the courses that unlock the answer key
+  const ksel = new Set(wsKeyCids(w)); const kpaid = () => ($('input[name=wkfor]:checked') || {}).value === 'paid';
+  const showK = () => $('#wkcs').classList.toggle('hidden', !kpaid());
+  $$('input[name=wkfor]').forEach(r => r.onchange = showK); showK();
+  aCoursesList().then(cs => { const el = $('#wkcs'); if (!el) return; const list = cs.filter(c => c.active !== false || ksel.has(c.id));
+    el.innerHTML = list.length ? list.map(c => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-wkc="${esc(c.id)}" ${ksel.has(c.id) ? 'checked' : ''}> ${esc(c.title)} <span class="tiny muted">${rupees(c.price)}</span></label>`).join('') + '<div class="tiny muted">Tick up to 5 courses.</div>' : '<div class="small muted">You have no course yet. Make one first in Courses.</div>';
+    $$('[data-wkc]', el).forEach(cb => cb.onchange = () => { cb.checked ? ksel.add(cb.dataset.wkc) : ksel.delete(cb.dataset.wkc); }); }).catch(e => { console.warn('courses', e && e.code); const el = $('#wkcs'); if (el) el.innerHTML = '<div class="small muted">The courses could not be loaded.</div>'; });
   ['w', 'k'].forEach(pre => {
     $$(`input[name=${pre}src]`).forEach(r => r.onchange = () => showSrc(pre)); showSrc(pre);
     $(`#${pre}pdf`).onchange = e => { picked[pre].file = e.target.files[0] || null; $(`#${pre}pdfs`).textContent = picked[pre].file ? `${picked[pre].file.name} · ${(picked[pre].file.size / 1048576).toFixed(1)} MB` : 'Up to 5 MB'; };
@@ -10845,18 +11005,20 @@ function wsForm(w, g0, ch0) {
     const has = (pre, s) => s === 'pdf' ? !!picked[pre].file : s === 'img' ? !!picked[pre].pic : /^https:\/\/\S+$/.test($(`#${pre}link`).value.trim());
     const linkBad = (pre, s) => s === 'link' && $(`#${pre}link`).value.trim() && !/^https:\/\/\S+$/.test($(`#${pre}link`).value.trim());
     if (linkBad('w', src) || linkBad('k', ksrc)) return err('A link must start with https://');
+    const keyCids = ksrc && kpaid() ? [...ksel].slice(0, 5) : [];
+    if (ksrc && kpaid() && !keyCids.length) return err('Tick the course(s) whose buyers can open the answer key, or choose “Every student of the class”.');
     const needW = isNew || src !== w.src, needK = !!ksrc && (!w.key || ksrc !== w.ksrc);
     if (needW && !has('w', src)) return err(src === 'link' ? 'Paste the worksheet link. It must start with https://' : 'Choose the worksheet file.');
     if (needK && !has('k', ksrc)) return err(ksrc === 'link' ? 'Paste the answer key link. It must start with https://' : 'Choose the answer key file.');
     const id = w.id || newId('ws');
     const d = { ws: true, kind: 'ws', title, grade: Number(w.grade), subject: w.subject || 'maths', chapter, free: true, cids: [], src, size: w.size || 0, v: w.v || 0,
-      key: !!ksrc, ksrc: ksrc || '', ksize: ksrc ? (w.ksize || 0) : 0, kv: w.kv || 0, keyOpen, order: w.order ?? 50, createdAt: w.createdAt || now(), updatedAt: now() };
+      key: !!ksrc, ksrc: ksrc || '', ksize: ksrc ? (w.ksize || 0) : 0, kv: w.kv || 0, keyOpen, keyCids, order: w.order ?? 50, createdAt: w.createdAt || now(), updatedAt: now() };
     try {
       if (has('w', src)) { const r = await wsStore(id, src, { file: picked.w.file, pic: picked.w.pic, link: $('#wlink').value.trim() }, w.v, say); d.size = r.size; d.v = r.v; }
       if (ksrc && has('k', ksrc)) { const r = await wsStore(id + '_k', ksrc, { file: picked.k.file, pic: picked.k.pic, link: $('#klink').value.trim() }, w.kv, t => say('Answer key: ' + t)); d.ksize = r.size; d.kv = r.v; }
       if (!ksrc && w.key) await wsRemoveData(id + '_k').catch(e => console.warn(e));
       const ops = [['set', 'premium/' + id, clean(d)]];
-      if (ksrc) ops.push(['set', 'premium/' + id + '_k', { ws: true, kind: 'wskey', title: title + ' · Answer key', grade: d.grade, subject: d.subject, chapter, free: keyOpen, cids: [], src: ksrc, size: d.ksize, v: d.kv, updatedAt: now() }]);
+      if (ksrc) ops.push(['set', 'premium/' + id + '_k', { ws: true, kind: 'wskey', title: title + ' · Answer key', grade: d.grade, subject: d.subject, chapter, free: keyOpen && !keyCids.length, cids: keyOpen ? keyCids : [], src: ksrc, size: d.ksize, v: d.kv, updatedAt: now() }]);
       await commitOps(ops);
     } catch (e) { if (e && e.code === 'permission-denied') return err('Not allowed. Check that the Firestore rules are published.'); return err(e.message || errMsg(e)); }
     AC.ws = undefined; toast('Worksheet saved ✓'); aWorksheets();
@@ -11288,6 +11450,7 @@ async function feeForm(s, mk, doc) {
         <div id="ferr"></div>
         ${!b || b.st !== 'paid' ? `<button class="btn block" id="fsend">🔔 ${b && b.rem ? 'Send the reminder again' : 'Save and send reminder'}</button><div class="sp"></div>` : ''}<button class="btn sec block" id="fsave">${b ? 'Save changes' : 'Add as due (do not tell the student yet)'}</button>
         ${b ? `<div class="row wrap" style="margin-top:8px">${b.st === 'paid' ? '<button class="btn ghost grow" id="funpaid">Mark as not paid</button>' : '<button class="btn green grow" id="fpaid">✓ Mark as paid</button>'}<button class="btn ghost grow" id="fdel">Remove this month</button></div>
+          <button class="btn sec block" id="fslip" style="margin-top:8px">🧾 ${b.st === 'paid' ? 'Fee receipt (a picture for the parents)' : 'Fee reminder slip (a picture for the parents)'}</button>
           <div class="tiny muted" style="margin-top:6px">${b.st === 'paid' ? `Paid on ${fmtDay(b.paidAt)}.` : b.rem ? `Reminder sent on ${fmtDate(b.rem)}: it popped up on the student's Home and stays there until you mark it paid.` : 'Not sent to the student yet. Tap “Save and send reminder” when you want them to see it.'}</div>` : ''}</div>
       ${months.length ? `<div class="sectiontitle">All months</div><div class="card" style="padding:4px 14px">${months.map(m => `<div class="li" data-fm="${m}"><div class="grow"><div class="t">${esc(monthName(m))}</div>${d.bills[m].n ? `<div class="tiny muted">${d.bills[m].n} classes</div>` : ''}</div>${billChip(d.bills[m])}</div>`).join('')}</div>` : ''}`;
     const amtAuto = () => { const rate = Number($('#frate').value) || 0; if (!rate) return; $('#famt').value = d.mode === 'class' ? rate * (Number($('#fcls').value) || 0) : rate; };
@@ -11311,11 +11474,13 @@ async function feeForm(s, mk, doc) {
     if ($('#funpaid')) $('#funpaid').onclick = () => busy($('#funpaid'), async () => { d.bills[mk].st = 'due'; delete d.bills[mk].paidAt; try { await save(); } catch (e) { return fail(e); } draw(); });
     if ($('#fdel')) $('#fdel').onclick = async () => { if (!(await confirmBox('Remove this month?', `${monthName(mk)} is removed from this student's fees.`, 'Remove', true))) return; delete d.bills[mk]; await busy(null, async () => { try { await save(); } catch (e) { return fail(e); } toast('Removed'); draw(); }); };
     $$('[data-fm]', pg).forEach(el => el.onclick = () => { if (el.dataset.fm !== mk) feeForm(s, el.dataset.fm, d); });
+    if ($('#fslip')) $('#fslip').onclick = () => showFeeSlip({ d, m: mk, b: d.bills[mk] }, { id: s.id, name: s.name || s.id, grade: studentGrade(s), org: s.org || '' });          // v19
   };
   draw();
 }
 // ---- student ----
 const sFees = f => sLoad('fees', async () => { try { return await listC('fees', where('sid', '==', S.sid)); } catch (e) { console.warn('fees', e && e.code); return []; } }, f);
+const feeMe = () => ({ id: S.sid, name: S.profile.name || S.sid, grade: myGrade(), org: S.profile.org || '' });
 const feeWho = d => d.tid === 'admin' ? teacherWord() : (d.tname || 'your teacher');
 // the bills the student has been told about (a reminder was sent), newest first
 const feeBills = list => list.flatMap(d => Object.entries(d.bills || {}).filter(([, b]) => b && b.rem).map(([m, b]) => ({ id: d.id, m, b, d }))).sort((a, b) => a.m < b.m ? 1 : a.m > b.m ? -1 : 0);
@@ -11332,16 +11497,21 @@ function feesPopup(list) {
   fresh.forEach(x => { seen[`${x.id}_${x.m}`] = x.b.rem; }); lsSet(key, seen);
   modal(`<div class="feepop"><div class="center" style="font-size:2.4rem">💰</div><h3 class="center" style="margin:4px 0 10px">Fees reminder</h3>
     ${fresh.map(x => `<div class="card flat" style="background:var(--syellow);border-color:#f3e3a1;margin-bottom:8px"><b style="font-size:1.15rem">${rupees(x.b.amt)}</b> <span class="small">for ${esc(monthName(x.m))}${x.b.n ? ` (${x.b.n} class${x.b.n === 1 ? '' : 'es'})` : ''}</span>
-      <div class="small">To <b>${esc(feeWho(x.d))}</b></div>${x.b.note ? `<div class="small" style="margin-top:4px">${esc(x.b.note)}</div>` : ''}${x.d.payNote ? `<div class="small" style="margin-top:4px">💳 ${esc(x.d.payNote)}</div>` : ''}</div>`).join('')}
-    <p class="tiny muted center">Please show this to your parents. It stays on Home until ${esc(fresh.length === 1 ? feeWho(fresh[0].d) : 'your teacher')} marks it as paid.</p><button class="btn block" data-c>OK</button></div>`, (m, close) => m.querySelector('[data-c]').onclick = close);
+      <div class="small">To <b>${esc(feeWho(x.d))}</b></div>${x.b.note ? `<div class="small" style="margin-top:4px">${esc(x.b.note)}</div>` : ''}${x.d.payNote ? `<div class="small" style="margin-top:4px">💳 ${esc(x.d.payNote)}</div>` : ''}
+      <button class="btn sec sm" data-fslip="${fresh.indexOf(x)}" style="margin-top:8px">🧾 Slip for parents</button></div>`).join('')}
+    <p class="tiny muted center">Please show this to your parents. It stays on Home until ${esc(fresh.length === 1 ? feeWho(fresh[0].d) : 'your teacher')} marks it as paid.</p><button class="btn block" data-c>OK</button></div>`, (m, close) => { m.querySelector('[data-c]').onclick = close;
+      $$('[data-fslip]', m).forEach(b => b.onclick = () => { close(); showFeeSlip(fresh[Number(b.dataset.fslip)], feeMe()); }); });
 }
 async function sMyFees(back) {
   const pg = sShell('me', 'My fees', spinner(), { back: back || (() => sProfile()) });
   const list = await sFees(true); const bills = feeBills(list); const due = bills.filter(x => x.b.st !== 'paid'), paid = list.flatMap(d => Object.entries(d.bills || {}).filter(([, b]) => b && b.st === 'paid').map(([m, b]) => ({ id: d.id, m, b, d }))).sort((a, b) => a.m < b.m ? 1 : -1);
   pg.innerHTML = due.length || paid.length ? `${due.length ? `<div class="sectiontitle">Due</div>${due.map(x => `<div class="card feecard"><div class="row"><div style="font-size:1.5rem">💰</div><div class="grow"><b>${esc(feeLine(x))}</b><div class="small muted">To ${esc(feeWho(x.d))}</div></div><span class="chip r">Due</span></div>
-      ${x.b.note ? `<div class="small" style="margin-top:6px">${esc(x.b.note)}</div>` : ''}${x.d.payNote ? `<div class="small" style="margin-top:6px">💳 ${esc(x.d.payNote)}</div>` : ''}</div>`).join('')}` : '<div class="card small center">🎉 No fees due.</div>'}
-    ${paid.length ? `<div class="sectiontitle">Paid</div><div class="card" style="padding:4px 14px">${paid.map(x => `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(monthName(x.m))}</div><div class="tiny muted">${esc(feeWho(x.d))}${x.b.paidAt ? ' · paid ' + fmtDay(x.b.paidAt) : ''}</div></div><span class="chip g">✓ ${rupees(x.b.amt)}</span></div>`).join('')}</div>` : ''}`
+      ${x.b.note ? `<div class="small" style="margin-top:6px">${esc(x.b.note)}</div>` : ''}${x.d.payNote ? `<div class="small" style="margin-top:6px">💳 ${esc(x.d.payNote)}</div>` : ''}
+      <button class="btn sec sm block" data-fsd="${due.indexOf(x)}" style="margin-top:10px">🧾 Download the slip for parents</button></div>`).join('')}` : '<div class="card small center">🎉 No fees due.</div>'}
+    ${paid.length ? `<div class="sectiontitle">Paid</div><div class="card" style="padding:4px 14px">${paid.map((x, i) => `<div class="li" style="cursor:default"><div class="grow"><div class="t">${esc(monthName(x.m))}</div><div class="tiny muted">${esc(feeWho(x.d))}${x.b.paidAt ? ' · paid ' + fmtDay(x.b.paidAt) : ''}</div></div><span class="chip g">✓ ${rupees(x.b.amt)}</span><button class="btn ghost sm" data-fsp="${i}" aria-label="Download the receipt">🧾 Receipt</button></div>`).join('')}</div>` : ''}`
     : '<div class="card empty"><div style="font-size:2rem">💰</div>Nothing here yet. Fee reminders from your teacher show here.</div>';
+  $$('[data-fsd]', pg).forEach(b => b.onclick = () => showFeeSlip(due[Number(b.dataset.fsd)], feeMe()));          // v19: slip / receipt as a picture
+  $$('[data-fsp]', pg).forEach(b => b.onclick = () => showFeeSlip(paid[Number(b.dataset.fsp)], feeMe()));
 }
 
 // ================= v15 (her requests): change a student's class · students ask for a live class ·
@@ -11668,7 +11838,7 @@ function lookSettingsHtml() {
       <div class="field" style="margin-top:12px"><span>Main colour</span><div class="pals" id="pals"></div></div>
       <div class="row wrap"><button class="btn" id="looksave">Save this look</button><button class="btn sec" id="lookbig">👁 See it full size</button><span class="small muted" id="looknow"></span></div></div>
     <div class="card" id="homecard"><h3>🏠 Students' Home page</h3><p class="small muted">Put the parts of Home in the order you like with ↑ ↓, and switch off a part you do not want. Parts marked 🔒 are always shown (a part with nothing in it takes no space).</p>
-      <div id="hsl"></div><div class="row wrap" style="margin-top:10px"><button class="btn" id="hssave">Save Home page</button><button class="btn ghost" id="hsreset">Back to the first order</button></div></div>`;
+      <div id="hsl"></div><p class="tiny muted" style="margin:8px 0 0">🏅 Awards and 📆 Exam countdown share one row (two tiles side by side) when both are switched on; the row sits where the first of the two is.</p><div class="row wrap" style="margin-top:10px"><button class="btn" id="hssave">Save Home page</button><button class="btn ghost" id="hsreset">Back to the first order</button></div></div>`;
 }
 function bindLookSettings() {
   const cur = lookSet(); let theme = cur.theme, pal = cur.pal, order = [...cur.order], off = new Set(cur.off);
@@ -11834,15 +12004,15 @@ async function pauseStudentLogin(s, done) {
   const v = s.paused !== true;
   if (!(await confirmBox(v ? 'Pause this login?' : 'Resume this login?', v ? `<b>${esc(s.name || s.id)}</b> will not be able to sign in or open anything until you resume the login. Marks, attendance, fees and everything else stay saved.` : `<b>${esc(s.name || s.id)}</b> can sign in again with the same ID and password.`, v ? 'Pause login' : 'Resume login'))) return;
   await busy($('#spz'), async () => {
-    const ops = [['update', 'students/' + s.id, { paused: v, pausedAt: v ? now() : 0, updatedAt: now() }]];
-    if (s.uid) ops.push(['set', 'users/' + s.uid, studentLogin({ ...s, paused: v })]);
-    await commitOps(ops); s.paused = v; AC.students = undefined;
+    const ops = [['update', 'students/' + s.id, { paused: v, pausedAt: v ? now() : 0, ...(isT() ? {} : { orgPaused: '' }), updatedAt: now() }]];          // v19: a pause by hand (by the admin) is no longer "with the coaching"
+    if (s.uid) ops.push(['set', 'users/' + s.uid, studentLogin({ ...s, paused: v, orgPaused: '' })]);
+    await commitOps(ops); s.paused = v; s.orgPaused = ''; AC.students = undefined;
     toast(v ? 'Login paused ⏸' : 'Login resumed ▶'); done();
   });
 }
 // the student's open app: when its own profile can no longer be read, see whether the login was paused
 async function pausedCheck() {
-  try { const ud = await getD('users/' + S.user.uid); if (ud && ud.active === false) { S.loginMsg = PAUSED_MSG; await signOut(auth); return true; } } catch (e) { console.warn('paused?', e && e.code); }
+  try { const ud = await getD('users/' + S.user.uid); if (ud && ud.active === false) { S.loginMsg = ud.orgPaused ? orgPausedMsg(ud) : PAUSED_MSG; await signOut(auth); return true; } } catch (e) { console.warn('paused?', e && e.code); }
   return false;
 }
 // Question bank → filter (a tag, a chapter, a type…) → "Delete these N questions"
@@ -11965,19 +12135,19 @@ function fillChatPics() {
 }
 const chatPicBtnHtml = () => chatPicSet().on ? '<label class="btn sec sm cpicbtn" title="Send a photo of your doubt" aria-label="Send a photo">📷<input type="file" accept="image/*" id="cpicf" hidden></label>' : '';
 // the 📷 button of a chat bar: choose a photo, see it, add a line, send. send(id, data, text) writes the photo and the message.
-function bindChatPic(root, send) {
+function bindChatPic(root, send, staff) {
   const f = $('#cpicf', root); if (!f) return;
   f.onchange = async () => {
     const file = f.files[0]; f.value = ''; if (!file) return;
     let data; try { data = await imageFromFile(file, { max: 1400, maxLen: CHAT_PIC_LEN }); } catch (e) { toast(errMsg(e), 4000); return; }
-    modal(`<h3>📷 Send this photo?</h3><img src="${data}" alt="" class="cpicprev"><label class="field" style="margin-top:10px"><span>A line about your doubt (optional)</span><textarea class="input" id="cpictx" rows="2" maxlength="500" placeholder="e.g. I am stuck at step 3"></textarea></label>
+    modal(`<h3>📷 Send this photo?</h3><img src="${data}" alt="" class="cpicprev"><label class="field" style="margin-top:10px"><span>${staff ? 'A line to go with it (optional)' : 'A line about your doubt (optional)'}</span><textarea class="input" id="cpictx" rows="2" maxlength="500" placeholder="${staff ? 'e.g. See step 3: the sign changes here' : 'e.g. I am stuck at step 3'}"></textarea></label>
       <p class="tiny muted" style="margin:0 0 10px">The photo is removed by itself after ${chatPicSet().days} day${chatPicSet().days === 1 ? '' : 's'}.</p><div id="cpicerr"></div>
       <div class="row"><button class="btn sec grow" data-c>Cancel</button><button class="btn grow" id="cpicgo">Send photo</button></div>`, (m, close) => {
       m.querySelector('[data-c]').onclick = close;
       $('#cpicgo', m).onclick = () => busy($('#cpicgo', m), async () => {
         const id = newId('cp');
         try { await send(id, data, $('#cpictx', m).value.trim().slice(0, 500)); }
-        catch (e) { if (e && e.code === 'permission-denied') { $('#cpicerr', m).innerHTML = '<div class="err">The photo could not be sent. Photos in chat may be switched off, or the app’s new rules are not published yet. Please tell your teacher.</div>'; return; } throw e; }
+        catch (e) { if (e && e.code === 'permission-denied') { $('#cpicerr', m).innerHTML = `<div class="err">${staff ? staffPicErr : 'The photo could not be sent. Photos in chat may be switched off, or the app’s new rules are not published yet. Please tell your teacher.'}</div>`; return; } throw e; }
         IMG[id] = data; close();
       });
     });
@@ -12082,7 +12252,7 @@ async function sGroupChat(g) {
 // ----- the admin's (and a coaching owner's) Discussion groups page
 const gBy = () => isT() ? myTid() : 'admin';
 const aGroupList = f => aLoad('groups', async () => (isT() ? await listC('groups', where('by', '==', myTid())) : await listC('groups')).sort((a, b) => (b.lastAt || b.createdAt || 0) - (a.lastAt || a.createdAt || 0)), f);
-const groupModeLine = () => { const s = groupSet(); return s.mode === 'off' ? '👥 Discussion groups are <b>switched off</b> for students' + (isT() ? '.' : ' (Settings → Discussion groups).') : s.mode === 'free' ? '👥 Groups are <b>on for all students</b> you put in a group.' : '👥 Groups are <b>premium</b>: only students who bought the course can be in a group.'; };
+const groupModeLine = () => { const s = groupSet(); return s.mode === 'off' ? '👥 Discussion groups are <b>switched off</b> for students' + (isT() ? '.' : ' (Settings → Discussion groups).') : s.mode === 'free' ? '👥 Groups are <b>on for all students</b> you put in a group.' : isT() ? '👥 Groups are <b>premium</b>: only students who bought the course can be in a group.' : '👥 Groups are <b>premium</b>. For each group you choose: only students who bought the course, or <b>any student you tick</b> (with or without a course).'; };
 async function aGroups() {
   const pg = aShell('groups', 'Discussion groups', spinner(), { action: '<button class="tbbtn" id="gnew">+ New</button>' });
   guard(pg, async () => {
@@ -12090,7 +12260,7 @@ async function aGroups() {
     try { list = await aGroupList(true); }
     catch (e) { if (e && e.code === 'permission-denied') { pg.innerHTML = '<div class="err">This page needs the new Firestore rules. Publish the new firestore-rules.txt (Firebase → Firestore Database → Rules), then reload.</div>'; return; } throw e; }
     pg.innerHTML = `<div class="info small">${groupModeLine()} You choose the friends in each group; they chat with each other, and you can read every message, write in the group, or delete a message.</div>
-      ${list.length ? `<div class="card" style="padding:4px 14px">${list.map(g => `<div class="li" data-grp="${esc(g.id)}"><div class="ricon sm">👥</div><div class="grow"><div class="t">${esc(g.name)} ${g.closed ? '<span class="chip">closed</span>' : ''}${!isT() && g.by && g.by !== 'admin' ? ` <span class="chip">🏫 ${esc(g.byName || g.by)}</span>` : ''}</div>
+      ${list.length ? `<div class="card" style="padding:4px 14px">${list.map(g => `<div class="li" data-grp="${esc(g.id)}"><div class="ricon sm">👥</div><div class="grow"><div class="t">${esc(g.name)} ${g.closed ? '<span class="chip">closed</span>' : ''}${g.open === true && groupSet().mode === 'paid' ? '<span class="chip g">open to anyone you tick</span>' : ''}${!isT() && g.by && g.by !== 'admin' ? ` <span class="chip">🏫 ${esc(g.byName || g.by)}</span>` : ''}</div>
         <div class="small muted">Class ${esc(g.grade)} · ${(g.members || []).length} student${(g.members || []).length === 1 ? '' : 's'}${g.lastAt ? ` · ${esc(g.lastName || '')}: ${esc(String(g.lastText || '').slice(0, 50))}` : ' · no messages yet'}</div></div><span class="muted">›</span></div>`).join('')}</div>`
       : '<div class="card empty">No discussion group yet. Tap <b>+ New</b> to make one and choose the students in it.</div>'}`;
     $$('[data-grp]', pg).forEach(el => el.onclick = () => aGroupView(list.find(x => x.id === el.dataset.grp)));
@@ -12102,16 +12272,22 @@ async function groupForm(g) {
   guard(pg, async () => {
     const studs = (await aStudents()).filter(s => !s.paused); const set = groupSet();
     let grade = isNew ? (myGrades().includes(AC.g) ? AC.g : myGrades()[0]) : g.grade; let pick = new Set(isNew ? [] : g.members || []);
-    const okFor = s => set.mode !== 'paid' || ownsAnyCourse(s, set.cids);
+    // v19 (her request): in premium mode the admin decides per group: any student she ticks, or only students who bought the course.
+    // A student without the course who is put in an "anyone" group gets students/{sid}.groupPass = true (what the rules read).
+    const canOpen = !isT() && set.mode === 'paid'; let anyone = canOpen && (isNew ? true : g.open === true);
+    const okFor = s => set.mode !== 'paid' || anyone || ownsAnyCourse(s, set.cids);
     const draw = () => {
       const cls = studs.filter(s => gradeOf(s) === grade && (isT() || !g || g.by === 'admin' || (s.tchr || []).includes(g.by)));
       pg.innerHTML = `<div class="info small">${groupModeLine()}</div><div class="card">
         <label class="field"><span>Name of the group</span><input class="input" id="gname" maxlength="40" value="${esc(isNew ? '' : g.name)}" placeholder="e.g. Class 10 Maths doubts · Group A"></label>
         <label class="field"><span>Class</span><select class="input" id="ggr" ${isNew ? '' : 'disabled'}>${myGrades().map(x => `<option value="${x}" ${x === grade ? 'selected' : ''}>Class ${x}</option>`).join('')}</select></label>
+        ${canOpen ? `<div class="field" id="gopenw"><span>Who can be in this group?</span><div class="fmodes"><label class="row" style="cursor:pointer"><input type="radio" name="gopen" value="1" ${anyone ? 'checked' : ''}> Any student I tick (with or without a course)</label><label class="row" style="cursor:pointer"><input type="radio" name="gopen" value="0" ${anyone ? '' : 'checked'}> ⭐ Only students who bought the course</label></div></div>` : ''}
         <div class="field"><span>Students in this group (<b id="gcount">${pick.size}</b> chosen, up to ${GROUP_MAX})</span>
           ${cls.length ? `<div class="gpicklist" id="gsl">${cls.map(s => { const ok = okFor(s) || pick.has(s.id); return `<label class="row ${ok ? '' : 'off'}" style="cursor:pointer;padding:5px 0"><input type="checkbox" data-gs="${esc(s.id)}" ${pick.has(s.id) ? 'checked' : ''} ${ok ? '' : 'disabled'}> <span class="grow">${esc(s.name || s.id)}</span>${okFor(s) ? '' : '<span class="tiny muted">no premium course</span>'}</label>`; }).join('')}</div>` : `<div class="small muted">No students in Class ${grade}.</div>`}</div>
         <div id="gerr"></div><div class="row">${isNew ? '' : '<button class="btn danger sm" id="gdelall">Delete group</button>'}<span class="grow"></span><button class="btn" id="gsave">${isNew ? 'Make the group' : 'Save'}</button></div></div>`;
       $('#ggr').onchange = e => { grade = Number(e.target.value); pick = new Set(); draw(); };
+      const keepName = () => { const v = $('#gname').value; return () => { $('#gname').value = v; }; };
+      $$('input[name=gopen]', pg).forEach(r => r.onchange = () => { anyone = r.value === '1'; if (!anyone) pick = new Set([...pick].filter(id => { const s = studs.find(x => x.id === id); return s && ownsAnyCourse(s, set.cids); })); const back = keepName(); draw(); back(); });
       $$('[data-gs]', pg).forEach(cb => cb.onchange = () => { cb.checked ? pick.add(cb.dataset.gs) : pick.delete(cb.dataset.gs); $('#gcount').textContent = pick.size; });
       if ($('#gdelall')) $('#gdelall').onclick = () => groupDelete(g);
       $('#gsave').onclick = () => {
@@ -12123,7 +12299,11 @@ async function groupForm(g) {
           const members = [...pick], names = {}; members.forEach(id => { const s = studs.find(x => x.id === id); names[id] = (s && s.name) || (g && g.names && g.names[id]) || id; });
           const id = isNew ? newId('gr') : g.id;
           const rec = isNew ? { name, grade, members, names, by: gBy(), byName: isT() ? (S.teacher.name || '') : teacherWord(), org: isT() ? myTid() : '', closed: false, lastAt: 0, lastText: '', lastName: '', lastSid: '', createdAt: now(), updatedAt: now() } : { name, members, names, updatedAt: now() };
-          try { if (isNew) await setDoc(D('groups/' + id), rec); else await updateDoc(D('groups/' + id), rec); }
+          if (canOpen) rec.open = anyone;
+          try { if (isNew) await setDoc(D('groups/' + id), rec); else await updateDoc(D('groups/' + id), rec);
+            // the pass for members who have no course (only the admin writes it)
+            const need = canOpen && anyone ? members.map(mid => studs.find(x => x.id === mid)).filter(s => s && s.groupPass !== true && !ownsAnyCourse(s, set.cids)) : [];
+            if (need.length) { await commitOps(need.map(s => ['update', 'students/' + s.id, { groupPass: true }])); need.forEach(s => { s.groupPass = true; }); } }
           catch (e) { if (e && e.code === 'permission-denied') return err('This could not be saved. Publish the new firestore-rules.txt first (Firebase → Firestore Database → Rules).'); throw e; }
           AC.groups = undefined; toast(isNew ? 'Group made ✓' : 'Saved ✓'); aGroupView({ ...(g || {}), id, ...rec });
         });
@@ -12147,8 +12327,16 @@ async function aGroupView(g) {
   $('#gedit').onclick = () => groupForm(g);
   $('#gclose').onclick = () => busy($('#gclose'), async () => { await updateDoc(D('groups/' + g.id), { closed: !g.closed, updatedAt: now() }); AC.groups = undefined; toast(g.closed ? 'The group is open again' : 'Group closed: students can read it but not write'); aGroupView({ ...g, closed: !g.closed }); });
   const bar = document.createElement('div'); bar.className = 'chatbar admin';
-  bar.innerHTML = `<div class="in"><textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Write to the group…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
+  bar.innerHTML = `<div class="in">${staffPicBtnHtml()}<textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Write to the group…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
   $('#app').appendChild(bar); LSN.view.push(() => bar.remove());
+  // v19: the admin (or the owner who made the group) answers with a photo
+  bindChatPic(bar, async (id, data, text) => {
+    const at = now(), b = writeBatch(db), name = isT() ? (S.teacher.name || 'Teacher') : teacherWord();
+    b.set(D('chatpics/' + id), staffPicDoc(data, '', 'group', g.id, at));
+    b.set(D(`groups/${g.id}/messages/${msgId()}`), { from: 'a', sid: '', name, text, at, pic: id });
+    b.update(D('groups/' + g.id), { lastAt: at, lastText: ('📷 Photo' + (text ? ' · ' + text : '')).slice(0, 140), lastName: name, lastSid: '' });
+    await b.commit();
+  }, true);
   pg.style.paddingBottom = (bar.offsetHeight + 20) + 'px';
   const box = $('#msgs');
   listen('view', query(C(`groups/${g.id}/messages`), orderBy('at', 'desc'), limit(200)), snap => {
@@ -12182,7 +12370,7 @@ function v18SettingsHtml() {
       <label class="field" style="margin:0"><span>Delete a photo after</span><select class="input" id="cpdays">${CHAT_PIC_DAYS.map(d => `<option value="${d}" ${c.days === d ? 'selected' : ''}>${d} day${d === 1 ? '' : 's'}</option>`).join('')}</select></label></div>
       <div class="row wrap" style="margin-top:10px"><button class="btn" id="cpsave">Save</button><button class="btn sec" id="cpnow">🧹 Delete all chat photos now</button></div></div>
     <div class="card" id="groupcard"><h3>👥 Discussion groups</h3><p class="small muted">A group of friends who discuss doubts with each other. <b>You make each group and choose its students</b> (menu → Discussion groups), and you can read every message. Choose who may use groups:</p>
-      <label class="field"><span>Who gets discussion groups</span><select class="input" id="grmode"><option value="off" ${g.mode === 'off' ? 'selected' : ''}>Nobody (switched off)</option><option value="free" ${g.mode === 'free' ? 'selected' : ''}>All students (free)</option><option value="paid" ${g.mode === 'paid' ? 'selected' : ''}>⭐ Only students who bought a course (premium)</option></select></label>
+      <label class="field"><span>Who gets discussion groups</span><select class="input" id="grmode"><option value="off" ${g.mode === 'off' ? 'selected' : ''}>Nobody (switched off)</option><option value="free" ${g.mode === 'free' ? 'selected' : ''}>All students (free)</option><option value="paid" ${g.mode === 'paid' ? 'selected' : ''}>⭐ Students who bought a course (premium) + anyone you put in an open group</option></select></label>
       <div id="grcourses"></div><div id="grerr"></div><button class="btn" id="grsave">Save groups settings</button>
       <p class="tiny muted" style="margin:8px 0 0">A coaching owner can make groups for his own students only if you tick “Make discussion groups” for him (Teachers → the owner → Edit).</p></div>`;
 }
@@ -12272,6 +12460,339 @@ function boardReader(cards, start = 0) {
       $('#vsnext', m).onclick = () => { if (i < cards.length - 1) { i++; draw(); } else close(); };
     };
     draw();
+  });
+}
+
+// ============ VERSION 19 (her requests) ============
+// 1. Pause / resume a whole coaching or school in one step (the owner, his teachers, his students)
+// 2. Backup reminder on the admin's Home ("Last backup: 3 days ago", red after 7 days, a Download button)
+// 3. "Today's usage" on the admin's Home: reads, writes and an estimate of storage against the free limits (counted by the app)
+// 4. "Class weak areas" under Results (admin, teachers with Results, coaching owners)
+// 5. The admin, a teacher and a group's owner can answer with a photo in chat
+// 6. A worksheet's answer key can be for everyone or only for students who bought a course
+// 7. A discussion group can be open to every student the admin ticks, with or without a course
+// 8. Awards and the exam countdown side by side on Home; a deeper Glass look
+// 9. Fee slip (reminder) and fee receipt (paid) as a picture to download or share
+// (Counting reads and writes is in core.js; the worksheet and group changes are in daily.js and v18.js.)
+
+// ---------------------------------------------------------------- 1. Pause the whole coaching / school
+// teachers/{owner}.orgHold (+ orgHoldAt) = the whole coaching is paused (the "Paused" label on the owner's card).
+// Everyone this step paused carries orgPaused = 'coaching' | 'school' (teachers/{tid} + users/{uid}; students/{sid} + users/{uid}),
+// so Resume brings back exactly those, and a login that was already paused one by one stays paused.
+const coachPeople = (t, teachers, studs) => ({ staff: teachers.filter(x => x.id === t.id || x.org === t.id), kids: studs.filter(s => s.org === t.id) });
+async function pauseCoaching(t, pause, done) {
+  const [teachers, studs] = await Promise.all([aTeachersList(true), aStudents(true), aTCards()]);
+  const kind = orgKind(await loadOrg(t.id)), name = (ORG[t.id] || {}).name || t.name;
+  const { staff, kids } = coachPeople(t, teachers, studs);
+  const doStaff = pause ? staff.filter(x => x.active !== false) : staff.filter(x => x.orgPaused);
+  const doKids = pause ? kids.filter(s => s.paused !== true) : kids.filter(s => s.orgPaused);
+  const nT = doStaff.filter(x => x.id !== t.id).length;
+  const line = `the owner${nT ? `, ${nT} teacher${nT === 1 ? '' : 's'}` : ''} and ${doKids.length} student${doKids.length === 1 ? '' : 's'}`;
+  if (!(await confirmBox(pause ? `Pause the whole ${kind}?` : `Resume the whole ${kind}?`,
+    pause ? `<b>${esc(name)}</b>: ${line} will not be able to sign in or open anything until you resume. They will see: “Your ${kind}’s access is paused. Please contact your ${kind} owner.” Nothing is deleted.`
+      : `<b>${esc(name)}</b>: everyone this pause stopped can sign in again with the same ID and password${staff.some(x => x.active === false && !x.orgPaused) || kids.some(s => s.paused === true && !s.orgPaused) ? '. Logins you had paused one by one before stay paused' : ''}.`,
+    pause ? `Pause the whole ${kind}` : `Resume the whole ${kind}`, pause))) return;
+  await busy($(pause ? '#tpauseall' : '#tresumeall'), async () => {
+    const at = now(), ops = [];
+    doStaff.forEach(x => {
+      ops.push(['update', 'teachers/' + x.id, { active: !pause, orgPaused: pause ? kind : '', updatedAt: at }]);
+      if (x.uid) ops.push(['update', 'users/' + x.uid, { active: !pause, orgPaused: pause ? kind : '' }]);
+      if ((AC.tcards || {})[x.id]) ops.push(['update', 'tcards/' + x.id, { active: !pause, updatedAt: at }]);
+    });
+    doKids.forEach(s => {
+      ops.push(['update', 'students/' + s.id, { paused: pause, pausedAt: pause ? at : 0, orgPaused: pause ? kind : '', updatedAt: at }]);
+      if (s.uid) ops.push(['set', 'users/' + s.uid, studentLogin({ ...s, paused: pause, orgPaused: pause ? kind : '' })]);
+    });
+    ops.push(['update', 'teachers/' + t.id, { orgHold: pause, orgHoldAt: pause ? at : 0, updatedAt: at }]);          // last: the label shows only when everyone is done
+    await commitOps(ops, 15);          // as many batches as it takes
+    AC.teachers = undefined; AC.students = undefined; AC.tcards = undefined;
+    toast(pause ? `Paused: ${line} ⏸` : `Resumed: ${line} ▶`, 4000); done();
+  });
+}
+// the two buttons and the label on the owner's page (Teachers → the owner)
+function coachPauseHtml(t) {
+  if (!t.coach || isT()) return '';
+  const k = orgKind(ORG[t.id]);
+  return `<div class="coachpause ${t.orgHold ? 'on' : ''}" id="coachpause">${t.orgHold ? `<div class="small" style="margin-bottom:8px"><span class="chip r" id="orgholdchip">⏸ Paused</span> The whole ${k} is paused${t.orgHoldAt ? ' since ' + fmtDate(t.orgHoldAt) : ''}: the owner, his teachers and his students cannot sign in.</div>` : ''}
+    <div class="row wrap"><button class="btn ${t.orgHold ? 'sec' : 'danger'} sm grow" id="tpauseall">⏸ Pause the whole ${k}</button><button class="btn ${t.orgHold ? 'green' : 'sec'} sm grow" id="tresumeall">▶ Resume the whole ${k}</button></div>
+    <p class="tiny muted" style="margin:6px 0 0">One step for the owner, all his teachers and all his students. Resume brings back everyone this pause stopped.</p></div>`;
+}
+function bindCoachPause(t, done) {
+  if ($('#tpauseall')) $('#tpauseall').onclick = () => pauseCoaching(t, true, done);
+  if ($('#tresumeall')) $('#tresumeall').onclick = () => pauseCoaching(t, false, done);
+}
+// a teacher's or owner's open app: a page was refused → was this login paused (alone or with the coaching)?
+async function staffPausedCheck() {
+  if (!isT() || !S.user) return false;
+  try { const ud = await getD('users/' + S.user.uid); const why = teacherBlocked(ud); if (why) { S.loginMsg = why; await signOut(auth); return true; } } catch (e) { console.warn('paused?', e && e.code); }
+  return false;
+}
+// …and without waiting for a refusal: while a teacher uses the app, it looks at its own login record once in 2 minutes (1 read)
+let staffPulseAt = 0;
+function staffPulse() {
+  if (!isT()) return; const gap = (() => { try { return localStorage.getItem('__pulse_test') ? 0 : 120e3; } catch { return 120e3; } })();
+  if (!staffPulseAt) { staffPulseAt = now(); if (gap) return; }          // just signed in: sign-in has checked already
+  if (now() - staffPulseAt < gap) return; staffPulseAt = now(); staffPausedCheck();
+}
+
+// ---------------------------------------------------------------- 2. Backup reminder (admin Home)
+const BACKUP_NAMES = ['questions', 'tests', 'testKeys', 'testSolutions', 'testItems', 'students', 'attempts', 'resources', 'announcements', 'images', 'content', 'config', 'revision', 'confidence', 'chats', 'reminders', 'practice', 'photos', 'liveClasses',
+  'teachers', 'tcards', 'tchats', 'attendance', 'courses', 'purchases', 'banners', 'premium', 'pub', 'pubimg', 'boards', 'homework', 'fees'];
+const BACKUP_NOT = 'Not in the backup: photos in chat, photos of homework and discussion-group chats (they delete themselves anyway), and the PDF files of premium papers and worksheets (keep your own copies of those).';
+async function downloadBackup(btn) {
+  await busy(btn, async () => {
+    const r0 = ((useBook()[useDay()] || {}).r) || 0;
+    const out = { app: APP_NAME, version: APP_VERSION, exportedAt: new Date().toISOString() };
+    for (const n of BACKUP_NAMES) out[n] = await listC(n).catch(() => []);
+    out.chatMessages = {};
+    for (const t of out.chats) out.chatMessages[t.id] = await listC(`chats/${t.id}/messages`).catch(() => []);
+    out.boardCards = {};
+    for (const t of out.boards) out.boardCards[t.id] = await listC(`boards/${t.id}/cards`).catch(() => []);
+    out.teacherChatMessages = {};
+    for (const t of out.tchats) out.teacherChatMessages[t.id] = await listC(`tchats/${t.id}/messages`).catch(() => []);
+    download(`maths-by-ssk-backup-${stamp()}.json`, JSON.stringify(out), 'application/json');
+    const at = now();
+    try { await fsSetDoc(D('config/settings'), { backupAt: at }, { merge: true }); S.settings.backupAt = at; } catch (e) { console.warn('backup date', e && e.code); }
+    const used = (((useBook()[useDay()] || {}).r) || 0) - r0;
+    toast(`Backup downloaded ✓${used > 0 ? ` (it read about ${used.toLocaleString('en-IN')} documents)` : ''}`, 4500);
+  });
+}
+const backupAge = () => { const at = Number(S.settings.backupAt) || 0; return at ? Math.max(0, Math.floor((now() - at) / 864e5)) : null; };
+function backupCardHtml() {
+  const d = backupAge(), old = d == null || d > 7;
+  const when = d == null ? 'never' : d === 0 ? 'today' : d === 1 ? '1 day ago' : `${d} days ago`;
+  return `<div class="card bkcard ${old ? 'old' : ''}" id="bkcard"><div class="row"><div style="font-size:1.6rem">${old ? '⚠️' : '💾'}</div><div class="grow"><b id="bkwhen">Last backup: ${when}</b>
+      ${old ? '<div class="small bkwarn" id="bkwarn"><b>Please download a backup now</b></div>' : `<div class="small muted">${d != null && S.settings.backupAt ? 'Downloaded on ' + fmtDate(S.settings.backupAt) : ''}</div>`}</div><button class="btn sm ${old ? 'danger' : 'sec'}" id="bknow">⬇ Download backup</button></div>
+    <p class="tiny muted" style="margin:8px 0 0" id="bknot">${BACKUP_NOT} Keep the file somewhere safe (Google Drive or email it to yourself).</p></div>`;
+}
+function bindBackupCard(root, redraw) { const b = $('#bknow', root); if (b) b.onclick = async () => { await downloadBackup(b); const c = $('#bkcard', root); if (c) { c.outerHTML = backupCardHtml(); bindBackupCard(root, redraw); } usagePaint(root); }; }
+
+// ---------------------------------------------------------------- 3. Today's usage (admin Home)
+// Firebase gives an app no way to read its real usage on the free plan, so this is the app's own count (see core.js: useAdd):
+// every read / write / delete made while the admin is signed in, per Firebase day, on this phone, and added up over all the
+// admin's devices in ONE document: config/usage = {days: {'2026-12-15': {r, w, d}}, storage: {at, bytes, parts}, updatedAt}.
+// It costs 1 read when Home opens and at most 1 write in 5 minutes (only when something was counted).
+const USE_LIMIT = { r: 50000, w: 20000, d: 20000, s: 1024 * 1024 * 1024 };
+// what fills storage: [collection, 1 = every sub-collection of that name, typical bytes per document, words]
+const STORE_KINDS = [['chatpics', 0, 170e3, 'Photos in chat and in groups'], ['hwpics', 1, 170e3, 'Photos of homework'], ['parts', 1, 690e3, 'PDF files (premium papers, worksheets)'],
+  ['images', 0, 90e3, 'Pictures in questions, announcements, homework, mind maps'], ['pubimg', 0, 150e3, 'Banner, course and QR pictures'], ['payshots', 0, 180e3, 'Payment screenshots'],
+  ['orgpics', 0, 170e3, 'Coaching / school pictures'], ['photos', 0, 22e3, 'Student and teacher photos'], ['cards', 1, 12e3, 'Manifestation board cards'],
+  ['tests', 0, 90e3, 'Tests with their answer keys and solutions'], ['questions', 0, 2500, 'Question bank'], ['attempts', 0, 9000, 'Attempts (tests taken)'], ['practice', 0, 2500, 'Practice mocks taken'], ['students', 0, 8000, 'Students and their records']];
+const useLevel = p => p >= 80 ? 'r' : p >= 60 ? 'o' : 'g';
+const useFmt = n => Math.round(n).toLocaleString('en-IN');
+const useMB = b => b >= 1048576 * 100 ? Math.round(b / 1048576) + ' MB' : (b / 1048576).toFixed(1) + ' MB';
+// today's (or a day's) numbers: what config/usage already has + what this phone has not sent yet
+function useTotals(day = useDay()) {
+  const rem = ((USE.remote || {}).days || {})[day] || {}, e = useBook()[day] || {};
+  return { r: (Number(rem.r) || 0) + Math.max(0, (e.r || 0) - (e.sr || 0)), w: (Number(rem.w) || 0) + Math.max(0, (e.w || 0) - (e.sw || 0)), d: (Number(rem.d) || 0) + Math.max(0, (e.d || 0) - (e.sd || 0)) };
+}
+async function usageFlush(force) {
+  if (S.role !== 'admin') return;
+  const b = useBook(), inc = {}, sent = [];
+  for (const [day, e] of Object.entries(b)) { const dr = (e.r || 0) - (e.sr || 0), dw = (e.w || 0) - (e.sw || 0), dd = (e.d || 0) - (e.sd || 0);
+    if (dr > 0 || dw > 0 || dd > 0) { inc[day] = { r: increment(dr), w: increment(dw), d: increment(dd) }; sent.push([day, dr, dw, dd]); } }
+  if (!sent.length || USE.busy || (!force && now() - (USE.last || 0) < 5 * 60e3)) return;
+  USE.busy = true; USE.last = now();
+  try {
+    await fsSetDoc0(D('config/usage'), { days: inc, updatedAt: now() }, { merge: true });
+    sent.forEach(([day, dr, dw, dd]) => { const e = b[day]; e.sr = (e.sr || 0) + dr; e.sw = (e.sw || 0) + dw; e.sd = (e.sd || 0) + dd;
+      if (USE.remote) { const days = USE.remote.days = USE.remote.days || {}; const x = days[day] = days[day] || {}; x.r = (Number(x.r) || 0) + dr; x.w = (Number(x.w) || 0) + dw; x.d = (Number(x.d) || 0) + dd; } });
+    useAdd('w', 1); useAdd('r', 1); useSave();
+  } catch (e) { console.warn('usage', e && e.code); } finally { USE.busy = false; }
+}
+function usageStart() {
+  if (USE.timer) return;
+  USE.timer = setInterval(() => { if (S.role === 'admin') usageFlush(false); }, 5 * 60e3);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && S.role === 'admin') { useSave(); usageFlush(false); } });
+}
+// count what fills storage (about 30 reads: Firebase counts the documents itself); kept in config/usage for a day
+async function usageStorage() {
+  const parts = {}; let bytes = 0, missed = 0;
+  await Promise.all(STORE_KINDS.map(async ([name, group, each]) => { try { const n = await countDocs(name, !!group); parts[name] = n; bytes += n * each; } catch (e) { console.warn('count', name, e && e.code); parts[name] = -1; missed++; } }));
+  const st = { at: now(), bytes: Math.round(bytes * 1.08), parts, missed };          // + a little for the small things not counted (chats, attendance, fees…)
+  try { await fsSetDoc(D('config/usage'), { storage: st }, { merge: true }); } catch (e) { console.warn('usage', e && e.code); }
+  if (USE.remote) USE.remote.storage = st; else USE.remote = { storage: st };
+  return st;
+}
+function usageCardHtml() {
+  const t = useTotals(), st = (USE.remote || {}).storage || null;
+  const row = (id, label, n, lim, txt) => { const p = Math.min(100, n / lim * 100), lv = useLevel(p);
+    return `<div class="umeter ${lv}" id="${id}" data-pct="${p.toFixed(1)}" data-lv="${lv}"><div class="row"><span class="grow small"><b>${label}</b></span><span class="small unum">${txt}</span></div><div class="ubar"><i style="width:${Math.max(n > 0 ? 1.5 : 0, p).toFixed(1)}%"></i></div></div>`; };
+  const sp = st ? st.bytes / USE_LIMIT.s * 100 : 0;
+  const close = [t.r / USE_LIMIT.r, t.w / USE_LIMIT.w, t.d / USE_LIMIT.d, sp / 100].some(x => x >= 0.8);
+  const days = [...new Set([...Object.keys(((USE.remote || {}).days) || {}), ...Object.keys(useBook())])].sort().reverse().slice(0, 7);
+  return `<div class="row"><h3 class="grow" style="margin:0">📊 Today's usage</h3><span class="chip n" id="useapprox">approximate</span></div>
+    ${row('umr', 'Reads', t.r, USE_LIMIT.r, `${useFmt(t.r)} of 50,000 a day`)}
+    ${row('umw', 'Writes', t.w, USE_LIMIT.w, `${useFmt(t.w)} of 20,000 a day`)}
+    ${st ? row('ums', 'Storage (estimate)', st.bytes, USE_LIMIT.s, `about ${useMB(st.bytes)} of 1 GB`) : `<div class="umeter g" id="ums" data-pct="0" data-lv="g"><div class="row"><span class="grow small"><b>Storage (estimate)</b></span><span class="small unum">counting…</span></div><div class="ubar"><i style="width:0"></i></div></div>`}
+    ${close ? '<div class="err" id="usewarn" style="margin:10px 0 0">Free limit is close. Please check the Firebase console.</div>' : ''}
+    <p class="tiny muted" style="margin:10px 0 0">Counted by the app itself for <b>your admin sign-ins only</b> (all your phones and computers together). What students and teachers use is <b>not</b> in it, so Firebase’s real numbers are higher. Deletes today: ${useFmt(t.d)} of 20,000. A new day starts at about 1:30 pm India time.</p>
+    <details class="udet" id="udet"><summary class="small">Last 7 days · what fills storage</summary>
+      <table class="tbl utbl" style="margin-top:8px"><tr><th>Day</th><th class="num">Reads</th><th class="num">Writes</th><th class="num">Deletes</th></tr>${days.map(d => { const x = useTotals(d); return `<tr><td>${esc(fmtDob(d))}${d === useDay() ? ' <span class="tiny muted">(today)</span>' : ''}</td><td class="num">${useFmt(x.r)}</td><td class="num">${useFmt(x.w)}</td><td class="num">${useFmt(x.d)}</td></tr>`; }).join('') || '<tr><td colspan="4" class="muted">Nothing counted yet.</td></tr>'}</table>
+      ${st ? `<table class="tbl utbl" style="margin-top:10px"><tr><th>What</th><th class="num">How many</th><th class="num">About</th></tr>${STORE_KINDS.map(([k, , each, l]) => [l, st.parts[k], each]).filter(x => x[1]).sort((a, b) => (b[1] > 0 ? b[1] * b[2] : -1) - (a[1] > 0 ? a[1] * a[2] : -1)).map(([l, n, each]) => `<tr><td>${esc(l)}</td><td class="num">${n < 0 ? '?' : useFmt(n)}</td><td class="num">${n < 0 ? 'needs the new rules' : useMB(n * each)}</td></tr>`).join('')}</table>
+        <p class="tiny muted" style="margin:6px 0 0">The app counts how many of each there are and multiplies by a usual size, so this can be off by a third either way. Counted ${esc(fmtDate(st.at))}.</p>` : ''}
+      <div class="row wrap" style="margin-top:8px"><button class="btn sec sm" id="usecount">↻ Count storage again</button><a class="btn ghost sm" href="https://console.firebase.google.com/project/${esc(firebaseConfig.projectId)}/usage" target="_blank" rel="noopener">Open the Firebase console ↗</a></div></details>`;
+}
+function usagePaint(root) {
+  const c = $('#usecard', root || document); if (!c) return;
+  const open = !!($('#udet', c) || {}).open; c.innerHTML = usageCardHtml(); if (open) $('#udet', c).open = true;
+  $('#usecount', c).onclick = () => busy($('#usecount', c), async () => { await usageStorage(); usagePaint(root); toast('Storage counted ✓'); });
+}
+// draws the card at once from this phone's numbers, then (not waited for) reads config/usage and counts storage once a day
+function usageMount(root) {
+  usageStart(); usagePaint(root);
+  (async () => {
+    try {
+      if (!USE.remote || now() - (USE.remoteAt || 0) > 5 * 60e3) { USE.remote = (await getD('config/usage')) || {}; USE.remoteAt = now(); }
+      const old = Object.keys(USE.remote.days || {}).sort().slice(0, -35);          // keep about a month of days
+      if (old.length) { const days = { ...USE.remote.days }; old.forEach(k => delete days[k]); USE.remote.days = days; const { id: _i, ...rest } = USE.remote; await fsSetDoc(D('config/usage'), { ...rest, days, updatedAt: now() }).catch(() => { }); }
+      usagePaint(root); await usageFlush(false);
+      const st = USE.remote.storage;
+      if (!st || now() - (st.at || 0) > 24 * 36e5) { await usageStorage(); usagePaint(root); }
+    } catch (e) { console.warn('usage', e && e.code); }
+  })();
+}
+
+// ---------------------------------------------------------------- 4. Class weak areas (under Results)
+// Worked out from what the Results page already loads (attempts + answer keys of the students this login sees): no extra reads.
+async function aClassWeak() {
+  const pg = aShell('results', 'Class weak areas', spinner(), { back: () => aResults() });
+  guard(pg, async () => {
+    const [atts, keys, studs] = await Promise.all([aAtts(), aKeys(), aStudents()]);
+    let g = myGrades().includes(AC.g) ? AC.g : (myGrades()[0] || 10);
+    const draw = () => {
+      const sj = aSubj();
+      const cs = studs.filter(s => studentGrade(s) === g && hasSubj(s, sj));
+      const mine = atts.filter(a => cs.some(s => s.id === a.sid) && subjOf(((a.items || [])[0] || {}).chapter) === sj);
+      const off = officialAttempts(mine);
+      // per student: chapter-wise marks of the official attempts
+      const per = cs.map(s => { const l = off.filter(a => a.sid === s.id); const pc = chapterWise(l, keys); let G = 0, M = 0; Object.values(pc).forEach(v => { G += v.got; M += v.max; });
+        const last = Math.max(0, ...mine.filter(a => a.sid === s.id).map(a => a.submittedAt || 0));
+        const worst = Object.entries(pc).filter(([, v]) => v.max > 0).map(([c, v]) => [Number(c), pct(v.got, v.max)]).sort((a, b) => a[1] - b[1])[0];
+        return { s, pc, G, M, p: M ? pct(G, M) : null, n: l.length, last, worst }; });
+      // per chapter: the average of the students' accuracy (every student counts once)
+      const chs = {}; per.forEach(x => Object.entries(x.pc).forEach(([c, v]) => { if (v.max > 0) (chs[c] = chs[c] || []).push(v.got / v.max * 100); }));
+      const chList = Object.entries(chs).map(([c, l]) => ({ c: Number(c), avg: Math.round(l.reduce((a, b) => a + b, 0) / l.length), n: l.length, low: l.filter(v => v < 50).length })).sort((a, b) => a.avg - b.avg || b.n - a.n);
+      const weak = per.filter(x => x.p != null).sort((a, b) => a.p - b.p || b.n - a.n).slice(0, 10);
+      const cut = now() - 14 * 864e5;
+      const idle = per.filter(x => x.last < cut).sort((a, b) => a.last - b.last);
+      const band = p => p >= 75 ? 'g' : p >= 50 ? 'o' : 'r';
+      const ago = ms => { const d = Math.floor((now() - ms) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : `${d} days ago`; };
+      const show = AC.cwAll ? chList : chList.slice(0, 8);
+      pg.innerHTML = `${gradeChips(g)}${subjChips(sj)}
+        <div class="info small">📉 Class ${g} ${SUBJ_NAME[sj]}: ${cs.length} student${cs.length === 1 ? '' : 's'}${isT() ? ' you see' : ''}, from their official (first) attempts. Accuracy = marks got ÷ marks of the questions already checked.</div>
+        <div class="sectiontitle">Toughest chapters</div>
+        ${chList.length ? `<div class="card cwcard" id="cwch">${show.map((x, i) => `<div class="cwrow" data-cwc="${x.c}"><div class="row"><span class="cwrank">${i + 1}</span><div class="grow" style="min-width:0"><div class="t c1l">Ch ${chNo(x.c)} · ${esc(chName(g, x.c))}</div><div class="tiny muted">${x.n} student${x.n === 1 ? '' : 's'} tested${x.low ? ` · ${x.low} under 50%` : ''}</div></div><b class="cwpct ${band(x.avg)}">${x.avg}%</b></div><div class="cwbar ${band(x.avg)}"><i style="width:${Math.max(2, x.avg)}%"></i></div></div>`).join('')}
+          ${chList.length > 8 ? `<button class="btn ghost sm block" id="cwmore">${AC.cwAll ? 'Show the 8 toughest only' : `Show all ${chList.length} chapters`}</button>` : ''}</div>`
+          : '<div class="card empty" id="cwch">No test has been taken in this class yet.</div>'}
+        <div class="sectiontitle">The 10 weakest students</div>
+        ${weak.length ? `<div class="card" style="padding:4px 14px" id="cwst">${weak.map(x => `<div class="li" data-cws="${esc(x.s.id)}"><div class="avatar">${face(x.s)}</div><div class="grow" style="min-width:0"><div class="t c1l">${esc(x.s.name || x.s.id)}</div>
+            <div class="tiny muted">${x.n} test${x.n === 1 ? '' : 's'}${x.worst ? ` · weakest: Ch ${chNo(x.worst[0])} ${esc(chName(g, x.worst[0]))} (${x.worst[1]}%)` : ''}</div></div><b class="cwpct ${band(x.p)}">${x.p}%</b></div>`).join('')}</div>`
+          : '<div class="card empty" id="cwst">No marks to compare yet.</div>'}
+        <div class="sectiontitle">No test in the last 14 days</div>
+        ${idle.length ? `<div class="card" style="padding:4px 14px" id="cwidle">${idle.map(x => `<div class="li" data-cws="${esc(x.s.id)}"><div class="avatar">${face(x.s)}</div><div class="grow" style="min-width:0"><div class="t c1l">${esc(x.s.name || x.s.id)}${x.s.paused ? ' <span class="chip n" style="font-size:.7rem">⏸ login paused</span>' : ''}</div>
+            <div class="tiny muted">${x.last ? 'Last test ' + ago(x.last) + ' · ' + fmtDay(x.last) : 'Has not taken any test yet'}</div></div><span class="chip ${x.last ? 'a' : 'r'}">${x.last ? Math.floor((now() - x.last) / 864e5) + ' d' : 'never'}</span></div>`).join('')}</div>`
+          : `<div class="card small center" id="cwidle">${cs.length ? '🎉 Every student has taken a test in the last 14 days.' : `No ${SUBJ_NAME[sj]} students in Class ${g}.`}</div>`}
+        <p class="tiny muted">Retakes and practice mocks are not counted in the accuracy; any attempt counts as “took a test”. Tap a student to open their page.</p>`;
+      bindGradeChips(pg, v => { g = AC.g = v; draw(); }); bindSubjChips(pg, () => draw());
+      if ($('#cwmore')) $('#cwmore').onclick = () => { AC.cwAll = !AC.cwAll; draw(); };
+      $$('[data-cws]', pg).forEach(el => el.onclick = () => aStudentDetail(el.dataset.cws));
+    };
+    draw();
+  });
+}
+
+// ---------------------------------------------------------------- 5. Staff answer with a photo in chat
+// The photo is its own document like a student's (chatpics/{id}); `sid` = the student whose chat it is ('' in a group),
+// `to` = 'admin' | the teacher's ID | 'group'. It deletes itself after the same days (Settings → Photos of doubts in chat).
+const staffPicBtnHtml = () => '<label class="btn sec sm cpicbtn" title="Send a photo" aria-label="Send a photo">📷<input type="file" accept="image/*" id="cpicf" hidden></label>';
+const staffPicDoc = (data, sid, to, gid, at) => ({ sid: sid || '', to, gid: gid || '', data, at });
+const staffPicErr = 'The photo could not be sent. Publish the new firestore-rules.txt first (Firebase → Firestore Database → Rules).';
+
+// ---------------------------------------------------------------- 8. Home: awards and the countdown in one row (like the Fun zone)
+// When both parts are switched on they sit side by side where the first of the two comes in the Home order.
+function homeParts(sec) {
+  const order = homeOrder(), both = order.includes('awards') && order.includes('exam') && sec.awards && sec.exam, out = []; let done = false;
+  order.forEach(k => {
+    if (both && (k === 'awards' || k === 'exam')) { if (!done) { done = true; out.push(`<div class="duo19" id="duo19">${sec.awards}${sec.exam}</div>`); } return; }
+    out.push(sec[k] || '');
+  });
+  return out;
+}
+
+// ---------------------------------------------------------------- 9. Fee slip / receipt (a picture to download or share)
+// x = {d (the fee record), m ('2026-12'), b (that month's bill)}, st = the student ({id, name, grade, org})
+function wrapLines(x, text, maxW, maxLines = 3) {
+  const words = String(text || '').split(/\s+/).filter(Boolean), out = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (x.measureText(t).width <= maxW || !cur) cur = t; else { out.push(cur); cur = w; if (out.length === maxLines) break; } }
+  if (cur && out.length < maxLines) out.push(cur);
+  if (out.length === maxLines && words.join(' ').length > out.join(' ').length) out[maxLines - 1] = out[maxLines - 1].replace(/.{0,2}$/, '…');
+  return out;
+}
+const feeSlipNo = (x, st) => `${x.b.st === 'paid' ? 'R' : 'F'}-${x.m.replace('-', '')}-${String(hashStr(x.d.tid + '|' + st.id + '|' + x.m) % 100000).padStart(5, '0')}`;
+async function feeSlipCanvas(x, st) {
+  try { if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]); } catch { }
+  const paid = x.b.st === 'paid', W = 1080, P = 64;
+  const c = document.createElement('canvas'), q = c.getContext('2d');
+  const F = (w, s, fam = 'Inter') => { q.font = `${w} ${s}px ${fam}, system-ui, sans-serif`; };
+  F(500, 30); const noteL = x.b.note && !paid ? wrapLines(q, x.b.note, W - 2 * P - 60, 3) : [], payL = x.d.payNote && !paid ? wrapLines(q, x.d.payNote, W - 2 * P - 60, 2) : [];
+  const H = 1130 + (noteL.length ? 70 + noteL.length * 42 : 0) + (payL.length ? 70 + payL.length * 42 : 0);
+  c.width = W; c.height = H;
+  q.fillStyle = '#eef1f8'; q.fillRect(0, 0, W, H);
+  rrect(q, 24, 24, W - 48, H - 48, 40); q.save(); q.clip(); q.fillStyle = '#fff'; q.fillRect(0, 0, W, H);
+  const g = q.createLinearGradient(0, 0, W, 240); g.addColorStop(0, paid ? '#065f46' : '#1e3a8a'); g.addColorStop(1, paid ? '#10b981' : '#4338ca');
+  q.fillStyle = g; q.fillRect(0, 0, W, 250);
+  q.fillStyle = 'rgba(255,255,255,.08)'; q.beginPath(); q.arc(W - 90, 30, 190, 0, 7); q.fill(); q.beginPath(); q.arc(W - 320, 250, 90, 0, 7); q.fill();
+  const br = st.org ? await loadOrg(st.org) : null; const logo = br && br.logo ? await canvasImg(br.logo) : null; const brand = br && br.name ? br.name : APP_NAME;
+  q.fillStyle = logo ? '#fff' : '#fbbf24'; rrect(q, P, 70, 104, 104, 28); q.fill();
+  if (logo) { q.save(); rrect(q, P + 5, 75, 94, 94, 22); q.clip(); q.drawImage(logo, P + 5, 75, 94, 94); q.restore(); }
+  else { q.fillStyle = '#1d2140'; F(700, 64, 'Poppins'); q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('∑', P + 52, 126); }
+  q.textAlign = 'left'; q.textBaseline = 'alphabetic'; q.fillStyle = '#fff'; fitText(q, brand, W - P - 190 - P, 46, '700', 'Poppins'); q.fillText(brand, P + 130, 118);
+  F(700, 26); q.fillStyle = 'rgba(255,255,255,.92)'; q.fillText(paid ? 'FEE RECEIPT' : 'FEE REMINDER', P + 132, 162);
+  F(500, 22); q.fillStyle = 'rgba(255,255,255,.85)'; q.fillText(`No. ${feeSlipNo(x, st)}  ·  ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`, P + 132, 198);
+  // student
+  let y = 320; const lab = (t, X, Y) => { F(600, 21); q.fillStyle = '#6b7183'; q.fillText(t.toUpperCase(), X, Y); };
+  lab('Student', P, y); q.fillStyle = '#1b1f3b'; fitText(q, st.name || st.id, W - 2 * P, 44, '700', 'Poppins'); q.fillText(st.name || st.id, P, y + 52);
+  F(500, 27); q.fillStyle = '#4a5068'; q.fillText(`Class ${st.grade}  ·  ID ${st.id}`, P, y + 94);
+  // rows
+  y = 470; q.fillStyle = '#f4f5fb'; rrect(q, P, y, W - 2 * P, 264, 26); q.fill();
+  const rows = [['Fee for', monthName(x.m)], [x.d.mode === 'class' ? 'Classes' : 'Plan', x.d.mode === 'class' ? `${x.b.n || 0} class${x.b.n === 1 ? '' : 'es'}${Number(x.d.rate) ? ` × ${rupees(x.d.rate)}` : ''}` : 'Monthly fee'], [paid ? 'Paid to' : 'Pay to', feeWho(x.d)]];
+  rows.forEach(([l, v], i) => { const Y = y + 62 + i * 78; F(500, 27); q.fillStyle = '#6b7183'; q.textAlign = 'left'; q.fillText(l, P + 30, Y);
+    q.textAlign = 'right'; q.fillStyle = '#1b1f3b'; fitText(q, String(v), W - 2 * P - 260, 30, '700'); q.fillText(String(v), W - P - 30, Y);
+    if (i < rows.length - 1) { q.strokeStyle = '#e3e6f0'; q.lineWidth = 2; q.beginPath(); q.moveTo(P + 30, Y + 28); q.lineTo(W - P - 30, Y + 28); q.stroke(); } });
+  // amount
+  y = 770; q.textAlign = 'left'; q.fillStyle = paid ? '#ecfdf5' : '#fffbeb'; rrect(q, P, y, W - 2 * P, 190, 26); q.fill(); q.strokeStyle = paid ? '#a7f3d0' : '#fde68a'; q.lineWidth = 3; rrect(q, P, y, W - 2 * P, 190, 26); q.stroke();
+  lab(paid ? 'Amount paid' : 'Amount due', P + 30, y + 54); q.fillStyle = paid ? '#065f46' : '#92400e'; F(700, 84, 'Poppins'); q.fillText(rupees(x.b.amt), P + 28, y + 146);
+  // stamp
+  const sx = W - P - 190, sy = y + 96; q.save(); q.translate(sx, sy); q.rotate(-0.14); q.strokeStyle = paid ? '#059669' : '#d97706'; q.fillStyle = paid ? '#059669' : '#d97706'; q.lineWidth = 6;
+  rrect(q, -150, -58, 300, 116, 18); q.stroke(); q.textAlign = 'center'; F(800, 50, 'Poppins'); q.fillText(paid ? 'PAID ✓' : 'DUE', 0, paid && x.b.paidAt ? 4 : 18);
+  if (paid && x.b.paidAt) { F(600, 22); q.fillText('on ' + new Date(x.b.paidAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }), 0, 38); } q.restore();
+  y = 1000; q.textAlign = 'left';
+  if (payL.length) { lab('How to pay', P, y + 20); F(500, 30); q.fillStyle = '#1b1f3b'; payL.forEach((t, i) => q.fillText(t, P, y + 64 + i * 42)); y += 70 + payL.length * 42; }
+  if (noteL.length) { lab('Note', P, y + 20); F(500, 30); q.fillStyle = '#1b1f3b'; noteL.forEach((t, i) => q.fillText(t, P, y + 64 + i * 42)); y += 70 + noteL.length * 42; }
+  q.fillStyle = '#f4f5fb'; q.fillRect(0, H - 100, W, 100); F(500, 21); q.fillStyle = '#6b7183'; q.textAlign = 'center';
+  q.fillText(paid ? `Thank you. This receipt was made in ${APP_NAME} from the teacher’s fee record.` : `Please show this to your parents. Made in ${APP_NAME} from the teacher’s fee record.`, W / 2, H - 56);
+  q.restore();
+  return c;
+}
+function showFeeSlip(x, st) {
+  const paid = x.b.st === 'paid';
+  const fname = `${paid ? 'Fee receipt' : 'Fee reminder'} - ${monthName(x.m)} - ${String(st.name || st.id).replace(/[^A-Za-z0-9 ._-]/g, '').trim()}.png`;
+  modal(`<h3 style="margin-bottom:8px">${paid ? '🧾 Fee receipt' : '🧾 Fee reminder slip'}</h3><div id="fslipbox" class="fslipbox">${spinner()}</div>
+    <div class="row" style="margin-top:12px"><button class="btn grow" id="fsdl" disabled>⬇ Download</button><button class="btn wa grow" id="fssh" disabled>${ICON.wa} Share</button></div>
+    <p class="tiny muted center" style="margin:8px 0 0">${paid ? 'A picture you can keep or send to parents.' : 'A picture to show or send to parents.'}</p><button class="btn ghost block" data-c style="margin-top:4px">Close</button>`, async (m, close) => {
+    m.querySelector('[data-c]').onclick = close;
+    let c; try { c = await feeSlipCanvas(x, st); } catch (e) { console.error(e); $('#fslipbox', m).innerHTML = '<div class="err">The picture could not be made on this phone.</div>'; return; }
+    const url = c.toDataURL('image/png'); S.lastFeeSlip = { w: c.width, h: c.height, name: fname, paid };
+    const box = $('#fslipbox', m); if (!box) return; box.innerHTML = `<img src="${url}" alt="${paid ? 'Fee receipt' : 'Fee reminder'}" id="fslipimg">`;
+    const dl = () => { const a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove(); };
+    $('#fsdl', m).disabled = false; $('#fssh', m).disabled = false;
+    $('#fsdl', m).onclick = () => { dl(); toast(paid ? 'Receipt downloaded ✓' : 'Slip downloaded ✓'); };
+    $('#fssh', m).onclick = () => busy($('#fssh', m), async () => {
+      try { const blob = await new Promise(r => c.toBlob(r, 'image/png')); const file = new File([blob], fname, { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: `${paid ? 'Fee receipt' : 'Fee reminder'} · ${st.name || st.id} · ${monthName(x.m)} · ${rupees(x.b.amt)}` }); return; } } catch (e) { if (e && e.name === 'AbortError') return; console.warn(e); }
+      dl(); toast('Picture downloaded. Attach it in WhatsApp.', 4000);
+    });
   });
 }
 

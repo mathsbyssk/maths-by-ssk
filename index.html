@@ -2441,7 +2441,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '25';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '26';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -3189,24 +3189,33 @@ const tcardSees = (c, s) => !!c && !!s && ((c.scope !== 'mine' && (c.classes || 
 
 // ---------- revision notes: revision/g10c06 {grade, chapter, formulas, summary}; Class 10 has built-in notes ----------
 const revId = (g, ch) => `g${pad(g)}c${pad(ch)}`;
+const revNorm = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '');
 function revDefault(g, ch) {
   ch = Number(ch);
   if (Number(g) !== 10) {          // v21: Classes 6–9 (rev69.js), only while the chapter still has its built-in name
-    const set = typeof REV69 !== 'undefined' ? REV69[String(Number(g))] : null; const e = set && set[String(ch)]; if (!e) return null;
-    const own = subjOf(ch) === 'science' ? ((SCI_BUILTIN[String(Number(g))] || [])[chNo(ch) - 1] || {}).n : (CH_BUILTIN[String(Number(g))] || [])[chNo(ch) - 1];
-    if (!own || chName(g, ch) !== own) return null;
+    const G = String(Number(g)); const set = typeof REV69 !== 'undefined' ? REV69[G] : null; if (!set) return null;
+    const sci = subjOf(ch) === 'science'; const names = sci ? (SCI_BUILTIN[G] || []).map(x => x.n) : (CH_BUILTIN[G] || []);
+    const mine = revNorm(chName(g, ch)); let e = null;
+    if (names[chNo(ch) - 1] && revNorm(names[chNo(ch) - 1]) === mine) e = set[String(ch)];
+    else { const i = names.findIndex(x => revNorm(x) === mine); if (i >= 0) e = set[String(chCode(sci ? 'science' : 'maths', i + 1))]; }   // v26: her own chapter list in another order, or "&" for "and": found by name
+    if (!e) return null;
     return { grade: Number(g), chapter: ch, formulas: textToBlocks(e.f), summary: textToBlocks(e.s), builtin: true };
   }
   const d = subjOf(ch) === 'science' ? (typeof REVS10 !== 'undefined' ? REVS10[ch] : null) : (typeof REV10 !== 'undefined' ? REV10[ch] : null);
   return d ? { grade: 10, chapter: ch, formulas: textToBlocks(d.f), summary: textToBlocks(d.s), builtin: true } : null;
 }
+function revFill(d, b) { if (!d || !b) return d || b; const nf = !(d.formulas || []).length, ns = !(d.summary || []).length;
+  return nf || ns ? { ...d, formulas: nf ? b.formulas : d.formulas, summary: ns ? b.summary : d.summary, filled: true } : d; }
 const builtinChapters = g => Number(g) !== 10 ? Object.keys((typeof REV69 !== 'undefined' && REV69[String(Number(g))]) || {}).map(Number) : [...Object.keys(typeof REV10 === 'undefined' ? {} : REV10), ...Object.keys(typeof REVS10 === 'undefined' ? {} : REVS10)].map(Number);
 async function loadRevision(g) {          // -> {chapter: doc}
   const out = {};
   let docs = [];
   try { docs = await listCC('rev', 'rev_g' + Number(g), 'revision', where('grade', '==', Number(g))); } catch (e) { console.warn('revision', e && e.code); }
   docs.forEach(d => out[d.chapter] = d);
-  builtinChapters(g).forEach(ch => { if (!out[ch]) { const d = revDefault(g, ch); if (d) out[ch] = d; } });
+  // v26: every chapter of her lists is looked up (not only the built-in numbers), and a saved chapter whose Formulas or Summary box is empty
+  // (for example one saved only for a mind map or flashcards) gets the built-in text for the empty box
+  const codes = new Set([...builtinChapters(g), ...['maths', 'science'].flatMap(sj => chaptersOf(g, sj).map((_, i) => chCode(sj, i + 1)))]);
+  codes.forEach(ch => { const b = revDefault(g, ch); if (!b) return; out[ch] = out[ch] ? revFill(out[ch], b) : b; });
   return out;
 }
 // v6 look: every "# heading" starts a group with its own colour (8 colours, in turn); a line "Label: $formula$" shows the
@@ -9534,7 +9543,7 @@ async function aRevision() {
       const docs = {}; (await listC('revision', where('grade', '==', g)).catch(() => [])).filter(d => subjOf(d.chapter) === sj).forEach(d => docs[d.chapter] = d);
       const nums = chapterNums(g, Object.keys(docs).map(Number), sj).filter(n => chNo(n) <= chaptersOf(g, sj).length || docs[n]);
       pg.innerHTML = `${gradeChips(g)}${subjChips(sj)}<div class="info small">Formulas and a summary for each chapter. Students see them in <b>Revise</b>, next to that chapter's notes and PDFs. Every heading gets its own colour.${g === 10 && sj === 'maths' ? ' Class 10 comes with ready notes for all 14 chapters; edit any of them.' : ''}${sj === 'science' ? ' For Science, use “Formulas” for formulas, laws, equations and definitions.' : ''}</div>
-        ${nums.length ? `<div class="card" style="padding:4px 14px">${nums.map(n => { const d = docs[n]; const st = d ? ((d.formulas || []).length || (d.summary || []).length ? ['g', 'Edited'] : ['n', 'Empty']) : revDefault(g, n) ? ['', 'Ready (built-in)'] : ['n', 'Not added'];
+        ${nums.length ? `<div class="card" style="padding:4px 14px">${nums.map(n => { const d = docs[n]; const st = d && ((d.formulas || []).length || (d.summary || []).length) ? ['g', 'Edited'] : revDefault(g, n) ? ['', 'Ready (built-in)'] : d ? ['n', 'Empty'] : ['n', 'Not added'];
           return `<div class="li" data-ch="${n}"><div class="grow"><div class="t">${chNo(n)}. ${esc(chName(g, n))}${partOf(g, n) ? ` <span class="ptag ${partOf(g, n)}">${PART_NAME[partOf(g, n)]}</span>` : ''}</div></div>${d && (d.maps || []).length ? '<span class="chip" title="Has a mind map">🧠</span>' : ''}<span class="chip ${st[0]}">${st[1]}</span><span class="muted">›</span></div>`; }).join('')}</div>`
           : `<div class="card empty">No ${SUBJ_NAME[sj]} chapters for Class ${g} yet. Add the chapter names first in <b>Classes & chapters</b>.<div class="sp"></div><button class="btn sec sm" id="goch">Open Classes & chapters</button></div>`}`;
       bindGradeChips(pg, v => { g = AC.g = v; draw(); });
@@ -9546,7 +9555,7 @@ async function aRevision() {
   });
 }
 function aRevEditor(g, n, d) {
-  const base = d || revDefault(g, n) || { formulas: [], summary: [] };
+  const base = revFill(d, revDefault(g, n)) || { formulas: [], summary: [] };          // v26: an empty box of a saved chapter starts with the built-in text
   let maps = [...((d && d.maps) || [])];      // v9: mind map pictures [{img, title}] (images/{id})
   const cardsText = ((d && d.cards) || []).map(c => `${c.q} :: ${c.a}`).join('\n');      // v13: flashcards the admin writes, one per line "front :: back"
   const readCards = () => $('#rcards').value.split('\n').map(l => l.split('::')).filter(a => a.length >= 2 && a[0].trim() && a.slice(1).join('::').trim()).map(a => ({ q: a[0].trim().slice(0, 300), a: a.slice(1).join('::').trim().slice(0, 600) })).slice(0, 80);

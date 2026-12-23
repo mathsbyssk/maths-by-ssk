@@ -1772,13 +1772,11 @@ html.fs-s,html.fs-s body{font-size:14.5px} html.fs-l,html.fs-l body{font-size:18
 #printroot .pprow{display:flex;justify-content:space-between;margin:6px 0 2px;font-size:.95em} #printroot .ppfill{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0;font-size:.95em}
 #printroot .ppfill i{display:inline-block;border-bottom:1px solid #000;width:190px;height:1em;vertical-align:bottom} #printroot .ppfill i.sm{width:80px}
 #printroot .ppins{border:1px solid #000;padding:5px 9px;margin:8px 0;font-size:.9em} #printroot .ppins ol{margin:2px 0 0;padding-left:20px}
-#printroot .pp.cols .ppqs{column-count:2;column-gap:22px;column-rule:1px solid #999}
 #printroot .ppsec{display:flex;justify-content:space-between;font-weight:700;border-bottom:1px solid #000;margin:12px 0 6px;padding-bottom:2px;break-after:avoid;column-span:none}
 #printroot .ppsm{font-weight:400;font-size:.88em}
 #printroot .ppq{display:flex;gap:6px;margin:0 0 9px;break-inside:avoid;page-break-inside:avoid} #printroot .ppno{flex:none;min-width:1.9em;font-weight:700} #printroot .ppbody{flex:1;min-width:0}
 #printroot .ppm{flex:none;font-size:.88em;white-space:nowrap;margin-left:6px} #printroot .qtext p{margin:0 0 3px} #printroot img{max-width:100%;max-height:70mm}
 #printroot .ppopts4{display:grid;grid-template-columns:1fr;gap:1px 14px;margin-top:3px} #printroot .ppopts4.row2{grid-template-columns:1fr 1fr} #printroot .ppopts4.row4{grid-template-columns:repeat(4,1fr)}
-#printroot .pp.cols .ppopts4.row4{grid-template-columns:1fr 1fr}
 #printroot .pparts{list-style:none;margin:3px 0 0;padding:0} #printroot .pparts li{margin:2px 0}
 #printroot .ppnum{margin-top:4px} #printroot .ppnum i{display:inline-block;width:110px;border-bottom:1px solid #000;height:1em;vertical-align:bottom}
 #printroot .ppspace{border:1px dotted #aaa;margin-top:5px} #printroot .ppend{text-align:center;font-size:.85em;margin-top:10px}
@@ -1815,6 +1813,58 @@ html.fs-s,html.fs-s body{font-size:14.5px} html.fs-l,html.fs-l body{font-size:18
 .apanes.two .pane2{order:-1;flex:none;width:340px;max-width:38%;margin:0;position:sticky;top:62px;max-height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--line);padding-bottom:30px}
 .awide .kpis{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .pane2>.row{flex-wrap:wrap} .pane2>.row>.input.grow{flex:1 1 100%}
+
+/* ================= v23 ================= */
+/* rows of buttons that must wrap (Profile: My courses, My attendance …): a button never squeezes under its own words */
+.row.wrap>.btn.grow{flex:1 1 auto;min-width:auto}
+/* iPhone (installed app): the page runs under the clock / notch, so every top bar keeps clear of it; and the known iPhone fault
+   where bars fixed to the bottom are drawn in one place and felt in another (taps miss) is avoided by making the page as tall as the screen */
+html{min-height:calc(100% + env(safe-area-inset-top))}
+.topbar{padding-top:max(12px,calc(8px + env(safe-area-inset-top)))}
+.runhead{padding-top:max(10px,calc(6px + env(safe-area-inset-top)))}
+.drawer .panel,.aside .panel{padding-top:max(14px,calc(8px + env(safe-area-inset-top)))}
+.loginwrap{padding-top:max(24px,calc(16px + env(safe-area-inset-top)))}
+.pdfview{padding-top:env(safe-area-inset-top)}
+.ntaside{padding-top:max(16px,calc(8px + env(safe-area-inset-top)))}
+.topbar .iconbtn,.runhead .iconbtn{min-width:40px;min-height:40px}
+.bottomnav button{min-height:48px;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bottomnav,.runfoot,.chatbar,.pickbar{touch-action:manipulation}
+.runfoot .btn,.chatbar .btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html.ios .bottomnav button{min-height:52px}
+/* discussion groups: reactions, and a member's photo opens bigger */
+.gre{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 4px 36px} .bubble.gb.me + .gre,.gre.me{justify-content:flex-end;margin-left:0}
+.gre button{border:1px solid #dfe3f3;background:#fff;border-radius:99px;padding:1px 8px;font-size:.82rem;line-height:1.5;cursor:pointer;color:var(--ink2)}
+.gre button.mine{background:#e8ebff;border-color:var(--brand2);font-weight:700} .gre button.add{color:var(--muted);padding:1px 7px}
+.grepick{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px 36px;padding:6px 8px;background:#fff;border:1px solid #dfe3f3;border-radius:99px;width:max-content;max-width:calc(100% - 40px);box-shadow:0 6px 18px rgba(30,40,120,.15)}
+.grepick button{border:0;background:none;font-size:1.35rem;line-height:1;padding:3px 4px;cursor:pointer;border-radius:50%} .grepick button:active{transform:scale(1.25)}
+.gav{cursor:pointer} .gav.gap,.gav.staff{cursor:default}
+.gfacebig{width:200px;height:200px;border-radius:50%;overflow:hidden;margin:6px auto 10px;background:#eef0f7;box-shadow:0 8px 26px rgba(30,40,120,.25)} .gfacebig img,.gfacebig svg{width:100%;height:100%;object-fit:cover;display:block}
+.repal{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0} .repal button{border:2px solid transparent;background:#f2f3fa;border-radius:12px;font-size:1.3rem;width:42px;height:42px;cursor:pointer} .repal button.on{border-color:var(--brand2);background:#e8ebff}
+/* print designs */
+.ppdes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+.ppdes button{border:2px solid #dfe3f3;background:#fff;border-radius:12px;padding:8px 6px 6px;cursor:pointer;font:inherit;font-size:.8rem;font-weight:600;color:var(--ink2)} .ppdes button.on{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(67,56,202,.15)}
+.ppdes .th{display:block;height:64px;border:1px solid #cfd3e6;border-radius:6px;margin-bottom:5px;background:#fff;position:relative;overflow:hidden}
+.ppdes .th i{position:absolute;left:8%;right:8%;height:3px;background:#c9cde0;border-radius:2px}
+.ppdes .th.d-classic::before{content:'';position:absolute;left:8%;right:8%;top:10px;height:8px;border-bottom:2px solid #333}
+.ppdes .th.d-modern::before{content:'';position:absolute;left:0;right:0;top:0;height:16px;background:#1e2a78}
+.ppdes .th.d-board::before{content:'';position:absolute;left:6%;right:6%;top:5px;height:15px;border:1.5px solid #333;outline:1.5px solid #333;outline-offset:1.5px}
+#printroot .pp.pp2c .ppqs{column-count:2;column-gap:22px;column-rule:1px solid #999}
+#printroot .pp.pp2c .ppopts4.row4{grid-template-columns:1fr 1fr}
+#printroot .pp{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* design 2: Modern */
+#printroot .pp.pd-modern{font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.42}
+#printroot .pd-modern .pph{background:#1e2a78;color:#fff;border:0;border-radius:10px;padding:10px 14px;text-align:left} #printroot .pd-modern .ppmark{border-color:#fff;color:#fff}
+#printroot .pd-modern img.pplogo{background:#fff;border-radius:8px}
+#printroot .pd-modern .ppname{font-size:1.3em} #printroot .pd-modern .pptitle{font-weight:600} #printroot .pd-modern .ppmeta{opacity:.9}
+#printroot .pd-modern .pprow{background:#eef0fa;border-radius:8px;padding:5px 10px;margin-top:8px} #printroot .pd-modern .ppins{border:0;border-left:4px solid #1e2a78;background:#f6f7fc;border-radius:0 8px 8px 0}
+#printroot .pd-modern .ppsec{border:0;background:#e8ebf8;border-radius:99px;padding:3px 12px;margin:14px 0 8px} #printroot .pd-modern .ppno{background:#1e2a78;color:#fff;border-radius:50%;min-width:1.7em;height:1.7em;display:inline-grid;place-items:center;font-size:.82em;margin-top:.1em}
+#printroot .pd-modern .ppm{border:1px solid #9aa2cf;border-radius:6px;padding:0 5px;align-self:flex-start;font-size:.8em} #printroot .pd-modern .ppwarn{border:0;background:#fde8e8;border-radius:8px}
+/* design 3: Board style (like a board paper) */
+#printroot .pd-board .pph{flex-direction:column;gap:2px;border:1.5px solid #000;outline:1.5px solid #000;outline-offset:2px;padding:8px 10px;margin:3px} #printroot .pd-board .pplogo{width:44px;height:44px}
+#printroot .pd-board .ppname{text-transform:uppercase;letter-spacing:.06em} #printroot .pd-board .pptitle{font-weight:400;font-style:italic}
+#printroot .pd-board .pprow{border-bottom:1px solid #000;padding-bottom:4px;margin-top:10px;font-weight:700} #printroot .pd-board .ppins{border:0;padding:4px 0;font-style:italic} #printroot .pd-board .ppins b{font-style:normal;text-decoration:underline}
+#printroot .pd-board .ppsec{display:block;text-align:center;border:0;text-transform:uppercase;letter-spacing:.08em;margin:14px 0 8px} #printroot .pd-board .ppsec span:first-child{text-decoration:underline;display:block} #printroot .pd-board .ppsm{display:block;text-transform:none;letter-spacing:0;font-style:italic}
+#printroot .pd-board .ppno{min-width:2.4em} #printroot .pd-board .ppno::before{content:'Q'} #printroot .pd-board .ppm{font-weight:700}
 
 /* ===== DARK MODE (made by tools/darkgen.py from the rules above; edit the rules above or DARK_EXTRA, not this block) ===== */
 body.dark{--ink:#e9ebf7;--ink2:#c6cae2;--muted:#9aa1bb;--bg:#0d1020;--card:#1b2036;--line:#2e3454;
@@ -2267,6 +2317,22 @@ body.dark .ovdots i{background:#242b46}
 body.dark .aside{background:#1b2036}
 body.dark .aside .panel button:hover{background:#1a1f40}
 body.dark .aside .panel button.on{background:#1b2143;color:var(--brandt)}
+body.dark .gre button{border:1px solid #30385a;background:#1b2036}
+body.dark .gre button.mine{background:#1c2144}
+body.dark .grepick{background:#1b2036;border:1px solid #30385a}
+body.dark .gfacebig{background:#1f2742}
+body.dark .repal button{background:#1b1f41}
+body.dark .repal button.on{background:#1c2144}
+body.dark .ppdes button{border:2px solid #30385a;background:#1b2036}
+body.dark .ppdes .th{border:1px solid #30375a;background:#1b2036}
+body.dark .ppdes .th i{background:#363d5f}
+body.dark #printroot .pd-modern .ppmark{border-color:#363b54}
+body.dark #printroot .pd-modern img.pplogo{background:#1b2036}
+body.dark #printroot .pd-modern .pprow{background:#1c2244}
+body.dark #printroot .pd-modern .ppins{background:#191f3e}
+body.dark #printroot .pd-modern .ppsec{background:#1e2648}
+body.dark #printroot .pd-modern .ppm{border:1px solid #30365a}
+body.dark #printroot .pd-modern .ppwarn{background:#451c1c}
 /* inline styles */
 body.dark [style*="background:#a9c8f2"]{background:#2c486d!important}
 body.dark [style*="background:#eceef4"]{background:#252c41!important}
@@ -2375,7 +2441,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '22';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '23';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -7952,7 +8018,7 @@ async function aTestsView() {
         return `<div class="sectiontitle">${l}</div><div class="card" style="padding:4px 14px">${list.map(t => `<div class="li" data-t="${esc(t.id)}"><div class="grow"><div class="t">${esc(t.title)}</div>
           <div class="small muted">Class ${gradeOf(t)}${sj === 'science' ? ' Science' : ''} · ${t.count} Qs · ${t.totalMarks} marks · ${t.timer ? t.timer + ' min' : 'no timer'} · ${atts.filter(a => a.tid === t.id && a.n === 1).length} taken</div>
           <div class="chips" style="margin-top:4px">${byChip(t)}${t.forTchr && !teach ? '<span class="chip n">Only their students</span>' : ''}${(t.premium || []).length ? '<span class="chip a">⭐ Premium</span>' : ''}${t.board ? '<span class="chip n">Board paper</span>' : ''}${examChip(t)}${t.published === false ? '<span class="chip n">Hidden</span>' : '<span class="chip g">Visible</span>'}${t.solutionsOpen ? '<span class="chip">🔓 Solutions open</span>' : '<span class="chip a">🔒 Solutions locked</span>'}</div></div>
-          <div class="tbtns"><button class="btn ${t.solutionsOpen ? 'sec' : ''} sm" data-sol="${esc(t.id)}">${t.solutionsOpen ? 'Lock' : 'Open solutions'}</button><button class="btn sec sm" data-print="${esc(t.id)}">🖨 Print</button>${!teach && (t.kind === 'mock' || t.board) ? `<button class="btn sec sm" data-acc="${esc(t.id)}">${(t.premium || []).length ? '⭐ Premium' : '🆓 Free'} · change</button>` : ''}</div></div>`).join('')}</div>`; }).join('')
+          <div class="tbtns"><button class="btn ${t.solutionsOpen ? 'sec' : ''} sm" data-sol="${esc(t.id)}">${t.solutionsOpen ? 'Lock' : 'Open solutions'}</button>${canPrint() ? `<button class="btn sec sm" data-print="${esc(t.id)}">🖨 Print</button>` : ''}${!teach && (t.kind === 'mock' || t.board) ? `<button class="btn sec sm" data-acc="${esc(t.id)}">${(t.premium || []).length ? '⭐ Premium' : '🆓 Free'} · change</button>` : ''}</div></div>`).join('')}</div>`; }).join('')
         : teach && !can('test') ? '' : `<div class="card empty">${teach ? `You haven't made any ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} yet. Tap “+ Create”.` : `No ${sj === 'science' ? 'Science ' : ''}tests${g === 'all' ? '' : ` for Class ${g}`} yet. Tap “+ Create”${tests.length || sj === 'science' ? '' : ', or import the question bank (Question bank → Import) to add the 14 Class 10 chapter tests and 2 mocks'}.`}</div>`}`;
       bindGradeChips(pg, v => { g = AC.tg = v; draw(); });
       $$('[data-assign]', pg).forEach(b => b.onclick = () => tAssignForm(adminTests.find(t => t.id === b.dataset.assign), studs, () => aTestsView()));
@@ -8796,7 +8862,7 @@ async function aSettings() {
       <button class="btn" id="exsave" style="margin-top:8px">Save countdown dates</button></div>
     <div class="card" id="prepcard"><h3>✅ Check your preparation</h3><p class="small muted">Students see these tick boxes at the top of every chapter in Revise, with a star rating. Change the words, add your own (e.g. “Class notes revised”, “Chapter test given”) or remove one. You and the student's teachers see what each student ticked (Student page, and Results → Preparation).</p>
       <div id="prl"></div><div class="row wrap" style="margin-top:8px"><button class="btn sec sm" id="pradd">+ Add another</button><button class="btn ghost sm" id="prreset">Back to the first four</button><span class="grow"></span><button class="btn" id="prsave">Save list</button></div><div id="prerr"></div></div>
-    ${lookSettingsHtml()}${hwPicSettingsHtml()}${v18SettingsHtml()}${chatKeepSettingsHtml()}${v20SettingsHtml()}${funSettingsHtml()}${studySettingsHtml()}
+    ${lookSettingsHtml()}${hwPicSettingsHtml()}${v18SettingsHtml()}${printSettingsHtml()}${chatKeepSettingsHtml()}${v20SettingsHtml()}${funSettingsHtml()}${studySettingsHtml()}
     <div class="card"><h3>Exports (open in Excel)</h3><p class="small muted">Backups are not available on the free Firebase plan, so download these regularly.</p>
       <div class="row wrap"><button class="btn" id="ex1">⬇ All results (CSV)</button><button class="btn sec" id="ex5">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} preparation (CSV)</button><button class="btn sec" id="ex2">⬇ Class ${AC.g || 10}${sjFile(aSubj()) ? ' Science' : ''} chapter-wise (CSV)</button><button class="btn sec" id="ex4">⬇ Student list (CSV)</button><button class="btn sec" id="ex3">⬇ Full backup (JSON)</button><button class="btn ghost" id="ex6">⬇ Backup without the question bank</button></div></div>
     <div class="card"><h3>Your admin login</h3><p class="small">Admin ID: <b>${esc(S.adminDoc.loginId || '')}</b></p><button class="btn sec" id="cpw">Change password</button></div>
@@ -8814,7 +8880,7 @@ async function aSettings() {
       if (/^\d{4}-\d{2}-\d{2}$/.test(d)) exams[String(g)] = { date: d, title: t || `Class ${g} board exam`, at: old && old.date === d && old.at ? old.at : now() }; });
     await setDoc(D('config/settings'), { ...S.settings, exams, updatedAt: now() }); S.settings.exams = exams; toast('Countdown dates saved ✓');
   });
-  bindFunSettings().catch(e => console.warn('fun settings', e)); bindStudySettings(); bindLookSettings(); bindHwPicSettings(); bindV18Settings().catch(e => console.warn('v18 settings', e)); bindChatKeepSettings(document); bindV20Settings(document);
+  bindFunSettings().catch(e => console.warn('fun settings', e)); bindStudySettings(); bindLookSettings(); bindHwPicSettings(); bindV18Settings().catch(e => console.warn('v18 settings', e)); bindPrintSettings(); bindChatKeepSettings(document); bindV20Settings(document);
   // v10: the "Check your preparation" list
   let prep = prepItems().map(x => ({ ...x }));
   const drawPrep = () => { $('#prl').innerHTML = prep.map((it, i) => `<div class="row prow" style="margin-bottom:6px"><input class="input" data-pre="${i}" maxlength="4" value="${esc(it.e || '')}" style="width:58px;text-align:center" aria-label="Emoji"><input class="input grow" data-prl="${i}" maxlength="40" value="${esc(it.label)}" placeholder="e.g. Class notes revised"><button class="btn ghost sm" data-prx="${i}" aria-label="Remove">✕</button></div>`).join('') || '<div class="empty small">The list is empty: add at least one.</div>';
@@ -13463,6 +13529,40 @@ async function chatPicsDaily() {
 // Only the admin (or a coaching owner with the tick box "groups", for his own students) makes a group and chooses its members.
 // The admin reads every group, also an owner's.
 const GROUP_MAX = 30;
+// v23: reactions in discussion groups. The admin picks up to six emojis (Settings → Discussion groups); a student reacts to a friend's
+// (or Sir's) message with one of them; groups/{gid}/messages/{id}.re = {sid: emoji} ('' = taken back)
+const RE_ALL = ['👍', '❤️', '😂', '🎉', '🙏', '💡', '👏', '🔥', '😮', '😢', '✅', '🤔', '💯', '⭐', '😊', '🙌'];
+const RE_DEF = ['👍', '❤️', '😂', '🎉', '🙏', '💡'];
+const groupReact = () => { const r = ((S.settings && S.settings.groups) || {}).react || {}; const list = (Array.isArray(r.list) ? r.list : RE_DEF).filter(e => RE_ALL.includes(e)).slice(0, 6); return { on: r.on !== false && list.length > 0, list }; };
+function groupReHtml(m, me, staff, g) {
+  const R = groupReact(); const re = m.re || {}; const cnt = {}; Object.entries(re).forEach(([s, e]) => { if (e) (cnt[e] = cnt[e] || []).push(s); });
+  const mine = staff ? '' : re[S.sid]; const can = !staff && R.on && !me && !(g && g.closed === true);
+  const chips = Object.entries(cnt).map(([e, l]) => `<button class="${mine === e ? 'mine' : ''}" data-re="${esc(m.id)}" data-e="${esc(e)}" data-can="${can ? 1 : ''}" data-who="${esc(l.map(s => ((g && g.names) || {})[s] || s).join(', '))}">${esc(e)} ${l.length}</button>`).join('');
+  if (!chips && !can) return '';
+  return `<div class="gre ${me ? 'me' : ''}">${chips}${can ? `<button class="add" data-readd="${esc(m.id)}" aria-label="React to this message">🙂+</button>` : ''}</div>`;
+}
+async function groupReactSave(g, mid, e) {
+  try { await setDoc(D(`groups/${g.id}/messages/${mid}`), { re: { [S.sid]: e } }, { merge: true }); }
+  catch (err) { toast(err && err.code === 'permission-denied' ? 'Reactions need the new rules. Please tell your teacher.' : errMsg(err), 3500); }
+}
+function bindGroupRe(box, g, msgs, staff) {
+  const R = groupReact();
+  $$('[data-readd]', box).forEach(b => b.onclick = () => {
+    const row = b.closest('.gre'); const open = row.nextElementSibling && row.nextElementSibling.classList.contains('grepick'); $$('.grepick', box).forEach(x => x.remove()); if (open) return;
+    const p = document.createElement('div'); p.className = 'grepick'; p.innerHTML = R.list.map(e => `<button data-pick="${esc(e)}" aria-label="React ${esc(e)}">${esc(e)}</button>`).join('');
+    row.after(p); $$('[data-pick]', p).forEach(x => x.onclick = () => { p.remove(); groupReactSave(g, b.dataset.readd, x.dataset.pick); });
+  });
+  $$('[data-re]', box).forEach(b => b.onclick = () => {
+    if (staff || !b.dataset.can) return toast(b.dataset.who || '', 3000);
+    const m = msgs.find(x => x.id === b.dataset.re); const mine = m && m.re && m.re[S.sid];
+    groupReactSave(g, b.dataset.re, mine === b.dataset.e ? '' : b.dataset.e);
+  });
+  // a member's small photo opens bigger
+  $$('[data-gf]', box).forEach(a => a.onclick = () => groupFaceBig(g, a.dataset.gf));
+}
+function groupFaceBig(g, sid) {
+  modal(`<div class="gfacebig">${groupFace(g, sid)}</div><h3 class="center" style="margin:0">${esc(((g && g.names) || {})[sid] || sid)}</h3><p class="tiny muted center">${sid === S.sid ? 'This is you' : 'In this group'}</p><button class="btn ghost block" data-c>Close</button>`, (m, close) => m.querySelector('[data-c]').onclick = close);
+}
 const groupSet = () => { const g = (S.settings && S.settings.groups) || {}; return { mode: ['free', 'paid'].includes(g.mode) ? g.mode : 'off', cids: (g.cids || []).slice(0, 5) }; };
 const groupReadKey = () => `ssk_gread_${S.sid}`;
 const groupUnread = g => (g.lastAt || 0) > ((lsGet(groupReadKey()) || {})[g.id] || 0) && g.lastSid !== S.sid;
@@ -13483,20 +13583,21 @@ const groupBubblesHtml = (msgs, staff, g) => {
     const me = staff ? m.from === 'a' : (m.from === 's' && m.sid === S.sid);
     const who = m.from === 'a' ? 'a:' + (m.name || '') : 's:' + (m.sid || ''); const first = who !== lastWho; lastWho = who;
     const bub = `<div class="bubble gb ${me ? 'me' : 'them'} ${m.from === 'a' ? 'staff' : ''}" data-mid="${esc(m.id)}">${me || !first ? '' : `<div class="gwho c${hashStr(String(m.sid || m.name)) % 6}">${m.from === 'a' ? '🧑‍🏫 ' : ''}${esc(m.name || '')}</div>`}${m.pic ? chatPicHtml(m) : ''}${esc(m.text)}<div class="tm">${fmtTime(m.at)}${staff ? ` <button class="gdel" data-gdel="${esc(m.id)}" aria-label="Delete this message">🗑</button>` : ''}</div></div>`;
-    if (me) return sep + bub;
+    const reRow = groupReHtml(m, me, staff, g);          // v23
+    if (me) return sep + bub + reRow;
     // v20: a small round photo beside the name, on the first message of a run (like WhatsApp)
-    const av = !first ? '<div class="gav gap"></div>' : m.from === 'a' ? '<div class="gav staff">🧑‍🏫</div>' : `<div class="gav">${groupFace(g, m.sid)}</div>`;
-    return sep + `<div class="gline ${first ? 'first' : ''}">${av}${bub}</div>`;
+    const av = !first ? '<div class="gav gap"></div>' : m.from === 'a' ? '<div class="gav staff">🧑‍🏫</div>' : `<div class="gav" data-gf="${esc(m.sid)}" title="See the photo bigger">${groupFace(g, m.sid)}</div>`;
+    return sep + `<div class="gline ${first ? 'first' : ''}">${av}${bub}</div>` + reRow;
   }).join('');
 };
 async function sGroupChat(g) {
-  const closed = g.closed === true;
+  const closed = g.closed === true; sGroupChat.keep = '';
   const pg = sShell('chat', g.name || 'Group', `${chatTabsHtml()}<div class="ginfo" id="ginfo"><span>👥 ${(g.members || []).length} friends</span><button id="gwho">See who is here</button><span class="grow"></span><span class="tiny">${esc(teacherWord())} can read this group</span></div>${chatKeepLine('groups')}<div class="chat" id="msgs">${spinner()}</div>`, { sub: closed ? 'This group is closed' : 'Discussion group' });
   bindChatTabs(); S.redrawThreads = () => { const b = $('#tchips'); if (b) { b.outerHTML = chatTabsHtml(); bindChatTabs(); } };
   const seen = () => { const r = lsGet(groupReadKey()) || {}; r[g.id] = now(); lsSet(groupReadKey(), r); markChatDot(); };
   seen();
-  $('#gwho').onclick = () => modal(`<h3>👥 ${esc(g.name || 'Group')}</h3><div class="card flat" style="padding:4px 12px">${(g.members || []).map(id => `<div class="li" style="cursor:default"><div class="gav">${groupFace(g, id)}</div><div class="grow">${esc((g.names || {})[id] || id)}${id === S.sid ? ' <span class="chip">you</span>' : ''}</div></div>`).join('')}</div>
-    <p class="tiny muted">Made by ${esc(g.byName || teacherWord())}. Be kind and keep it about studies: ${esc(teacherWord())} can read every message here.</p><button class="btn ghost block" data-c>Close</button>`, (m, close) => m.querySelector('[data-c]').onclick = close);
+  $('#gwho').onclick = () => modal(`<h3>👥 ${esc(g.name || 'Group')}</h3><div class="card flat" style="padding:4px 12px">${(g.members || []).map(id => `<div class="li" data-gf="${esc(id)}"><div class="gav">${groupFace(g, id)}</div><div class="grow">${esc((g.names || {})[id] || id)}${id === S.sid ? ' <span class="chip">you</span>' : ''}</div><span class="tiny muted">photo ›</span></div>`).join('')}</div>
+    <p class="tiny muted">Made by ${esc(g.byName || teacherWord())}. Be kind and keep it about studies: ${esc(teacherWord())} can read every message here.</p><button class="btn ghost block" data-c>Close</button>`, (m, close) => { m.querySelector('[data-c]').onclick = close; $$('[data-gf]', m).forEach(a => a.onclick = () => groupFaceBig(g, a.dataset.gf)); });
   const bar = document.createElement('div'); bar.className = 'chatbar';
   bar.innerHTML = closed ? '<div class="in"><span class="grow small center muted">This group is closed. You can still read it.</span></div>'
     : `<div class="in">${chatPicBtnHtml()}<textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Message the group…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
@@ -13507,7 +13608,9 @@ async function sGroupChat(g) {
   listen('view', query(C(`groups/${g.id}/messages`), orderBy('at', 'desc'), limit(150)), snap => {
     const msgs = snapDocs(snap).reverse();
     box.innerHTML = msgs.length ? groupBubblesHtml(msgs, false, g) : '<div class="card empty" style="margin-top:20px">No messages yet. Say hello to your group! 👋<br><span class="small">Share a doubt, a trick, or how you solved a question.</span></div>';
-    window.scrollTo(0, document.body.scrollHeight); seen();
+    bindGroupRe(box, g, msgs, false);
+    if (!sGroupChat.keep || sGroupChat.keep !== g.id + ':' + msgs.length) window.scrollTo(0, document.body.scrollHeight);          // a reaction does not jump the page to the end
+    sGroupChat.keep = g.id + ':' + msgs.length; seen();
   }, () => { box.innerHTML = '<div class="card">This group could not be opened. It may be part of a course, or it was removed.</div>'; });
   if (closed) return;
   const ta = $('#ctext');
@@ -13620,7 +13723,7 @@ async function aGroupView(g) {
   }, true);
   pg.style.paddingBottom = (bar.offsetHeight + 20) + 'px';
   const box = $('#msgs');
-  let msgs = [], paintG = null;
+  let msgs = [], paintG = null; aGroupView.keep = '';
   groupFacesFresh(g).then(() => { if (paintG && box.isConnected) paintG(); });      // v20: the members' photos, brought up to date
   paintG = () => {
     box.innerHTML = msgs.length ? groupBubblesHtml(msgs, true, g) : '<div class="card empty" style="margin-top:20px">No messages in this group yet.</div>';
@@ -13629,7 +13732,9 @@ async function aGroupView(g) {
       if (!(await confirmBox('Delete this message?', 'It is removed for everyone in the group.', 'Delete', true))) return;
       await busy(null, async () => { if (m.pic) await deleteDoc(D('chatpics/' + m.pic)).catch(() => { }); await deleteDoc(D(`groups/${g.id}/messages/${m.id}`)); toast('Message deleted'); });
     });
-    window.scrollTo(0, document.body.scrollHeight);
+    bindGroupRe(box, g, msgs, true);
+    if (aGroupView.keep !== g.id + ':' + msgs.length) window.scrollTo(0, document.body.scrollHeight);
+    aGroupView.keep = g.id + ':' + msgs.length;
   };
   listen('view', query(C(`groups/${g.id}/messages`), orderBy('at', 'desc'), limit(200)), snap => { msgs = snapDocs(snap).reverse(); paintG(); },
     () => { box.innerHTML = '<div class="card">This group could not be opened.</div>'; });
@@ -13655,7 +13760,10 @@ function v18SettingsHtml() {
       <div class="row wrap" style="margin-top:10px"><button class="btn" id="cpsave">Save</button><button class="btn sec" id="cpnow">🧹 Delete all chat photos now</button></div></div>
     <div class="card" id="groupcard"><h3>👥 Discussion groups</h3><p class="small muted">A group of friends who discuss doubts with each other. <b>You make each group and choose its students</b> (menu → Discussion groups), and you can read every message. Choose who may use groups:</p>
       <label class="field"><span>Who gets discussion groups</span><select class="input" id="grmode"><option value="off" ${g.mode === 'off' ? 'selected' : ''}>Nobody (switched off)</option><option value="free" ${g.mode === 'free' ? 'selected' : ''}>All students (free)</option><option value="paid" ${g.mode === 'paid' ? 'selected' : ''}>⭐ Students who bought a course (premium) + anyone you put in an open group</option></select></label>
-      <div id="grcourses"></div><div id="grerr"></div><button class="btn" id="grsave">Save groups settings</button>
+      <div id="grcourses"></div>
+      <div class="field"><span>Reactions</span><label class="row" style="cursor:pointer;align-items:flex-start"><input type="checkbox" id="gron" ${groupReact().on ? 'checked' : ''}> <span>Students can react to a friend's message with one of these emojis <span class="tiny muted">(tap to choose, up to 6)</span></span></label>
+        <div class="repal" id="grpal">${RE_ALL.map(e => `<button type="button" class="${groupReact().list.includes(e) ? 'on' : ''}" data-rp="${esc(e)}">${esc(e)}</button>`).join('')}</div></div>
+      <div id="grerr"></div><button class="btn" id="grsave">Save groups settings</button>
       <p class="tiny muted" style="margin:8px 0 0">A coaching owner can make groups for his own students only if you tick “Make discussion groups” for him (Teachers → the owner → Edit).</p></div>`;
 }
 async function bindV18Settings() {
@@ -13668,11 +13776,12 @@ async function bindV18Settings() {
   const drawC = () => { $('#grcourses').innerHTML = $('#grmode').value === 'paid' ? `<div class="field"><span>Courses that include discussion groups (up to 5)</span>${courses.length ? courses.map(c => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-grc="${esc(c.id)}" ${cids.includes(c.id) ? 'checked' : ''}> ${esc(c.title)}</label>`).join('') : '<div class="small muted">Make a course first (Courses → + New).</div>'}</div>` : '';
     $$('[data-grc]').forEach(cb => cb.onchange = () => { cids = $$('[data-grc]').filter(x => x.checked).map(x => x.dataset.grc).slice(0, 5); }); };
   $('#grmode').onchange = drawC; drawC();
+  $$('[data-rp]').forEach(b => b.onclick = () => { if (!b.classList.contains('on') && $$('[data-rp].on').length >= 6) return toast('Six at most. Tap one to take it off first.'); b.classList.toggle('on'); });
   $('#grsave').onclick = () => {
     const mode = $('#grmode').value;
     if (mode === 'paid' && !cids.length) { $('#grerr').innerHTML = '<div class="err">Tick the course(s) that include groups, or choose “All students”.</div>'; return; }
     $('#grerr').innerHTML = '';
-    busy($('#grsave'), async () => { const groups = { mode, cids: mode === 'paid' ? cids : [] }; await setDoc(D('config/settings'), { ...S.settings, groups, updatedAt: now() }); S.settings.groups = groups; toast('Groups settings saved ✓'); });
+    busy($('#grsave'), async () => { const groups = { mode, cids: mode === 'paid' ? cids : [], react: { on: $('#gron').checked, list: $$('[data-rp].on').map(x => x.dataset.rp).slice(0, 6) } }; await setDoc(D('config/settings'), { ...S.settings, groups, updatedAt: now() }); S.settings.groups = groups; toast('Groups settings saved ✓'); });
   };
 }
 
@@ -15426,6 +15535,7 @@ const fontRowHtml = () => `<div class="card fontrow" id="fontrow"><div class="ro
   <div class="chips" style="margin-top:8px">${[['s', 'A', 'Small'], ['n', 'A', 'Normal'], ['l', 'A', 'Large']].map(([k, a, l]) => `<button class="toggle fz-${k} ${fontPref() === k ? 'on' : ''}" data-font="${k}"><b>${a}</b> ${l}</button>`).join('')}</div></div>`;
 function bindFontRow(root) { $$('[data-font]', root).forEach(b => b.onclick = () => { lsSet(FONT_KEY, b.dataset.font); applyFont(); $$('[data-font]', root).forEach(x => x.classList.toggle('on', x === b)); toast(`Text size: ${b.textContent.trim().slice(2)}`); }); }
 applyFont();
+try { if (isIOS()) document.documentElement.classList.add('ios'); } catch { }          // v23: a little more room for the bottom tabs on an iPhone
 
 // ================= 3. LOADING PLACEHOLDERS (grey shapes while a page loads) and friendlier empty pages =================
 const SPIN_HTML = '<div class="spinner"></div>';
@@ -15703,15 +15813,26 @@ const examChip = t => t.exam ? `<span class="chip p">🎯 Exam style${Number(t.n
 // ================= 3. PRINT A QUESTION PAPER (and its answer key) =================
 // Nothing is stored: the paper is drawn from the test and sent to the phone's / computer's print window ("Save as PDF" makes a file).
 const PP_KEY = 'ssk_printopts';
+const PP_DESIGNS = [['classic', 'Classic', 'Book style: serif letters, a ruled heading'], ['modern', 'Modern', 'Clean letters, a dark heading band, round question numbers'], ['board', 'Board style', 'Like a board paper: boxed heading, centred sections, Q1, Q2 …']];
+// v23: who may print. The admin always; teachers and coaching / school owners only if Settings → Printing question papers says so
+const printSet = () => { const p = (S.settings && S.settings.print) || {}; return { teachers: p.teachers !== false, owners: p.owners !== false }; };
+const canPrint = () => !isT() || (isCoach() ? printSet().owners : printSet().teachers);
+const printSettingsHtml = () => { const p = printSet(); return `<div class="card" id="printcard"><h3>🖨 Printing question papers</h3><p class="small muted">You can always print any test (Tests → 🖨 Print). Choose who else may print the tests <b>they made</b>, with the answer key:</p>
+  <label class="row" style="cursor:pointer;padding:4px 0"><input type="checkbox" id="pwt" ${p.teachers ? 'checked' : ''}> Teachers</label>
+  <label class="row" style="cursor:pointer;padding:4px 0"><input type="checkbox" id="pwo" ${p.owners ? 'checked' : ''}> Coaching / school owners</label>
+  <button class="btn" id="pwsave" style="margin-top:8px">Save</button></div>`; };
+function bindPrintSettings() { const b = $('#pwsave'); if (b) b.onclick = () => busy(b, async () => { const print = { teachers: $('#pwt').checked, owners: $('#pwo').checked }; await setDoc(D('config/settings'), { ...S.settings, print, updatedAt: now() }); S.settings.print = print; toast('Saved ✓'); }); }
 function printPaperForm(t) {
-  const o = { logo: true, fill: true, marks: true, space: false, cols: false, size: 'n', ...(lsGet(PP_KEY) || {}) };
-  const timeTxt = t.timer ? (t.timer >= 60 ? fmtNum(Math.round(t.timer / 6) / 10) + (t.timer === 60 ? ' hour' : ' hours') : t.timer + ' minutes') : '';
+  const o = { logo: true, fill: true, marks: true, space: false, cols: false, size: 'n', design: 'classic', ...(lsGet(PP_KEY) || {}) }; if (!PP_DESIGNS.some(d => d[0] === o.design)) o.design = 'classic';
+  const th = Math.floor((t.timer || 0) / 60), tm = (t.timer || 0) % 60; const timeTxt = t.timer ? [th ? `${th} hour${th === 1 ? '' : 's'}` : '', tm ? `${tm} minutes` : ''].filter(Boolean).join(' ') : '';
   const insDef = [t.exam ? `Each question carries ${fmtNum(Number(((t.items || [])[0] || {}).marks) || 4)} marks.${Number(t.neg) > 0 ? ` ${fmtNum(Number(t.neg))} mark${Number(t.neg) === 1 ? ' is' : 's are'} cut for a wrong answer.` : ''}` : 'All questions are compulsory.', 'Write neatly and show the working for written questions.', 'Calculators and mobile phones are not allowed.'].join('\n');
   modal(`<h3>🖨 Print a question paper</h3><p class="small muted" style="margin-top:0"><b>${esc(t.title)}</b> · ${t.count} questions · ${t.totalMarks} marks</p>
     <label class="field"><span>Name on top</span><input class="input" id="ppn" maxlength="80" value="${esc(brandName())}"></label>
     <label class="field"><span>Title of the paper</span><input class="input" id="ppt" maxlength="100" value="${esc(t.title)}"></label>
     <div class="grid2"><label class="field"><span>Time</span><input class="input" id="pptime" maxlength="30" value="${esc(timeTxt)}"></label><label class="field"><span>Maximum marks</span><input class="input" id="ppmm" maxlength="10" value="${esc(t.totalMarks)}"></label></div>
     <label class="field"><span>Instructions (one on each line; leave empty for none)</span><textarea class="input" id="ppins" style="min-height:74px" maxlength="900">${esc(insDef)}</textarea></label>
+    <div class="small" style="font-weight:600">Design of the paper</div>
+    <div class="ppdes">${PP_DESIGNS.map(([k, l, s]) => `<button type="button" class="${o.design === k ? 'on' : ''}" data-ppd="${k}" title="${esc(s)}"><span class="th d-${k}"><i style="top:30px"></i><i style="top:38px;right:30%"></i><i style="top:48px"></i><i style="top:56px;right:45%"></i></span>${l}</button>`).join('')}</div>
     <div class="ppopts">${[['logo', S.org && S.org.logo ? 'Show the logo' : 'Show the ∑ mark'], ['fill', 'A line for Name, Roll no. and Date'], ['marks', 'Marks beside each question'], ['space', 'Blank space under written questions'], ['cols', 'Two columns (saves paper)']].map(([k, l]) => `<label class="row" style="cursor:pointer;padding:3px 0"><input type="checkbox" data-ppo="${k}" ${o[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div>
     <div class="chips" style="margin:8px 0">${[['s', 'Small text'], ['n', 'Normal text'], ['l', 'Large text']].map(([k, l]) => `<button class="toggle ${o.size === k ? 'on' : ''}" data-pps="${k}">${l}</button>`).join('')}</div>
     <div id="pperr"></div>
@@ -15719,8 +15840,9 @@ function printPaperForm(t) {
     <p class="tiny muted" style="margin:10px 0 0">The print window of your phone or computer opens. Choose your printer, or <b>Save as PDF</b> to get a file you can share. The answer key prints on its own pages, so it never reaches students by mistake.</p>
     <div class="sp"></div><button class="btn ghost block" data-c>Close</button>`, (m, close) => {
     m.querySelector('[data-c]').onclick = close;
+    $$('[data-ppd]', m).forEach(b => b.onclick = () => { o.design = b.dataset.ppd; $$('[data-ppd]', m).forEach(x => x.classList.toggle('on', x === b)); });
     $$('[data-pps]', m).forEach(b => b.onclick = () => { o.size = b.dataset.pps; $$('[data-pps]', m).forEach(x => x.classList.toggle('on', x === b)); });
-    const read = () => { $$('[data-ppo]', m).forEach(c => o[c.dataset.ppo] = c.checked); lsSet(PP_KEY, { logo: o.logo, fill: o.fill, marks: o.marks, space: o.space, cols: o.cols, size: o.size });
+    const read = () => { $$('[data-ppo]', m).forEach(c => o[c.dataset.ppo] = c.checked); lsSet(PP_KEY, { logo: o.logo, fill: o.fill, marks: o.marks, space: o.space, cols: o.cols, size: o.size, design: o.design });
       return { ...o, name: $('#ppn', m).value.trim(), title: $('#ppt', m).value.trim() || t.title, time: $('#pptime', m).value.trim(), max: $('#ppmm', m).value.trim(), ins: $('#ppins', m).value.split('\n').map(x => x.trim()).filter(Boolean) }; };
     const go = (btn, what) => busy(btn, async () => { try { await printPaper(t, read(), what); } catch (e) { console.error(e); $('#pperr', m).innerHTML = `<div class="err">${esc(errMsg(e))}</div>`; } });
     $('#ppq', m).onclick = () => go($('#ppq', m), 'paper'); $('#ppk', m).onclick = () => go($('#ppk', m), 'key'); $('#ppks', m).onclick = () => go($('#ppks', m), 'sols');
@@ -15752,11 +15874,11 @@ async function printPaper(t, o, what) {
   const ansOf = (it, k) => { const kk = key[it.qid] || {}, so = sols[it.qid] || {};
     if (it.type === 'MCQ') return kk.answer == null ? '–' : `(${'abcd'[kk.answer]})${what === 'sols' && it.options ? ' ' + inlineRich(it.options[kk.answer] || '') : ''}`;
     return kk.num != null ? esc(kk.num) : so.finalAnswer ? inlineRich(so.finalAnswer) : '<i>see the solution</i>'; };
-  const paper = `<section class="pp fs-${o.size} ${o.cols ? 'cols' : ''}">${head('')}
+  const paper = `<section class="pp fs-${o.size} pd-${o.design || 'classic'} ${o.cols ? 'pp2c' : ''}">${head('')}
       ${o.fill ? '<div class="ppfill"><span>Name: <i></i></span><span>Roll no.: <i class="sm"></i></span><span>Date: <i class="sm"></i></span></div>' : ''}
       ${o.ins.length ? `<div class="ppins"><b>General instructions</b><ol>${o.ins.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
       <div class="ppqs">${items.map(qHtml).join('')}</div><div class="ppend">— End of the paper —</div></section>`;
-  const keyPage = `<section class="pp ppkey fs-${o.size}">${head('Answer key' + (what === 'sols' ? ' and solutions' : ''))}
+  const keyPage = `<section class="pp ppkey fs-${o.size} pd-${o.design || 'classic'}">${head('Answer key' + (what === 'sols' ? ' and solutions' : ''))}
       <div class="ppwarn">For the teacher only</div>
       ${what === 'sols' ? `<div class="ppsols">${items.map((it, k) => { const so = sols[it.qid] || {}; return `<div class="ppsol"><div class="ppsolh"><b>${k + 1}.</b> <span class="ppans">${ansOf(it, k)}</span><span class="ppm">[${fmtNum(Number(it.marks) || 0)}]</span></div>${(so.solution || []).length ? `<div class="qtext solbody">${renderBlocks(so.solution)}</div>` : ''}</div>`; }).join('')}</div>`
         : `<div class="ppkgrid">${items.map((it, k) => `<div><b>${k + 1}.</b> ${ansOf(it, k)}</div>`).join('')}</div>`}</section>`;

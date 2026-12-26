@@ -1866,6 +1866,113 @@ html.ios .bottomnav button{min-height:52px}
 #printroot .pd-board .ppsec{display:block;text-align:center;border:0;text-transform:uppercase;letter-spacing:.08em;margin:14px 0 8px} #printroot .pd-board .ppsec span:first-child{text-decoration:underline;display:block} #printroot .pd-board .ppsm{display:block;text-transform:none;letter-spacing:0;font-style:italic}
 #printroot .pd-board .ppno{min-width:2.4em} #printroot .pd-board .ppno::before{content:'Q'} #printroot .pd-board .ppm{font-weight:700}
 
+/* ================= v27 ================= */
+/* v27-buddy-begin: the animal buddy (her pictures: 8 moods in a row in buddy-<animal>.webp; a small happy one inside index.html) */
+.b3{display:inline-flex;align-items:flex-end;position:relative;width:74px;flex:none;vertical-align:middle;perspective:460px;-webkit-tap-highlight-color:transparent}
+.b3 .b3b{display:block;position:relative;width:100%;height:0;padding-top:92.593%}
+.b3 .b3sh{position:absolute;left:19%;right:19%;bottom:-2%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(20,20,50,.36),rgba(20,20,50,0));transform-origin:50% 50%}
+.b3 .b3t,.b3 .b3m,.b3 .b3i{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.b3 .b3t,.b3 .b3m{transform-style:preserve-3d}
+.b3 .b3t{transform-origin:50% 60%}
+.b3 .b3m{transform-origin:50% 97%}
+.b3 .b3i{background-repeat:no-repeat;background-size:contain;background-position:50% 100%;-webkit-backface-visibility:visible;backface-visibility:visible}
+.b3.sh .b3i{background-size:800% 100%}
+.b3 .b3d{transform:translateZ(calc(var(--z) * -1.5px));filter:brightness(.6) saturate(1.15)}
+.b3 .b3fx{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.b3 .b3fx *{transform-box:fill-box;transform-origin:center}
+/* the thick cut-out turns a little from side to side, so it reads as a 3D figure */
+.b3.deep .b3t{animation:b3turn 5.2s ease-in-out infinite}
+@keyframes b3turn{0%,100%{transform:rotateY(-17deg) rotateX(3deg)}50%{transform:rotateY(17deg) rotateX(3deg)}}
+/* happy: a bouncy dance */
+.b3.m-happy .b3m{animation:b3dance 1.5s ease-in-out infinite}
+.b3.m-happy .b3sh{animation:b3shj .75s ease-in-out infinite}
+@keyframes b3dance{0%,100%{transform:translateY(0) rotate(-5deg) scale(1.05,.95)}25%{transform:translateY(-10%) rotate(0deg) scale(.97,1.04)}50%{transform:translateY(0) rotate(5deg) scale(1.05,.95)}75%{transform:translateY(-10%) rotate(0deg) scale(.97,1.04)}}
+@keyframes b3shj{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.5}}
+/* excited: two jumps, then a jump with a full spin */
+.b3.m-excited .b3m{animation:b3jump 2.8s cubic-bezier(.35,.5,.45,1) infinite}
+.b3.m-excited .b3sh{animation:b3shx 2.8s cubic-bezier(.35,.5,.45,1) infinite}
+.b3.m-excited .b3t{animation:none}
+@keyframes b3jump{0%{transform:translateY(0) rotateY(0deg) scale(1.1,.88)}11%{transform:translateY(-20%) rotateY(0deg) scale(.95,1.07)}22%{transform:translateY(0) rotateY(0deg) scale(1.1,.88)}33%{transform:translateY(-20%) rotateY(0deg) scale(.95,1.07)}44%{transform:translateY(0) rotateY(0deg) scale(1.12,.86)}
+  58%{transform:translateY(-27%) rotateY(170deg) scale(.96,1.06)}70%{transform:translateY(-22%) rotateY(360deg) scale(.96,1.06)}82%{transform:translateY(0) rotateY(360deg) scale(1.1,.88)}91%{transform:translateY(-6%) rotateY(360deg) scale(.99,1.02)}100%{transform:translateY(0) rotateY(360deg) scale(1.1,.88)}}
+@keyframes b3shx{0%,22%,44%,82%,100%{transform:scale(1.04);opacity:1}11%,33%{transform:scale(.68);opacity:.45}58%,70%{transform:scale(.6);opacity:.38}91%{transform:scale(.9);opacity:.8}}
+/* calm: floats and breathes */
+.b3.m-calm .b3m{animation:b3float 5s ease-in-out infinite}
+.b3.m-calm .b3sh{animation:b3shf 5s ease-in-out infinite}
+@keyframes b3float{0%,100%{transform:translateY(0) rotate(-1.6deg) scale(1,1)}50%{transform:translateY(-4%) rotate(1.6deg) scale(1.025,1.03)}}
+@keyframes b3shf{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.9);opacity:.75}}
+/* focused: nods over the book */
+.b3.m-focused .b3m{animation:b3nod 2.8s ease-in-out infinite}
+@keyframes b3nod{0%,100%{transform:rotate(-1.2deg) translateY(0)}45%,60%{transform:rotate(3.2deg) translateY(1.2%)}}
+/* sleepy: slow deep breaths */
+.b3.m-sleepy .b3m{animation:b3sleep 3.8s ease-in-out infinite}
+.b3.m-sleepy .b3t{animation:none}
+@keyframes b3sleep{0%,100%{transform:scale(1.035,.955) rotate(-.6deg)}50%{transform:scale(.985,1.035) rotate(.6deg)}}
+/* worried: trembles and looks from side to side */
+.b3.m-worried .b3m{animation:b3tremble .2s linear infinite}
+.b3.m-worried.deep .b3t{animation:b3look 3.6s ease-in-out infinite}
+@keyframes b3tremble{0%,100%{transform:translateX(-1.3%) rotate(-.5deg)}50%{transform:translateX(1.3%) rotate(.5deg)}}
+@keyframes b3look{0%,12%,100%{transform:rotateY(-24deg)}38%,62%{transform:rotateY(24deg)}88%{transform:rotateY(-24deg)}}
+/* sad: sinks and sways slowly under a rain cloud */
+.b3.m-sad .b3m{animation:b3sad 4.6s ease-in-out infinite}
+.b3.m-sad .b3t{animation:none}
+@keyframes b3sad{0%,100%{transform:translateY(1%) rotate(-2.4deg) scale(1,.975)}50%{transform:translateY(3%) rotate(2.4deg) scale(1.01,.95)}}
+/* stressed: shakes, stars go round the head */
+.b3.m-stressed .b3m{animation:b3shake .34s linear infinite}
+.b3.m-stressed .b3t{animation:none}
+@keyframes b3shake{0%,100%{transform:translate(-2%,0) rotate(-3deg)}25%{transform:translate(1.4%,.8%) rotate(1.6deg)}50%{transform:translate(2%,0) rotate(3deg)}75%{transform:translate(-1.4%,.8%) rotate(-1.6deg)}}
+/* a tap: one quick spin */
+.b3.spin .b3t{animation:b3spin .9s cubic-bezier(.3,.2,.3,1) 1!important}
+@keyframes b3spin{0%{transform:translateY(0) rotateY(0deg)}50%{transform:translateY(-14%) rotateY(200deg)}100%{transform:translateY(0) rotateY(360deg)}}
+/* the small things round the buddy */
+.b3 .fx-pop{animation:b3pop 2.4s ease-out infinite}.b3 .fx-tw{animation:b3tw 1.1s ease-in-out infinite}.b3 .fx-tw.slow{animation-duration:2.8s}
+.b3 .fx-conf{animation:b3conf 1.4s ease-in infinite}.b3 .fx-breath{animation:b3breath 3.4s ease-in-out infinite}
+.b3 .fx-bulb{animation:b3bulb 1.9s ease-in-out infinite}.b3 .fx-dot{animation:b3dot 1.9s ease-in-out infinite}
+.b3 .fx-zz{animation:b3zz 2.8s ease-in-out infinite}.b3 .fx-sweat{animation:b3sweat 1.7s ease-in infinite}.b3 .fx-shiver{animation:b3shiver .5s steps(2) infinite}
+.b3 .fx-cloud{animation:b3cloud 4s ease-in-out infinite}.b3 .fx-rain{animation:b3rain .9s linear infinite}.b3 .fx-puff{animation:b3puff 1.2s ease-out infinite}
+.b3 .fx-o1,.b3 .fx-o2,.b3 .fx-o3{animation:b3orbit 1.7s linear infinite}.b3 .fx-o2{animation-delay:-.566s}.b3 .fx-o3{animation-delay:-1.133s}
+.b3 .d2{animation-delay:.35s}.b3 .d3{animation-delay:.7s}.b3 .d4{animation-delay:1.05s}
+.b3 .fx-pop.d2{animation-delay:1.2s}.b3 .fx-zz.d2{animation-delay:.5s}.b3 .fx-zz.d3{animation-delay:1s}.b3 .fx-sweat.d2{animation-delay:.85s}
+@keyframes b3pop{0%{transform:translateY(8px) scale(0);opacity:0}25%{transform:translateY(0) scale(1.2);opacity:1}60%{transform:translateY(-5px) scale(1);opacity:1}100%{transform:translateY(-12px) scale(.8);opacity:0}}
+@keyframes b3tw{0%,100%{transform:scale(.45) rotate(0deg);opacity:.45}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
+@keyframes b3conf{0%{transform:translateY(-6px);opacity:0}25%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+@keyframes b3breath{0%,100%{transform:translateX(-2px);opacity:0}50%{transform:translateX(3px);opacity:.9}}
+@keyframes b3bulb{0%,100%{transform:scale(.86);opacity:.55}50%{transform:scale(1.1);opacity:1}}
+@keyframes b3dot{0%,20%{opacity:0;transform:scale(.4)}50%,80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.4)}}
+@keyframes b3zz{0%{transform:translate(-3px,5px) scale(.7);opacity:0}30%{opacity:1}100%{transform:translate(5px,-8px) scale(1.1);opacity:0}}
+@keyframes b3sweat{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+@keyframes b3shiver{0%{opacity:.25}100%{opacity:1}}
+@keyframes b3cloud{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes b3rain{0%{transform:translateY(-2px);opacity:0}30%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+@keyframes b3puff{0%{transform:translateY(4px) scale(.6);opacity:0}40%{opacity:.95}100%{transform:translateY(-7px) scale(1.2);opacity:0}}
+@keyframes b3orbit{0%{transform:translate(28px,0) scale(1);opacity:1}12.5%{transform:translate(19.8px,4.4px) scale(1.14)}25%{transform:translate(0,6.2px) scale(1.24)}37.5%{transform:translate(-19.8px,4.4px) scale(1.14)}50%{transform:translate(-28px,0) scale(1);opacity:1}62.5%{transform:translate(-19.8px,-4.4px) scale(.78);opacity:.7}75%{transform:translate(0,-6.2px) scale(.66);opacity:.5}87.5%{transform:translate(19.8px,-4.4px) scale(.78);opacity:.7}100%{transform:translate(28px,0) scale(1);opacity:1}}
+.b3.still .b3t,.b3.still .b3m,.b3.still .b3sh{animation:none!important}
+@media (prefers-reduced-motion:reduce){.b3 .b3t,.b3 .b3m,.b3 .b3sh,.b3 .b3fx *{animation:none!important}}
+/* v27-buddy-end */
+/* where the buddy stands */
+.moodbtn .b3{width:clamp(84px,25vw,118px);margin:-4px 0 0}
+.moodgrid button .b3{width:92%;max-width:84px;margin:2px 0 0}
+.moodgrid button{overflow:visible;-webkit-tap-highlight-color:transparent}
+.moodline .me .b3{width:44px;display:flex}
+.petttl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:2px 2px 0}
+.petgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 14px}
+.petgrid button{background:linear-gradient(160deg,#fff7e6,#fdf0f7);border:2px solid transparent;border-radius:16px;padding:8px 2px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.74rem;font-weight:600;color:var(--ink2);-webkit-tap-highlight-color:transparent}
+.petgrid button .b3{width:72%;max-width:86px}
+.petgrid button.on{border-color:var(--brand2);background:#e0e7ff;box-shadow:0 0 0 3px rgba(99,102,241,.16)}
+.petgrid button:active{transform:scale(.95)}
+.mcard .b3{width:94%}
+.mcard .mb.alt .b3{filter:hue-rotate(150deg) saturate(1.2)}
+.lookstage .moodbtn .b3{width:74px}
+/* the chat page: the row of chats stays under the top bar; the typing box ends above the bottom tabs */
+.chathead{position:-webkit-sticky;position:sticky;top:var(--tbh,56px);z-index:15;margin:-16px -14px 8px;padding:10px 14px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+@supports (color:color-mix(in srgb,red 50%,blue)){.chathead{background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+.chathead:empty{display:none}
+.chathead .tchips{padding:2px 0 10px}
+.th-glass .chatbar{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-top-color:rgba(255,255,255,.95)}
+.th-midnight .chatbar{background:rgba(13,18,40,.94);border-top-color:rgba(255,255,255,.14)}
+.th-midnight .chathead{border-bottom-color:rgba(255,255,255,.12)}
+html.ios .chatbar textarea{font-size:16px}
+.th-midnight #moodline .moodline{color:#1b1f3b}
+
 /* ===== DARK MODE (made by tools/darkgen.py from the rules above; edit the rules above or DARK_EXTRA, not this block) ===== */
 body.dark{--ink:#e9ebf7;--ink2:#c6cae2;--muted:#9aa1bb;--bg:#0d1020;--card:#1b2036;--line:#2e3454;
   --sblue:#1c2a4a;--sgreen:#16332a;--sgray:#262a3a;--sorange:#3a2a1c;--slav:#2a2650;--syellow:#39321a;--sred:#3d2026;
@@ -2333,6 +2440,8 @@ body.dark #printroot .pd-modern .ppins{background:#191f3e}
 body.dark #printroot .pd-modern .ppsec{background:#1e2648}
 body.dark #printroot .pd-modern .ppm{border:1px solid #30365a}
 body.dark #printroot .pd-modern .ppwarn{background:#451c1c}
+body.dark .petgrid button{background:linear-gradient(160deg,#45381c,#411a2f)}
+body.dark .petgrid button.on{background:#1e2849}
 /* inline styles */
 body.dark [style*="background:#a9c8f2"]{background:#2c486d!important}
 body.dark [style*="background:#eceef4"]{background:#252c41!important}
@@ -2441,7 +2550,7 @@ const firebaseConfig = {
   appId: '1:222443446554:web:b87e614efedcd8d3774ca3'
 };
 const APP_NAME = 'SSK Prep Zone';
-const APP_VERSION = '26';          // shown on the sign-in page, so it's easy to check the new version is live
+const APP_VERSION = '27';          // shown on the sign-in page, so it's easy to check the new version is live
 const LOGIN_DOMAIN = 'maths-by-ssk.app';
 const GRADES = [6, 7, 8, 9, 10, 11, 12];
 const CH10 = ['Real Numbers', 'Polynomials', 'Pair of Linear Equations in Two Variables', 'Quadratic Equations',
@@ -6500,7 +6609,7 @@ async function sHome() {
     const todo = activeReminders(rems, tests, atts);
     const rated = Object.entries(conf).filter(([k, v]) => k.startsWith(g + '_') && prepStars(v) > 0).map(([, v]) => v.s);
     const ticks = Object.entries(conf).filter(([k]) => k.startsWith(g + '_')).reduce((n, [, v]) => n + prepCount(v), 0);
-    const mood = moodOf(moodDoc && moodDoc.m);
+    const mood = moodOf(moodDoc && moodDoc.m); petRemember(moodDoc);          // v27: the animal the student chose travels with the mood
     const avg = rated.length ? rated.reduce((a, b) => a + b, 0) / rated.length : 0;
     const doneTids = new Set(atts.map(a => a.tid));
     // v14: "Continue" shows what is in progress, minus what the student took off the list; three at first
@@ -6550,7 +6659,7 @@ async function sHome() {
     };
     pg.innerHTML = `<div class="hero v9"><div class="avatar lg">${faceHtml(S.profile.gender, S.photo)}</div><div class="grow">
         <div class="greet" id="greet">${esc(greet)} ${gem}</div><h2 style="margin:0">${esc(firstName(p.name) || S.sid)}</h2>
-        <div style="font-size:.85rem;opacity:.85">Class ${myGrade()}${mySubjects().join() !== 'maths' ? ' · ' + mySubjects().map(k => SUBJ_NAME[k]).join(' & ') : ''}${p.school ? ' · ' + esc(p.school) : ''}</div></div><button class="moodbtn" id="moodbtn" aria-label="How do you feel? Tap to change">${smileySvg(mood[0])}<span class="moodtag" id="moodtag">${moodDoc && moodDoc.m ? esc(mood[2]) : 'My mood'} ▾</span></button></div>
+        <div style="font-size:.85rem;opacity:.85">Class ${myGrade()}${mySubjects().join() !== 'maths' ? ' · ' + mySubjects().map(k => SUBJ_NAME[k]).join(' & ') : ''}${p.school ? ' · ' + esc(p.school) : ''}</div></div><button class="moodbtn" id="moodbtn" aria-label="How do you feel? Tap to change your mood or your buddy">${buddyHtml(myPet(), mood[0], { deep: 1 })}<span class="moodtag" id="moodtag">${moodDoc && moodDoc.m ? esc(mood[2]) : 'My mood'} ▾</span></button></div>
       <div id="moodline">${moodLineHtml(moodDoc)}</div>
       ${todayCardHtml({ ups, hws, todo, prog, fees })}
       ${homeParts(sec).join('\n      ')}`;
@@ -6627,20 +6736,9 @@ const sMood = f => sLoad('mood', async () => (await getD(`students/${S.sid}/priv
 function moodLineHtml(md) {
   if (!md || !md.m || (md.at || 0) < now() - 18 * 3600e3) return '';          // a mood is for today: it fades after 18 hours
   const m = moodOf(md.m);
-  return `<div class="moodline ${m[4] ? 'low' : ''}"><span class="me">${m[1]}</span><span class="grow">${esc(m[3])}</span>${m[4] ? '<button class="btn sm" id="moodbr">🧘 Breathe</button>' : ''}</div>`;
+  return `<div class="moodline ${m[4] ? 'low' : ''}"><span class="me">${buddyHtml(myPet(), m[0])}</span><span class="grow">${esc(m[3])}</span>${m[4] ? '<button class="btn sm" id="moodbr">🧘 Breathe</button>' : ''}</div>`;
 }
-function moodPicker(md, done) {
-  modal(`<h3 class="center">How do you feel right now?</h3><p class="small muted center" style="margin-top:0">Tap a face. Your face on Home changes with your mood.</p>
-    <div class="moodgrid">${MOODS.map(m => `<button data-mood="${m[0]}" class="${md && md.m === m[0] ? 'on' : ''}">${smileySvg(m[0])}<span>${esc(m[2])}</span></button>`).join('')}</div>
-    <button class="btn ghost block" data-c>Close</button>`, (m, close) => {
-    m.querySelector('[data-c]').onclick = close;
-    $$('[data-mood]', m).forEach(b => b.onclick = () => busy(b, async () => {
-      const v = { m: b.dataset.mood, at: now() };
-      try { await setDoc(D(`students/${S.sid}/private/mood`), v); } catch (e) { console.warn('mood', e && e.code); }
-      SC.mood = v; close(); toast(`${moodOf(v.m)[1]} ${moodOf(v.m)[2]}`); done();
-    }));
-  });
-}
+// v27: moodPicker (the eight moods + the animal to choose) is in v27.js
 // ---------- v9: exam countdown (the student's own date wins over the class date the admin set) ----------
 const sExam = f => sLoad('exam', async () => (await getD(`students/${S.sid}/private/exam`).catch(() => null)) || null, f);
 function examDateForm(ex, own, done) {
@@ -7366,8 +7464,8 @@ async function sChat() {
   const tt = cw && (S.tthreads || []).find(t => t.id === cw);
   if (tt) return sTeacherChat(tt);
   if (cw) lsDel(chatWithKey());
-  const pg = sShell('chat', 'Chat with your teacher', `${chatTabsHtml()}${chatKeepLine('admin')}<div class="chat" id="msgs">${spinner()}</div>`, { sub: 'Doubts, questions, solution requests' });
-  bindChatTabs(); S.redrawThreads = () => { const b = $('#tchips'); if (b) { b.outerHTML = chatTabsHtml(); bindChatTabs(); } else if ((S.tthreads || []).length || (S.groups || []).length) sChat(); };
+  const pg = sShell('chat', 'Chat with your teacher', `${chatHeadHtml()}${chatKeepLine('admin')}<div class="chat" id="msgs">${spinner()}</div>`, { sub: 'Doubts, questions, solution requests' });
+  bindChatTabs(); S.redrawThreads = () => { const h = $('#chathead'); if (h) { h.innerHTML = chatTabsHtml(); bindChatTabs(); place(); } };
   markChatDot();
   const locked = chatPaidLocked();
   const bar = document.createElement('div'); bar.className = 'chatbar';
@@ -7375,8 +7473,7 @@ async function sChat() {
     : `<div class="in"><button class="btn sec sm" id="creq" title="Ask to open the solutions of a test">🔓</button>${chatPicBtnHtml()}
     <textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Type your message…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
   $('#app').appendChild(bar);
-  const place = () => { const nav = $('.bottomnav'); bar.style.bottom = (nav ? nav.offsetHeight : 0) + 'px'; pg.style.paddingBottom = (bar.offsetHeight + (nav ? nav.offsetHeight : 0) + 16) + 'px'; };
-  place(); window.addEventListener('resize', place, { once: true });
+  const place = chatBarPlace(bar, pg);          // v27: above the bottom tabs in every look, also on an iPhone
   const ta = $('#ctext') || document.createElement('textarea'), box = $('#msgs');
   ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 120) + 'px'; place(); };
   if ($('#cbuy')) $('#cbuy').onclick = () => sCourses(() => sChat(), 'chat');
@@ -7441,15 +7538,14 @@ async function sChat() {
 
 async function sTeacherChat(th) {
   const closed = th.closed === true || (th.until && th.until < now());
-  const pg = sShell('chat', th.tname || 'Teacher', `${chatTabsHtml()}${chatKeepLine('teachers')}<div class="chat" id="msgs">${spinner()}</div>`, { sub: closed ? 'This teacher is no longer in the app' : 'Chat with your teacher' });
-  bindChatTabs(); S.redrawThreads = () => { const b = $('#tchips'); if (b) { b.outerHTML = chatTabsHtml(); bindChatTabs(); } };
+  const pg = sShell('chat', th.tname || 'Teacher', `${chatHeadHtml()}${chatKeepLine('teachers')}<div class="chat" id="msgs">${spinner()}</div>`, { sub: closed ? 'This teacher is no longer in the app' : 'Chat with your teacher' });
+  bindChatTabs(); S.redrawThreads = () => { const h = $('#chathead'); if (h) { h.innerHTML = chatTabsHtml(); bindChatTabs(); } };
   markChatDot();
   const bar = document.createElement('div'); bar.className = 'chatbar';
   bar.innerHTML = closed ? `<div class="in"><span class="grow small center muted">You can't send messages to ${esc(th.tname || 'this teacher')} any more. Write to ${esc(teacherWord())} instead.</span></div>`
     : `<div class="in">${chatPicBtnHtml()}<textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Message ${esc(th.tname || 'your teacher')}…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
   $('#app').appendChild(bar);
-  const place = () => { const nav = $('.bottomnav'); bar.style.bottom = (nav ? nav.offsetHeight : 0) + 'px'; pg.style.paddingBottom = (bar.offsetHeight + (nav ? nav.offsetHeight : 0) + 16) + 'px'; };
-  place();
+  const place = chatBarPlace(bar, pg);
   const box = $('#msgs'); let marked = 0;
   listen('view', query(C(`tchats/${th.id}/messages`), orderBy('at', 'desc'), limit(150)), snap => {
     const msgs = snapDocs(snap).reverse().map(m => ({ ...m, from: m.from === 't' ? 'a' : 's' }));
@@ -7639,12 +7735,13 @@ async function sProfile() {
     <div class="row wrap" style="margin:12px 0"><button class="btn sec grow" id="mycourses">⭐ My courses</button><button class="btn sec grow" id="myatt">📅 My attendance</button><button class="btn sec grow" id="myid">🪪 My ID card</button></div>
     <div class="row wrap" style="margin:0 0 12px"><button class="btn sec grow" id="myaw">🏅 My awards</button><button class="btn sec grow" id="myhw">📚 Homework</button><button class="btn sec grow" id="myfees">💰 My fees</button>${certSet().on ? '<button class="btn sec grow" id="mycert">🏆 My certificates</button>' : ''}</div>
     <div class="row wrap" style="margin:0 0 12px"><button class="btn sec grow" id="myrep">📊 My report cards</button><button class="btn sec grow" id="mynb">📕 Mistake notebook</button>${isStandalone() ? '' : '<button class="btn sec grow" id="myinst">📲 Install the app</button>'}</div>
-    <div class="row wrap" style="margin:0 0 12px"><button class="btn sec grow" id="mybm">⭐ My bookmarks</button><button class="btn sec grow" id="myplan">🗓 Study plan</button><button class="btn sec grow" id="myhelp">🆘 Help and feedback</button><button class="btn sec grow" id="mynotif">🔔 What is new</button><button class="btn sec grow" id="mytour">👋 Show me around</button></div>${darkRowHtml()}${fontRowHtml()}
+    <div class="row wrap" style="margin:0 0 12px"><button class="btn sec grow" id="mybm">⭐ My bookmarks</button><button class="btn sec grow" id="myplan">🗓 Study plan</button><button class="btn sec grow" id="myhelp">🆘 Help and feedback</button><button class="btn sec grow" id="mynotif">🔔 What is new</button><button class="btn sec grow" id="mytour">👋 Show me around</button><button class="btn sec grow" id="mybuddy">🐾 My buddy</button></div>${darkRowHtml()}${fontRowHtml()}
     ${can ? '<button class="btn block" id="edp">✏️ Edit my details</button><p class="tiny muted center">Your teacher has let you update your details. Your name and class can only be changed by your teacher.</p>'
       : `<p class="small muted center">Only you and your teacher can see these details. To change anything, send a message to ${esc(teacherWord())} in <b>Chat</b>.</p>`}
     <button class="btn sec block" id="cpw">Change password</button><div class="sp"></div><button class="btn danger block" id="so">${ICON.out} Sign out</button>`);
   if ($('#edp')) $('#edp').onclick = () => sProfileEdit(() => sProfile());
   bindFontRow(pg); $('#mynotif').onclick = () => sNotifs(() => sProfile()); $('#mytour').onclick = () => { sHome().then(() => tourStart(true)); };          // v22
+  $('#mybuddy').onclick = async () => moodPicker(await sMood().catch(() => null), () => sProfile());          // v27: choose the animal (and the mood) from Profile too
   $('#mycourses').onclick = () => sMyCourses(() => sProfile());
   $('#myatt').onclick = () => sAttendance(() => sProfile());
   $('#myid').onclick = () => showIdCard(studentCard({ ...S.profile, id: S.sid, photo: S.photo }));
@@ -11298,7 +11395,7 @@ async function premiumForm(p, g0) {
 // Eight small games for students (v15: Colour Sort and Mandala Colouring, two calm ones without a timer). Nothing goes to Firebase: best scores, the daily-puzzle streak and
 // today's play time stay on the phone (localStorage ssk_games_{sid}). The admin switches games on / off and
 // sets a daily play limit in Settings → 🎮 Games (config/settings.games = {on, limit}).
-const GAMES = [['memory', '🙂', 'Memory Match', 'Find the matching smiley faces', 'g1'], ['daily', '🧩', 'Daily Puzzle', 'What comes next? A new puzzle every day', 'g2'],
+const GAMES = [['memory', '🧸', 'Memory Match', 'Find the matching animal buddies', 'g1'], ['daily', '🧩', 'Daily Puzzle', 'What comes next? A new puzzle every day', 'g2'],
   ['bubbles', '🫧', 'Bubble Buster', 'Tables and sums: tap the right bubble', 'g3'], ['sudoku', '🔢', 'Sudoku', '4 × 4, 6 × 6 or 9 × 9', 'g4'],
   ['elements', '⚗️', 'Element Symbols', 'Na? K? Fe? A quick-fire quiz', 'g5'], ['swipe', '👉', 'True or False', 'Swipe right for true, left for false', 'g6'],
   ['sort', '🧪', 'Colour Sort', 'Calm puzzle: pour until every tube has one colour', 'g7'], ['mandala', '🌸', 'Mandala Colouring', 'Relax: tap to colour, no timer, no score', 'g8'],
@@ -11369,18 +11466,18 @@ function sGames(back) {
   $$('[data-game]', pg).forEach(b => b.onclick = () => ({ memory: gMemory, daily: gDaily, bubbles: gBubbles, sudoku: gSudoku, elements: gElements, swipe: gSwipe, sort: gSort, mandala: gMandala, g2048, speed: () => gSpeed() })[b.dataset.game]());
 }
 
-// ---------- 1. Memory Match (the eight mood faces, in two colours) ----------
+// ---------- 1. Memory Match (v27: the nine animal buddies, in two colours) ----------
 function gMemory(level) {
   const d0 = gState(); if (level == null) level = d0.memLevel ?? 1; d0.memLevel = level; gSave(d0);
   const [pairs, cols, name] = [[6, 3, 'Easy'], [8, 4, 'Medium'], [12, 4, 'Hard']][level];
   const pg = gShell('Memory Match', `${name} · ${pairs} pairs`);
-  const faces = level < 2 ? gMix(MOODS.map(m => [m[0], 0])).slice(0, pairs) : gMix([...MOODS.map(m => [m[0], 0]), ...MOODS.map(m => [m[0], 1])]).slice(0, pairs);
+  const faces = level < 2 ? gMix(PETS.map(m => [m[0], 0])).slice(0, pairs) : gMix([...PETS.map(m => [m[0], 0]), ...PETS.map(m => [m[0], 1])]).slice(0, pairs);          // v27: the nine animal buddies (Hard: also in a second colour)
   const deck = gMix([...faces, ...faces]);
   let open = [], done = 0, moves = 0, t0 = 0, lock = false, iv = null;
   pg.innerHTML = `<div class="chips gchips">${['Easy', 'Medium', 'Hard'].map((l, i) => `<button class="toggle ${i === level ? 'on' : ''}" data-ml="${i}">${l}</button>`).join('')}</div>
     <div class="gbar"><div><b id="mmoves">0</b><span>moves</span></div><div><b id="mpairs">0/${pairs}</b><span>pairs</span></div><div><b id="mtime">00:00</b><span>time</span></div></div>
-    <div class="mgrid c${cols}">${deck.map((f, i) => `<button class="mcard" data-m="${i}" aria-label="Card ${i + 1}" style="animation-delay:${i * .025}s"><span class="mi"><span class="mf">?</span><span class="mb ${f[1] ? 'alt' : ''}">${smileySvg(f[0])}</span></span></button>`).join('')}</div>
-    <p class="tiny muted center">Tap two cards. If the faces match, they stay open.</p>`;
+    <div class="mgrid c${cols}">${deck.map((f, i) => `<button class="mcard" data-m="${i}" aria-label="Card ${i + 1}" style="animation-delay:${i * .025}s"><span class="mi"><span class="mf">?</span><span class="mb ${f[1] ? 'alt' : ''}">${buddyHtml(f[0], 'happy', { still: 1, thumb: 1 })}</span></span></button>`).join('')}</div>
+    <p class="tiny muted center">Tap two cards. If the animals match, they stay open.</p>`;
   $$('[data-ml]', pg).forEach(b => b.onclick = () => gMemory(Number(b.dataset.ml)));
   const stop = () => { if (iv) clearInterval(iv); iv = null; };
   LSN.view.push(stop);
@@ -13606,7 +13703,7 @@ function clearLook() {
 // a sample of the student's Home, drawn with the real styles (used small in Settings and full size in the preview)
 function lookSampleHtml() {
   return `<div class="topbar"><div class="grow"><h1>${APP_NAME}</h1></div><span class="tbav">${faceHtml('f', null)}</span></div>
-    <div class="page"><div class="hero v9"><div class="avatar lg">${faceHtml('f', null)}</div><div class="grow"><div class="greet">Good evening 🌙</div><h2 style="margin:0">Riya</h2><div style="font-size:.85rem;opacity:.85">Class 10 · Maths & Science</div></div><span class="moodbtn">${smileySvg('happy')}<span class="moodtag">Happy ▾</span></span></div>
+    <div class="page"><div class="hero v9"><div class="avatar lg">${faceHtml('f', null)}</div><div class="grow"><div class="greet">Good evening 🌙</div><h2 style="margin:0">Riya</h2><div style="font-size:.85rem;opacity:.85">Class 10 · Maths & Science</div></div><span class="moodbtn">${buddyHtml('teddy', 'happy', { still: 1, thumb: 1 })}<span class="moodtag">Happy ▾</span></span></div>
       <div class="awstrip"><span class="awlv">🧭</span><span class="grow" style="min-width:0"><b>Level 3 · Explorer</b><span class="awbar"><i style="width:62%"></i></span><span class="awmeta"><span>⭐ <b>212</b> points</span><span class="hot">🔥 4 days</span><span>🏅 6/22</span></span></span><span style="opacity:.8">›</span></div>
       <div class="sectiontitle">📚 Homework <span class="cnt">1</span></div><div class="card row hwcard todo"><div style="font-size:1.5rem">📚</div><div class="grow"><b>Exercise 5.2, Q1 to Q8</b><div class="small muted">From Mrs Rao · due 18 Dec 2026</div></div><span class="chip r">To do</span></div>
       <div class="sectiontitle">Announcements</div><div class="ann"><b>Unit test on Saturday</b><div class="small muted">Chapters 4 and 5 · bring your geometry box</div></div>
@@ -14036,8 +14133,8 @@ const groupBubblesHtml = (msgs, staff, g) => {
 };
 async function sGroupChat(g) {
   const closed = g.closed === true; sGroupChat.keep = '';
-  const pg = sShell('chat', g.name || 'Group', `${chatTabsHtml()}<div class="ginfo" id="ginfo"><span>👥 ${(g.members || []).length} friends</span><button id="gwho">See who is here</button><span class="grow"></span><span class="tiny">${esc(teacherWord())} can read this group</span></div>${chatKeepLine('groups')}<div class="chat" id="msgs">${spinner()}</div>`, { sub: closed ? 'This group is closed' : 'Discussion group' });
-  bindChatTabs(); S.redrawThreads = () => { const b = $('#tchips'); if (b) { b.outerHTML = chatTabsHtml(); bindChatTabs(); } };
+  const pg = sShell('chat', g.name || 'Group', `${chatHeadHtml()}<div class="ginfo" id="ginfo"><span>👥 ${(g.members || []).length} friends</span><button id="gwho">See who is here</button><span class="grow"></span><span class="tiny">${esc(teacherWord())} can read this group</span></div>${chatKeepLine('groups')}<div class="chat" id="msgs">${spinner()}</div>`, { sub: closed ? 'This group is closed' : `👥 ${(g.members || []).length} friends · tap to see who` });
+  bindChatTabs(); S.redrawThreads = () => { const h = $('#chathead'); if (h) { h.innerHTML = chatTabsHtml(); bindChatTabs(); } };
   const seen = () => { const r = lsGet(groupReadKey()) || {}; r[g.id] = now(); lsSet(groupReadKey(), r); markChatDot(); };
   seen();
   $('#gwho').onclick = () => modal(`<h3>👥 ${esc(g.name || 'Group')}</h3><div class="card flat" style="padding:4px 12px">${(g.members || []).map(id => `<div class="li" data-gf="${esc(id)}"><div class="gav">${groupFace(g, id)}</div><div class="grow">${esc((g.names || {})[id] || id)}${id === S.sid ? ' <span class="chip">you</span>' : ''}</div><span class="tiny muted">photo ›</span></div>`).join('')}</div>
@@ -14046,8 +14143,8 @@ async function sGroupChat(g) {
   bar.innerHTML = closed ? '<div class="in"><span class="grow small center muted">This group is closed. You can still read it.</span></div>'
     : `<div class="in">${chatPicBtnHtml()}<textarea class="input" id="ctext" rows="1" maxlength="1000" placeholder="Message the group…"></textarea><button class="btn" id="csend" aria-label="Send">${ICON.send}</button></div>`;
   $('#app').appendChild(bar);
-  const place = () => { const nav = $('.bottomnav'); bar.style.bottom = (nav ? nav.offsetHeight : 0) + 'px'; pg.style.paddingBottom = (bar.offsetHeight + (nav ? nav.offsetHeight : 0) + 16) + 'px'; };
-  place();
+  const place = chatBarPlace(bar, pg);
+  { const tt = $('.topbar .grow'); if (tt) { tt.style.cursor = 'pointer'; tt.id = 'gtitle'; tt.onclick = () => $('#gwho').click(); } }          // v27: the top bar is always on screen, so "who is here" is one tap away
   const box = $('#msgs');
   listen('view', query(C(`groups/${g.id}/messages`), orderBy('at', 'desc'), limit(150)), snap => {
     const msgs = snapDocs(snap).reverse();
@@ -16391,7 +16488,7 @@ async function aOverview(sid, back) {
         <div class="card" id="ovstreak"><div class="row"><div class="grow"><b>${A.streak.cur} day${A.streak.cur === 1 ? '' : 's'} in a row</b><div class="small muted">Best: ${A.streak.best} · ${days.length} study day${days.length === 1 ? '' : 's'} in all · ${A.earned.length} of ${A.badges.length} badges</div></div><span style="font-size:1.6rem">${A.level.e}</span></div>
           <div class="ovdots" title="The last 14 days">${dayDots}</div><div class="tiny muted">The last 14 days (filled = studied that day) · ${fcDue} flashcard${fcDue === 1 ? '' : 's'} due · ${bmN} bookmark${bmN === 1 ? '' : 's'}</div></div></div>
       <div><div class="sectiontitle">🙂 Mood ${ex ? 'and exam' : ''}</div>
-        <div class="card" id="ovmood">${md ? `<div class="row"><span style="font-size:1.8rem">${md[1]}</span><div class="grow"><b>${esc(md[2])}</b><div class="small muted">Chosen ${esc(fmtDate(mood.at))}${now() - (mood.at || 0) > 3 * 864e5 ? ' (some days ago)' : ''}</div></div>${md[4] ? '<span class="chip a">may need a kind word</span>' : ''}</div>` : '<div class="small muted">The student has not chosen a mood.</div>'}
+        <div class="card" id="ovmood">${md ? `<div class="row"><span style="width:54px;display:flex">${buddyHtml(mood.pet, md[0], { still: 1 })}</span><div class="grow"><b>${esc(md[2])}</b>${mood.pet ? ` <span class="chip n">🐾 ${esc(petOf(mood.pet)[1])}</span>` : ''}<div class="small muted">Chosen ${esc(fmtDate(mood.at))}${now() - (mood.at || 0) > 3 * 864e5 ? ' (some days ago)' : ''}</div></div>${md[4] ? '<span class="chip a">may need a kind word</span>' : ''}</div>` : '<div class="small muted">The student has not chosen a mood.</div>'}
           ${ex ? `<div class="row small" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><span>📆</span><span class="grow">${esc(ex.title)} · ${esc(fmtDob(ex.date))}${ex.mine ? ' <span class="tiny muted">(the student’s own date)</span>' : ''}</span><b>${daysUntil(ex.date) >= 0 ? daysUntil(ex.date) + ' days' : 'over'}</b></div>` : ''}
           <p class="tiny muted" style="margin:8px 0 0">Only you see this. Teachers do not see a student's mood.</p></div>
         <div class="sectiontitle">📅 Attendance this month</div><div class="card" id="ovatt">${attSummaryHtml(att)}</div></div>
@@ -16492,6 +16589,141 @@ async function othersLoad() {
     if (now() - Number(lsGet('ssk_usclean') || 0) > 7 * 864e5) { lsSet('ssk_usclean', now()); const cut = useDay(now() - 40 * 864e5); const all = await listC('ustats'); const old = all.filter(x => x.id < cut); if (old.length) await deleteDocs(old.map(x => 'ustats/' + x.id), 15); }
   } catch (e) { USE.othersOk = false; USE.othersAt = now(); console.warn('ustats', e && e.code); }
 }
+
+// v27: a small "happy" picture of each animal buddy (made by tools/buddy/cut_sprites.py). The eight moods of an animal are in buddy-<animal>.webp beside index.html.
+const B3_THUMB = {
+"teddy": "data:image/webp;base64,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",
+"monkey": "data:image/webp;base64,UklGRggNAABXRUJQVlA4WAoAAAAQAAAAawAAYwAAQUxQSNgEAAARoMZq2zFJuu98qVQyqMmkMrZtG2vbtndn1rZt27Zt2/Zur7fSnVSlky/3/aNrq+d7329WvyJiAvB/bxIgyeUCARIAuDxAkgBjFy7sA4L5RiZb3XPPAbt8Ua09PgAEmVskE079xbZs+xQkZeQ0SbTdME1TWZJazr7oxeOm5hEJAANmHXryy3LjH08Ec4YEOkw94Jr3K25YUiqtz5wh0G/Jgz/btqQGbMtNs5AwR0iUl7xpW5LcbumuYQCZFwTm3WNb8rL+8NDBAPOBKB30vSUve9kfblYE84DodKEtZyq5dmEJjI8oXWTJWcu+pATGRhbOs+TsJV9WAmPDhlXLIUq+rAsZFTHrW8thSl6CqIjyPZZDlb6dAUaUcIkVjuU7ymQsJJKHLAck7YJISKD73hWFZPnF7mAMBEae8H7NYcvV1aIguhz9hW2FZfn0GMiul9mSHNyr3cHwcLQlhy+3rBkeMfoLyzHKRyFhcPtbjuRsAGRIROmheJquOWosQIY06ItY6n5+wmiAAW1SdbSS7G8OKoDh7G9FY1tyenSRDGa7VsedunV9hDPsGysqy+/PAEPp+nRslu/oAAYB4qj4dFcwCWc0WZH5IhABkgRwuqJ7qARmRgLoNmvK6XJsNxSyI9Bt4fZPVyqpo7sMROZDT3ixWc5B+bzMiEEv2Lak2KTahgEc5VSS45ff75cV0eVJyXkoNe8EIqtZfzgXJJ9AZjevJR/s+/uAyGx+TjQdUAaR3dRfFJ/8+TyAyI7Fa2wpNjUfUESIxNAbKrbisly7f2mfAAAUZx3yqRVX3SsLIRDAjLesyJTqxS5gdiATTH3HqaKy3Lx+EACIqW9ZisryDQSDADH1odSKS/cEA6LTyVVLMflMEqEShfXfsqU4pNRNkxAOCAw4r9mWwpNs6wQSAZMorHBDxZbCkuw/Xn96904ICiBQWOGGiq1wJNmVm1YqlxA+CRRWuKHiQCXZrty0UhEAGRxAAskKL1qZSZLt2lvnrVIASCJOEjgkI0my7ernd63VBwCJ4NkWAMgOd2XUtvXDBw9Zd0AHgCSCJ+oTICY2ZaMPH79yuw37dQAAEhES6LPWJpvNItoslbzs5doWhQIAkCTiLB/9fk3++ZKRIHCRs7C8FGyLSInBT7r+ZQnR752sDgARL9nhbCuVlOr3+cCgb7O6pQhGhFkVybKlljWBOb9k9X73uI6QbLc22y+UgYMsZ/NWt7gus+Rftptz0tmzEvKQzN6J7KI2L3ZAW+KE5cHLpYQkMfj97LrHdVmb3zdEkpDFKy1n9FY5rkMty68PBYAVmrP7ZmxcQz+WLL156Gb9Rj9uOWP5JEYE4ghLtq0Pv7Kc3VejwZgGvWjZkm05e3kXRgRi3MtWfQdxE8F4QIx9zrYkh/Fyr6hA9DngraoDlVtWYFQg0GvdE8783gqiOg9JVCABTHozDKXHJWBUALHdzw5Trh2agFERwz61wrDcekgS22ZSKE79aT8wri3cHsmq3z6pdYvY1qpaDduW66vdqf6YH9ukryQ3nMpS05MvV1Mvw0c6xQV0WGHd7W+566/v2Hu1rc/bYt0ZHbqvttaSu+re8X61paXadP8d95w0kshBJg2i4aQuhy6cP3/h1CIT5CBJNMqE4F+i3WR8ANgoGma78fcTVlA4IAoIAADwJACdASpsAGQAPpU+mUgloyKhMFeqqLASiWwA1Ax3Rk/G+bRXv8ttX9Yefc4l6p/MA52/mA/YD9o/dj9FHoAfs76UfsaegB+2/pt+xj+53pZ///OIP7d+EHcG8QfMiKuNWvVlzaW75R0PGeF689g3pYejN+wDbH2c5aFGOH7K5bCoPkVk3hQZEPX2eIe1gZqnr5XpgUFUdwdJKGkRqoOwUDfuELTyi+PwJKbh3UTeIeiY3RAPv/qWETuS/SJXBaRXp9v8kqEiXK9qDwuc03Z+nrpUwEHC3Yfncxmwqt3IPqwX/8AjhuNBwKIz7Eza81XaLJxJqoY9OiVIZgTlXFF2578EUnMkpK9LygjMzgSA9kgBKNb+GMaSQcu4/upbPZHwsgBdsj8qBzB7Mb7U9I4AAP79tOuCbZ6Vg7A3oM5vIx20MjerBYDz4fJx6XTpyvRupImKplpnnPgm9QSdx8T87QCoOeF358NtyBS8tN8lydUqASYII4YKKkaqKHf6FO4gK6++ROdqwO/z3Z/WdL5Vy+X7R/ujaMfwNMnIZrTbRrt3Conjo+eCS91+CY9WtiSEdiUvk8TLHi8tZuX40iy5HnJKapCUMbYWoeGepGOBZ8lYUmgrlC8ieZpApa9/BpU8gJbWCmbCMj9ZH1x/paeJ7ELHmsDpdHxKjSrZD+lJ+MObD9S6+vggVuvOUBlkh33jg6vkZZ079VZkkAysMV05X+bb9OuhQv+RqaSoGgS4DtU1NzXyqlMQ0H5+DlE6OoWcDWJ7FfgRaITNQaTaTzV4TH1iB1gRdV1TfWImRRGrmfKXIwsZMDPFvIIeLGphaApzVijuVjcgX0BUkxvkQEoGoAY5IVEb/p/iSEx4UZiLft1dObldrqs/e89HWCagE4t16Lg/1O80htLfUx1zEPxbJuoS/7fownnYxEUa8FZ2UbqH/T3q/LIFt/E1PpKAAKnLnmRIxhI/5xUUsDBYZ+Q/c7ib9ylj8iPnxgNm9Xf2/id57UbeVHMy0WrqU3O2CzRL7j3juK99rJWkzyzZqEPovTDleA+0E8bq+fJH81E1+NYwsheERTC1EEQ1DkzkvcetJHepiGIirCU/rJmRzNxM/Fadp6XHMru5oXaq+y++J4SbTrrGcCqMXSnDUMGEqkzJgFj7ZU3XGmlnjnhXTWq3zx3GPgH1GBPY2u+g2ssinYX34C6exc2B21OTgv47qcE9XpW4v//WX6Hjb+lXPN7xP+YAKHHRymxBUaJ+UlToat/nsK75SfCuSLDa0ntXpCznHbsYlQzZdSykwZS1ZsPXNOpgTO6V95WMq0D4DcB77QjHJYPuBNaib360un2AiV/+YrHwGQxKKnFd25tdJCt1RDO2+Vae1YXa0dJIWapunMhxQHewENDWHqlL34q6xTZYZMqUv3OR+ExIQYAj8Gx/BShE4eQhhoUmu6/ncM1cjH4YYIX7CioC8h+upzayaIHGKbxoNC1GAyzJvQsf/ovSF6eF9wo01KTW4mpB0s8oEJqWsBT2cYYfBJz/dzF0LVw33ysEOxDAgk8V1AgCl9IU/uRD+uyhKXhePhN+1KI+7DpTm/Mj5wR8V7cQxmuKT9n+MnXnCoz40ZNc3kRndWk2KBdRfpCB2EeUISstHld8KXk2xOvEZ8t6n7OZ2t/IWG+h4hre60jIcFNLUwsr5Loe+R2Ui6755HwfIgBtpZWHMD+XRpfojRNbYEsDSFMofAgQyCvEN/4PFMWqbq8aI3ZV64yxpPcmWkXF+WRNqic+xf1eEa8AYdWHoTmcEr99AsJ2WZDwB3wyHBz7vGngJohL/oLeBFMEikiugRpIq63SMqWVqmRYw03gHKR1oQGbNTN9zd7NcehA+CYxY0lJ9mmVj/lW8IdkWdVztRUJr7YuvH7Ew5uhUad5fJ7ic04nr0Ufc5r7Hh4d1Iu/YVKI5BXp/MLffB918wZGfe+08OlL7ckMyS+OPoSUx9np0I6DyRbSbUPpUcw1ftT/RyL9YvASKhd6VYwwMEIThHJJnJjxH/aUlUfNbGPU4+AilkKhLIbwCthvzl+TGrPprXFMJS4iAOFYNA75R+TPnxQ8GCAIzgK6FZ56RYnN+6onrTPhoRD7sOd2MA0eF2cDQFpUwXWEfO7CCHGKpDyfrRYtu3oonpXVbbZ/HPQCAdIW+uwxWy1bJtgRHcSu+zeEe2OriVVhtHbdUWlLA7btXMLCD4D0mte4jYmMzq0V2shC9Bp0VE6YC6HTPk2jqN0jlWkYqlSt9tjdEcbuUHcb1ygIaspEXwRNOiZ+PhNsi7mjwpv+7gEfMuLlg0DQKXhi++Btpx4yEtGJy5f28vSh3CvvdI0ad5/Xs3FUN+xlRze4q+4rHJIOgC5ZjRe5pTsIE6MihSfruG7ms5S2jGkwBCgNre9j6leoqu0xS/RYB8EFkiKaGEINTJgempQhyl6fFZGNqwEwUX0morOXhXZPVrrjZ4VH5dVFiDXAOj+8mW1QkkpcrM6GYAJI9s86OsLMn/zbuACQyRmjVSUpUu3ldJKSnEfQ6EIDIax48i9yOnogNjvFUsou0sEO0rFo86j3NvydBE16kP5K/7MRhFr+iTnkwaYdJvecFvbr2t4/934S1A/RF6IUX/EECbC3PBwxgFL0VAVS1oz6j67hvgkEqqo34BK1PlgfFuf0hT/+5RiSVXH1uAvzvzUpc//4X8gz+xTUCC5V5GzFo1XiLHTg4fXMJl+046v8HOPgGAAAAAA=",
+"elephant": "data:image/webp;base64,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",
+"croc": "data:image/webp;base64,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",
+"rabbit": "data:image/webp;base64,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",
+"panda": "data:image/webp;base64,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",
+"penguin": "data:image/webp;base64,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",
+"cat": "data:image/webp;base64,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",
+"unicorn": "data:image/webp;base64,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"
+};
+
+// ================= v27: animal buddies for the mood face, the pinned chat tabs, the typing box above the bottom tabs =================
+// ---- BUDDY-BEGIN (this part is also loaded by the preview page that tools/buddy/make_preview.py makes) ----
+// The mood face is an animal the student chooses. The pictures are hers (nine animals, each in the eight moods, cut out of her
+// sheets by tools/buddy/cut_sprites.py): buddy-<animal>.webp sits beside index.html (8 pictures in a row, in the order of B3_ORDER)
+// and a small "happy" picture of each animal is inside index.html (B3_THUMB in buddy_thumbs.js), so the chooser and the Memory
+// game need no download and a phone that has not fetched the big file yet still shows the animal. No Firebase Storage, no reads.
+const PETS = [['teddy', 'Teddy bear'], ['monkey', 'Monkey'], ['elephant', 'Elephant'], ['croc', 'Crocodile'], ['rabbit', 'Rabbit'], ['panda', 'Panda'], ['penguin', 'Penguin'], ['cat', 'Cat'], ['unicorn', 'Unicorn']];
+const petOf = k => PETS.find(p => p[0] === k) || PETS[0];
+const B3_ORDER = ['excited', 'calm', 'focused', 'sleepy', 'worried', 'sad', 'stressed', 'happy'];
+const B3_VER = 1;          // raise it when the buddy-*.webp files change, so phones fetch them again
+const B3 = { ok: {}, wait: {}, fail: {}, css: false, no: false };
+const b3Url = p => `buddy-${p}.webp?v=${B3_VER}`;
+function b3Rule(t) { try { let s = document.getElementById('b3css'); if (!s) { s = document.createElement('style'); s.id = 'b3css'; document.head.appendChild(s); } s.appendChild(document.createTextNode(t)); } catch (e) { } }
+function b3Css() {
+  if (B3.css) return; B3.css = true;
+  b3Rule(PETS.map(p => `.b3.p-${p[0]} .b3i{background-image:url(${B3_THUMB[p[0]]})}`).join('') + B3_ORDER.map((m, i) => `.b3.sh.m-${m} .b3i{background-position:${(i / 7 * 100).toFixed(3)}% 100%}`).join(''));
+  try { const t = new Image(); t.onerror = () => { B3.no = true; }; t.src = B3_THUMB.teddy; } catch (e) { }          // a very old phone that cannot show these pictures keeps the drawn face
+}
+// the big file of one animal: fetched the first time that animal is shown, then every buddy of that animal on the page switches to it
+function b3Load(pet) {
+  if (B3.ok[pet] || B3.wait[pet] || (B3.fail[pet] && Date.now() - B3.fail[pet] < 60e3)) return;
+  B3.wait[pet] = 1;
+  try {
+    const im = new Image();
+    im.onload = () => { B3.wait[pet] = 0; B3.ok[pet] = 1; b3Rule(`.b3.sh.p-${pet} .b3i{background-image:url(${b3Url(pet)})}`); document.querySelectorAll(`.b3.p-${pet}:not(.th)`).forEach(e => e.classList.add('sh')); };
+    im.onerror = () => { B3.wait[pet] = 0; B3.fail[pet] = Date.now(); };
+    im.src = b3Url(pet);
+  } catch (e) { B3.wait[pet] = 0; }
+}
+// small moving things round the buddy for a mood (hearts, sparkles, z z z, sweat, a rain cloud, dizzy stars…)
+function b3Fx(mood) {
+  const star = (x, y, r, c = '') => `<path class="${c}" d="M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z"/>`;
+  const heart = (x, y, s, c = '') => `<g transform="translate(${x} ${y}) scale(${s})"><path class="${c}" d="M0 -2.4c-2.6-3.4-7.6-.6-5 3.2l5 5.2l5-5.2c2.6-3.8-2.4-6.6-5-3.2z"/></g>`;
+  const drop = (x, y, c = '') => `<path class="${c}" d="M${x} ${y}q4.4 6.6 0 9.4q-4.4-2.8 0-9.4z"/>`;
+  const h = {
+    happy: `<g fill="#ff6f91" stroke="#fff" stroke-width=".7">${heart(15, 30, 1, 'fx-pop')}${heart(95, 24, .8, 'fx-pop d2')}</g><g fill="#ffd84d" stroke="#fff" stroke-width=".7">${star(92, 60, 5, 'fx-tw d3')}${star(10, 62, 4, 'fx-tw')}</g>`,
+    excited: `<g fill="#ffd84d" stroke="#fff" stroke-width=".7">${star(12, 26, 7, 'fx-tw')}${star(96, 18, 8, 'fx-tw d2')}${star(98, 62, 5, 'fx-tw d3')}${star(8, 66, 4.4, 'fx-tw d4')}</g><g class="fx-conf"><circle cx="30" cy="8" r="2.2" fill="#ff6f91"/><circle cx="76" cy="6" r="2" fill="#5ad1a4"/><rect x="52" y="2" width="4" height="4" rx="1" fill="#6aa8ff"/><circle cx="18" cy="46" r="1.8" fill="#b388ff"/><circle cx="92" cy="42" r="2" fill="#ffa94d"/></g>`,
+    calm: `<g fill="#fff8d6" stroke="#ffe08a" stroke-width=".6">${star(14, 32, 4.4, 'fx-tw slow')}${star(94, 26, 5, 'fx-tw slow d2')}${star(88, 64, 3.6, 'fx-tw slow d3')}</g><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"><path class="fx-breath" d="M8 54q4-3 8 0t8 0"/><path class="fx-breath d2" d="M84 48q4-3 8 0t8 0"/></g>`,
+    focused: `<g class="fx-bulb"><circle cx="93" cy="17" r="8" fill="#fff3a6" stroke="#f5c542" stroke-width="1.2"/><path d="M89.6 23.6h6.8v3.2a1.6 1.6 0 0 1-1.6 1.6h-3.6a1.6 1.6 0 0 1-1.6-1.6z" fill="#cfd4e6"/><path d="M90.4 16.4l2.6 3.2l2.6-3.2" fill="none" stroke="#e0a81c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#ffd84d" stroke-width="1.5" stroke-linecap="round"><path d="M93 3.6v2.6M104 9l-2 1.8M82 9l2 1.8"/></g></g><g fill="#fff"><circle class="fx-dot" cx="10" cy="26" r="2"/><circle class="fx-dot d2" cx="16.5" cy="21" r="2.4"/><circle class="fx-dot d3" cx="24" cy="15.4" r="2.8"/></g>`,
+    sleepy: `<g fill="#fff" stroke="#8b7fd6" stroke-width=".6" font-family="Poppins,Arial,sans-serif" font-weight="800"><text class="fx-zz" x="62" y="34" font-size="15">z</text><text class="fx-zz d2" x="74" y="22" font-size="12">z</text><text class="fx-zz d3" x="84" y="12" font-size="9">z</text></g>`,
+    worried: `<g fill="#8fd6fb" stroke="#fff" stroke-width=".7">${drop(16, 24, 'fx-sweat')}${drop(93, 20, 'fx-sweat d2')}</g><g fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" opacity=".9"><path class="fx-shiver" d="M6 50q3-2.4 0-4.8t0-4.8"/><path class="fx-shiver d2" d="M102 50q-3-2.4 0-4.8t0-4.8"/></g>`,
+    sad: `<g class="fx-cloud"><path d="M58 13.6a7 7 0 0 1 13.4-3a5.8 5.8 0 0 1 9.6 5.2a5.2 5.2 0 0 1-1.4 10.2h-20a5.4 5.4 0 0 1-1.6-12.4z" fill="#c9d3e6" stroke="#fff" stroke-width=".8"/><g stroke="#7ccdf7" stroke-width="1.8" stroke-linecap="round"><path class="fx-rain" d="M63 29.6v4"/><path class="fx-rain d2" d="M70 30.4v4"/><path class="fx-rain d3" d="M77 29.6v4"/></g></g>`,
+    stressed: `<g class="fx-orbit" fill="#ffd84d" stroke="#fff" stroke-width=".7"><g class="fx-o1">${star(54, 12, 5)}</g><g class="fx-o2">${star(54, 12, 4.4)}</g><g class="fx-o3">${star(54, 12, 5)}</g></g><g fill="#fff" opacity=".92"><circle class="fx-puff" cx="12" cy="40" r="3.4"/><circle class="fx-puff d2" cx="8" cy="33" r="2.4"/><circle class="fx-puff d3" cx="96" cy="40" r="3.4"/><circle class="fx-puff d4" cx="100" cy="33" r="2.4"/></g>`
+  }[mood] || '';
+  return h ? `<svg class="b3fx" viewBox="0 0 108 100" aria-hidden="true">${h}</svg>` : '';
+}
+// the buddy. o.still = no movement (lists); o.thumb = always the small happy picture (chooser, Memory game); o.deep = the thick "3D" cut-out (Home)
+function buddyHtml(pet = 'teddy', mood = 'happy', o = {}) {
+  const p = petOf(pet)[0], m = B3_ORDER.includes(mood) ? mood : 'happy';
+  if (B3.no && typeof smileySvg === 'function') return smileySvg(m);
+  b3Css(); if (!o.thumb) b3Load(p);
+  const layers = (o.deep ? [4, 3, 2, 1].map(z => `<i class="b3i b3d" style="--z:${z}"></i>`).join('') : '') + '<i class="b3i"></i>';
+  return `<span class="b3 m-${m} p-${p}${!o.thumb && B3.ok[p] ? ' sh' : ''}${o.thumb ? ' th' : ''}${o.still ? ' still' : ''}${o.deep ? ' deep' : ''}" data-b3="${p}" aria-hidden="true"><span class="b3b"><i class="b3sh"></i><span class="b3t"><span class="b3m">${layers}</span></span>${o.still ? '' : b3Fx(m)}</span></span>`;
+}
+// a tap makes the buddy spin once
+function buddySpin(el) { if (!el || el.classList.contains('spin')) return; el.classList.add('spin'); setTimeout(() => el.classList.remove('spin'), 950); }
+// ---- BUDDY-END ----
+
+// ---------- which animal is mine: students/{sid}/private/mood {m, at, pet} (the same document as the mood: no extra read), and on the phone ----------
+const petKey = () => `ssk_pet_${S.sid}`;
+function myPet() { const d = (typeof SC !== 'undefined' && SC && SC.mood) || null; return petOf((d && d.pet) || lsGet(petKey()) || 'teddy')[0]; }
+function petRemember(md) { if (md && md.pet && PETS.some(p => p[0] === md.pet) && lsGet(petKey()) !== md.pet) lsSet(petKey(), md.pet); }
+async function petSave(pet) {
+  lsSet(petKey(), pet); SC.mood = { ...(SC.mood || {}), pet };
+  try { await setDoc(D(`students/${S.sid}/private/mood`), { pet }, { merge: true }); } catch (e) { console.warn('pet', e && e.code); }
+}
+// the pop-up: eight moods drawn with my buddy, and the nine animals to choose from
+function moodPicker(md, done) {
+  let cur = md && md.m ? md.m : '', pet = myPet();
+  const moods = () => MOODS.map(m => `<button data-mood="${m[0]}" class="${cur === m[0] ? 'on' : ''}">${buddyHtml(pet, m[0])}<span>${esc(m[2])}</span></button>`).join('');
+  const pets = () => PETS.map(p => `<button data-pet="${p[0]}" class="${p[0] === pet ? 'on' : ''}" aria-label="${esc(p[1])}">${buddyHtml(p[0], 'happy', { still: 1, thumb: 1 })}<span>${esc(p[1])}</span></button>`).join('');
+  modal(`<h3 class="center">How do you feel right now?</h3><p class="small muted center" style="margin-top:0">Tap a mood. Your buddy on Home changes with it.</p>
+    <div class="moodgrid" id="moodgrid">${moods()}</div>
+    <div class="petttl"><b>🐾 Choose your buddy</b><span class="tiny muted" id="petnow">${esc(petOf(pet)[1])}</span></div>
+    <div class="petgrid" id="petgrid">${pets()}</div>
+    <button class="btn ghost block" data-c>Close</button>`, (m, close) => {
+    m.querySelector('[data-c]').onclick = close;
+    const bindMoods = () => $$('[data-mood]', m).forEach(b => b.onclick = () => busy(null, async () => {
+      const v = { m: b.dataset.mood, at: now(), pet };
+      b.classList.add('on'); buddySpin(b.querySelector('.b3'));
+      try { await setDoc(D(`students/${S.sid}/private/mood`), v); } catch (e) { console.warn('mood', e && e.code); }
+      SC.mood = v; close(); toast(`${petOf(pet)[1]} feels ${moodOf(v.m)[2].toLowerCase()} with you`); done();
+    }));
+    bindMoods();
+    $('#petgrid', m).onclick = e => {
+      const b = e.target.closest('[data-pet]'); if (!b || b.dataset.pet === pet) return;
+      pet = b.dataset.pet; petSave(pet);
+      $$('[data-pet]', m).forEach(x => x.classList.toggle('on', x === b)); $('#petnow', m).textContent = petOf(pet)[1];
+      $('#moodgrid', m).innerHTML = moods(); bindMoods();
+      // Home (behind the pop-up) changes at once
+      const hb = $('#moodbtn .b3'); if (hb) hb.outerHTML = buddyHtml(pet, cur || 'happy', { deep: 1 });
+      const lb = $('#moodline .b3'); if (lb) lb.outerHTML = buddyHtml(pet, cur || 'happy');
+      toast(`${petOf(pet)[1]} is your buddy now`);
+    };
+  });
+}
+
+// ================= the chat page =================
+// The row of chats (Sir, each teacher, each group) stays under the top bar while the messages scroll (.chathead, sticky), and the
+// typing box always ends above the bottom tabs. In the looks with floating tabs (Glass, Aurora, Midnight) the tabs stand 10 px + the
+// iPhone's home-bar space above the edge of the screen, so the height of the tabs alone is not where they end: measure the real gap.
+function chatBarPlace(bar, pg) {
+  const place = () => {
+    if (!bar.isConnected) return;
+    const nav = $('.bottomnav'), tb = $('.topbar');
+    bar.style.bottom = '0px'; bar.style.paddingBottom = '';
+    let lift = 0, floats = false;
+    if (nav) { const b = bar.getBoundingClientRect().bottom, r = nav.getBoundingClientRect(); lift = Math.max(nav.offsetHeight, Math.round(b - r.top)); floats = r.bottom < b - 2; }
+    bar.style.paddingBottom = (lift + 8 + (floats ? 2 : 0)) + 'px'; bar.classList.toggle('floats', floats);
+    pg.style.paddingBottom = (bar.offsetHeight + 16) + 'px';
+    if (tb) pg.style.setProperty('--tbh', Math.max(0, (parseFloat(getComputedStyle(tb).top) || 0) + tb.offsetHeight - 1) + 'px');
+  };
+  place();
+  const vv = window.visualViewport;
+  window.addEventListener('resize', place); window.addEventListener('orientationchange', place); if (vv) vv.addEventListener('resize', place);
+  const t = [setTimeout(place, 350), setTimeout(place, 1500)];          // an iPhone tells its safe area a moment after the page opens
+  LSN.view.push(() => { window.removeEventListener('resize', place); window.removeEventListener('orientationchange', place); if (vv) vv.removeEventListener('resize', place); t.forEach(clearTimeout); });
+  return place;
+}
+// the pinned row: the chat tabs inside a holder that sticks under the top bar ('' when there is only the chat with Sir)
+const chatHeadHtml = () => `<div class="chathead" id="chathead">${chatTabsHtml()}</div>`;
 
 </script>
 </body>
